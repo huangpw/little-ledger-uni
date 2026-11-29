@@ -1,0 +1,456 @@
+<!-- 心愿清单: reconstructed from design _27. Native components, no embedded HTML. -->
+<template>
+<ledger-shell>
+<view class="lv-412"><view class="lv-224"><ledger-navbar title="心愿清单" :show-logo="false" show-back :auto-back="false" @back="tap(0)"><template #right><view class="lv-367" @tap.stop="tap(1)"><text class="lt-236 ledger-symbol"></text></view></template></ledger-navbar>
+<view class="s27-14"><view class="s27-15"><text class="lv-368 ledger-symbol"></text>
+<input class="lv-369" v-model="field0" placeholder="搜索心愿商品、品牌或分类" :maxlength="140" placeholder-class="ledger-placeholder" />
+<view class="lv-372"><view class="lv-370" @tap.stop="tap(2)" :style="choiceStyle(&quot;s27-19&quot;, '扫码识别')"><text class="lt-208 ledger-symbol"></text></view>
+<view class="lv-371" @tap.stop="tap(3)" :style="choiceStyle(&quot;s27-19&quot;, '语音搜索')"><text class="lt-208 ledger-symbol"></text></view></view></view>
+<scroll-view class="s27-26" direction="horizontal" :show-scrollbar="false"><view class="ledger-horizontal"><view class="lv-373" @tap.stop="tap(4)" :style="choiceStyle(&quot;s27-26&quot;, '全部 5')"><text class="lt-444">全部 5</text></view>
+<view class="lv-72" @tap.stop="tap(5)" :style="choiceStyle(&quot;s27-26&quot;, '数码 3C 2')"><text class="lt-92">数码 3C 2</text></view>
+<view class="lv-72" @tap.stop="tap(6)" :style="choiceStyle(&quot;s27-26&quot;, '品质生活 1')"><text class="lt-92">品质生活 1</text></view>
+<view class="lv-72" @tap.stop="tap(7)" :style="choiceStyle(&quot;s27-26&quot;, '户外旅行 1')"><text class="lt-92">户外旅行 1</text></view>
+<view class="lv-374" @tap.stop="tap(8)" :style="choiceStyle(&quot;s27-26&quot;, '学习成长 1')"><text class="lt-92">学习成长 1</text></view></view></scroll-view>
+<view class="s27-37"><view class="lv-1"><text class="lv-375"></text>
+<text class="lt-446">共 6 项心愿标的</text></view>
+<view class="lv-1"><view class="lv-178" @tap.stop="tap(9)" :style="choiceStyle(&quot;s27-42&quot;, '按进度')"><text class="lv-376">按进度</text>
+<text class="lt-448 ledger-symbol"></text></view>
+<text class="lv-138">·</text>
+<view class="lv-377" @tap.stop="tap(10)" :style="choiceStyle(&quot;s27-42&quot;, '按目标金额')"><text class="lt-210">按目标金额</text></view>
+<text class="lv-138">·</text>
+<view class="lv-4" @tap.stop="tap(11)" :style="choiceStyle(&quot;s27-42&quot;, '最近添加')"><text class="lt-210">最近添加</text></view></view></view>
+<view class="s27-56"><view class="lv-6"><view class="lv-5"><text class="lt-450">WISH SAVINGS DASHBOARD</text>
+<text class="lv-378">心愿梦想金库</text></view>
+<view class="lv-380"><text class="lv-379 ledger-symbol"></text>
+<text class="lt-454">3 进行中 · 2 圆梦</text></view></view>
+<view class="lv-384"><view class="lv-5"><text class="lt-43">已存入总额</text>
+<view class="lv-33"><text class="lv-381">¥</text>
+<text class="lt-457">18,600</text></view></view>
+<view class="lv-5"><text class="lt-459">目标总规模</text>
+<view class="lv-383"><text class="lv-382">¥</text>
+<text class="lt-462">27,300</text></view></view></view>
+<view class="lv-386"><view class="lv-16"><text class="lt-43">总达成度</text>
+<text class="lt-126">{{ cameraProgress.toFixed(0) + '%' }}</text></view>
+<view class="lv-385"><view class="lv-139"></view></view></view>
+<view class="lv-388"><text class="lv-387 ledger-symbol"></text>
+<text class="lt-463"><text class="lt-463">按当前结余储蓄节奏，预计 </text><text class="lt-126">45 天后</text><text class="lt-463"> 达成首个心愿「微单相机」</text></text></view></view>
+<view class="s27-103"><view class="s27-104"><view class="s27-105" @tap.stop="tap(14)"><view class="lv-44"><image class="lv-9" src="/static/design/asset-33ff2146dc69.jpg" mode="aspectFill"></image>
+<view class="lv-389"><text class="lt-213">优先心愿</text></view>
+<view class="lv-19" @tap.stop="tap(12)" :style="choiceStyle(&quot;s27-106&quot;, '更多操作')"><text class="lt-74 ledger-symbol"></text></view></view>
+<view class="lv-11"><view class="lv-1"><text class="lv-26 ledger-symbol"></text>
+<text class="lt-29">数码品质</text></view>
+<text class="lv-27">富士 XT-5 微单相机</text></view>
+<view class="lv-11"><view class="lv-16"><text class="lt-29">已存 68%</text>
+<text class="lt-77">差 ¥3,200</text></view>
+<view class="lv-28"><view class="lv-139"></view></view></view>
+<view class="lv-29"><text class="lt-128">{{ '¥' + formatMoney(cameraSaved).replace('.00', '') }}</text>
+<text class="lt-43">/ ¥10,000</text></view>
+<view class="lv-141" @tap.stop="tap(13)"><text class="lv-140 ledger-symbol"></text>
+<text class="lt-215">存入金库</text></view></view>
+<view class="s27-139"><view class="lv-390"><image class="lv-9" src="/static/design/asset-c9c5918d316d.jpg" mode="aspectFill"></image>
+<view class="lv-45"><text class="lt-93">居家改善</text></view>
+<view class="lv-19" @tap.stop="tap(15)" :style="choiceStyle(&quot;s27-140&quot;, '更多操作')"><text class="lt-74 ledger-symbol"></text></view></view>
+<view class="lv-11"><view class="lv-1"><text class="lv-26 ledger-symbol"></text>
+<text class="lt-29">工作环境</text></view>
+<text class="lv-27">人体工学升降桌</text>
+<text class="lv-391">已坚持定投 2 周，预计 1 个月达成</text></view>
+<view class="lv-11"><view class="lv-16"><text class="lt-29">进度 50%</text>
+<text class="lt-77">还差 ¥1,200</text></view>
+<view class="lv-28"><view class="lv-142"></view></view></view>
+<view class="lv-29"><text class="lt-130">¥1,200</text>
+<text class="lt-43">/ ¥2,400</text></view>
+<view class="lv-74" @tap.stop="tap(16)"><text class="lv-73 ledger-symbol"></text>
+<text class="lt-133">快速存入</text></view></view>
+<view class="s27-175"><view class="lv-44"><image class="lv-9" src="/static/design/asset-e57fb064849f.jpg" mode="aspectFill"></image>
+<view class="lv-45"><text class="lt-93">学习进修</text></view>
+<view class="lv-19" @tap.stop="tap(17)" :style="choiceStyle(&quot;s27-176&quot;, '更多操作')"><text class="lt-74 ledger-symbol"></text></view></view>
+<view class="lv-11"><view class="lv-1"><text class="lv-26 ledger-symbol"></text>
+<text class="lt-29">知识资产</text></view>
+<text class="lv-27">Kindle 彩墨阅读器</text></view>
+<view class="lv-11"><view class="lv-16"><text class="lt-29">进度 50%</text>
+<text class="lt-77">剩 ¥849</text></view>
+<view class="lv-28"><view class="lv-142"></view></view></view>
+<view class="lv-29"><text class="lt-130">¥850</text>
+<text class="lt-43">/ ¥1,699</text></view>
+<view class="lv-74" @tap.stop="tap(18)"><text class="lv-73 ledger-symbol"></text>
+<text class="lt-133">存入</text></view></view></view>
+<view class="s27-209"><view class="s27-210"><view class="lv-44"><image class="lv-9" src="/static/design/asset-cf07d6f14fe0.jpg" mode="aspectFill"></image>
+<view class="lv-393"><text class="lv-392 ledger-symbol"></text>
+<text class="lt-466">已圆梦 100%</text></view>
+<view class="lv-19"><text class="lt-467 ledger-symbol"></text></view></view>
+<view class="lv-11"><view class="lv-1"><text class="lv-395"> <text class="lt-469 ledger-symbol"></text>已存满 · 待拔草 </text></view>
+<text class="lv-396">AirPods Pro 2</text></view>
+<view class="lv-11"><view class="lv-16"><text class="lt-471">达成 100%</text>
+<text class="lt-473">已存满 ¥1,899</text></view>
+<view class="lv-398"><view class="lv-397"></view></view></view>
+<view class="lv-399"><text class="lt-128">¥1,899</text>
+<text class="lt-43">/ ¥1,899</text></view>
+<view class="lv-401" @tap.stop="tap(19)" :style="choiceStyle(&quot;s27-210&quot;, '去清空心愿')"><text class="lv-400 ledger-symbol"></text>
+<text class="lt-475">去清空心愿</text></view></view>
+<view class="s27-249"><view class="lv-404"><image class="lv-9" src="/static/design/asset-62a21dc0ab8b.jpg" mode="aspectFill"></image>
+<view class="lv-45"><text class="lt-93">体验生活</text></view>
+<view class="lv-19" @tap.stop="tap(20)" :style="choiceStyle(&quot;s27-250&quot;, '更多操作')"><text class="lt-74 ledger-symbol"></text></view>
+<view class="lv-403"><text class="lv-402 ledger-symbol"></text>
+<text class="lt-478">计划: 国庆川西环线</text></view></view>
+<view class="lv-11"><view class="lv-1"><text class="lv-26 ledger-symbol"></text>
+<text class="lt-29">旅行梦想</text></view>
+<text class="lv-27">川西自驾基金</text>
+<text class="lv-405">每月定存 ¥1,000 稳定推进中</text></view>
+<view class="lv-11"><view class="lv-16"><text class="lt-29">达成 70%</text>
+<text class="lt-77">还差 ¥2,400</text></view>
+<view class="lv-28"><view class="lv-406"></view></view></view>
+<view class="lv-29"><text class="lt-128">¥5,600</text>
+<text class="lt-43">/ ¥8,000</text></view>
+<view class="lv-141" @tap.stop="tap(21)"><text class="lv-140 ledger-symbol"></text>
+<text class="lt-215">存入金库</text></view></view>
+<view class="s27-290"><view class="lv-44"><image class="lv-9" src="/static/design/asset-534fc0ab29b0.jpg" mode="aspectFill"></image>
+<view class="lv-45"><text class="lt-93">桌面好物</text></view>
+<view class="lv-19" @tap.stop="tap(22)" :style="choiceStyle(&quot;s27-291&quot;, '更多操作')"><text class="lt-74 ledger-symbol"></text></view></view>
+<view class="lv-11"><view class="lv-1"><text class="lv-26 ledger-symbol"></text>
+<text class="lt-29">数码配件</text></view>
+<text class="lv-27">客制化机械键盘</text></view>
+<view class="lv-11"><view class="lv-16"><text class="lt-29">进度 30%</text>
+<text class="lt-77">差 ¥840</text></view>
+<view class="lv-28"><view class="lv-407"></view></view></view>
+<view class="lv-29"><text class="lt-130">¥360</text>
+<text class="lt-43">/ ¥1,200</text></view>
+<view class="lv-74" @tap.stop="tap(23)"><text class="lv-73 ledger-symbol"></text>
+<text class="lt-133">存一笔</text></view></view></view></view><ledger-additions kind="wishes" /></view>
+<view class="lv-411"><view class="lv-410"><view class="lv-1"><text class="lv-408 ledger-symbol"></text>
+<text class="lt-482">已有结余？随时充实梦想金库</text></view>
+<view class="lv-409" @tap.stop="tap(24)" :style="choiceStyle(&quot;s27-325&quot;, '快存 ¥100')"><text class="lt-484">快存 ¥100</text></view></view></view></view></view>
+</ledger-shell>
+</template>
+<script setup lang="uts">
+import LedgerNavbar from '@/components/ledger-navbar.uvue';
+import LedgerShell from '@/components/ledger-shell.uvue';
+import { ref, computed, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import LedgerTransactions from '@/components/ledger-transactions.uvue';
+import LedgerAdditions from '@/components/ledger-additions.uvue';
+import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(27);
+
+function formatMoney(value: number): string { return money(value); }
+const field0 = ref("");
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.27');
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+ if (typeof values["field0"] == 'string') field0.value = values["field0"] as string;
+
+ } catch (_) {}
+ }
+});
+const actions: string[] = ["back","go:29","choice:s27-19:扫码识别","choice:s27-19:语音搜索","choice:s27-26:全部 5","choice:s27-26:数码 3C 2","choice:s27-26:品质生活 1","choice:s27-26:户外旅行 1","choice:s27-26:学习成长 1","choice:s27-42:按进度","choice:s27-42:按目标金额","choice:s27-42:最近添加","choice:s27-106:更多操作","go:28","go:31","choice:s27-140:更多操作","go:28","choice:s27-176:更多操作","go:28","choice:s27-210:去清空心愿","choice:s27-250:更多操作","go:28","choice:s27-291:更多操作","go:28","choice:s27-325:快存 ¥100"];
+const labels: string[] = ["","","","","全部 5","数码 3C 2","品质生活 1","户外旅行 1","学习成长 1","按进度","按目标金额","最近添加","","存入金库","优先心愿 数码品质 富士 XT-5 微单相机 已存 68% 差 ¥3,200 ¥6,800 / ¥10,000 存入金库","","快速存入","","存入","去清空心愿","","存入金库","","存一笔","快存 ¥100"];
+function tap(index: number) {
+  const values = { "field0": field0.value };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+
+<style>
+.s27-15 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  align-items: center;
+
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s27-26 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  height: 84.615rpx;
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+  padding-bottom: 0px;
+}
+
+.s27-37 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.s27-56 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 38.462rpx;
+  padding-right: 38.462rpx;
+  padding-bottom: 38.462rpx;
+  padding-left: 38.462rpx;
+  background-image: linear-gradient(to right bottom, rgb(255, 255, 255), rgb(255, 255, 255), rgba(232, 247, 240, 0.3));
+  border-top-width: 1.923rpx;
+  border-right-width: 1.923rpx;
+  border-bottom-width: 1.923rpx;
+  border-left-width: 1.923rpx;
+  border-top-color: rgba(22, 163, 106, 0.15);
+  border-right-color: rgba(22, 163, 106, 0.15);
+  border-bottom-color: rgba(22, 163, 106, 0.15);
+  border-left-color: rgba(22, 163, 106, 0.15);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s27-105 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-width: 1.923rpx;
+  border-right-width: 1.923rpx;
+  border-bottom-width: 1.923rpx;
+  border-left-width: 1.923rpx;
+  border-top-color: rgba(0, 0, 0, 0.06);
+  border-right-color: rgba(0, 0, 0, 0.06);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+  border-left-color: rgba(0, 0, 0, 0.06);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s27-139 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-width: 1.923rpx;
+  border-right-width: 1.923rpx;
+  border-bottom-width: 1.923rpx;
+  border-left-width: 1.923rpx;
+  border-top-color: rgba(0, 0, 0, 0.06);
+  border-right-color: rgba(0, 0, 0, 0.06);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+  border-left-color: rgba(0, 0, 0, 0.06);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s27-175 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-width: 1.923rpx;
+  border-right-width: 1.923rpx;
+  border-bottom-width: 1.923rpx;
+  border-left-width: 1.923rpx;
+  border-top-color: rgba(0, 0, 0, 0.06);
+  border-right-color: rgba(0, 0, 0, 0.06);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+  border-left-color: rgba(0, 0, 0, 0.06);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.s27-104 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+
+  margin-right: 12px;
+  margin-left: 0px;
+  margin-bottom: 0px;
+  width: 0px;
+  min-width: 0px;
+  flex: 1;
+}
+
+.s27-210 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-image: linear-gradient(to right bottom, rgb(255, 255, 255), rgb(255, 255, 255), rgba(232, 247, 240, 0.3));
+  border-top-width: 1.923rpx;
+  border-right-width: 1.923rpx;
+  border-bottom-width: 1.923rpx;
+  border-left-width: 1.923rpx;
+  border-top-color: rgba(22, 163, 106, 0.2);
+  border-right-color: rgba(22, 163, 106, 0.2);
+  border-bottom-color: rgba(22, 163, 106, 0.2);
+  border-left-color: rgba(22, 163, 106, 0.2);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s27-249 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-width: 1.923rpx;
+  border-right-width: 1.923rpx;
+  border-bottom-width: 1.923rpx;
+  border-left-width: 1.923rpx;
+  border-top-color: rgba(0, 0, 0, 0.06);
+  border-right-color: rgba(0, 0, 0, 0.06);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+  border-left-color: rgba(0, 0, 0, 0.06);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s27-290 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-width: 1.923rpx;
+  border-right-width: 1.923rpx;
+  border-bottom-width: 1.923rpx;
+  border-left-width: 1.923rpx;
+  border-top-color: rgba(0, 0, 0, 0.06);
+  border-right-color: rgba(0, 0, 0, 0.06);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+  border-left-color: rgba(0, 0, 0, 0.06);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.s27-209 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+
+  margin-right: 0px;
+  margin-left: 0px;
+  margin-bottom: 0px;
+  width: 0px;
+  min-width: 0px;
+  flex: 1;
+}
+
+.s27-103 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: stretch;
+  flex-wrap: wrap;
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.s27-14 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  flex-grow: 1;
+  flex-basis: 0%;
+  padding-bottom: 184.615rpx;
+
+  padding-left: 12px;
+  padding-right: 12px;
+  padding-top: 12px;
+}
+</style>
+
+
+

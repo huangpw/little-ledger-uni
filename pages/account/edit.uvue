@@ -1,0 +1,741 @@
+<!-- 新增账户: reconstructed from design _19. Native components, no embedded HTML. -->
+<template>
+<ledger-shell>
+<view class="lv-8"><ledger-navbar title="新增账户" :show-logo="true" show-back :auto-back="false" @back="tap(0)"><template #right><view class="lv-7"><image class="lv-18" src="/static/design/asset-c443370500d6.jpg" mode="aspectFill"></image></view></template></ledger-navbar>
+<view class="s19-13"><view class="s19-14"><view class="s19-15"><view class="s19-16"><view class="s19-17" @tap.stop="tap(1)" :style="choiceStyle(&quot;s19-16&quot;, '新增模式')" data-design-id="mode-add-btn"><text class="lt-218">新增模式</text></view>
+<view class="lv-148" @tap.stop="tap(2)" :style="choiceStyle(&quot;s19-16&quot;, '编辑示例')" data-design-id="mode-edit-btn"><text class="lt-33">编辑示例</text></view></view>
+<view class="lv-245" @tap.stop="tap(3)" data-design-id="top-save-btn"><text class="lv-76 ledger-symbol"></text>
+<text class="lt-310">保存</text></view></view>
+<view class="s19-26" data-design-id="account-form"><view class="s19-27"><view class="lv-17"><view class="lv-4" @tap.stop="tap(4)" :style="choiceStyle(&quot;s19-28&quot;, '选择账户类型')"><text class="lt-1">选择账户类型</text></view>
+<text class="lt-38" data-design-id="selected-type-indicator">储蓄卡 / 银行卡</text></view>
+<view class="lv-101" data-design-id="account-type-grid"><view class="s19-34" @tap.stop="tap(5)" :style="choiceStyle(&quot;account-type-grid&quot;, '储蓄卡')"><view class="s19-35"><text class="lt-137 ledger-symbol"></text></view>
+<text class="lt-220">储蓄卡</text></view>
+<view class="lv-77" @tap.stop="tap(6)" :style="choiceStyle(&quot;account-type-grid&quot;, '信用卡')"><view class="lv-48"><text class="lt-66 ledger-symbol"></text></view>
+<text class="lt-23">信用卡</text></view>
+<view class="lv-77" @tap.stop="tap(7)" :style="choiceStyle(&quot;account-type-grid&quot;, '微信支付')"><view class="lv-48"><text class="lt-66 ledger-symbol"></text></view>
+<text class="lt-23">微信支付</text></view>
+<view class="lv-246" @tap.stop="tap(8)" :style="choiceStyle(&quot;account-type-grid&quot;, '支付宝')"><view class="lv-48"><text class="lt-66 ledger-symbol"></text></view>
+<text class="lt-23">支付宝</text></view>
+<view class="lv-77" @tap.stop="tap(9)" :style="choiceStyle(&quot;account-type-grid&quot;, '现金零钱')"><view class="lv-48"><text class="lt-66 ledger-symbol"></text></view>
+<text class="lt-23">现金零钱</text></view>
+<view class="lv-77" @tap.stop="tap(10)" :style="choiceStyle(&quot;account-type-grid&quot;, '理财投资')"><view class="lv-48"><text class="lt-66 ledger-symbol"></text></view>
+<text class="lt-23">理财投资</text></view>
+<view class="lv-77" @tap.stop="tap(11)" :style="choiceStyle(&quot;account-type-grid&quot;, '梦想金')"><view class="lv-48"><text class="lt-66 ledger-symbol"></text></view>
+<text class="lt-23">梦想金</text></view>
+<view class="lv-246" @tap.stop="tap(12)" :style="choiceStyle(&quot;account-type-grid&quot;, '其他账户')"><view class="lv-48"><text class="lt-66 ledger-symbol"></text></view>
+<text class="lt-23">其他账户</text></view></view></view>
+<view class="s19-82"><view class="lv-248"><text class="lv-247"></text>
+<text class="lt-7">基本信息</text></view>
+<view class="s19-87"><view class="lv-14"><text class="lt-25" data-design-id="balance-label">当前初始余额</text>
+<text class="lt-38">精确到分 (¥)</text></view>
+<view class="s19-93"><text class="s19-94">¥</text>
+<input class="lv-249" v-model="field0" placeholder="0.00" :maxlength="140" type="digit" placeholder-class="ledger-placeholder" data-field="balance-input" data-design-id="balance-input" /></view></view>
+<view class="lv-78"><view class="lv-49" @tap.stop="tap(13)" :style="choiceStyle(&quot;s19-97&quot;, '账户名称 *')"><text class="lt-1">账户名称</text>
+<text class="s19-100">*</text></view>
+<view class="lv-150"><text class="lv-149 ledger-symbol"></text>
+<input class="lv-250" v-model="field1" placeholder="例如：招商银行储蓄卡、常用微信零钱" :maxlength="140" placeholder-class="ledger-placeholder" data-field="account-name" data-design-id="account-name" /></view></view>
+<view class="lv-78" data-design-id="card-digits-wrapper"><view class="lv-49" @tap.stop="tap(14)" :style="choiceStyle(&quot;card-digits-wrapper&quot;, '卡号 / 账号末四位 (选填)')"><text class="lt-1">卡号 / 账号末四位 (选填)</text></view>
+<view class="lv-150"><text class="lv-149 ledger-symbol"></text>
+<input class="lv-251" v-model="field2" placeholder="例如：8829" :maxlength="4" placeholder-class="ledger-placeholder" data-field="account-digits" data-design-id="account-digits" /></view></view>
+<view class="lv-254"><view class="lv-252"><text class="lt-34">计入净资产总额</text>
+<text class="lt-38">开启后，账户余额参与全账本总资产与结余统计</text></view>
+<view class="s19-119" @tap.stop="tap(15)" :style="choiceStyle(&quot;s19-113&quot;, '')" data-design-id="switch-net-asset"><text class="lv-253" data-design-id="net-asset-thumb"></text></view></view></view>
+<view class="s19-121" v-if="false" data-design-id="credit-card-panel"><view class="lv-255"><view class="lv-1"><text class="s19-124"></text>
+<text class="lt-7">信用卡专属设置</text></view>
+<text class="s19-127">防逾期助手</text></view>
+<view class="lv-78"><view class="lv-49" @tap.stop="tap(16)" :style="choiceStyle(&quot;s19-129&quot;, '信用总额度')"><text class="lt-1">信用总额度</text></view>
+<view class="lv-150"><text class="s19-133">¥</text>
+<input class="lv-251" v-model="field3" placeholder="例如：50000.00" :maxlength="140" type="digit" placeholder-class="ledger-placeholder" data-field="credit-limit" data-design-id="credit-limit" /></view></view>
+<view class="lv-47"><view class="lv-257"><view class="lv-49" @tap.stop="tap(17)" :style="choiceStyle(&quot;s19-137&quot;, '每月账单日')"><text class="lt-1">每月账单日</text></view>
+<view class="lv-256"><text class="lt-15" data-design-id="bill-day-label">每月 5 日</text>
+<text class="lt-313 ledger-symbol"></text></view></view>
+<view class="lv-257"><view class="lv-49" @tap.stop="tap(18)" :style="choiceStyle(&quot;s19-145&quot;, '每月还款日')"><text class="lt-1">每月还款日</text></view>
+<view class="lv-256"><text class="lt-15" data-design-id="repay-day-label">每月 25 日</text>
+<text class="lt-313 ledger-symbol"></text></view></view></view></view>
+<view class="s19-153"><view class="lv-248"><text class="lv-247"></text>
+<text class="lt-7">外观与个性化</text></view>
+<view class="lv-78"><view class="lv-17"><text class="lt-6">账户主题色</text>
+<text class="lt-62" data-design-id="color-label">翡翠绿</text></view>
+<view class="s19-164" data-design-id="color-picker-row"><view class="s19-165" @tap.stop="tap(19)" :style="choiceStyle(&quot;color-picker-row&quot;, 'check')"><text class="lt-51 ledger-symbol"></text></view>
+<view class="s19-168" @tap.stop="tap(20)" :style="choiceStyle(&quot;color-picker-row&quot;, 'check')"><text class="lt-51 ledger-symbol" v-if="false"></text></view>
+<view class="s19-171" @tap.stop="tap(21)" :style="choiceStyle(&quot;color-picker-row&quot;, 'check')"><text class="s19-172 ledger-symbol" v-if="false"></text></view>
+<view class="s19-174" @tap.stop="tap(22)" :style="choiceStyle(&quot;color-picker-row&quot;, 'check')"><text class="lt-51 ledger-symbol" v-if="false"></text></view>
+<view class="s19-177" @tap.stop="tap(23)" :style="choiceStyle(&quot;color-picker-row&quot;, 'check')"><text class="lt-51 ledger-symbol" v-if="false"></text></view></view></view>
+<view class="lv-78"><view class="lv-49" @tap.stop="tap(24)" :style="choiceStyle(&quot;s19-180&quot;, '备注信息 (选填)')"><text class="lt-1">备注信息 (选填)</text></view>
+<view class="s19-183"><text class="s19-184 ledger-symbol"></text>
+<textarea class="s19-186" v-model="field4" placeholder="如：日常餐饮开销专用户头、房贷自动扣款卡..." :maxlength="140" placeholder-class="ledger-placeholder" data-field="account-notes" data-design-id="account-notes"></textarea></view></view>
+<view class="lv-254"><view class="lv-252"><text class="lt-34">设为默认记账账户</text>
+<text class="lt-38">日常快速记一笔时优先自动选定</text></view>
+<view class="s19-193" @tap.stop="tap(25)" :style="choiceStyle(&quot;s19-187&quot;, '')" data-design-id="switch-default-account"><text class="s19-194" data-design-id="default-account-thumb"></text></view></view></view>
+<view class="s19-195"><view class="s19-196" @tap.stop="tap(26)" data-design-id="main-submit-btn"><text class="lv-50 ledger-symbol"></text>
+<text class="lt-48" data-design-id="submit-btn-text">保存并开启记账</text></view>
+<view class="s19-201" @tap.stop="tap(27)" v-if="false" data-design-id="delete-account-btn"><text class="s19-202 ledger-symbol"></text>
+<text class="s19-204">删除此账户</text></view>
+<text class="s19-206"> 账户数据保存在本地加密沙盒中，可随时在“我的-数据备份”导出 </text></view></view>
+<view class="s19-208" data-design-id="toast-notify"><text class="lv-147 ledger-symbol"></text>
+<text class="lt-141" data-design-id="toast-text">账户信息已保存</text></view></view></view></view>
+</ledger-shell>
+</template>
+<script setup lang="uts">
+import LedgerNavbar from '@/components/ledger-navbar.uvue';
+import LedgerShell from '@/components/ledger-shell.uvue';
+import { ref, computed, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import LedgerTransactions from '@/components/ledger-transactions.uvue';
+import LedgerAdditions from '@/components/ledger-additions.uvue';
+import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(19);
+
+function formatMoney(value: number): string { return money(value); }
+const field0 = ref("0.00");
+const field1 = ref("招商银行储蓄卡");
+const field2 = ref("8829");
+const field3 = ref("");
+const field4 = ref("");
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.19');
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+ if (typeof values["balance-input"] == 'string') field0.value = values["balance-input"] as string;
+if (typeof values["account-name"] == 'string') field1.value = values["account-name"] as string;
+if (typeof values["account-digits"] == 'string') field2.value = values["account-digits"] as string;
+if (typeof values["credit-limit"] == 'string') field3.value = values["credit-limit"] as string;
+if (typeof values["account-notes"] == 'string') field4.value = values["account-notes"] as string;
+
+ } catch (_) {}
+ }
+});
+const actions: string[] = ["back","choice:s19-16:新增模式","choice:s19-16:编辑示例","save:settings","choice:s19-28:选择账户类型","choice:account-type-grid:储蓄卡","choice:account-type-grid:信用卡","choice:account-type-grid:微信支付","choice:account-type-grid:支付宝","choice:account-type-grid:现金零钱","choice:account-type-grid:理财投资","choice:account-type-grid:梦想金","choice:account-type-grid:其他账户","choice:s19-97:账户名称 *","choice:card-digits-wrapper:卡号 / 账号末四位 (选填)","choice:s19-113:","choice:s19-129:信用总额度","choice:s19-137:每月账单日","choice:s19-145:每月还款日","choice:color-picker-row:check","choice:color-picker-row:check","choice:color-picker-row:check","choice:color-picker-row:check","choice:color-picker-row:check","choice:s19-180:备注信息 (选填)","choice:s19-187:","save:reminder","delete"];
+const labels: string[] = ["","新增模式","编辑示例","保存","选择账户类型","储蓄卡","信用卡","微信支付","支付宝","现金零钱","理财投资","梦想金","其他账户","账户名称 *","卡号 / 账号末四位 (选填)","","信用总额度","每月账单日","每月还款日","","","","","","备注信息 (选填)","","保存并开启记账","删除此账户"];
+function tap(index: number) {
+  const values = { "balance-input": field0.value, "account-name": field1.value, "account-digits": field2.value, "credit-limit": field3.value, "account-notes": field4.value };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+
+<style>
+.s19-17 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 7.692rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 7.692rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.s19-16 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  background-color: rgb(237, 238, 240);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+
+  padding-left: 0px;
+  padding-right: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.s19-15 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+  padding-left: 0px;
+  padding-right: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.s19-35 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 76.923rpx;
+  height: 76.923rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 7.692rpx;
+  background-color: rgba(0, 106, 66, 0.1);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+}
+
+.s19-34 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+  padding-top: 19.231rpx;
+  padding-right: 19.231rpx;
+  padding-bottom: 19.231rpx;
+  padding-left: 19.231rpx;
+  background-color: rgb(216, 230, 223);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  width: 23.2036%;
+  margin-right: 2.3952%;
+  margin-bottom: 15.385rpx;
+}
+
+.s19-27 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 3.846rpx 15.385rpx 0rpx rgba(0, 0, 0, 0.03);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s19-94 {
+  color: rgb(61, 74, 65);
+  font-size: 38.462rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 53.846rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 11.538rpx;
+}
+
+.s19-93 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-end;
+  padding-top: 7.692rpx;
+}
+
+.s19-87 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(242, 244, 246);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  margin-bottom: 30.769rpx;
+}
+
+.s19-100 {
+  color: rgb(168, 47, 52);
+  font-size: 23.077rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 30.769rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.s19-119 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  width: 92.308rpx;
+  height: 46.154rpx;
+  padding-top: 3.846rpx;
+  padding-right: 3.846rpx;
+  padding-bottom: 3.846rpx;
+  padding-left: 3.846rpx;
+  background-color: rgb(0, 106, 66);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.s19-82 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 3.846rpx 15.385rpx 0rpx rgba(0, 0, 0, 0.03);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s19-124 {
+  width: 11.538rpx;
+  height: 30.769rpx;
+  background-color: rgb(202, 72, 74);
+  color: rgb(25, 28, 30);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  font-size: 26.923rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 38.462rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 15.385rpx;
+}
+
+.s19-127 {
+  padding-top: 3.846rpx;
+  padding-right: 15.385rpx;
+  padding-bottom: 3.846rpx;
+  padding-left: 15.385rpx;
+  background-color: rgb(255, 218, 216);
+  color: rgb(65, 0, 6);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  font-size: 21.154rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 26.923rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.s19-133 {
+  color: rgb(109, 122, 112);
+  font-size: 30.769rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 38.462rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 15.385rpx;
+}
+
+.s19-121 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 3.846rpx 15.385rpx 0rpx rgba(0, 0, 0, 0.03);
+  margin-bottom: 23.077rpx;
+}
+
+.s19-165 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 69.231rpx;
+  height: 69.231rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(0, 106, 66);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.s19-168 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 69.231rpx;
+  height: 69.231rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(84, 97, 92);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.s19-172 {
+  color: rgb(255, 251, 255);
+  font-size: 38.462rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38.462rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.s19-171 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 69.231rpx;
+  height: 69.231rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(202, 72, 74);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.s19-174 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 69.231rpx;
+  height: 69.231rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(168, 47, 52);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.s19-177 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 69.231rpx;
+  height: 69.231rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(109, 122, 112);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.s19-164 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 7.692rpx;
+  padding-left: 7.692rpx;
+}
+
+.s19-184 {
+  margin-top: 3.846rpx;
+  color: rgb(109, 122, 112);
+  font-size: 38.462rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38.462rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 15.385rpx;
+}
+
+.s19-186 {
+  width: 100%;
+  color: rgb(25, 28, 30);
+  font-size: 26.923rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 38.462rpx;
+  text-align: left;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.s19-183 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-start;
+  padding-top: 19.231rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 19.231rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(242, 244, 246);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+}
+
+.s19-194 {
+  width: 38.462rpx;
+  height: 38.462rpx;
+  background-color: rgb(255, 255, 255);
+  color: rgb(25, 28, 30);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+  font-size: 26.923rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 38.462rpx;
+  text-align: center;
+  transform: translate(0rpx, 0rpx);
+  flex-shrink: 1;
+}
+
+.s19-193 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  width: 92.308rpx;
+  height: 46.154rpx;
+  padding-top: 3.846rpx;
+  padding-right: 3.846rpx;
+  padding-bottom: 3.846rpx;
+  padding-left: 3.846rpx;
+  background-color: rgb(225, 226, 228);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.s19-153 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 3.846rpx 15.385rpx 0rpx rgba(0, 0, 0, 0.03);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s19-196 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-top: 26.923rpx;
+  padding-bottom: 26.923rpx;
+  background-color: rgb(0, 106, 66);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 7.692rpx 26.923rpx 0rpx rgba(0, 106, 66, 0.3);
+  margin-bottom: 23.077rpx;
+}
+
+.s19-202 {
+  color: rgb(186, 26, 26);
+  font-size: 34.615rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34.615rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 11.538rpx;
+}
+
+.s19-204 {
+  color: rgb(186, 26, 26);
+  font-size: 26.923rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 38.462rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.s19-201 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-top: 19.231rpx;
+  padding-bottom: 19.231rpx;
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  margin-bottom: 23.077rpx;
+  flex-wrap: wrap;
+}
+
+.s19-206 {
+  padding-top: 7.692rpx;
+  color: rgb(109, 122, 112);
+  font-size: 21.154rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 26.923rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.s19-195 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding-top: 0px;
+}
+
+.s19-26 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding-left: 0px;
+  padding-right: 0px;
+  padding-top: 0px;
+}
+
+.s19-208 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: fixed;
+  bottom: 46.154rpx;
+  left: 50%;
+  z-index: 50;
+  align-items: center;
+  padding-top: 15.385rpx;
+  padding-bottom: 15.385rpx;
+  background-color: rgb(46, 49, 50);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  box-shadow: 0rpx 15.385rpx 19.231rpx -11.538rpx rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translate(-187.5rpx, 0rpx);
+
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.s19-14 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+
+  padding-bottom: 0px;
+}
+
+.s19-13 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  min-height: 1623.077rpx;
+  background-color: rgb(248, 249, 251);
+
+  padding-left: 12px;
+  padding-right: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+</style>
+
+
+

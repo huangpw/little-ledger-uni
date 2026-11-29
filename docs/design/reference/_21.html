@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#3d4945","on-secondary-fixed":"#121e1a","on-primary":"#ffffff","surface-variant":"#e1e2e4","on-tertiary-fixed-variant":"#8b1921","background":"#f8f9fb","primary-container":"#008655","on-background":"#191c1e","on-surface-variant":"#3d4a41","tertiary-fixed":"#ffdad8","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#bccac3","on-error-container":"#93000a","primary":"#006a42","surface-container-high":"#e7e8ea","surface-bright":"#f8f9fb","on-primary-container":"#f6fff6","inverse-on-surface":"#f0f1f3","inverse-primary":"#62dd9e","on-primary-fixed-variant":"#005232","error":"#ba1a1a","on-tertiary-container":"#fffbff","primary-fixed":"#80fab9","on-tertiary-fixed":"#410006","on-error":"#ffffff","on-secondary":"#ffffff","on-tertiary":"#ffffff","on-primary-fixed":"#002111","outline":"#6d7a70","inverse-surface":"#2e3132","tertiary":"#a82f34","primary-fixed-dim":"#62dd9e","on-secondary-container":"#5a6762","secondary":"#54615c","surface-tint":"#006d44","surface":"#f8f9fb","surface-container":"#edeef0","surface-dim":"#d9dadc","error-container":"#ffdad6","outline-variant":"#bccabf","secondary-container":"#d8e6df","tertiary-fixed-dim":"#ffb3b0","on-surface":"#191c1e","surface-container-highest":"#e1e2e4","tertiary-container":"#ca484a","surface-container-low":"#f2f4f6","secondary-fixed":"#d8e6df"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"1.5rem","space-xs":"0.25rem",gutter:"0.75rem",margin:"1rem","space-sm":"0.5rem","space-md":"0.75rem","space-lg":"1rem"},fontFamily:{"body-md":["Noto Sans"],"body-lg":["Noto Sans"],"headline-sm":["Noto Sans"],"headline-lg":["Plus Jakarta Sans"],"currency-num":["Plus Jakarta Sans"],"label-sm":["Noto Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-sm":["Noto Sans"],"keypad-num":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"]},fontSize:{"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["15px",{lineHeight:"22px",fontWeight:"500"}],"headline-sm":["17px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"currency-num":["16px",{lineHeight:"20px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"500"}],"display-hero-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"keypad-num":["24px",{lineHeight:"28px",fontWeight:"500"}],"display-hero":["34px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="返回" class="w-11 h-11 flex items-center justify-center -ml-2 rounded-full text-on-surface hover:text-primary active:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="随手记账 App Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBo60ftMu8aGcU_dUzKtcm1re4OKQlN1FAFXg7DXF1Awezuwu7SUkRW06ikcbsIgVUEZ3RL52mPrhaQeBYMyKuJj0ZQbS_z4306iaT-HfBGbSIIuo7HjuqdZYhGg2vWyEGAtFb4_Fr5uYv7seTX4nqq_JHv07DCRq2dLc5B1AbpoxB1NhwM4KKumrd0deW-3shGEpx16C8FMIZs_X1rTs6UDEueVkU4881D-CcC-JLH"><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">记一笔</h1></div><div class="flex items-center shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbUmwcvJmsDUwMxvYobtAiVcKirFP2uBAEkUR4GSdlqVlbtU0ZaeGIhReFQ48p63AH3cDBYsIbld6VEvWenRhVljB86HPVRRXpwuGnn_zfHc_WDTw-J6swgeSXyeUzKTAgi9VyPj5JOh7Ksz-K65rXLigaE4qY_yLuXM_-KqyBj0_zF0CNgE9XLViwSkP2vCToUPYjS7OlGK9FPWmjWI5fl_3TOqRtiNgy73xfHysV"></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full max-w-[480px] mx-auto pb-4">
+<!-- Interactive State Container -->
+<div class="flex flex-col w-full px-margin gap-space-md pt-2">
+<!-- Segmented Mode Control & Quick Settings -->
+<div class="flex items-center justify-between">
+<div class="flex-1"></div>
+<!-- Expense / Income Segmented Pill -->
+<div class="flex items-center bg-surface-container p-1 rounded-full relative w-64 justify-between shadow-sm" id="type-segment">
+<button class="relative z-10 flex-1 py-1.5 text-center font-body-lg text-body-lg font-semibold rounded-full text-on-primary transition-all duration-200" id="btn-expense" onclick="switchType('expense')" type="button">
+          支出
+        </button>
+<button class="relative z-10 flex-1 py-1.5 text-center font-body-lg text-body-lg font-medium rounded-full text-secondary transition-all duration-200" id="btn-income" onclick="switchType('income')" type="button">
+          收入
+        </button>
+<button class="relative z-10 flex-1 py-1.5 text-center font-body-lg text-body-lg font-medium rounded-full text-secondary transition-all duration-200" id="btn-transfer" onclick="switchType('transfer')" type="button">
+          转账
+        </button>
+<!-- Sliding Indicator Pill -->
+<div class="absolute top-1 left-1 bottom-1 w-[calc(33.333%-2.67px)] bg-primary rounded-full transition-transform duration-200 ease-out shadow-sm" id="segment-pill"></div>
+</div>
+<div class="flex-1 flex justify-end">
+<button aria-label="管理收支分类" class="h-9 px-2.5 rounded-full bg-surface-container hover:bg-secondary-container active:scale-95 flex items-center gap-1 text-on-surface-variant hover:text-primary transition-all shadow-sm" title="分类管理" type="button"><span class="material-symbols-outlined text-[18px]">category</span><span class="font-label-sm text-[12px] font-medium hidden sm:inline">分类</span></button>
+</div>
+</div>
+<!-- Amount Hero Banner -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-1">
+<span class="inline-flex items-center gap-1 text-primary font-semibold" id="selected-category-badge">
+<span class="material-symbols-outlined text-[16px]">restaurant</span>
+<span id="label-category-name">餐饮美食</span>
+</span>
+<span class="text-outline">点击数字键盘输入</span>
+</div>
+<div class="flex items-baseline justify-between py-1">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-num text-currency-num text-primary font-bold">¥</span>
+<span class="font-display-hero-mobile text-display-hero-mobile text-on-surface font-bold tracking-tight" id="display-amount">68.50</span>
+<span class="inline-block w-0.5 h-6 bg-primary animate-pulse ml-0.5 align-middle"></span>
+</div>
+<!-- Quick Tag or Calculation Bubble -->
+<span class="text-outline font-currency-num text-currency-num hidden" id="calc-preview"></span>
+</div>
+<!-- Micro Receipt Accent Gradient -->
+<div class="h-1 w-full bg-gradient-to-r from-primary/30 via-primary to-primary/10 rounded-full mt-1"></div>
+</div>
+<!-- Category Selector Grid -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm gap-2">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface-variant">选择分类</span>
+<span class="font-label-sm text-label-sm text-outline" id="cat-mode-hint">日常支出类</span>
+</div>
+<!-- Expense Categories Grid (Default) -->
+<div class="grid grid-cols-5 gap-y-3 gap-x-1 pt-1 transition-opacity duration-150" id="grid-expense">
+<!-- 1: Dining (Selected by default) -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '餐饮美食', 'restaurant')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-secondary-container text-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px]">restaurant</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-primary font-semibold">餐饮</span>
+</button>
+<!-- 2: Transport -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '交通出行', 'directions_subway')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">directions_subway</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">交通</span>
+</button>
+<!-- 3: Shopping -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '日用购物', 'shopping_bag')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">购物</span>
+</button>
+<!-- 4: Entertainment -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '休闲娱乐', 'sports_esports')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">sports_esports</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">娱乐</span>
+</button>
+<!-- 5: Housing -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '房租物业', 'home')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">home</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">住房</span>
+</button>
+<!-- 6: Health -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '医疗医药', 'medication')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">medication</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">医疗</span>
+</button>
+<!-- 7: Telecom -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '话费网络', 'signal_cellular_alt')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">signal_cellular_alt</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">通讯</span>
+</button>
+<!-- 8: Study -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '学习进修', 'menu_book')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">学习</span>
+</button>
+<!-- 9: Gifts & Social -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '人情礼券', 'redeem')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">redeem</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">人情</span>
+</button>
+<!-- 10: Other -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '其他支出', 'more_horiz')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">more_horiz</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">其他</span>
+</button>
+</div>
+<!-- Income Categories Grid (Hidden by default) -->
+<div class="hidden grid-cols-5 gap-y-3 gap-x-1 pt-1 transition-opacity duration-150" id="grid-income">
+<!-- 1: Salary -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '薪水工资', 'account_balance_wallet')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-secondary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-primary font-semibold">工资</span>
+</button>
+<!-- 2: Bonus -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '年终奖金', 'featured_seasonal_and_gifts')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">featured_seasonal_and_gifts</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">奖金</span>
+</button>
+<!-- 3: Part-time -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '兼职副业', 'laptop_chromebook')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">laptop_chromebook</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">兼职</span>
+</button>
+<!-- 4: Investments -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '理财收益', 'trending_up')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">trending_up</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">理财</span>
+</button>
+<!-- 5: Red Packet -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '红包收礼', 'loyalty')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">loyalty</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">红包</span>
+</button>
+<!-- 6: Refund -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '退款返还', 'replay')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">replay</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">退款</span>
+</button>
+<!-- 7: Other Income -->
+<button class="category-btn flex flex-col items-center gap-1 group active:scale-95 transition-transform" onclick="selectCategory(this, '其他收入', 'paid')" type="button">
+<div class="cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">paid</span>
+</div>
+<span class="cat-text font-label-sm text-label-sm text-secondary">其他</span>
+</button>
+</div>
+</div>
+<!-- Metadata Details Card -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm gap-2.5">
+<!-- 1. Account Selector -->
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-outline">credit_card</span>
+<span>支付账户</span>
+</div>
+<div class="flex items-center gap-1.5" id="account-pills">
+<button class="acc-pill px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary font-medium transition-colors" onclick="selectAccount(this, '微信支付')" type="button">微信支付</button>
+<button class="acc-pill px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-secondary transition-colors" onclick="selectAccount(this, '支付宝')" type="button">支付宝</button>
+<button class="acc-pill px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-secondary transition-colors" onclick="selectAccount(this, '招商银行')" type="button">银行卡</button>
+<button class="acc-pill px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-secondary transition-colors" onclick="selectAccount(this, '现金')" type="button">现金</button>
+</div>
+</div>
+<div class="h-[1px] bg-surface-container w-full"></div>
+<!-- 2. Date / Time Selection -->
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-outline">calendar_today</span>
+<span>记账日期</span>
+</div>
+<button class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface bg-surface-container px-2.5 py-1 rounded-lg active:scale-95 transition-transform" id="date-display-btn" onclick="toggleDatePickerPrompt()" type="button">
+<span id="date-label">今天 11月28日 14:20</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</button>
+</div>
+<div class="h-[1px] bg-surface-container w-full"></div>
+<!-- 3. Note / Remark Input & Receipt Upload -->
+<div class="flex items-center gap-2 py-0.5">
+<span class="material-symbols-outlined text-[18px] text-outline">edit_note</span>
+<input class="flex-1 bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none" id="note-input" placeholder="添加备注 (如：和同事在小酒馆聚餐)..." type="text">
+<label class="cursor-pointer flex items-center justify-center p-1.5 rounded-lg bg-surface-container text-on-surface-variant active:bg-secondary-container transition-colors" title="拍摄小票">
+<input accept="image/*" class="hidden" onchange="handleReceiptUpload(event)" type="file">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</label>
+</div>
+<!-- Uploaded Receipt Chip Indicator (Dynamic) -->
+<div class="hidden flex items-center justify-between bg-surface-container px-3 py-1.5 rounded-lg" id="receipt-preview-chip">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-primary">receipt_long</span>
+<span class="font-label-sm text-label-sm text-on-surface truncate">已关联发票票据: receipt_1128.jpg</span>
+</div>
+<button class="text-outline hover:text-error" onclick="removeReceipt()" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Custom Numeric Financial Keypad -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-2 shadow-md gap-1.5 mt-1 select-none">
+<!-- 4-Row Grid Layout with Ergonomic Spacing -->
+<div class="grid grid-cols-4 gap-1.5 text-center">
+<!-- Row 1 -->
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('1')" type="button">1</button>
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('2')" type="button">2</button>
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('3')" type="button">3</button>
+<button class="h-12 bg-surface-container-high rounded-lg font-body-sm text-body-sm text-on-surface-variant font-medium active:bg-surface-dim transition-colors flex flex-col items-center justify-center" onclick="keypadPressDate()" type="button">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="text-[10px] leading-tight">今天</span>
+</button>
+<!-- Row 2 -->
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('4')" type="button">4</button>
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('5')" type="button">5</button>
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('6')" type="button">6</button>
+<button class="h-12 bg-surface-container-high rounded-lg font-headline-sm text-headline-sm text-on-surface-variant active:bg-surface-dim transition-colors flex items-center justify-center" onclick="keypadPress('+')" type="button">+</button>
+<!-- Row 3 -->
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('7')" type="button">7</button>
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('8')" type="button">8</button>
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('9')" type="button">9</button>
+<button class="h-12 bg-surface-container-high rounded-lg font-headline-sm text-headline-sm text-on-surface-variant active:bg-surface-dim transition-colors flex items-center justify-center" onclick="keypadPress('-')" type="button">−</button>
+<!-- Row 4 -->
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('.')" type="button">.</button>
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadPress('0')" type="button">0</button>
+<button class="h-12 bg-surface-container rounded-lg font-keypad-num text-keypad-num text-on-surface active:bg-secondary-container transition-colors flex items-center justify-center" onclick="keypadBackspace()" type="button">
+<span class="material-symbols-outlined text-[22px]">backspace</span>
+</button>
+<!-- Complete Action Button -->
+<button class="h-12 bg-primary rounded-lg font-headline-sm text-headline-sm text-on-primary font-bold shadow-[0_4px_14px_rgba(0,106,66,0.3)] active:scale-95 transition-all flex items-center justify-center" id="btn-save-transaction" onclick="saveTransaction()" type="button">
+          完成
+        </button>
+</div>
+</div>
+<!-- Feedback Toast Layer -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-full font-body-sm text-body-sm shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50" id="toast-success">
+<span class="material-symbols-outlined text-[18px] text-inverse-primary">check_circle</span>
+<span id="toast-text">记录成功！</span>
+</div>
+</div>
+</div>
+<script>
+  let currentAmount = "68.50";
+  let activeType = "expense";
+  let activeAccount = "微信支付";
+  let activeCategory = "餐饮美食";
+
+  function switchType(type) {
+    if (activeType === type) return;
+    activeType = type;
+
+    const btnExpense = document.getElementById("btn-expense");
+    const btnIncome = document.getElementById("btn-income");
+    const pill = document.getElementById("segment-pill");
+    const gridExpense = document.getElementById("grid-expense");
+    const gridIncome = document.getElementById("grid-income");
+    const hint = document.getElementById("cat-mode-hint");
+    const catBadge = document.getElementById("selected-category-badge");
+    const labelCat = document.getElementById("label-category-name");
+
+    if (type === "expense") {
+      pill.style.transform = "translateX(0%)";
+      btnExpense.classList.add("text-on-primary", "font-semibold");
+      btnExpense.classList.remove("text-secondary", "font-medium");
+      btnIncome.classList.remove("text-on-primary", "font-semibold");
+      btnIncome.classList.add("text-secondary", "font-medium");
+
+      gridExpense.classList.remove("hidden");
+      gridExpense.classList.add("grid");
+      gridIncome.classList.add("hidden");
+      gridIncome.classList.remove("grid");
+      hint.textContent = "日常支出类";
+
+      // Reset to default expense
+      const firstCat = gridExpense.querySelector(".category-btn");
+      if (firstCat) selectCategory(firstCat, "餐饮美食", "restaurant");
+    } else {
+      pill.style.transform = "translateX(104%)";
+      btnIncome.classList.add("text-on-primary", "font-semibold");
+      btnIncome.classList.remove("text-secondary", "font-medium");
+      btnExpense.classList.remove("text-on-primary", "font-semibold");
+      btnExpense.classList.add("text-secondary", "font-medium");
+
+      gridIncome.classList.remove("hidden");
+      gridIncome.classList.add("grid");
+      gridExpense.classList.add("hidden");
+      gridExpense.classList.remove("grid");
+      hint.textContent = "常规收入类";
+
+      // Reset to default income
+      const firstCat = gridIncome.querySelector(".category-btn");
+      if (firstCat) selectCategory(firstCat, "薪水工资", "account_balance_wallet");
+    }
+  }
+
+  function selectCategory(buttonEl, catName, iconName) {
+    activeCategory = catName;
+    const parent = buttonEl.parentElement;
+    const allBtns = parent.querySelectorAll(".category-btn");
+
+    allBtns.forEach(btn => {
+      const box = btn.querySelector(".cat-icon-box");
+      const text = btn.querySelector(".cat-text");
+      box.className = "cat-icon-box w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center";
+      text.className = "cat-text font-label-sm text-label-sm text-secondary";
+    });
+
+    const activeBox = buttonEl.querySelector(".cat-icon-box");
+    const activeText = buttonEl.querySelector(".cat-text");
+    activeBox.className = "cat-icon-box w-12 h-12 rounded-full bg-secondary-container text-primary flex items-center justify-center shadow-sm";
+    activeText.className = "cat-text font-label-sm text-label-sm text-primary font-semibold";
+
+    const label = document.getElementById("label-category-name");
+    const badge = document.getElementById("selected-category-badge");
+    label.textContent = catName;
+    badge.querySelector(".material-symbols-outlined").textContent = iconName;
+  }
+
+  function selectAccount(btnEl, accountName) {
+    activeAccount = accountName;
+    const pills = document.querySelectorAll(".acc-pill");
+    pills.forEach(pill => {
+      pill.className = "acc-pill px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-secondary transition-colors";
+    });
+    btnEl.className = "acc-pill px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary font-medium transition-colors";
+  }
+
+  function keypadPress(val) {
+    const disp = document.getElementById("display-amount");
+    if (currentAmount === "0" || currentAmount === "0.00") {
+      if (val === ".") {
+        currentAmount = "0.";
+      } else {
+        currentAmount = val;
+      }
+    } else {
+      if (val === "." && currentAmount.includes(".")) return;
+      if (currentAmount.includes(".") && currentAmount.split(".")[1].length >= 2 && !isNaN(val)) return;
+      currentAmount += val;
+    }
+    disp.textContent = currentAmount;
+  }
+
+  function keypadBackspace() {
+    const disp = document.getElementById("display-amount");
+    if (currentAmount.length <= 1) {
+      currentAmount = "0";
+    } else {
+      currentAmount = currentAmount.slice(0, -1);
+    }
+    disp.textContent = currentAmount;
+  }
+
+  function keypadPressDate() {
+    const dateLabel = document.getElementById("date-label");
+    dateLabel.textContent = "今天 " + new Date().toLocaleTimeString("zh-CN", { hour: '2-digit', minute: '2-digit' });
+    showToast("已设为当下时间");
+  }
+
+  function toggleDatePickerPrompt() {
+    showToast("日历快捷弹窗已就绪");
+  }
+
+  function handleReceiptUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const chip = document.getElementById("receipt-preview-chip");
+      chip.classList.remove("hidden");
+      showToast("已成功识别小票");
+    }
+  }
+
+  function removeReceipt() {
+    const chip = document.getElementById("receipt-preview-chip");
+    chip.classList.add("hidden");
+  }
+
+  function saveTransaction() {
+    const note = document.getElementById("note-input").value;
+    const toast = document.getElementById("toast-success");
+    const toastText = document.getElementById("toast-text");
+
+    toastText.textContent = `${activeCategory} ¥${currentAmount} 记账成功!`;
+    toast.classList.remove("opacity-0", "pointer-events-none");
+    toast.classList.add("opacity-100");
+
+    setTimeout(() => {
+      toast.classList.add("opacity-0", "pointer-events-none");
+      toast.classList.remove("opacity-100");
+    }, 2000);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast-success");
+    const toastText = document.getElementById("toast-text");
+    toastText.textContent = msg;
+    toast.classList.remove("opacity-0", "pointer-events-none");
+    toast.classList.add("opacity-100");
+
+    setTimeout(() => {
+      toast.classList.add("opacity-0", "pointer-events-none");
+      toast.classList.remove("opacity-100");
+    }, 1500);
+  }
+</script></main>
+
+</body></html>

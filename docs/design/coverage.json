@@ -1,0 +1,3592 @@
+[
+  {
+    "design": "_1",
+    "path": "pages/index/index",
+    "title": "首页",
+    "controls": 18,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s1-9",
+        "label": "search",
+        "action": "go:26"
+      },
+      {
+        "element": "s1-26",
+        "label": "2026年11月",
+        "action": "month"
+      },
+      {
+        "element": "s1-31",
+        "label": "visibility",
+        "action": "visibility"
+      },
+      {
+        "element": "s1-34",
+        "label": "notifications",
+        "action": "go:14"
+      },
+      {
+        "element": "s1-94",
+        "label": "记一笔",
+        "action": "go:21"
+      },
+      {
+        "element": "s1-100",
+        "label": "查看账单",
+        "action": "go:8"
+      },
+      {
+        "element": "s1-106",
+        "label": "消费统计",
+        "action": "go:10"
+      },
+      {
+        "element": "s1-112",
+        "label": "预算管理",
+        "action": "go:5"
+      },
+      {
+        "element": "s1-150",
+        "label": "查看全部",
+        "action": "go:8"
+      },
+      {
+        "element": "s1-248",
+        "label": "全部心愿",
+        "action": "go:27"
+      },
+      {
+        "element": "s1-288",
+        "label": "存入",
+        "action": "go:28"
+      },
+      {
+        "element": "s1-327",
+        "label": "存入",
+        "action": "go:28"
+      },
+      {
+        "element": "s1-366",
+        "label": "存入",
+        "action": "go:28"
+      },
+      {
+        "element": "s1-384",
+        "label": "首页",
+        "action": "go:1"
+      },
+      {
+        "element": "s1-390",
+        "label": "账单",
+        "action": "go:8"
+      },
+      {
+        "element": "s1-396",
+        "label": "add",
+        "action": "go:21"
+      },
+      {
+        "element": "s1-401",
+        "label": "统计",
+        "action": "go:10"
+      },
+      {
+        "element": "s1-406",
+        "label": "我的",
+        "action": "go:20"
+      }
+    ]
+  },
+  {
+    "design": "_2",
+    "path": "pages/ledger/detail",
+    "title": "账单详情",
+    "controls": 9,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s2-2",
+        "label": "",
+        "action": "back"
+      },
+      {
+        "element": "s2-9",
+        "label": "close",
+        "action": "back"
+      },
+      {
+        "element": "s2-55",
+        "label": "查看大图",
+        "action": "receipt"
+      },
+      {
+        "element": "s2-47",
+        "label": "电子凭证 (1张) 查看大图",
+        "action": "receipt"
+      },
+      {
+        "element": "s2-46",
+        "label": "电子凭证 (1张) 查看大图 Manner Coffee 收银小票 2026-11-28 · 14:30",
+        "action": "receipt"
+      },
+      {
+        "element": "s2-72",
+        "label": "删除账单",
+        "action": "delete"
+      },
+      {
+        "element": "s2-77",
+        "label": "编辑",
+        "action": "go:21"
+      },
+      {
+        "element": "s2-13",
+        "label": "咖啡下午茶 -¥32.00 今天 14:30 · 微信支付 账目分类 餐饮美食 支付账户 微信零钱 消费商户 Manner Coffee 备注说明 燕麦拿铁大杯 电子凭证 (1张) 查看大图 Manner Coffee 收银小票 2026-11-28 · 14:30 删除账单 编辑",
+        "action": "delete"
+      },
+      {
+        "element": "s2-3",
+        "label": "账单详情 咖啡下午茶 -¥32.00 今天 14:30 · 微信支付 账目分类 餐饮美食 支付账户 微信零钱 消费商户 Manner Coffee 备注说明 燕麦拿铁大杯 电子凭证 (1张) 查看大图 Manner Coffee 收银小票 2026-11-28 · 14:30 删除账单 编辑",
+        "action": "delete"
+      }
+    ]
+  },
+  {
+    "design": "_3",
+    "path": "pages/category/edit",
+    "title": "新增收支分类",
+    "controls": 47,
+    "fields": 2,
+    "actions": [
+      {
+        "element": "s3-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s3-18",
+        "label": "支出分类",
+        "action": "choice:s3-17:支出分类"
+      },
+      {
+        "element": "s3-23",
+        "label": "收入分类",
+        "action": "choice:s3-17:收入分类"
+      },
+      {
+        "element": "s3-53",
+        "label": "分类名称 *",
+        "action": "choice:s3-52:分类名称 *"
+      },
+      {
+        "element": "s3-62",
+        "label": "所属上级大类",
+        "action": "choice:s3-61:所属上级大类"
+      },
+      {
+        "element": "s3-65",
+        "label": "餐饮美食 二级子类",
+        "action": "choice:s3-64:餐饮美食 二级子类"
+      },
+      {
+        "element": "s3-80",
+        "label": "每月预算限额 (选填)",
+        "action": "choice:s3-79:每月预算限额 (选填)"
+      },
+      {
+        "element": "s3-96",
+        "label": "图标底色",
+        "action": "choice:s3-95:图标底色"
+      },
+      {
+        "element": "s3-101",
+        "label": "check",
+        "action": "choice:color:#006a42"
+      },
+      {
+        "element": "s3-104",
+        "label": "check",
+        "action": "choice:color:#008655"
+      },
+      {
+        "element": "s3-107",
+        "label": "check",
+        "action": "choice:color:#2563eb"
+      },
+      {
+        "element": "s3-110",
+        "label": "check",
+        "action": "choice:color:#d97706"
+      },
+      {
+        "element": "s3-113",
+        "label": "check",
+        "action": "choice:color:#ca484a"
+      },
+      {
+        "element": "s3-116",
+        "label": "check",
+        "action": "choice:color:#7c3aed"
+      },
+      {
+        "element": "s3-119",
+        "label": "check",
+        "action": "choice:color:#db2777"
+      },
+      {
+        "element": "s3-122",
+        "label": "check",
+        "action": "choice:color:#54615c"
+      },
+      {
+        "element": "s3-127",
+        "label": "选择图标",
+        "action": "choice:s3-126:选择图标"
+      },
+      {
+        "element": "s3-132",
+        "label": "全部",
+        "action": "choice:s3-131:全部"
+      },
+      {
+        "element": "s3-134",
+        "label": "餐饮",
+        "action": "choice:s3-131:餐饮"
+      },
+      {
+        "element": "s3-136",
+        "label": "购物",
+        "action": "choice:s3-131:购物"
+      },
+      {
+        "element": "s3-138",
+        "label": "交通",
+        "action": "choice:s3-131:交通"
+      },
+      {
+        "element": "s3-140",
+        "label": "居家",
+        "action": "choice:s3-131:居家"
+      },
+      {
+        "element": "s3-142",
+        "label": "娱乐",
+        "action": "choice:s3-131:娱乐"
+      },
+      {
+        "element": "s3-144",
+        "label": "生活",
+        "action": "choice:s3-131:生活"
+      },
+      {
+        "element": "s3-147",
+        "label": "local_cafe",
+        "action": "choice:icon:local_cafe"
+      },
+      {
+        "element": "s3-150",
+        "label": "restaurant",
+        "action": "choice:icon:restaurant"
+      },
+      {
+        "element": "s3-153",
+        "label": "fastfood",
+        "action": "choice:icon:fastfood"
+      },
+      {
+        "element": "s3-156",
+        "label": "lunch_dining",
+        "action": "choice:icon:lunch_dining"
+      },
+      {
+        "element": "s3-159",
+        "label": "sports_bar",
+        "action": "choice:icon:sports_bar"
+      },
+      {
+        "element": "s3-162",
+        "label": "shopping_bag",
+        "action": "choice:icon:shopping_bag"
+      },
+      {
+        "element": "s3-165",
+        "label": "shopping_cart",
+        "action": "choice:icon:shopping_cart"
+      },
+      {
+        "element": "s3-168",
+        "label": "checkroom",
+        "action": "choice:icon:checkroom"
+      },
+      {
+        "element": "s3-171",
+        "label": "directions_car",
+        "action": "choice:icon:directions_car"
+      },
+      {
+        "element": "s3-174",
+        "label": "subway",
+        "action": "choice:icon:subway"
+      },
+      {
+        "element": "s3-177",
+        "label": "directions_bus",
+        "action": "choice:icon:directions_bus"
+      },
+      {
+        "element": "s3-180",
+        "label": "local_gas_station",
+        "action": "choice:icon:local_gas_station"
+      },
+      {
+        "element": "s3-183",
+        "label": "flight",
+        "action": "choice:icon:flight"
+      },
+      {
+        "element": "s3-186",
+        "label": "sports_esports",
+        "action": "choice:icon:sports_esports"
+      },
+      {
+        "element": "s3-189",
+        "label": "movie",
+        "action": "choice:icon:movie"
+      },
+      {
+        "element": "s3-192",
+        "label": "fitness_center",
+        "action": "choice:icon:fitness_center"
+      },
+      {
+        "element": "s3-195",
+        "label": "menu_book",
+        "action": "choice:icon:menu_book"
+      },
+      {
+        "element": "s3-198",
+        "label": "medical_services",
+        "action": "choice:icon:medical_services"
+      },
+      {
+        "element": "s3-201",
+        "label": "pets",
+        "action": "choice:icon:pets"
+      },
+      {
+        "element": "s3-204",
+        "label": "home",
+        "action": "choice:icon:home"
+      },
+      {
+        "element": "s3-208",
+        "label": "分类高级选项",
+        "action": "choice:s3-207:分类高级选项"
+      },
+      {
+        "element": "s3-228",
+        "label": "保存分类",
+        "action": "save:category"
+      },
+      {
+        "element": "s3-233",
+        "label": "删除此分类",
+        "action": "delete"
+      }
+    ]
+  },
+  {
+    "design": "_4",
+    "path": "pages/settings/privacy",
+    "title": "隐私服务",
+    "controls": 8,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s4-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s4-136",
+        "label": "开源许可与合规协议清单",
+        "action": "choice:s4-135:开源许可与合规协议清单"
+      },
+      {
+        "element": "s4-144",
+        "label": "系统权限授权状态管理",
+        "action": "choice:s4-135:系统权限授权状态管理"
+      },
+      {
+        "element": "s4-152",
+        "label": "粉碎并清除全部本地数据 清空本地数据库与图片缓存，不可恢复",
+        "action": "delete"
+      },
+      {
+        "element": "s4-135",
+        "label": "开源许可与合规协议清单 系统权限授权状态管理 粉碎并清除全部本地数据 清空本地数据库与图片缓存，不可恢复",
+        "action": "delete"
+      },
+      {
+        "element": "s4-132",
+        "label": "数据与安全操作 开源许可与合规协议清单 系统权限授权状态管理 粉碎并清除全部本地数据 清空本地数据库与图片缓存，不可恢复",
+        "action": "delete"
+      },
+      {
+        "element": "s4-172",
+        "label": "已阅读并知悉",
+        "action": "back"
+      },
+      {
+        "element": "s4-13",
+        "label": "本地优先 · 绝不上云 纯离线沙盒存储，数据100%归属用户 0 云端追踪 无第三方SDK AES 加密 硬件沙盒防护 随时导出 支持一键粉碎 系统权限规范 仅在必要功能触发 相机与相册 拍摄小票与选取消费凭证，不扫描私人相册 按需调取 生物识别 (Face ID / 指纹) 应用锁原生鉴权，应用不接触任何生物原数据 安全隔离 网络访问 仅用于自主配置 WebDAV 远端备份与汇率查询 可完全关闭 通知提醒 仅用于记账打卡与预算超支提醒，杜绝运营广告 0 营销 服务条款核心摘要 合规准则 1 定位： 记账工具，所有统计仅供个人理财复盘参考，不构成投资建议。 2 所有权： 记账流水与资产账目 100% 归用户独有，无后台转让或商业利用。 3 备份： 离线数据无云端服务器兜底，建议定期在设置中导出本地备份文件。 数据与安全操作 开源许可与合规协议清单 系统权限授权状态管理 粉碎并清除全部本地数据 清空本地数据库与图片缓存，不可恢复 严格恪守《个人信息保护法》 · privacy@zenledger.app 生效版本 v2.4.0 · Zen Ledger 随手记账团队 已阅读并知悉",
+        "action": "go:4"
+      }
+    ]
+  },
+  {
+    "design": "_5",
+    "path": "pages/budget/index",
+    "title": "预算管理",
+    "controls": 13,
+    "fields": 1,
+    "actions": [
+      {
+        "element": "s5-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s5-16",
+        "label": "2026年11月",
+        "action": "month"
+      },
+      {
+        "element": "s5-28",
+        "label": "help_outline",
+        "action": "choice:s5-23:规则说明"
+      },
+      {
+        "element": "s5-38",
+        "label": "edit_square",
+        "action": "budget"
+      },
+      {
+        "element": "s5-107",
+        "label": "批量调整",
+        "action": "budget"
+      },
+      {
+        "element": "s5-262",
+        "label": "调整总预算",
+        "action": "budget"
+      },
+      {
+        "element": "s5-266",
+        "label": "新增分类",
+        "action": "go:3"
+      },
+      {
+        "element": "s5-276",
+        "label": "close",
+        "action": "back"
+      },
+      {
+        "element": "s5-286",
+        "label": "¥6,000",
+        "action": "value:budget:6000.00"
+      },
+      {
+        "element": "s5-288",
+        "label": "¥8,000",
+        "action": "value:budget:8000.00"
+      },
+      {
+        "element": "s5-290",
+        "label": "¥10,000",
+        "action": "value:budget:10000.00"
+      },
+      {
+        "element": "s5-292",
+        "label": "¥12,000",
+        "action": "value:budget:12000.00"
+      },
+      {
+        "element": "s5-294",
+        "label": "确认更新预算",
+        "action": "save:budget"
+      }
+    ]
+  },
+  {
+    "design": "_6",
+    "path": "pages/settings/export",
+    "title": "数据导出",
+    "controls": 24,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s6-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s6-46",
+        "label": "推荐 Excel 工作簿 .xlsx (含透视表与样式)",
+        "action": "choice:format:xlsx"
+      },
+      {
+        "element": "s6-56",
+        "label": "纯文本 CSV .csv (逗号分隔通用格式)",
+        "action": "choice:format:csv"
+      },
+      {
+        "element": "s6-65",
+        "label": "包含表头统计摘要汇总 在首行追加分类收支总额与结余",
+        "action": "choice:s6-64:包含表头统计摘要汇总 在首行追加分类收支总额与结余"
+      },
+      {
+        "element": "s6-72",
+        "label": "金额千分位格式化 如 ¥12,345.00，方便阅读",
+        "action": "choice:s6-64:金额千分位格式化 如 ¥12,345.00，方便阅读"
+      },
+      {
+        "element": "s6-83",
+        "label": "重置条件",
+        "action": "choice:s6-80:重置条件"
+      },
+      {
+        "element": "s6-89",
+        "label": "本月",
+        "action": "choice:range:this_month"
+      },
+      {
+        "element": "s6-91",
+        "label": "近 3 个月",
+        "action": "choice:range:last_3m"
+      },
+      {
+        "element": "s6-93",
+        "label": "本年度(2026)",
+        "action": "choice:range:this_year"
+      },
+      {
+        "element": "s6-95",
+        "label": "全部历史",
+        "action": "choice:range:all"
+      },
+      {
+        "element": "s6-97",
+        "label": "自定义",
+        "action": "choice:range:custom"
+      },
+      {
+        "element": "s6-110",
+        "label": "支出",
+        "action": "choice:type-pills:支出"
+      },
+      {
+        "element": "s6-116",
+        "label": "收入",
+        "action": "choice:type-pills:收入"
+      },
+      {
+        "element": "s6-122",
+        "label": "转账",
+        "action": "choice:type-pills:转账"
+      },
+      {
+        "element": "s6-165",
+        "label": "查看明细",
+        "action": "choice:s6-159:查看明细"
+      },
+      {
+        "element": "s6-188",
+        "label": "包含备注与自定义标签 (Tags)",
+        "action": "choice:fields-detail:包含备注与自定义标签 (Tags)"
+      },
+      {
+        "element": "s6-192",
+        "label": "包含关联转账信息 (来源/去向账户)",
+        "action": "choice:fields-detail:包含关联转账信息 (来源/去向账户)"
+      },
+      {
+        "element": "s6-196",
+        "label": "包含收据附件标记 (是否有图片凭证)",
+        "action": "choice:fields-detail:包含收据附件标记 (是否有图片凭证)"
+      },
+      {
+        "element": "s6-217",
+        "label": "share",
+        "action": "choice:s6-216:分享历史文件"
+      },
+      {
+        "element": "s6-220",
+        "label": "download",
+        "action": "choice:s6-216:下载历史文件"
+      },
+      {
+        "element": "s6-234",
+        "label": "share",
+        "action": "choice:s6-233:分享历史文件"
+      },
+      {
+        "element": "s6-237",
+        "label": "download",
+        "action": "choice:s6-233:下载历史文件"
+      },
+      {
+        "element": "s6-241",
+        "label": "生成并导出数据 (362 笔)",
+        "action": "export"
+      },
+      {
+        "element": "s6-14",
+        "label": "离线资产归档 导出财务数据 生成标准结构化明细报表，便于在 Excel、WPS 等表格软件中统计分析或长久离线备份。 当前匹配明细 362 笔 | 2026/01/01 - 至今 导出格式 推荐 .xlsx 推荐 Excel 工作簿 .xlsx (含透视表与样式) 纯文本 CSV .csv (逗号分隔通用格式) 包含表头统计摘要汇总 在首行追加分类收支总额与结余 金额千分位格式化 如 ¥12,345.00，方便阅读 数据筛选范围 重置条件 时间跨度 本月 近 3 个月 本年度(2026) 全部历史 自定义 精准区间 2026-01-01 至 2026-11-28 交易类型 支出 收入 转账 结算账户范围 招商银行、微信零钱、支付宝等 6 个账户 全部 (6) 收支分类 包含餐饮美食、数码科技、居家日用全部 全部分类 导出字段预览 已预选 8 个核心财务字段 查看明细 交易时间 收支类型 金额 (CNY) 主分类 / 子分类 账户名称 商户 / 对象 备注详情 凭证图片链接 包含备注与自定义标签 (Tags) 包含关联转账信息 (来源/去向账户) 包含收据附件标记 (是否有图片凭证) 历史导出记录 本地保留 7 天 2026年11月财务流水.xlsx 2026-11-20 18:24 · 24.8 KB · 86 笔 2025全年度收支汇总备份.csv 2026-01-02 10:15 · 128.2 KB · 1,420 笔 生成并导出数据 (362 笔) 数据均在本地安全脱敏打包，绝不上传第三方服务器",
+        "action": "export"
+      }
+    ]
+  },
+  {
+    "design": "_7",
+    "path": "pages/settings/about",
+    "title": "关于我们",
+    "controls": 9,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s7-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s7-58",
+        "label": "检查新版本 v2.4.0 已是最新版本 · 点击检测 更新日志",
+        "action": "update"
+      },
+      {
+        "element": "s7-57",
+        "label": "检查新版本 v2.4.0 已是最新版本 · 点击检测 更新日志",
+        "action": "update"
+      },
+      {
+        "element": "s7-56",
+        "label": "检查新版本 v2.4.0 已是最新版本 · 点击检测 更新日志",
+        "action": "update"
+      },
+      {
+        "element": "s7-78",
+        "label": "意见与问题反馈 直达开发者邮箱，逢信必复",
+        "action": "feedback"
+      },
+      {
+        "element": "s7-91",
+        "label": "评分鼓励 去应用商店给个五星好评",
+        "action": "rating"
+      },
+      {
+        "element": "s7-104",
+        "label": "隐私政策与服务条款 本地沙盒加密与使用协议",
+        "action": "go:4"
+      },
+      {
+        "element": "s7-77",
+        "label": "意见与问题反馈 直达开发者邮箱，逢信必复 评分鼓励 去应用商店给个五星好评 隐私政策与服务条款 本地沙盒加密与使用协议",
+        "action": "go:4"
+      },
+      {
+        "element": "s7-76",
+        "label": "意见与问题反馈 直达开发者邮箱，逢信必复 评分鼓励 去应用商店给个五星好评 隐私政策与服务条款 本地沙盒加密与使用协议",
+        "action": "go:4"
+      }
+    ]
+  },
+  {
+    "design": "_8",
+    "path": "pages/ledger/index",
+    "title": "账单明细",
+    "controls": 28,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s8-9",
+        "label": "search",
+        "action": "go:26"
+      },
+      {
+        "element": "s8-16",
+        "label": "2026年11月",
+        "action": "month"
+      },
+      {
+        "element": "s8-24",
+        "label": "ios_share",
+        "action": "go:6"
+      },
+      {
+        "element": "s8-27",
+        "label": "tune",
+        "action": "choice:s8-23:筛选视图"
+      },
+      {
+        "element": "s8-65",
+        "label": "全部",
+        "action": "choice:s8-64:全部"
+      },
+      {
+        "element": "s8-67",
+        "label": "支出",
+        "action": "choice:s8-64:支出"
+      },
+      {
+        "element": "s8-69",
+        "label": "收入",
+        "action": "choice:s8-64:收入"
+      },
+      {
+        "element": "s8-72",
+        "label": "分类: 全部",
+        "action": "choice:s8-71:分类: 全部"
+      },
+      {
+        "element": "s8-77",
+        "label": "账户: 全部",
+        "action": "choice:s8-71:账户: 全部"
+      },
+      {
+        "element": "s8-82",
+        "label": "金额排序",
+        "action": "choice:s8-71:金额排序"
+      },
+      {
+        "element": "s8-87",
+        "label": "search",
+        "action": "go:26"
+      },
+      {
+        "element": "s8-91",
+        "label": "全部",
+        "action": "choice:s8-90:全部"
+      },
+      {
+        "element": "s8-93",
+        "label": "大额(>¥500)",
+        "action": "choice:s8-90:大额(>¥500)"
+      },
+      {
+        "element": "s8-95",
+        "label": "餐饮美食",
+        "action": "choice:s8-90:餐饮美食"
+      },
+      {
+        "element": "s8-97",
+        "label": "带小票凭证",
+        "action": "choice:s8-90:带小票凭证"
+      },
+      {
+        "element": "s8-102",
+        "label": "微信支付",
+        "action": "choice:s8-90:微信支付"
+      },
+      {
+        "element": "s8-104",
+        "label": "支付宝",
+        "action": "choice:s8-90:支付宝"
+      },
+      {
+        "element": "s8-106",
+        "label": "银行卡",
+        "action": "choice:s8-90:银行卡"
+      },
+      {
+        "element": "s8-108",
+        "label": "固定月结",
+        "action": "choice:s8-90:固定月结"
+      },
+      {
+        "element": "s8-110",
+        "label": "可报销",
+        "action": "choice:s8-90:可报销"
+      },
+      {
+        "element": "s8-122",
+        "label": "close",
+        "action": "back"
+      },
+      {
+        "element": "s8-158",
+        "label": "关闭",
+        "action": "choice:s8-157:关闭"
+      },
+      {
+        "element": "s8-160",
+        "label": "编辑记录",
+        "action": "go:21"
+      },
+      {
+        "element": "s8-166",
+        "label": "首页",
+        "action": "go:1"
+      },
+      {
+        "element": "s8-171",
+        "label": "账单",
+        "action": "go:8"
+      },
+      {
+        "element": "s8-178",
+        "label": "add",
+        "action": "go:21"
+      },
+      {
+        "element": "s8-183",
+        "label": "统计",
+        "action": "go:10"
+      },
+      {
+        "element": "s8-188",
+        "label": "我的",
+        "action": "go:20"
+      }
+    ]
+  },
+  {
+    "design": "_9",
+    "path": "pages/profile/email",
+    "title": "绑定备用邮箱",
+    "controls": 12,
+    "fields": 2,
+    "actions": [
+      {
+        "element": "s9-5",
+        "label": "close",
+        "action": "back"
+      },
+      {
+        "element": "s9-35",
+        "label": "邮箱地址",
+        "action": "go:9"
+      },
+      {
+        "element": "s9-47",
+        "label": "cancel",
+        "action": "clear"
+      },
+      {
+        "element": "s9-53",
+        "label": "@gmail.com",
+        "action": "choice:s9-50:@gmail.com"
+      },
+      {
+        "element": "s9-55",
+        "label": "@qq.com",
+        "action": "choice:s9-50:@qq.com"
+      },
+      {
+        "element": "s9-57",
+        "label": "@163.com",
+        "action": "choice:s9-50:@163.com"
+      },
+      {
+        "element": "s9-59",
+        "label": "@outlook.com",
+        "action": "choice:s9-50:@outlook.com"
+      },
+      {
+        "element": "s9-63",
+        "label": "6位验证码",
+        "action": "choice:s9-62:6位验证码"
+      },
+      {
+        "element": "s9-65",
+        "label": "获取验证码",
+        "action": "code"
+      },
+      {
+        "element": "s9-106",
+        "label": "《Zen Ledger 离线数据与隐私保护条款》",
+        "action": "go:4"
+      },
+      {
+        "element": "s9-109",
+        "label": "确认并完成绑定",
+        "action": "save:email"
+      },
+      {
+        "element": "s9-114",
+        "label": "暂不绑定，返回个人中心",
+        "action": "back"
+      }
+    ]
+  },
+  {
+    "design": "_10",
+    "path": "pages/statistics/index",
+    "title": "统计",
+    "controls": 13,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s10-9",
+        "label": "search",
+        "action": "go:26"
+      },
+      {
+        "element": "s10-17",
+        "label": "chevron_left",
+        "action": "choice:s10-16:上个月"
+      },
+      {
+        "element": "s10-20",
+        "label": "2026年11月",
+        "action": "month"
+      },
+      {
+        "element": "s10-25",
+        "label": "chevron_right",
+        "action": "choice:s10-16:下个月"
+      },
+      {
+        "element": "s10-29",
+        "label": "周",
+        "action": "choice:s10-28:周"
+      },
+      {
+        "element": "s10-31",
+        "label": "月",
+        "action": "choice:s10-28:月"
+      },
+      {
+        "element": "s10-33",
+        "label": "年",
+        "action": "choice:s10-28:年"
+      },
+      {
+        "element": "s10-141",
+        "label": "全部维度",
+        "action": "go:13"
+      },
+      {
+        "element": "s10-338",
+        "label": "首页",
+        "action": "go:1"
+      },
+      {
+        "element": "s10-343",
+        "label": "账单",
+        "action": "go:8"
+      },
+      {
+        "element": "s10-349",
+        "label": "add",
+        "action": "go:21"
+      },
+      {
+        "element": "s10-354",
+        "label": "统计",
+        "action": "go:10"
+      },
+      {
+        "element": "s10-360",
+        "label": "我的",
+        "action": "go:20"
+      }
+    ]
+  },
+  {
+    "design": "_11",
+    "path": "pages/account/index",
+    "title": "我的账户",
+    "controls": 26,
+    "fields": 2,
+    "actions": [
+      {
+        "element": "s11-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s11-20",
+        "label": "新增账户",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-35",
+        "label": "visibility",
+        "action": "visibility"
+      },
+      {
+        "element": "s11-71",
+        "label": "微信支付 默认支出 零钱 · 零钱通理财中 ¥1,850.50 随时可用",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-70",
+        "label": "微信支付 默认支出 零钱 · 零钱通理财中 ¥1,850.50 随时可用",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-93",
+        "label": "支付宝 常用 余额宝 + 支付宝余额 ¥4,620.00 日收益 +0.28",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-92",
+        "label": "支付宝 常用 余额宝 + 支付宝余额 ¥4,620.00 日收益 +0.28",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-69",
+        "label": "微信支付 默认支出 零钱 · 零钱通理财中 ¥1,850.50 随时可用 支付宝 常用 余额宝 + 支付宝余额 ¥4,620.00 日收益 +0.28",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-60",
+        "label": "移动支付 & 常用 小额高频流转 微信支付 默认支出 零钱 · 零钱通理财中 ¥1,850.50 随时可用 支付宝 常用 余额宝 + 支付宝余额 ¥4,620.00 日收益 +0.28",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-125",
+        "label": "招商银行 主薪资卡 一卡通储蓄卡 · 尾号 8829 ¥28,500.00 活期及定存",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-124",
+        "label": "招商银行 主薪资卡 一卡通储蓄卡 · 尾号 8829 ¥28,500.00 活期及定存",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-123",
+        "label": "招商银行 主薪资卡 一卡通储蓄卡 · 尾号 8829 ¥28,500.00 活期及定存 中国工商银行 灵通借记卡 · 尾号 1042 ¥1,549.50 水电气代扣",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-114",
+        "label": "银行卡 / 储蓄账户 资产筑底 招商银行 主薪资卡 一卡通储蓄卡 · 尾号 8829 ¥28,500.00 活期及定存 中国工商银行 灵通借记卡 · 尾号 1042 ¥1,549.50 水电气代扣",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-223",
+        "label": "现金钱包 日常备用碎银与硬币 ¥480.00 离线记账",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-222",
+        "label": "现金钱包 日常备用碎银与硬币 ¥480.00 离线记账",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-215",
+        "label": "现金及其他 现金钱包 日常备用碎银与硬币 ¥480.00 离线记账",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-243",
+        "label": "新增资金账户",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-254",
+        "label": "close",
+        "action": "back"
+      },
+      {
+        "element": "s11-258",
+        "label": "选择账户类别",
+        "action": "choice:s11-257:选择账户类别"
+      },
+      {
+        "element": "s11-261",
+        "label": "银行卡",
+        "action": "choice:s11-260:银行卡"
+      },
+      {
+        "element": "s11-266",
+        "label": "信用卡",
+        "action": "choice:s11-260:信用卡"
+      },
+      {
+        "element": "s11-271",
+        "label": "移动支付",
+        "action": "choice:s11-260:移动支付"
+      },
+      {
+        "element": "s11-276",
+        "label": "现金",
+        "action": "go:19"
+      },
+      {
+        "element": "s11-282",
+        "label": "账户名称 / 机构",
+        "action": "choice:s11-281:账户名称 / 机构"
+      },
+      {
+        "element": "s11-286",
+        "label": "初始当前余额 (¥)",
+        "action": "choice:s11-285:初始当前余额 (¥)"
+      },
+      {
+        "element": "s11-297",
+        "label": "保存并添加",
+        "action": "save:settings"
+      }
+    ]
+  },
+  {
+    "design": "_12",
+    "path": "pages/settings/theme",
+    "title": "主题设置",
+    "controls": 17,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s12-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s12-38",
+        "label": "清爽浅色 明亮透彻",
+        "action": "choice:appearance-modes:清爽浅色 明亮透彻"
+      },
+      {
+        "element": "s12-55",
+        "label": "深色暗黑 夜间护眼",
+        "action": "choice:appearance-modes:深色暗黑 夜间护眼"
+      },
+      {
+        "element": "s12-72",
+        "label": "跟随系统 昼夜平滑",
+        "action": "choice:appearance-modes:跟随系统 昼夜平滑"
+      },
+      {
+        "element": "s12-117",
+        "label": "check",
+        "action": "choice:color-palette-group:check"
+      },
+      {
+        "element": "s12-120",
+        "label": "check",
+        "action": "choice:color-palette-group:check"
+      },
+      {
+        "element": "s12-123",
+        "label": "check",
+        "action": "choice:color-palette-group:check"
+      },
+      {
+        "element": "s12-126",
+        "label": "check",
+        "action": "choice:color-palette-group:check"
+      },
+      {
+        "element": "s12-129",
+        "label": "check",
+        "action": "choice:color-palette-group:check"
+      },
+      {
+        "element": "s12-132",
+        "label": "check",
+        "action": "choice:color-palette-group:check"
+      },
+      {
+        "element": "s12-145",
+        "label": "记一笔",
+        "action": "go:21"
+      },
+      {
+        "element": "s12-167",
+        "label": "国际通用惯例 默认推荐 绿色代表资产流入(入账)，红色代表资金扣除(支出) 本月工资入账 +¥5,200.00 餐饮日常支出 -¥128.50",
+        "action": "choice:accounting-convention-group:国际通用惯例 默认推荐 绿色代表资产流入(入账)，红色代表资金扣除(支出) 本月工资入账 +¥5,200.00 餐饮日常支出 -¥128.50"
+      },
+      {
+        "element": "s12-196",
+        "label": "传统股市习惯 (红涨绿跌) 红色代表盈余与入账，绿色代表扣减与消费支出 本月工资入账 +¥5,200.00 餐饮日常支出 -¥128.50",
+        "action": "choice:accounting-convention-group:传统股市习惯 (红涨绿跌) 红色代表盈余与入账，绿色代表扣减与消费支出 本月工资入账 +¥5,200.00 餐饮日常支出 -¥128.50"
+      },
+      {
+        "element": "s12-264",
+        "label": "极简圆润",
+        "action": "choice:s12-263:极简圆润"
+      },
+      {
+        "element": "s12-266",
+        "label": "硬朗干练",
+        "action": "choice:s12-263:硬朗干练"
+      },
+      {
+        "element": "s12-297",
+        "label": "应用并保存主题设置",
+        "action": "save:settings"
+      },
+      {
+        "element": "s12-302",
+        "label": "恢复初始默认美学配置",
+        "action": "choice:s12-296:恢复初始默认美学配置"
+      }
+    ]
+  },
+  {
+    "design": "_13",
+    "path": "pages/category/index",
+    "title": "收支分类",
+    "controls": 10,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s13-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s13-17",
+        "label": "支出分类 16",
+        "action": "choice:s13-16:支出分类 16"
+      },
+      {
+        "element": "s13-22",
+        "label": "收入分类 6",
+        "action": "choice:s13-16:收入分类 6"
+      },
+      {
+        "element": "s13-27",
+        "label": "排序/整理",
+        "action": "choice:s13-15:排序/整理"
+      },
+      {
+        "element": "s13-50",
+        "label": "餐饮美食 预: ¥2,000 本月 18 笔 · ¥1,686.80",
+        "action": "go:3"
+      },
+      {
+        "element": "s13-69",
+        "label": "日用购物 超支警报开 本月 11 笔 · ¥1,204.88",
+        "action": "go:3"
+      },
+      {
+        "element": "s13-88",
+        "label": "市内交通 本月 7 笔 · ¥722.93",
+        "action": "go:3"
+      },
+      {
+        "element": "s13-105",
+        "label": "住房物业 固定账单 本月 2 笔 · ¥578.34",
+        "action": "go:3"
+      },
+      {
+        "element": "s13-39",
+        "label": "日常消费 (4个) 月计 ¥4,192.95 餐饮美食 预: ¥2,000 本月 18 笔 · ¥1,686.80 日用购物 超支警报开 本月 11 笔 · ¥1,204.88 市内交通 本月 7 笔 · ¥722.93 住房物业 固定账单 本月 2 笔 · ¥578.34",
+        "action": "go:3"
+      },
+      {
+        "element": "s13-313",
+        "label": "新增分类",
+        "action": "go:3"
+      }
+    ]
+  },
+  {
+    "design": "_14",
+    "path": "pages/settings/reminder",
+    "title": "记账提醒",
+    "controls": 30,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s14-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s14-40",
+        "label": "",
+        "action": "choice:s14-30:"
+      },
+      {
+        "element": "s14-49",
+        "label": "edit",
+        "action": "choice:s14-46:调整具体分秒"
+      },
+      {
+        "element": "s14-55",
+        "label": "早间 09:00",
+        "action": "choice:s14-54:早间 09:00"
+      },
+      {
+        "element": "s14-57",
+        "label": "午休 13:00",
+        "action": "choice:s14-54:午休 13:00"
+      },
+      {
+        "element": "s14-59",
+        "label": "晚间 21:30",
+        "action": "choice:s14-54:晚间 21:30"
+      },
+      {
+        "element": "s14-61",
+        "label": "睡前 23:00",
+        "action": "choice:s14-54:睡前 23:00"
+      },
+      {
+        "element": "s14-73",
+        "label": "仅工作日",
+        "action": "choice:s14-72:仅工作日"
+      },
+      {
+        "element": "s14-75",
+        "label": "仅周末",
+        "action": "choice:s14-72:仅周末"
+      },
+      {
+        "element": "s14-77",
+        "label": "每天",
+        "action": "choice:s14-72:每天"
+      },
+      {
+        "element": "s14-80",
+        "label": "一",
+        "action": "choice:s14-79:一"
+      },
+      {
+        "element": "s14-82",
+        "label": "二",
+        "action": "choice:s14-79:二"
+      },
+      {
+        "element": "s14-84",
+        "label": "三",
+        "action": "choice:s14-79:三"
+      },
+      {
+        "element": "s14-86",
+        "label": "四",
+        "action": "choice:s14-79:四"
+      },
+      {
+        "element": "s14-88",
+        "label": "五",
+        "action": "choice:s14-79:五"
+      },
+      {
+        "element": "s14-90",
+        "label": "六",
+        "action": "choice:s14-79:六"
+      },
+      {
+        "element": "s14-92",
+        "label": "日",
+        "action": "choice:s14-79:日"
+      },
+      {
+        "element": "s14-106",
+        "label": "",
+        "action": "choice:s14-100:"
+      },
+      {
+        "element": "s14-116",
+        "label": "",
+        "action": "choice:s14-110:"
+      },
+      {
+        "element": "s14-126",
+        "label": "",
+        "action": "choice:s14-120:"
+      },
+      {
+        "element": "s14-136",
+        "label": "清脆水滴",
+        "action": "choice:s14-135:清脆水滴"
+      },
+      {
+        "element": "s14-145",
+        "label": "清泉石上",
+        "action": "choice:s14-135:清泉石上"
+      },
+      {
+        "element": "s14-154",
+        "label": "林间微风",
+        "action": "choice:s14-135:林间微风"
+      },
+      {
+        "element": "s14-163",
+        "label": "仅震动",
+        "action": "choice:s14-135:仅震动"
+      },
+      {
+        "element": "s14-178",
+        "label": "",
+        "action": "choice:s14-172:"
+      },
+      {
+        "element": "s14-213",
+        "label": "",
+        "action": "choice:s14-207:"
+      },
+      {
+        "element": "s14-223",
+        "label": "未设置",
+        "action": "choice:s14-217:未设置"
+      },
+      {
+        "element": "s14-229",
+        "label": "发送一条测试通知",
+        "action": "test-reminder"
+      },
+      {
+        "element": "s14-234",
+        "label": "保存提醒设置",
+        "action": "save:reminder"
+      },
+      {
+        "element": "s14-14",
+        "label": "随手记账 · 刚刚 测试通知 🌿 今天有值得记录的美好生活吗？点击快速记一笔。 每日记账提醒 培养轻松记账的微习惯 提醒时间 21:30 在每晚放松时刻，用 1 分钟回顾今日花销 早间 09:00 午休 13:00 晚间 21:30 睡前 23:00 重复周期 每天重复 仅工作日 仅周末 每天 一 二 三 四 五 六 日 智能防漏记策略 智能防漏记检测 若当日已记账则不打扰；若无记录才温和推送 大额未记账感知 检测到大额账单短信或快捷支付凭据时提醒补记 周末轻量模式 周六日自动顺延至 22:00，享受悠闲假期 声音与触感 清脆水滴 清泉石上 林间微风 仅震动 轻柔触感震动反馈 锁屏通知卡片效果预览 随手记账 21:30 🌿 今天有值得记录的美好生活吗？ 轻触开启，用 10 秒记下今日的咖啡与微风。 免打扰与休假 跟随夜间睡眠专注模式 系统进入睡眠或勿扰状态时自动保持静音 休假免打扰模式 自定义假期区间，完全暂停日常提醒 未设置 发送一条测试通知 保存提醒设置",
+        "action": "test-reminder"
+      }
+    ]
+  },
+  {
+    "design": "_15",
+    "path": "pages/achievement/index",
+    "title": "成就徽章",
+    "controls": 14,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s15-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s15-43",
+        "label": "全部徽章 (6)",
+        "action": "choice:badges:全部徽章 (6)"
+      },
+      {
+        "element": "s15-45",
+        "label": "已点亮 (3)",
+        "action": "choice:badges:已点亮 (3)"
+      },
+      {
+        "element": "s15-47",
+        "label": "探索中 (3)",
+        "action": "choice:badges:探索中 (3)"
+      },
+      {
+        "element": "s15-102",
+        "label": "「百日自律」",
+        "action": "go:16"
+      },
+      {
+        "element": "s15-101",
+        "label": "「百日自律」 已点亮",
+        "action": "go:16"
+      },
+      {
+        "element": "s15-93",
+        "label": "「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天",
+        "action": "go:16"
+      },
+      {
+        "element": "s15-92",
+        "label": "「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天",
+        "action": "go:16"
+      },
+      {
+        "element": "s15-202",
+        "label": "去佩戴",
+        "action": "go:25"
+      },
+      {
+        "element": "s15-214",
+        "label": "使用中",
+        "action": "choice:s15-204:使用中"
+      },
+      {
+        "element": "s15-229",
+        "label": "分享我的成就海报",
+        "action": "choice:s15-228:分享我的成就海报"
+      },
+      {
+        "element": "s15-13",
+        "label": "生活更有掌控感！ 3 / 6 枚已解锁 50% 解锁达成 连续记账 128 天，击败了 92% 的记账达人 3枚 下一里程碑：再坚持记账 2 天即可解锁「自律先锋」 全部徽章 (6) 已点亮 (3) 探索中 (3) 「初启账途」 已点亮 完成第 1 笔日常账目记录 达成时间 · 2025.06.18 序章已启 「百笔记载」 已点亮 累计记录超过 100 笔账目 达成时间 · 2025.09.04 当前 362 笔 「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天 「自律先锋」 还差 2 天 连续记账达到 130 天 进度 128 / 130 天 98% 「预算掌控官」 还差 1 个月 连续 3 个月支出控制在总预算以内 进度 2 / 3 个月 66% 「资产清流」 还差 1 个账户 录入并同步超过 5 个独立资金账户 进度 4 / 5 个账户 80% 徽章专属权益 随成就递增 Zen 专属荣誉头像挂件 已解锁 · 当前可佩戴 去佩戴 定制深浅色暗夜微光主题 已解锁 · 已应用 使用中 账单报告专属水印印记 达成 5 枚徽章解锁 (还差 2 枚) 分享我的成就海报 已将每一次收支转化为清晰笃定的生活秩序",
+        "action": "go:16"
+      },
+      {
+        "element": "s15-12",
+        "label": "生活更有掌控感！ 3 / 6 枚已解锁 50% 解锁达成 连续记账 128 天，击败了 92% 的记账达人 3枚 下一里程碑：再坚持记账 2 天即可解锁「自律先锋」 全部徽章 (6) 已点亮 (3) 探索中 (3) 「初启账途」 已点亮 完成第 1 笔日常账目记录 达成时间 · 2025.06.18 序章已启 「百笔记载」 已点亮 累计记录超过 100 笔账目 达成时间 · 2025.09.04 当前 362 笔 「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天 「自律先锋」 还差 2 天 连续记账达到 130 天 进度 128 / 130 天 98% 「预算掌控官」 还差 1 个月 连续 3 个月支出控制在总预算以内 进度 2 / 3 个月 66% 「资产清流」 还差 1 个账户 录入并同步超过 5 个独立资金账户 进度 4 / 5 个账户 80% 徽章专属权益 随成就递增 Zen 专属荣誉头像挂件 已解锁 · 当前可佩戴 去佩戴 定制深浅色暗夜微光主题 已解锁 · 已应用 使用中 账单报告专属水印印记 达成 5 枚徽章解锁 (还差 2 枚) 分享我的成就海报 已将每一次收支转化为清晰笃定的生活秩序",
+        "action": "go:16"
+      },
+      {
+        "element": "s15-1",
+        "label": "成就徽章 生活更有掌控感！ 3 / 6 枚已解锁 50% 解锁达成 连续记账 128 天，击败了 92% 的记账达人 3枚 下一里程碑：再坚持记账 2 天即可解锁「自律先锋」 全部徽章 (6) 已点亮 (3) 探索中 (3) 「初启账途」 已点亮 完成第 1 笔日常账目记录 达成时间 · 2025.06.18 序章已启 「百笔记载」 已点亮 累计记录超过 100 笔账目 达成时间 · 2025.09.04 当前 362 笔 「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天 「自律先锋」 还差 2 天 连续记账达到 130 天 进度 128 / 130 天 98% 「预算掌控官」 还差 1 个月 连续 3 个月支出控制在总预算以内 进度 2 / 3 个月 66% 「资产清流」 还差 1 个账户 录入并同步超过 5 个独立资金账户 进度 4 / 5 个账户 80% 徽章专属权益 随成就递增 Zen 专属荣誉头像挂件 已解锁 · 当前可佩戴 去佩戴 定制深浅色暗夜微光主题 已解锁 · 已应用 使用中 账单报告专属水印印记 达成 5 枚徽章解锁 (还差 2 枚) 分享我的成就海报 已将每一次收支转化为清晰笃定的生活秩序",
+        "action": "go:16"
+      }
+    ]
+  },
+  {
+    "design": "_16",
+    "path": "pages/achievement/unlocked",
+    "title": "解锁成就",
+    "controls": 3,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s16-24",
+        "label": "close",
+        "action": "back"
+      },
+      {
+        "element": "s16-90",
+        "label": "去佩戴并分享成就海报",
+        "action": "go:25"
+      },
+      {
+        "element": "s16-95",
+        "label": "收入成就陈列室",
+        "action": "go:15"
+      }
+    ]
+  },
+  {
+    "design": "_17",
+    "path": "pages/record/index?type=income",
+    "title": "收入记账",
+    "controls": 35,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s17-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s17-17",
+        "label": "支出",
+        "action": "go:21"
+      },
+      {
+        "element": "s17-20",
+        "label": "收入",
+        "action": "go:17"
+      },
+      {
+        "element": "s17-23",
+        "label": "转账",
+        "action": "go:18"
+      },
+      {
+        "element": "s17-48",
+        "label": "backspace",
+        "action": "clear"
+      },
+      {
+        "element": "s17-68",
+        "label": "工资",
+        "action": "choice:s17-67:工资"
+      },
+      {
+        "element": "s17-74",
+        "label": "奖金",
+        "action": "choice:s17-67:奖金"
+      },
+      {
+        "element": "s17-80",
+        "label": "兼职",
+        "action": "choice:s17-67:兼职"
+      },
+      {
+        "element": "s17-86",
+        "label": "理财",
+        "action": "choice:s17-67:理财"
+      },
+      {
+        "element": "s17-92",
+        "label": "红包",
+        "action": "choice:s17-67:红包"
+      },
+      {
+        "element": "s17-98",
+        "label": "退款",
+        "action": "choice:s17-67:退款"
+      },
+      {
+        "element": "s17-104",
+        "label": "报销",
+        "action": "choice:s17-67:报销"
+      },
+      {
+        "element": "s17-110",
+        "label": "其他",
+        "action": "choice:s17-67:其他"
+      },
+      {
+        "element": "s17-131",
+        "label": "招商银行(储蓄卡 4829)",
+        "action": "choice:s17-130:招商银行(储蓄卡 4829)"
+      },
+      {
+        "element": "s17-136",
+        "label": "微信零钱",
+        "action": "choice:s17-130:微信零钱"
+      },
+      {
+        "element": "s17-141",
+        "label": "支付宝",
+        "action": "choice:s17-130:支付宝"
+      },
+      {
+        "element": "s17-146",
+        "label": "现金钱包",
+        "action": "choice:s17-130:现金钱包"
+      },
+      {
+        "element": "s17-152",
+        "label": "入账日期 今天 11月28日",
+        "action": "date"
+      },
+      {
+        "element": "s17-164",
+        "label": "备忘备注 11月绩效薪酬到账",
+        "action": "choice:s17-151:备忘备注 11月绩效薪酬到账"
+      },
+      {
+        "element": "s17-179",
+        "label": "1",
+        "action": "key:1"
+      },
+      {
+        "element": "s17-181",
+        "label": "2",
+        "action": "key:2"
+      },
+      {
+        "element": "s17-183",
+        "label": "3",
+        "action": "key:3"
+      },
+      {
+        "element": "s17-185",
+        "label": "今天",
+        "action": "date"
+      },
+      {
+        "element": "s17-190",
+        "label": "4",
+        "action": "key:4"
+      },
+      {
+        "element": "s17-192",
+        "label": "5",
+        "action": "key:5"
+      },
+      {
+        "element": "s17-194",
+        "label": "6",
+        "action": "key:6"
+      },
+      {
+        "element": "s17-196",
+        "label": "+",
+        "action": "key:+"
+      },
+      {
+        "element": "s17-198",
+        "label": "7",
+        "action": "key:7"
+      },
+      {
+        "element": "s17-200",
+        "label": "8",
+        "action": "key:8"
+      },
+      {
+        "element": "s17-202",
+        "label": "9",
+        "action": "key:9"
+      },
+      {
+        "element": "s17-204",
+        "label": "-",
+        "action": "key:-"
+      },
+      {
+        "element": "s17-206",
+        "label": ".",
+        "action": "key:."
+      },
+      {
+        "element": "s17-208",
+        "label": "0",
+        "action": "key:0"
+      },
+      {
+        "element": "s17-210",
+        "label": "backspace",
+        "action": "key:delete"
+      },
+      {
+        "element": "s17-213",
+        "label": "完成",
+        "action": "save:record"
+      }
+    ],
+    "component": "components/ledger-record-income.uvue"
+  },
+  {
+    "design": "_18",
+    "path": "pages/record/index?type=transfer",
+    "title": "账户转账",
+    "controls": 26,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s18-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s18-17",
+        "label": "支出",
+        "action": "go:21"
+      },
+      {
+        "element": "s18-20",
+        "label": "收入",
+        "action": "go:17"
+      },
+      {
+        "element": "s18-23",
+        "label": "转账",
+        "action": "go:18"
+      },
+      {
+        "element": "s18-48",
+        "label": "backspace",
+        "action": "clear"
+      },
+      {
+        "element": "s18-68",
+        "label": "转出账户 招商银行(储蓄卡 4829) 余额 ¥28,500.00",
+        "action": "choice:s18-67:转出账户 招商银行(储蓄卡 4829) 余额 ¥28,500.00"
+      },
+      {
+        "element": "s18-83",
+        "label": "swap_vert",
+        "action": "choice:s18-82:互换账户"
+      },
+      {
+        "element": "s18-86",
+        "label": "转入账户 微信零钱 余额 ¥1,850.50",
+        "action": "choice:s18-67:转入账户 微信零钱 余额 ¥1,850.50"
+      },
+      {
+        "element": "s18-102",
+        "label": "转账日期 今天 11月28日",
+        "action": "date"
+      },
+      {
+        "element": "s18-114",
+        "label": "备忘备注 日常零花钱划转...",
+        "action": "choice:s18-101:备忘备注 日常零花钱划转..."
+      },
+      {
+        "element": "s18-129",
+        "label": "1",
+        "action": "key:1"
+      },
+      {
+        "element": "s18-131",
+        "label": "2",
+        "action": "key:2"
+      },
+      {
+        "element": "s18-133",
+        "label": "3",
+        "action": "key:3"
+      },
+      {
+        "element": "s18-135",
+        "label": "今天",
+        "action": "date"
+      },
+      {
+        "element": "s18-140",
+        "label": "4",
+        "action": "key:4"
+      },
+      {
+        "element": "s18-142",
+        "label": "5",
+        "action": "key:5"
+      },
+      {
+        "element": "s18-144",
+        "label": "6",
+        "action": "key:6"
+      },
+      {
+        "element": "s18-146",
+        "label": "+",
+        "action": "key:+"
+      },
+      {
+        "element": "s18-148",
+        "label": "7",
+        "action": "key:7"
+      },
+      {
+        "element": "s18-150",
+        "label": "8",
+        "action": "key:8"
+      },
+      {
+        "element": "s18-152",
+        "label": "9",
+        "action": "key:9"
+      },
+      {
+        "element": "s18-154",
+        "label": "-",
+        "action": "key:-"
+      },
+      {
+        "element": "s18-156",
+        "label": ".",
+        "action": "key:."
+      },
+      {
+        "element": "s18-158",
+        "label": "0",
+        "action": "key:0"
+      },
+      {
+        "element": "s18-160",
+        "label": "backspace",
+        "action": "key:delete"
+      },
+      {
+        "element": "s18-163",
+        "label": "完成",
+        "action": "save:record"
+      }
+    ],
+    "component": "components/ledger-record-transfer.uvue"
+  },
+  {
+    "design": "_19",
+    "path": "pages/account/edit",
+    "title": "新增账户",
+    "controls": 28,
+    "fields": 5,
+    "actions": [
+      {
+        "element": "s19-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s19-17",
+        "label": "新增模式",
+        "action": "choice:s19-16:新增模式"
+      },
+      {
+        "element": "s19-19",
+        "label": "编辑示例",
+        "action": "choice:s19-16:编辑示例"
+      },
+      {
+        "element": "s19-21",
+        "label": "保存",
+        "action": "save:settings"
+      },
+      {
+        "element": "s19-29",
+        "label": "选择账户类型",
+        "action": "choice:s19-28:选择账户类型"
+      },
+      {
+        "element": "s19-34",
+        "label": "储蓄卡",
+        "action": "choice:account-type-grid:储蓄卡"
+      },
+      {
+        "element": "s19-40",
+        "label": "信用卡",
+        "action": "choice:account-type-grid:信用卡"
+      },
+      {
+        "element": "s19-46",
+        "label": "微信支付",
+        "action": "choice:account-type-grid:微信支付"
+      },
+      {
+        "element": "s19-52",
+        "label": "支付宝",
+        "action": "choice:account-type-grid:支付宝"
+      },
+      {
+        "element": "s19-58",
+        "label": "现金零钱",
+        "action": "choice:account-type-grid:现金零钱"
+      },
+      {
+        "element": "s19-64",
+        "label": "理财投资",
+        "action": "choice:account-type-grid:理财投资"
+      },
+      {
+        "element": "s19-70",
+        "label": "梦想金",
+        "action": "choice:account-type-grid:梦想金"
+      },
+      {
+        "element": "s19-76",
+        "label": "其他账户",
+        "action": "choice:account-type-grid:其他账户"
+      },
+      {
+        "element": "s19-98",
+        "label": "账户名称 *",
+        "action": "choice:s19-97:账户名称 *"
+      },
+      {
+        "element": "s19-107",
+        "label": "卡号 / 账号末四位 (选填)",
+        "action": "choice:card-digits-wrapper:卡号 / 账号末四位 (选填)"
+      },
+      {
+        "element": "s19-119",
+        "label": "",
+        "action": "choice:s19-113:"
+      },
+      {
+        "element": "s19-130",
+        "label": "信用总额度",
+        "action": "choice:s19-129:信用总额度"
+      },
+      {
+        "element": "s19-138",
+        "label": "每月账单日",
+        "action": "choice:s19-137:每月账单日"
+      },
+      {
+        "element": "s19-146",
+        "label": "每月还款日",
+        "action": "choice:s19-145:每月还款日"
+      },
+      {
+        "element": "s19-165",
+        "label": "check",
+        "action": "choice:color-picker-row:check"
+      },
+      {
+        "element": "s19-168",
+        "label": "check",
+        "action": "choice:color-picker-row:check"
+      },
+      {
+        "element": "s19-171",
+        "label": "check",
+        "action": "choice:color-picker-row:check"
+      },
+      {
+        "element": "s19-174",
+        "label": "check",
+        "action": "choice:color-picker-row:check"
+      },
+      {
+        "element": "s19-177",
+        "label": "check",
+        "action": "choice:color-picker-row:check"
+      },
+      {
+        "element": "s19-181",
+        "label": "备注信息 (选填)",
+        "action": "choice:s19-180:备注信息 (选填)"
+      },
+      {
+        "element": "s19-193",
+        "label": "",
+        "action": "choice:s19-187:"
+      },
+      {
+        "element": "s19-196",
+        "label": "保存并开启记账",
+        "action": "save:reminder"
+      },
+      {
+        "element": "s19-201",
+        "label": "删除此账户",
+        "action": "delete"
+      }
+    ]
+  },
+  {
+    "design": "_20",
+    "path": "pages/profile/index",
+    "title": "我的",
+    "controls": 22,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s20-9",
+        "label": "search",
+        "action": "go:26"
+      },
+      {
+        "element": "s20-12",
+        "label": "settings",
+        "action": "go:22"
+      },
+      {
+        "element": "s20-18",
+        "label": "百日 柒小七 已连续记账 128 天 佩戴中 ·「百日自律」勋章 ID: 88291034 · 已记录 362 笔账目 日常生活账本",
+        "action": "go:22"
+      },
+      {
+        "element": "s20-17",
+        "label": "百日 柒小七 已连续记账 128 天 佩戴中 ·「百日自律」勋章 ID: 88291034 · 已记录 362 笔账目 日常生活账本 🌱 \"坚持记账第 18 周，生活更有掌控感！\" 成就徽章 3/6",
+        "action": "go:15"
+      },
+      {
+        "element": "s20-90",
+        "label": "我的账户 4个账户 (微信、支付宝、招行、现金)",
+        "action": "go:11"
+      },
+      {
+        "element": "s20-102",
+        "label": "收支分类 自定义分类与图标管理",
+        "action": "go:13"
+      },
+      {
+        "element": "s20-114",
+        "label": "预算管理 已用 60% 本月总预算 ¥8,000",
+        "action": "go:5"
+      },
+      {
+        "element": "s20-131",
+        "label": "数据导出 支持 Excel / CSV 格式导出",
+        "action": "go:6"
+      },
+      {
+        "element": "s20-85",
+        "label": "账本管理 我的账户 4个账户 (微信、支付宝、招行、现金) 收支分类 自定义分类与图标管理 预算管理 已用 60% 本月总预算 ¥8,000 数据导出 支持 Excel / CSV 格式导出",
+        "action": "go:5"
+      },
+      {
+        "element": "s20-147",
+        "label": "心愿清单 3 个进行中 心愿储蓄池 · 总达成度 68%",
+        "action": "go:27"
+      },
+      {
+        "element": "s20-146",
+        "label": "心愿清单 3 个进行中 心愿储蓄池 · 总达成度 68% 微单相机基金 ¥6,800 / ¥10,000 本月已存入 ¥1,200 预计 2 个月达成",
+        "action": "go:27"
+      },
+      {
+        "element": "s20-142",
+        "label": "心愿管理 心愿清单 3 个进行中 心愿储蓄池 · 总达成度 68% 微单相机基金 ¥6,800 / ¥10,000 本月已存入 ¥1,200 预计 2 个月达成",
+        "action": "go:28"
+      },
+      {
+        "element": "s20-190",
+        "label": "主题设置 浅色清爽模式 (跟随系统)",
+        "action": "go:12"
+      },
+      {
+        "element": "s20-202",
+        "label": "记账提醒 每日 21:30 定时提醒记账",
+        "action": "go:14"
+      },
+      {
+        "element": "s20-227",
+        "label": "隐私服务 严格守护您的本地账务隐私安全",
+        "action": "go:4"
+      },
+      {
+        "element": "s20-239",
+        "label": "关于我们 已是最新版 随手记账 v2.4.0",
+        "action": "go:7"
+      },
+      {
+        "element": "s20-185",
+        "label": "系统与偏好 主题设置 浅色清爽模式 (跟随系统) 记账提醒 每日 21:30 定时提醒记账 资产隐私 开启面容 / 指纹解锁保护 隐私服务 严格守护您的本地账务隐私安全 关于我们 已是最新版 随手记账 v2.4.0",
+        "action": "go:4"
+      },
+      {
+        "element": "s20-255",
+        "label": "首页",
+        "action": "go:1"
+      },
+      {
+        "element": "s20-260",
+        "label": "账单",
+        "action": "go:8"
+      },
+      {
+        "element": "s20-266",
+        "label": "add",
+        "action": "go:21"
+      },
+      {
+        "element": "s20-271",
+        "label": "统计",
+        "action": "go:10"
+      },
+      {
+        "element": "s20-276",
+        "label": "我的",
+        "action": "go:20"
+      }
+    ]
+  },
+  {
+    "design": "_21",
+    "path": "pages/record/index?type=expense",
+    "title": "支出记账",
+    "controls": 45,
+    "fields": 2,
+    "actions": [
+      {
+        "element": "s21-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s21-19",
+        "label": "支出",
+        "action": "go:21"
+      },
+      {
+        "element": "s21-21",
+        "label": "收入",
+        "action": "go:17"
+      },
+      {
+        "element": "s21-23",
+        "label": "转账",
+        "action": "go:18"
+      },
+      {
+        "element": "s21-27",
+        "label": "分类",
+        "action": "choice:s21-26:分类"
+      },
+      {
+        "element": "ledger-grid-item",
+        "label": "餐饮",
+        "action": "choice:grid-expense:餐饮"
+      },
+      {
+        "element": "ledger-grid-item",
+        "label": "交通",
+        "action": "choice:grid-expense:交通"
+      },
+      {
+        "element": "ledger-grid-item",
+        "label": "购物",
+        "action": "choice:grid-expense:购物"
+      },
+      {
+        "element": "ledger-grid-item",
+        "label": "娱乐",
+        "action": "choice:grid-expense:娱乐"
+      },
+      {
+        "element": "ledger-grid-item-last",
+        "label": "住房",
+        "action": "choice:grid-expense:住房"
+      },
+      {
+        "element": "ledger-grid-item",
+        "label": "医疗",
+        "action": "choice:grid-expense:医疗"
+      },
+      {
+        "element": "ledger-grid-item",
+        "label": "通讯",
+        "action": "choice:grid-expense:通讯"
+      },
+      {
+        "element": "ledger-grid-item",
+        "label": "学习",
+        "action": "choice:grid-expense:学习"
+      },
+      {
+        "element": "ledger-grid-item",
+        "label": "人情",
+        "action": "choice:grid-expense:人情"
+      },
+      {
+        "element": "ledger-grid-item-last",
+        "label": "其他",
+        "action": "choice:grid-expense:其他"
+      },
+      {
+        "element": "ledger-grid-item-inline",
+        "label": "工资",
+        "action": "choice:grid-income:工资"
+      },
+      {
+        "element": "ledger-grid-item-inline",
+        "label": "奖金",
+        "action": "choice:grid-income:奖金"
+      },
+      {
+        "element": "ledger-grid-item-inline",
+        "label": "兼职",
+        "action": "choice:grid-income:兼职"
+      },
+      {
+        "element": "ledger-grid-item-inline",
+        "label": "理财",
+        "action": "choice:grid-income:理财"
+      },
+      {
+        "element": "ledger-grid-item-inline",
+        "label": "红包",
+        "action": "choice:grid-income:红包"
+      },
+      {
+        "element": "ledger-grid-item-inline",
+        "label": "退款",
+        "action": "choice:grid-income:退款"
+      },
+      {
+        "element": "ledger-grid-item-inline-last",
+        "label": "其他",
+        "action": "choice:grid-income:其他"
+      },
+      {
+        "element": "ledger-pill-on",
+        "label": "微信支付",
+        "action": "choice:account-pills:微信支付"
+      },
+      {
+        "element": "ledger-pill",
+        "label": "支付宝",
+        "action": "choice:account-pills:支付宝"
+      },
+      {
+        "element": "ledger-pill",
+        "label": "银行卡",
+        "action": "choice:account-pills:银行卡"
+      },
+      {
+        "element": "ledger-pill-last",
+        "label": "现金",
+        "action": "choice:account-pills:现金"
+      },
+      {
+        "element": "ledger-date-btn",
+        "label": "今天 11月28日 14:20",
+        "action": "date"
+      },
+      {
+        "element": "ledger-note-btn",
+        "label": "photo_camera",
+        "action": "avatar"
+      },
+      {
+        "element": "ledger-receipt-remove",
+        "label": "close",
+        "action": "back"
+      },
+      {
+        "element": "ledger-key",
+        "label": "1",
+        "action": "key:1"
+      },
+      {
+        "element": "ledger-key",
+        "label": "2",
+        "action": "key:2"
+      },
+      {
+        "element": "ledger-key",
+        "label": "3",
+        "action": "key:3"
+      },
+      {
+        "element": "ledger-key-today",
+        "label": "今天",
+        "action": "date"
+      },
+      {
+        "element": "ledger-key",
+        "label": "4",
+        "action": "key:4"
+      },
+      {
+        "element": "ledger-key",
+        "label": "5",
+        "action": "key:5"
+      },
+      {
+        "element": "ledger-key",
+        "label": "6",
+        "action": "key:6"
+      },
+      {
+        "element": "ledger-key-fn",
+        "label": "+",
+        "action": "key:+"
+      },
+      {
+        "element": "ledger-key",
+        "label": "7",
+        "action": "key:7"
+      },
+      {
+        "element": "ledger-key",
+        "label": "8",
+        "action": "key:8"
+      },
+      {
+        "element": "ledger-key",
+        "label": "9",
+        "action": "key:9"
+      },
+      {
+        "element": "ledger-key-fn",
+        "label": "−",
+        "action": "key:−"
+      },
+      {
+        "element": "ledger-key",
+        "label": ".",
+        "action": "key:."
+      },
+      {
+        "element": "ledger-key",
+        "label": "0",
+        "action": "key:0"
+      },
+      {
+        "element": "ledger-key",
+        "label": "backspace",
+        "action": "key:delete"
+      },
+      {
+        "element": "ledger-key-done",
+        "label": "完成",
+        "action": "save:record"
+      }
+    ],
+    "component": "components/ledger-record-expense.uvue"
+  },
+  {
+    "design": "_22",
+    "path": "pages/profile/edit",
+    "title": "个人资料",
+    "controls": 18,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s22-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s22-21",
+        "label": "photo_camera",
+        "action": "choice:s22-18:更换头像"
+      },
+      {
+        "element": "s22-27",
+        "label": "edit",
+        "action": "choice:s22-24:修改昵称"
+      },
+      {
+        "element": "s22-43",
+        "label": "复制",
+        "action": "copy"
+      },
+      {
+        "element": "s22-59",
+        "label": "手机号码 用于云端同步与登录验证 138 **** 8829",
+        "action": "choice:s22-58:手机号码 用于云端同步与登录验证 138 **** 8829"
+      },
+      {
+        "element": "s22-75",
+        "label": "微信账号 便捷授权登录 已绑定",
+        "action": "choice:s22-58:微信账号 便捷授权登录 已绑定"
+      },
+      {
+        "element": "s22-95",
+        "label": "电子邮箱 用于找回密码与重要账单月报推送 未绑定",
+        "action": "go:9"
+      },
+      {
+        "element": "s22-111",
+        "label": "修改登录密码 保护本地沙盒与云备份安全",
+        "action": "go:35"
+      },
+      {
+        "element": "s22-135",
+        "label": "",
+        "action": "choice:s22-125:"
+      },
+      {
+        "element": "s22-50",
+        "label": "账号与安全 安全防护中 手机号码 用于云端同步与登录验证 138 **** 8829 微信账号 便捷授权登录 已绑定 电子邮箱 用于找回密码与重要账单月报推送 未绑定 修改登录密码 保护本地沙盒与云备份安全 二次验证与生物解锁 Face ID / 指纹验证打开应用",
+        "action": "go:9"
+      },
+      {
+        "element": "s22-143",
+        "label": "显示昵称 记账用户",
+        "action": "choice:s22-142:显示昵称 记账用户"
+      },
+      {
+        "element": "s22-152",
+        "label": "性别 保密",
+        "action": "choice:s22-142:性别 保密"
+      },
+      {
+        "element": "s22-161",
+        "label": "生日 未设置",
+        "action": "choice:s22-142:生日 未设置"
+      },
+      {
+        "element": "s22-170",
+        "label": "主记账货币 基准 CNY (¥)",
+        "action": "choice:s22-142:主记账货币 基准 CNY (¥)"
+      },
+      {
+        "element": "s22-182",
+        "label": "退出当前账号",
+        "action": "logout"
+      },
+      {
+        "element": "s22-188",
+        "label": "注销此账号",
+        "action": "choice:s22-187:注销此账号"
+      },
+      {
+        "element": "s22-207",
+        "label": "取消",
+        "action": "choice:s22-206:取消"
+      },
+      {
+        "element": "s22-209",
+        "label": "确认退出",
+        "action": "logout"
+      }
+    ]
+  },
+  {
+    "design": "_25",
+    "path": "pages/achievement/poster",
+    "title": "成就海报",
+    "controls": 16,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s25-5",
+        "label": "arrow_back_ios_new",
+        "action": "back"
+      },
+      {
+        "element": "s25-11",
+        "label": "download",
+        "action": "choice:s25-10:保存海报"
+      },
+      {
+        "element": "s25-14",
+        "label": "share",
+        "action": "choice:s25-10:分享海报"
+      },
+      {
+        "element": "s25-139",
+        "label": "极简翡翠",
+        "action": "choice:s25-138:极简翡翠"
+      },
+      {
+        "element": "s25-145",
+        "label": "暗金夜光",
+        "action": "choice:s25-138:暗金夜光"
+      },
+      {
+        "element": "s25-151",
+        "label": "清素象牙",
+        "action": "choice:s25-138:清素象牙"
+      },
+      {
+        "element": "s25-157",
+        "label": "羊皮温润",
+        "action": "choice:s25-138:羊皮温润"
+      },
+      {
+        "element": "s25-164",
+        "label": "展示记账战报数据",
+        "action": "choice:s25-163:展示记账战报数据"
+      },
+      {
+        "element": "s25-171",
+        "label": "展示击败百分比排名",
+        "action": "choice:s25-163:展示击败百分比排名"
+      },
+      {
+        "element": "s25-178",
+        "label": "同步佩戴荣誉头像挂件 个人主页及社区动态将展示翡翠光环",
+        "action": "choice:s25-163:同步佩戴荣誉头像挂件 个人主页及社区动态将展示翡翠光环"
+      },
+      {
+        "element": "s25-189",
+        "label": "保存高清海报到相册",
+        "action": "poster"
+      },
+      {
+        "element": "s25-198",
+        "label": "微信",
+        "action": "choice:s25-197:微信"
+      },
+      {
+        "element": "s25-204",
+        "label": "朋友圈",
+        "action": "choice:s25-197:朋友圈"
+      },
+      {
+        "element": "s25-210",
+        "label": "小红书",
+        "action": "choice:s25-197:小红书"
+      },
+      {
+        "element": "s25-216",
+        "label": "微博",
+        "action": "choice:s25-197:微博"
+      },
+      {
+        "element": "s25-222",
+        "label": "复制链接",
+        "action": "copy"
+      }
+    ]
+  },
+  {
+    "design": "_26",
+    "path": "pages/ledger/search",
+    "title": "搜索账单",
+    "controls": 24,
+    "fields": 1,
+    "actions": [
+      {
+        "element": "s26-4",
+        "label": "arrow_back_ios_new",
+        "action": "back"
+      },
+      {
+        "element": "s26-11",
+        "label": "cancel",
+        "action": "clear"
+      },
+      {
+        "element": "s26-14",
+        "label": "取消",
+        "action": "back"
+      },
+      {
+        "element": "s26-20",
+        "label": "全部",
+        "action": "choice:s26-19:全部"
+      },
+      {
+        "element": "s26-22",
+        "label": "本月支出",
+        "action": "choice:s26-19:本月支出"
+      },
+      {
+        "element": "s26-24",
+        "label": "餐饮美食",
+        "action": "choice:s26-19:餐饮美食"
+      },
+      {
+        "element": "s26-26",
+        "label": "微信支付",
+        "action": "choice:s26-19:微信支付"
+      },
+      {
+        "element": "s26-28",
+        "label": "大额 (>¥500)",
+        "action": "choice:s26-19:大额 (>¥500)"
+      },
+      {
+        "element": "s26-30",
+        "label": "招商银行",
+        "action": "choice:s26-19:招商银行"
+      },
+      {
+        "element": "s26-32",
+        "label": "有凭证/小票",
+        "action": "choice:s26-19:有凭证/小票"
+      },
+      {
+        "element": "s26-34",
+        "label": "转账/还款",
+        "action": "choice:s26-19:转账/还款"
+      },
+      {
+        "element": "s26-36",
+        "label": "退款/入账",
+        "action": "choice:s26-19:退款/入账"
+      },
+      {
+        "element": "s26-38",
+        "label": "固定周期扣款",
+        "action": "choice:s26-19:固定周期扣款"
+      },
+      {
+        "element": "s26-40",
+        "label": "商务/可报销",
+        "action": "choice:s26-19:商务/可报销"
+      },
+      {
+        "element": "s26-51",
+        "label": "清空",
+        "action": "clear"
+      },
+      {
+        "element": "s26-56",
+        "label": "星巴克咖啡",
+        "action": "go:2"
+      },
+      {
+        "element": "s26-59",
+        "label": "本月房租",
+        "action": "choice:historyTags:本月房租"
+      },
+      {
+        "element": "s26-62",
+        "label": "淘宝购物",
+        "action": "choice:historyTags:淘宝购物"
+      },
+      {
+        "element": "s26-65",
+        "label": "打车",
+        "action": "choice:historyTags:打车"
+      },
+      {
+        "element": "s26-68",
+        "label": "工资奖金",
+        "action": "go:2"
+      },
+      {
+        "element": "s26-82",
+        "label": "星巴克燕麦 拿铁 餐饮美食 2026-11-20 招商银行储蓄卡 -¥38.00 支出",
+        "action": "go:2"
+      },
+      {
+        "element": "s26-109",
+        "label": "屈臣氏日用品收纳盒 日用百货 2026-11-18 微信支付 -¥128.50 支出",
+        "action": "go:2"
+      },
+      {
+        "element": "s26-132",
+        "label": "滴滴出行商务快车 市内交通 2026-11-15 支付宝 -¥42.00 支出",
+        "action": "go:2"
+      },
+      {
+        "element": "s26-187",
+        "label": "download",
+        "action": "go:6"
+      }
+    ]
+  },
+  {
+    "design": "_27",
+    "path": "pages/wish/list",
+    "title": "心愿清单",
+    "controls": 25,
+    "fields": 1,
+    "actions": [
+      {
+        "element": "s27-6",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s27-11",
+        "label": "add",
+        "action": "go:29"
+      },
+      {
+        "element": "s27-20",
+        "label": "qr_code_scanner",
+        "action": "choice:s27-19:扫码识别"
+      },
+      {
+        "element": "s27-23",
+        "label": "mic",
+        "action": "choice:s27-19:语音搜索"
+      },
+      {
+        "element": "s27-27",
+        "label": "全部 5",
+        "action": "choice:s27-26:全部 5"
+      },
+      {
+        "element": "s27-29",
+        "label": "数码 3C 2",
+        "action": "choice:s27-26:数码 3C 2"
+      },
+      {
+        "element": "s27-31",
+        "label": "品质生活 1",
+        "action": "choice:s27-26:品质生活 1"
+      },
+      {
+        "element": "s27-33",
+        "label": "户外旅行 1",
+        "action": "choice:s27-26:户外旅行 1"
+      },
+      {
+        "element": "s27-35",
+        "label": "学习成长 1",
+        "action": "choice:s27-26:学习成长 1"
+      },
+      {
+        "element": "s27-43",
+        "label": "按进度",
+        "action": "choice:s27-42:按进度"
+      },
+      {
+        "element": "s27-50",
+        "label": "按目标金额",
+        "action": "choice:s27-42:按目标金额"
+      },
+      {
+        "element": "s27-54",
+        "label": "最近添加",
+        "action": "choice:s27-42:最近添加"
+      },
+      {
+        "element": "s27-110",
+        "label": "more_vert",
+        "action": "choice:s27-106:更多操作"
+      },
+      {
+        "element": "s27-134",
+        "label": "存入金库",
+        "action": "go:28"
+      },
+      {
+        "element": "s27-105",
+        "label": "优先心愿 数码品质 富士 XT-5 微单相机 已存 68% 差 ¥3,200 ¥6,800 / ¥10,000 存入金库",
+        "action": "go:31"
+      },
+      {
+        "element": "s27-144",
+        "label": "more_vert",
+        "action": "choice:s27-140:更多操作"
+      },
+      {
+        "element": "s27-170",
+        "label": "快速存入",
+        "action": "go:28"
+      },
+      {
+        "element": "s27-180",
+        "label": "more_vert",
+        "action": "choice:s27-176:更多操作"
+      },
+      {
+        "element": "s27-204",
+        "label": "存入",
+        "action": "go:28"
+      },
+      {
+        "element": "s27-244",
+        "label": "去清空心愿",
+        "action": "choice:s27-210:去清空心愿"
+      },
+      {
+        "element": "s27-254",
+        "label": "more_vert",
+        "action": "choice:s27-250:更多操作"
+      },
+      {
+        "element": "s27-285",
+        "label": "存入金库",
+        "action": "go:28"
+      },
+      {
+        "element": "s27-295",
+        "label": "more_vert",
+        "action": "choice:s27-291:更多操作"
+      },
+      {
+        "element": "s27-319",
+        "label": "存一笔",
+        "action": "go:28"
+      },
+      {
+        "element": "s27-331",
+        "label": "快存 ¥100",
+        "action": "choice:s27-325:快存 ¥100"
+      }
+    ]
+  },
+  {
+    "design": "_28",
+    "path": "pages/wish/deposit",
+    "title": "存入心愿金库",
+    "controls": 21,
+    "fields": 2,
+    "actions": [
+      {
+        "element": "s28-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s28-66",
+        "label": "存入金额",
+        "action": "choice:s28-65:存入金额"
+      },
+      {
+        "element": "s28-74",
+        "label": "cancel",
+        "action": "clear"
+      },
+      {
+        "element": "s28-78",
+        "label": "¥200",
+        "action": "amount:200"
+      },
+      {
+        "element": "s28-80",
+        "label": "¥500",
+        "action": "amount:500"
+      },
+      {
+        "element": "s28-82",
+        "label": "¥1,000",
+        "action": "amount:1000"
+      },
+      {
+        "element": "s28-84",
+        "label": "¥2,000",
+        "action": "amount:2000"
+      },
+      {
+        "element": "s28-86",
+        "label": "全额 ¥3,200",
+        "action": "amount:3200"
+      },
+      {
+        "element": "s28-109",
+        "label": "支出账户",
+        "action": "choice:s28-108:支出账户"
+      },
+      {
+        "element": "s28-114",
+        "label": "招商银行储蓄卡 (8829) 可用余额 ¥28,500.00",
+        "action": "choice:account-group:招商银行储蓄卡 (8829) 可用余额 ¥28,500.00"
+      },
+      {
+        "element": "s28-131",
+        "label": "微信支付零钱 可用余额 ¥1,420.50",
+        "action": "choice:account-group:微信支付零钱 可用余额 ¥1,420.50"
+      },
+      {
+        "element": "s28-145",
+        "label": "支付宝余额 可用余额 ¥3,880.00",
+        "action": "choice:account-group:支付宝余额 可用余额 ¥3,880.00"
+      },
+      {
+        "element": "s28-159",
+        "label": "工商银行储蓄卡 (1042) 可用余额 ¥1,549.50",
+        "action": "choice:account-group:工商银行储蓄卡 (1042) 可用余额 ¥1,549.50"
+      },
+      {
+        "element": "s28-178",
+        "label": "存入账户",
+        "action": "choice:s28-177:存入账户"
+      },
+      {
+        "element": "s28-183",
+        "label": "招商银行储蓄卡 (8829) 心愿专户 专属子账户 · 专款专用受保护",
+        "action": "choice:s28-182:招商银行储蓄卡 (8829) 心愿专户 专属子账户 · 专款专用受保护"
+      },
+      {
+        "element": "s28-200",
+        "label": "支付宝 - 余额宝心愿专户 年化约 1.85% · 边存边赚收益",
+        "action": "choice:s28-182:支付宝 - 余额宝心愿专户 年化约 1.85% · 边存边赚收益"
+      },
+      {
+        "element": "s28-215",
+        "label": "微信支付 - 零钱理财专户 理财通专属稳健增值",
+        "action": "choice:s28-182:微信支付 - 零钱理财专户 理财通专属稳健增值"
+      },
+      {
+        "element": "s28-230",
+        "label": "工商银行储蓄卡 (1042) 定期心愿存单 · 到期自动转存",
+        "action": "choice:s28-182:工商银行储蓄卡 (1042) 定期心愿存单 · 到期自动转存"
+      },
+      {
+        "element": "s28-255",
+        "label": "",
+        "action": "choice:s28-246:"
+      },
+      {
+        "element": "s28-258",
+        "label": "心愿存入便签 仅自己可见",
+        "action": "choice:s28-257:心愿存入便签 仅自己可见"
+      },
+      {
+        "element": "s28-268",
+        "label": "确认存入 ¥1,000.00",
+        "action": "save:deposit"
+      }
+    ]
+  },
+  {
+    "design": "_29",
+    "path": "pages/wish/edit",
+    "title": "添加心愿商品",
+    "controls": 25,
+    "fields": 5,
+    "actions": [
+      {
+        "element": "s29-6",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s29-18",
+        "label": "商品封面与识别",
+        "action": "choice:s29-17:商品封面与识别"
+      },
+      {
+        "element": "s29-29",
+        "label": "智能识别",
+        "action": "recognize"
+      },
+      {
+        "element": "s29-49",
+        "label": "数码",
+        "action": "choice:s29-48:数码"
+      },
+      {
+        "element": "s29-53",
+        "label": "品质",
+        "action": "choice:s29-48:品质"
+      },
+      {
+        "element": "s29-57",
+        "label": "旅行",
+        "action": "choice:s29-48:旅行"
+      },
+      {
+        "element": "s29-61",
+        "label": "学习",
+        "action": "choice:s29-48:学习"
+      },
+      {
+        "element": "s29-68",
+        "label": "心愿名称 *",
+        "action": "choice:s29-67:心愿名称 *"
+      },
+      {
+        "element": "s29-78",
+        "label": "心愿所属分类",
+        "action": "choice:s29-77:心愿所属分类"
+      },
+      {
+        "element": "s29-81",
+        "label": "数码3C",
+        "action": "choice:category-group:数码3C"
+      },
+      {
+        "element": "s29-86",
+        "label": "品质生活",
+        "action": "choice:category-group:品质生活"
+      },
+      {
+        "element": "s29-91",
+        "label": "居家改善",
+        "action": "choice:category-group:居家改善"
+      },
+      {
+        "element": "s29-96",
+        "label": "户外旅行",
+        "action": "choice:category-group:户外旅行"
+      },
+      {
+        "element": "s29-101",
+        "label": "知识资产",
+        "action": "choice:category-group:知识资产"
+      },
+      {
+        "element": "s29-106",
+        "label": "桌面好物",
+        "action": "choice:category-group:桌面好物"
+      },
+      {
+        "element": "s29-112",
+        "label": "优先级别",
+        "action": "choice:s29-111:优先级别"
+      },
+      {
+        "element": "s29-115",
+        "label": "高优先级 优先存入结余",
+        "action": "choice:priority-group:高优先级 优先存入结余"
+      },
+      {
+        "element": "s29-122",
+        "label": "日常心愿 稳定匀速定投",
+        "action": "choice:priority-group:日常心愿 稳定匀速定投"
+      },
+      {
+        "element": "s29-129",
+        "label": "长远梦想 随缘零钱积累",
+        "action": "choice:priority-group:长远梦想 随缘零钱积累"
+      },
+      {
+        "element": "s29-139",
+        "label": "目标总金额 *",
+        "action": "choice:s29-138:目标总金额 *"
+      },
+      {
+        "element": "s29-152",
+        "label": "初始启动资金（选填）",
+        "action": "choice:s29-151:初始启动资金（选填）"
+      },
+      {
+        "element": "s29-171",
+        "label": "按月结余定存",
+        "action": "choice:s29-170:按月结余定存"
+      },
+      {
+        "element": "s29-173",
+        "label": "设定目标日期",
+        "action": "choice:s29-170:设定目标日期"
+      },
+      {
+        "element": "s29-231",
+        "label": "心愿达成宣言 / 备忘录",
+        "action": "choice:s29-230:心愿达成宣言 / 备忘录"
+      },
+      {
+        "element": "s29-240",
+        "label": "创建心愿并开启储蓄",
+        "action": "save:wish"
+      }
+    ]
+  },
+  {
+    "design": "_30",
+    "path": "pages/wish/gallery",
+    "title": "心愿卡片",
+    "controls": 25,
+    "fields": 1,
+    "actions": [
+      {
+        "element": "s30-6",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s30-11",
+        "label": "add",
+        "action": "go:29"
+      },
+      {
+        "element": "s30-20",
+        "label": "qr_code_scanner",
+        "action": "choice:s30-19:扫码识别"
+      },
+      {
+        "element": "s30-23",
+        "label": "mic",
+        "action": "choice:s30-19:语音搜索"
+      },
+      {
+        "element": "s30-27",
+        "label": "全部 5",
+        "action": "choice:s30-26:全部 5"
+      },
+      {
+        "element": "s30-29",
+        "label": "数码 3C 2",
+        "action": "choice:s30-26:数码 3C 2"
+      },
+      {
+        "element": "s30-31",
+        "label": "品质生活 1",
+        "action": "choice:s30-26:品质生活 1"
+      },
+      {
+        "element": "s30-33",
+        "label": "户外旅行 1",
+        "action": "choice:s30-26:户外旅行 1"
+      },
+      {
+        "element": "s30-35",
+        "label": "学习成长 1",
+        "action": "choice:s30-26:学习成长 1"
+      },
+      {
+        "element": "s30-43",
+        "label": "按进度",
+        "action": "choice:s30-42:按进度"
+      },
+      {
+        "element": "s30-50",
+        "label": "按目标金额",
+        "action": "choice:s30-42:按目标金额"
+      },
+      {
+        "element": "s30-54",
+        "label": "最近添加",
+        "action": "choice:s30-42:最近添加"
+      },
+      {
+        "element": "s30-110",
+        "label": "more_vert",
+        "action": "choice:s30-106:更多操作"
+      },
+      {
+        "element": "s30-134",
+        "label": "存入金库",
+        "action": "go:28"
+      },
+      {
+        "element": "s30-105",
+        "label": "优先心愿 数码品质 富士 XT-5 微单相机 已存 68% 差 ¥3,200 ¥6,800 / ¥10,000 存入金库",
+        "action": "go:31"
+      },
+      {
+        "element": "s30-144",
+        "label": "more_vert",
+        "action": "choice:s30-140:更多操作"
+      },
+      {
+        "element": "s30-170",
+        "label": "快速存入",
+        "action": "go:28"
+      },
+      {
+        "element": "s30-180",
+        "label": "more_vert",
+        "action": "choice:s30-176:更多操作"
+      },
+      {
+        "element": "s30-204",
+        "label": "存入",
+        "action": "go:28"
+      },
+      {
+        "element": "s30-244",
+        "label": "去清空心愿",
+        "action": "choice:s30-210:去清空心愿"
+      },
+      {
+        "element": "s30-254",
+        "label": "more_vert",
+        "action": "choice:s30-250:更多操作"
+      },
+      {
+        "element": "s30-285",
+        "label": "存入金库",
+        "action": "go:28"
+      },
+      {
+        "element": "s30-295",
+        "label": "more_vert",
+        "action": "choice:s30-291:更多操作"
+      },
+      {
+        "element": "s30-319",
+        "label": "存一笔",
+        "action": "go:28"
+      },
+      {
+        "element": "s30-331",
+        "label": "快存 ¥100",
+        "action": "choice:s30-325:快存 ¥100"
+      }
+    ]
+  },
+  {
+    "design": "_31",
+    "path": "pages/wish/detail",
+    "title": "心愿商品详情",
+    "controls": 9,
+    "fields": 0,
+    "actions": [
+      {
+        "element": "s31-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s31-11",
+        "label": "share",
+        "action": "choice:s31-10:分享心愿"
+      },
+      {
+        "element": "s31-14",
+        "label": "edit",
+        "action": "go:29"
+      },
+      {
+        "element": "s31-17",
+        "label": "more_horiz",
+        "action": "choice:s31-10:更多操作"
+      },
+      {
+        "element": "s31-136",
+        "label": "时间倒序",
+        "action": "choice:s31-130:时间倒序"
+      },
+      {
+        "element": "s31-161",
+        "label": "小票",
+        "action": "receipt"
+      },
+      {
+        "element": "s31-307",
+        "label": "编辑心愿",
+        "action": "go:29"
+      },
+      {
+        "element": "s31-312",
+        "label": "金库转出",
+        "action": "go:32"
+      },
+      {
+        "element": "s31-317",
+        "label": "存入心愿金库",
+        "action": "go:28"
+      }
+    ]
+  },
+  {
+    "design": "_32",
+    "path": "pages/wish/withdraw",
+    "title": "金库转出",
+    "controls": 15,
+    "fields": 2,
+    "actions": [
+      {
+        "element": "s32-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s32-53",
+        "label": "close",
+        "action": "back"
+      },
+      {
+        "element": "s32-57",
+        "label": "¥500",
+        "action": "amount:500"
+      },
+      {
+        "element": "s32-59",
+        "label": "¥1,000",
+        "action": "amount:1000"
+      },
+      {
+        "element": "s32-61",
+        "label": "¥2,000",
+        "action": "amount:2000"
+      },
+      {
+        "element": "s32-63",
+        "label": "全额 ¥6.8k",
+        "action": "amount:6.8"
+      },
+      {
+        "element": "s32-83",
+        "label": "招商银行储蓄卡 (8829) 原路返回 当前可用 ¥28,500.00",
+        "action": "choice:account-group:招商银行储蓄卡 (8829) 原路返回 当前可用 ¥28,500.00"
+      },
+      {
+        "element": "s32-99",
+        "label": "微信支付零钱 实时到账 当前可用 ¥1,420.50",
+        "action": "choice:account-group:微信支付零钱 实时到账 当前可用 ¥1,420.50"
+      },
+      {
+        "element": "s32-115",
+        "label": "支付宝余额 实时到账 当前可用 ¥3,880.00",
+        "action": "choice:account-group:支付宝余额 实时到账 当前可用 ¥3,880.00"
+      },
+      {
+        "element": "s32-131",
+        "label": "中国工商银行储蓄卡 (1042) 当前可用 ¥1,549.50",
+        "action": "choice:account-group:中国工商银行储蓄卡 (1042) 当前可用 ¥1,549.50"
+      },
+      {
+        "element": "s32-151",
+        "label": "应急周转",
+        "action": "choice:reason-capsules:应急周转"
+      },
+      {
+        "element": "s32-153",
+        "label": "找到更优替代",
+        "action": "choice:reason-capsules:找到更优替代"
+      },
+      {
+        "element": "s32-155",
+        "label": "暂缓心愿",
+        "action": "choice:reason-capsules:暂缓心愿"
+      },
+      {
+        "element": "s32-157",
+        "label": "日常生活超支补足",
+        "action": "choice:reason-capsules:日常生活超支补足"
+      },
+      {
+        "element": "s32-163",
+        "label": "确认转出 ¥1,000.00",
+        "action": "save:withdraw"
+      }
+    ]
+  },
+  {
+    "design": "_33",
+    "path": "pages/auth/login",
+    "title": "登录",
+    "controls": 17,
+    "fields": 3,
+    "actions": [
+      {
+        "element": "s33-4",
+        "label": "",
+        "action": "back"
+      },
+      {
+        "element": "s33-21",
+        "label": "密码登录",
+        "action": "loginmode:pwd"
+      },
+      {
+        "element": "s33-24",
+        "label": "短信验证码登录",
+        "action": "loginmode:sms"
+      },
+      {
+        "element": "s33-29",
+        "label": "账号",
+        "action": "choice:s33-28:账号"
+      },
+      {
+        "element": "s33-36",
+        "label": "close",
+        "action": "clear"
+      },
+      {
+        "element": "s33-40",
+        "label": "登录密码",
+        "action": "choice:pwd-field-group:登录密码"
+      },
+      {
+        "element": "s33-47",
+        "label": "visibility_off",
+        "action": "password"
+      },
+      {
+        "element": "s33-51",
+        "label": "短信验证码",
+        "action": "choice:sms-field-group:短信验证码"
+      },
+      {
+        "element": "s33-58",
+        "label": "获取验证码",
+        "action": "code"
+      },
+      {
+        "element": "s33-61",
+        "label": "30天内保持免密登录",
+        "action": "choice:s33-60:30天内保持免密登录"
+      },
+      {
+        "element": "s33-65",
+        "label": "忘记密码？",
+        "action": "go:35"
+      },
+      {
+        "element": "s33-67",
+        "label": "立即登录",
+        "action": "login"
+      },
+      {
+        "element": "s33-75",
+        "label": "立即免费注册",
+        "action": "go:34"
+      },
+      {
+        "element": "s33-72",
+        "label": "还没有账号？ 立即免费注册",
+        "action": "go:34"
+      },
+      {
+        "element": "s33-84",
+        "label": "《服务条款》",
+        "action": "go:4"
+      },
+      {
+        "element": "s33-87",
+        "label": "《隐私政策》",
+        "action": "go:4"
+      },
+      {
+        "element": "s33-82",
+        "label": "已阅读并同意 《服务条款》 与 《隐私政策》",
+        "action": "go:4"
+      }
+    ]
+  },
+  {
+    "design": "_34",
+    "path": "pages/auth/register",
+    "title": "注册用户",
+    "controls": 14,
+    "fields": 5,
+    "actions": [
+      {
+        "element": "s34-4",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s34-20",
+        "label": "用户昵称 *",
+        "action": "choice:s34-19:用户昵称 *"
+      },
+      {
+        "element": "s34-33",
+        "label": "手机号码 *",
+        "action": "choice:s34-32:手机号码 *"
+      },
+      {
+        "element": "s34-51",
+        "label": "安全验证码 *",
+        "action": "choice:s34-50:安全验证码 *"
+      },
+      {
+        "element": "s34-60",
+        "label": "获取验证码",
+        "action": "code"
+      },
+      {
+        "element": "s34-64",
+        "label": "电子邮箱 (备用资产凭证)",
+        "action": "choice:s34-63:电子邮箱 (备用资产凭证)"
+      },
+      {
+        "element": "s34-72",
+        "label": "设置登录密码 *",
+        "action": "choice:s34-71:设置登录密码 *"
+      },
+      {
+        "element": "s34-86",
+        "label": "visibility_off",
+        "action": "password"
+      },
+      {
+        "element": "s34-107",
+        "label": "《随手记账用户协议》",
+        "action": "go:4"
+      },
+      {
+        "element": "s34-110",
+        "label": "《隐私保护指引》",
+        "action": "go:4"
+      },
+      {
+        "element": "s34-100",
+        "label": "我已认真阅读并同意 《随手记账用户协议》 与 《隐私保护指引》 ， 已了解本地沙盒加密机制。",
+        "action": "go:4"
+      },
+      {
+        "element": "s34-114",
+        "label": "注册并开启记账之旅",
+        "action": "register"
+      },
+      {
+        "element": "s34-122",
+        "label": "去登录",
+        "action": "go:33"
+      },
+      {
+        "element": "s34-119",
+        "label": "已有账号？ 去登录",
+        "action": "go:33"
+      }
+    ]
+  },
+  {
+    "design": "_35",
+    "path": "pages/auth/reset",
+    "title": "找回密码",
+    "controls": 12,
+    "fields": 5,
+    "actions": [
+      {
+        "element": "s35-5",
+        "label": "arrow_back",
+        "action": "back"
+      },
+      {
+        "element": "s35-24",
+        "label": "手机号找回",
+        "action": "choice:s35-23:手机号找回"
+      },
+      {
+        "element": "s35-29",
+        "label": "绑定邮箱找回",
+        "action": "choice:s35-23:绑定邮箱找回"
+      },
+      {
+        "element": "s35-44",
+        "label": "cancel",
+        "action": "clear"
+      },
+      {
+        "element": "s35-52",
+        "label": "cancel",
+        "action": "clear"
+      },
+      {
+        "element": "s35-59",
+        "label": "获取验证码",
+        "action": "code"
+      },
+      {
+        "element": "s35-67",
+        "label": "visibility_off",
+        "action": "password"
+      },
+      {
+        "element": "s35-86",
+        "label": "visibility_off",
+        "action": "password"
+      },
+      {
+        "element": "s35-90",
+        "label": "确认重置并登录",
+        "action": "reset"
+      },
+      {
+        "element": "s35-96",
+        "label": "想起密码？去登录",
+        "action": "back"
+      },
+      {
+        "element": "s35-95",
+        "label": "想起密码？去登录",
+        "action": "go:33"
+      },
+      {
+        "element": "s35-89",
+        "label": "确认重置并登录 想起密码？去登录",
+        "action": "go:33"
+      }
+    ]
+  }
+]

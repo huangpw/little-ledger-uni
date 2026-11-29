@@ -1,16 +1,294 @@
 {
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^cl-(.*)": "@/uni_modules/cool-ui/components/cl-$1/cl-$1.uvue"
+    }
+  },
   "pages": [
     {
       "path": "pages/index/index",
       "style": {
-        "navigationBarTitleText": "基础功能"
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "首页",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/ledger/detail",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "账单详情",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/category/edit",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "新增收支分类",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/settings/privacy",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "隐私服务",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/budget/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "预算管理",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/settings/export",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "数据导出",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/settings/about",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "关于我们",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/ledger/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "账单明细",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/profile/email",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "绑定备用邮箱",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/statistics/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "统计",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/account/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "我的账户",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/settings/theme",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "主题设置",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/category/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "收支分类",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/settings/reminder",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "记账提醒",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/achievement/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "成就徽章",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/achievement/unlocked",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "解锁成就",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/record/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "记一笔",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/account/edit",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "新增账户",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "我的",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/profile/edit",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "个人资料",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/achievement/poster",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "成就海报",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/ledger/search",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "搜索账单",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/wish/list",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "心愿清单",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/wish/deposit",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "存入心愿金库",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/wish/edit",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "添加心愿商品",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/wish/gallery",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "心愿卡片",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/wish/detail",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "心愿商品详情",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/wish/withdraw",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "金库转出",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/auth/login",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "登录",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/auth/register",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "注册用户",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/auth/reset",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "找回密码",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
       }
     }
   ],
   "globalStyle": {
-    "navigationBarTitleText": "",
-    "navigationBarTextStyle": "black",
-    "navigationBarBackgroundColor": "#f6f8fa",
-    "backgroundColor": "#f6f8fa"
+    "navigationStyle": "custom",
+    "backgroundColor": "#f8f9fb",
+    "navigationBarTextStyle": "black"
   }
 }

@@ -1,0 +1,25 @@
+{
+  "web": {
+    "pages": 33,
+    "runtimeErrors": 0,
+    "viewport": "390x844"
+  },
+  "ios": {
+    "target": "iOS simulator",
+    "tool": "HBuilderX 5.34",
+    "result": "compiled",
+    "deviceRuntimeTested": false
+  },
+  "assets": {
+    "imageReferences": 34,
+    "missing": 0,
+    "remoteReferences": 0
+  },
+  "android": {
+    "tool": "HBuilderX 5.34",
+    "result": "compiled",
+    "deviceRuntimeTested": false,
+    "errors": 0,
+    "warnings": 0
+  }
+}

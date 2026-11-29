@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#3d4945","on-secondary-fixed":"#121e1a","on-primary":"#ffffff","surface-variant":"#e1e2e4","on-tertiary-fixed-variant":"#8b1921","background":"#f8f9fb","primary-container":"#008655","on-background":"#191c1e","on-surface-variant":"#3d4a41","tertiary-fixed":"#ffdad8","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#bccac3","on-error-container":"#93000a","primary":"#006a42","surface-container-high":"#e7e8ea","surface-bright":"#f8f9fb","on-primary-container":"#f6fff6","inverse-on-surface":"#f0f1f3","inverse-primary":"#62dd9e","on-primary-fixed-variant":"#005232","error":"#ba1a1a","on-tertiary-container":"#fffbff","primary-fixed":"#80fab9","on-tertiary-fixed":"#410006","on-error":"#ffffff","on-secondary":"#ffffff","on-tertiary":"#ffffff","on-primary-fixed":"#002111","outline":"#6d7a70","inverse-surface":"#2e3132","tertiary":"#a82f34","primary-fixed-dim":"#62dd9e","on-secondary-container":"#5a6762","secondary":"#54615c","surface-tint":"#006d44","surface":"#f8f9fb","surface-container":"#edeef0","surface-dim":"#d9dadc","error-container":"#ffdad6","outline-variant":"#bccabf","secondary-container":"#d8e6df","tertiary-fixed-dim":"#ffb3b0","on-surface":"#191c1e","surface-container-highest":"#e1e2e4","tertiary-container":"#ca484a","surface-container-low":"#f2f4f6","secondary-fixed":"#d8e6df"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"1.5rem","space-xs":"0.25rem",gutter:"0.75rem",margin:"1rem","space-sm":"0.5rem","space-md":"0.75rem","space-lg":"1rem"},fontFamily:{"body-md":["Noto Sans"],"body-lg":["Noto Sans"],"headline-sm":["Noto Sans"],"headline-lg":["Plus Jakarta Sans"],"currency-num":["Plus Jakarta Sans"],"label-sm":["Noto Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-sm":["Noto Sans"],"keypad-num":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"]},fontSize:{"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["15px",{lineHeight:"22px",fontWeight:"500"}],"headline-sm":["17px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"currency-num":["16px",{lineHeight:"20px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"500"}],"display-hero-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"keypad-num":["24px",{lineHeight:"28px",fontWeight:"500"}],"display-hero":["34px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="返回" class="w-11 h-11 flex items-center justify-center -ml-2 rounded-full text-on-surface hover:text-primary active:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="随手记账 App Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBo60ftMu8aGcU_dUzKtcm1re4OKQlN1FAFXg7DXF1Awezuwu7SUkRW06ikcbsIgVUEZ3RL52mPrhaQeBYMyKuJj0ZQbS_z4306iaT-HfBGbSIIuo7HjuqdZYhGg2vWyEGAtFb4_Fr5uYv7seTX4nqq_JHv07DCRq2dLc5B1AbpoxB1NhwM4KKumrd0deW-3shGEpx16C8FMIZs_X1rTs6UDEueVkU4881D-CcC-JLH"><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">我的账户</h1></div><div class="flex items-center shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbUmwcvJmsDUwMxvYobtAiVcKirFP2uBAEkUR4GSdlqVlbtU0ZaeGIhReFQ48p63AH3cDBYsIbld6VEvWenRhVljB86HPVRRXpwuGnn_zfHc_WDTw-J6swgeSXyeUzKTAgi9VyPj5JOh7Ksz-K65rXLigaE4qY_yLuXM_-KqyBj0_zF0CNgE9XLViwSkP2vCToUPYjS7OlGK9FPWmjWI5fl_3TOqRtiNgy73xfHysV"></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-28">
+<!-- Top Action & Context Bar (Subtle header toolbar under app-shell header) -->
+<div class="px-margin pt-space-md pb-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium">已同步 6 个资金账户</span>
+</div>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed text-label-sm font-label-sm font-semibold active:scale-95 transition-transform" id="quick-add-btn">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>新增账户</span>
+</button>
+</div>
+<!-- Hero Asset Summary Bento Card -->
+<div class="px-margin mb-space-lg">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest text-on-surface p-space-lg shadow-sm">
+<!-- Decorative Organic Arc SVG -->
+<div class="absolute -right-8 -bottom-10 opacity-15 pointer-events-none text-primary">
+<svg fill="none" height="220" viewBox="0 0 200 200" width="220">
+<circle cx="100" cy="100" r="80" stroke="currentColor" stroke-dasharray="14 10" stroke-width="16"></circle>
+<circle cx="100" cy="100" fill="currentColor" r="45"></circle>
+</svg>
+</div>
+<!-- Top Row: Label & Eye Toggle -->
+<div class="flex items-center justify-between mb-space-sm relative z-10">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">account_balance_wallet</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">净资产总额 (CNY)</span>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container hover:bg-surface-container-high active:scale-90 transition-all text-on-surface-variant" id="toggle-privacy-btn" title="切换金额可见性">
+<span class="material-symbols-outlined text-[18px]" id="eye-icon">visibility</span>
+</button>
+</div>
+<!-- Hero Net Worth Figure -->
+<div class="relative z-10 mb-space-md">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-num text-currency-num text-on-surface font-semibold">¥</span>
+<h2 class="font-display-hero-mobile text-display-hero-mobile text-on-surface font-bold tracking-tight" id="net-worth-val">36,520.00</h2>
+</div>
+</div>
+<!-- Split Sub-stats Container -->
+<div class="relative z-10 grid grid-cols-2 gap-space-sm pt-space-sm border-t-0 rounded-lg bg-surface-container-low p-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mb-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 储蓄 / 流动资产
+</span>
+<span class="font-currency-num text-currency-num text-primary font-semibold sensitive-amount">¥28,000.00</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mb-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 待还负债 / 账单
+</span>
+<span class="font-currency-num text-currency-num text-tertiary font-semibold sensitive-amount">-¥1,480.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Account Groups Container -->
+<div class="px-margin flex flex-col gap-space-lg">
+<!-- Group 1: Mobile Payment & Daily -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">smartphone</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">移动支付 &amp; 常用</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">小额高频流转</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- WeChat Pay Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:scale-[0.99] transition-transform">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold truncate">微信支付</h4>
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm px-1.5 py-0.5 rounded font-medium">默认支出</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">零钱 · 零钱通理财中</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="text-right">
+<div class="font-currency-num text-currency-num text-on-surface sensitive-amount">¥1,850.50</div>
+<div class="font-label-sm text-label-sm text-outline">随时可用</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Alipay Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:scale-[0.99] transition-transform">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold truncate">支付宝</h4>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-1.5 py-0.5 rounded">常用</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">余额宝 + 支付宝余额</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="text-right">
+<div class="font-currency-num text-currency-num text-on-surface sensitive-amount">¥4,620.00</div>
+<div class="font-label-sm text-label-sm text-primary">日收益 +0.28</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Group 2: Bank & Savings -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">account_balance</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">银行卡 / 储蓄账户</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">资产筑底</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- CMB Debit Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:scale-[0.99] transition-transform">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[24px]">credit_card</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold truncate">招商银行</h4>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-1.5 py-0.5 rounded font-medium">主薪资卡</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">一卡通储蓄卡 · 尾号 8829</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="text-right">
+<div class="font-currency-num text-currency-num text-on-surface font-semibold sensitive-amount">¥28,500.00</div>
+<div class="font-label-sm text-label-sm text-outline">活期及定存</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- ICBC Debit Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:scale-[0.99] transition-transform">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-rose-50 text-rose-700 flex items-center justify-center shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[24px]">account_balance</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold truncate">中国工商银行</h4>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">灵通借记卡 · 尾号 1042</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="text-right">
+<div class="font-currency-num text-currency-num text-on-surface sensitive-amount">¥1,549.50</div>
+<div class="font-label-sm text-label-sm text-outline">水电气代扣</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Group 3: Credit Cards & Liabilities -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">credit_card_clock</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">信用卡 / 信用账户</h3>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary">本期账单日 15 日</span>
+</div>
+<!-- CMB Credit Card Full Detail Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">contactless</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold truncate">招行经典白金卡</h4>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-1.5 py-0.5 rounded">未出账单</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">银联白金 · 尾号 6618</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-currency-num text-currency-num text-tertiary font-semibold sensitive-amount">-¥1,480.00</div>
+<div class="font-label-sm text-label-sm text-outline">已用额度</div>
+</div>
+</div>
+<!-- Progress bar for credit limit utilization -->
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>可用额度 <strong class="text-on-surface font-currency-num sensitive-amount">¥28,520.00</strong></span>
+<span>总授信 ¥30,000</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 4.93%"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-outline pt-0.5">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">event</span> 每月15日还款
+            </span>
+<span class="text-primary font-medium">免息期剩余 18 天</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Group 4: Cash & Others -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">savings</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">现金及其他</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:scale-[0.99] transition-transform">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[24px]">wallet</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold truncate">现金钱包</h4>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">日常备用碎银与硬币</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="text-right">
+<div class="font-currency-num text-currency-num text-on-surface sensitive-amount">¥480.00</div>
+<div class="font-label-sm text-label-sm text-outline">离线记账</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Bottom Floating Call-to-Action Bar -->
+<div class="fixed bottom-0 inset-x-0 p-margin bg-gradient-to-t from-surface via-surface/90 to-transparent pointer-events-none flex justify-center z-40">
+<button class="pointer-events-auto w-full max-w-sm h-12 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-all hover:bg-primary-container" id="add-account-fab">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="font-headline-sm text-headline-sm">新增资金账户</span>
+</button>
+</div>
+<!-- Account Creation Sheet Modal (Interactive UI state) -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 flex flex-col justify-end hidden opacity-0 transition-opacity duration-200" id="add-modal">
+<div class="bg-surface-container-lowest rounded-t-xl p-space-lg shadow-xl flex flex-col gap-space-md translate-y-full transition-transform duration-300 max-h-[85vh] overflow-y-auto" id="modal-card">
+<div class="w-12 h-1 bg-surface-container-highest rounded-full mx-auto mb-1"></div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">创建新账户</h3>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container text-on-surface-variant" id="close-modal-btn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-sm text-label-sm text-outline">选择账户类别</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="p-2.5 rounded-xl bg-primary-fixed text-on-primary-fixed flex flex-col items-center gap-1 font-body-sm text-body-sm font-semibold">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span>银行卡</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-on-surface-variant flex flex-col items-center gap-1 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+<span>信用卡</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-on-surface-variant flex flex-col items-center gap-1 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>移动支付</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-on-surface-variant flex flex-col items-center gap-1 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[20px]">wallet</span>
+<span>现金</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">账户名称 / 机构</label>
+<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none" placeholder="例如：招商银行工资卡、微信小钱袋" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">初始当前余额 (¥)</label>
+<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container-low text-on-surface font-currency-num text-currency-num focus:outline-none" placeholder="0.00" type="number">
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">计入总资产</span>
+<span class="font-body-sm text-body-sm text-outline">关闭后此账户不参与净资产统计</span>
+</div>
+<div class="w-10 h-6 bg-primary rounded-full relative p-0.5 cursor-pointer flex items-center justify-end">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm"></div>
+</div>
+</div>
+<button class="w-full h-11 bg-primary text-on-primary rounded-xl font-headline-sm text-headline-sm mt-space-sm active:scale-95 transition-transform" id="confirm-save-btn">
+        保存并添加
+      </button>
+</div>
+</div>
+</div>
+<script>
+  (function initAccountInteractions() {
+    let isAmountHidden = false;
+    const eyeBtn = document.getElementById('toggle-privacy-btn');
+    const eyeIcon = document.getElementById('eye-icon');
+    const netWorth = document.getElementById('net-worth-val');
+    const sensitives = document.querySelectorAll('.sensitive-amount');
+
+    const originalNetWorth = netWorth ? netWorth.textContent : '36,520.00';
+    const originalValues = Array.from(sensitives).map(el => el.textContent);
+
+    if (eyeBtn) {
+      eyeBtn.addEventListener('click', () => {
+        isAmountHidden = !isAmountHidden;
+        if (isAmountHidden) {
+          eyeIcon.textContent = 'visibility_off';
+          if (netWorth) netWorth.textContent = '****';
+          sensitives.forEach(el => el.textContent = '****');
+        } else {
+          eyeIcon.textContent = 'visibility';
+          if (netWorth) netWorth.textContent = originalNetWorth;
+          sensitives.forEach((el, idx) => el.textContent = originalValues[idx]);
+        }
+      });
+    }
+
+    const modal = document.getElementById('add-modal');
+    const modalCard = document.getElementById('modal-card');
+    const openBtns = [document.getElementById('quick-add-btn'), document.getElementById('add-account-fab')];
+    const closeBtn = document.getElementById('close-modal-btn');
+    const confirmBtn = document.getElementById('confirm-save-btn');
+
+    function openModal() {
+      if (!modal || !modalCard) return;
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        modalCard.classList.remove('translate-y-full');
+      }, 10);
+    }
+
+    function closeModal() {
+      if (!modal || !modalCard) return;
+      modal.classList.add('opacity-0');
+      modalCard.classList.add('translate-y-full');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 250);
+    }
+
+    openBtns.forEach(btn => {
+      if (btn) btn.addEventListener('click', openModal);
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (confirmBtn) confirmBtn.addEventListener('click', closeModal);
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+  })();
+</script></main>
+
+
+
+
+</body></html>

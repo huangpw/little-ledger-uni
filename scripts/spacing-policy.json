@@ -1,0 +1,2193 @@
+{
+ "pages/index/index.uvue": {
+  "main": "s1-13",
+  "rules": {
+   "s1-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page"
+   },
+   "s1-14": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s1-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-top": "0px"
+   },
+   "s1-38": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s1-93": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s1-118": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s1-144": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s1-235": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s1-371": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s1-22": {
+    "margin-top": "0px"
+   },
+   "s1-94": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s1-100": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s1-106": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s1-112": {
+    "margin-right": "0px",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s1-145": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s1-155": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s1-254": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s1-293": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s1-332": {
+    "margin-right": "0px",
+    "margin-left": "0px"
+   }
+  }
+ },
+ "pages/ledger/detail.uvue": {
+  "main": "s2-12",
+  "rules": {
+   "s2-12": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   }
+  }
+ },
+ "pages/category/edit.uvue": {
+  "main": "s3-14",
+  "rules": {
+   "s3-14": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s3-15": {
+    "padding-bottom": "0px"
+   },
+   "s3-16": {
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s3-17": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s3-28": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s3-51": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s3-94": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s3-125": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s3-207": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s3-227": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px"
+   }
+  }
+ },
+ "pages/settings/privacy.uvue": {
+  "main": "s4-12",
+  "rules": {
+   "s4-12": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s4-14": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s4-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s4-47": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s4-98": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s4-132": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s4-163": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s4-171": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px"
+   },
+   "s4-48": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s4-53": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s4-99": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s4-104": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s4-133": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s4-135": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s4-26": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s4-33": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s4-40": {
+    "margin-right": "0px",
+    "margin-left": "0px"
+   }
+  }
+ },
+ "pages/budget/index.uvue": {
+  "main": "s5-13",
+  "rules": {
+   "s5-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s5-14": {
+    "padding-bottom": "0px"
+   },
+   "s5-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s5-31": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s5-76": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s5-99": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s5-236": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s5-261": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s5-100": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s5-109": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s5-110": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s5-131": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s5-152": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s5-173": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s5-194": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s5-215": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   }
+  }
+ },
+ "pages/settings/export.uvue": {
+  "main": "s6-13",
+  "rules": {
+   "s6-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s6-14": {
+    "padding-bottom": "0px"
+   },
+   "s6-15": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px"
+   },
+   "s6-16": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s6-39": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s6-79": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s6-158": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s6-200": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s6-240": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px"
+   },
+   "s6-246": {
+    "margin-top": "0px"
+   },
+   "s6-46": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s6-56": {
+    "margin-right": "0px",
+    "margin-left": "0px"
+   }
+  }
+ },
+ "pages/settings/about.uvue": {
+  "main": "s7-13",
+  "rules": {
+   "s7-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s7-14": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s7-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s7-30": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s7-56": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s7-76": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s7-116": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s7-31": {
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s7-32": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s7-40": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s7-48": {
+    "margin-right": "0px",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   }
+  }
+ },
+ "pages/ledger/index.uvue": {
+  "main": "s8-13",
+  "rules": {
+   "s8-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page"
+   },
+   "s8-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s8-30": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s8-63": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s8-71": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s8-90": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s8-115": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s8-64": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s8-116": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   }
+  }
+ },
+ "pages/profile/email.uvue": {
+  "main": "s9-13",
+  "rules": {
+   "s9-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s9-14": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s9-15": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s9-32": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s9-87": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s9-101": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s9-108": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s9-16": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s9-23": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s9-25": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s9-27": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   }
+  }
+ },
+ "pages/statistics/index.uvue": {
+  "main": "s10-13",
+  "rules": {
+   "s10-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page"
+   },
+   "s10-14": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s10-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-top": "0px"
+   },
+   "s10-35": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s10-77": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s10-134": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s10-197": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s10-327": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s10-28": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   }
+  }
+ },
+ "pages/account/index.uvue": {
+  "main": "s11-13",
+  "rules": {
+   "s11-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s11-14": {
+    "padding-bottom": "0px"
+   },
+   "s11-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s11-25": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s11-59": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s11-60": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s11-114": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s11-166": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s11-215": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s11-61": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s11-69": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s11-70": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s11-92": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s11-115": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s11-123": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s11-124": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s11-146": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s11-167": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s11-175": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s11-216": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s11-222": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s11-242": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ },
+ "pages/settings/theme.uvue": {
+  "main": "s12-13",
+  "rules": {
+   "s12-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s12-14": {
+    "padding-bottom": "0px"
+   },
+   "s12-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s12-28": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s12-104": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s12-157": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s12-223": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s12-296": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s12-29": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s12-37": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s12-90": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s12-38": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s12-55": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s12-72": {
+    "margin-right": "0px",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s12-105": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s12-115": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s12-111": {
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s12-158": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s12-166": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s12-167": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s12-196": {
+    "margin-right": "0px",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s12-224": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s12-229": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s12-182": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s12-189": {
+    "margin-right": "0px",
+    "margin-left": "0px"
+   },
+   "s12-209": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s12-216": {
+    "margin-right": "0px",
+    "margin-left": "0px"
+   },
+   "s12-307": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ },
+ "pages/category/index.uvue": {
+  "main": "s13-13",
+  "rules": {
+   "s13-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s13-14": {
+    "padding-bottom": "0px"
+   },
+   "s13-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s13-32": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s13-38": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s13-39": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s13-123": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s13-201": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s13-40": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s13-49": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s13-124": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s13-133": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s13-202": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s13-211": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   }
+  }
+ },
+ "pages/settings/reminder.uvue": {
+  "main": "s14-13",
+  "rules": {
+   "s14-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s14-14": {
+    "padding-bottom": "0px"
+   },
+   "s14-28": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px"
+   },
+   "s14-29": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s14-63": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s14-94": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s14-129": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s14-201": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s14-228": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px"
+   }
+  }
+ },
+ "pages/achievement/index.uvue": {
+  "main": "s15-12",
+  "rules": {
+   "s15-12": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s15-13": {
+    "padding-bottom": "0px"
+   },
+   "s15-14": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px"
+   },
+   "s15-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s15-42": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s15-49": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s15-182": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s15-228": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s15-50": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s15-71": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s15-92": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s15-113": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s15-136": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s15-159": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s15-192": {
+    "margin-bottom": "$card",
+    "margin-top": "0px"
+   },
+   "s15-204": {
+    "margin-bottom": "$card",
+    "margin-top": "0px"
+   },
+   "s15-216": {
+    "margin-bottom": "0px",
+    "margin-top": "0px"
+   }
+  }
+ },
+ "pages/achievement/unlocked.uvue": {
+  "main": "s16-22",
+  "rules": {
+   "s16-22": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page"
+   },
+   "s16-27": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px",
+    "margin-bottom": "0px"
+   },
+   "s16-32": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s16-50": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "margin-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s16-57": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "margin-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s16-70": {
+    "margin-top": "0px"
+   },
+   "s16-71": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s16-80": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s16-89": {
+    "margin-top": "0px"
+   }
+  }
+ },
+ "components/ledger-record-income.uvue": {
+  "main": "s17-13",
+  "rules": {
+   "s17-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "0px",
+    "padding-bottom": "$page"
+   },
+   "s17-14": {
+    "padding-bottom": "0px"
+   },
+   "s17-26": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s17-59": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s17-116": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s17-176": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s17-60": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s17-67": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s17-68": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s17-74": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s17-80": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s17-86": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s17-92": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s17-98": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s17-104": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s17-110": {
+    "margin-right": "0px",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s17-117": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s17-151": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s17-218": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ },
+ "components/ledger-record-transfer.uvue": {
+  "main": "s18-13",
+  "rules": {
+   "s18-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "0px",
+    "padding-bottom": "$page"
+   },
+   "s18-14": {
+    "padding-bottom": "0px"
+   },
+   "s18-26": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s18-59": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s18-100": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s18-126": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s18-60": {
+    "margin-bottom": "0px"
+   },
+   "s18-168": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ },
+ "pages/account/edit.uvue": {
+  "main": "s19-13",
+  "rules": {
+   "s19-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s19-14": {
+    "padding-bottom": "0px"
+   },
+   "s19-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s19-26": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px"
+   },
+   "s19-16": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s19-27": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s19-82": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s19-153": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s19-195": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px"
+   },
+   "s19-208": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ },
+ "pages/profile/index.uvue": {
+  "main": "s20-15",
+  "rules": {
+   "s20-15": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page"
+   },
+   "s20-16": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s20-17": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s20-62": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s20-85": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s20-142": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s20-185": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s20-86": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s20-89": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s20-143": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s20-146": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s20-186": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s20-189": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   }
+  }
+ },
+ "components/ledger-record-expense.uvue": {
+  "main": "ledger-page",
+  "rules": {
+   "ledger-page": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "0px",
+    "padding-bottom": "$page"
+   },
+   "ledger-page-column": {
+    "padding-bottom": "0px"
+   },
+   "ledger-page-content": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px"
+   },
+   "ledger-amount-card": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "ledger-card": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "ledger-key-card": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "ledger-toast": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ },
+ "pages/profile/edit.uvue": {
+  "main": "s22-13",
+  "rules": {
+   "s22-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s22-14": {
+    "padding-bottom": "0px"
+   },
+   "s22-15": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px"
+   },
+   "s22-16": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s22-50": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s22-138": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s22-181": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px"
+   },
+   "s22-51": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s22-58": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s22-139": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s22-142": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s22-187": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "margin-top": "0px"
+   },
+   "s22-192": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ },
+ "pages/achievement/poster.uvue": {
+  "main": "s25-20",
+  "rules": {
+   "s25-20": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s25-21": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s25-22": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s25-30": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s25-131": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s25-188": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s25-132": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s25-163": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s25-133": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s25-138": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px"
+   },
+   "s25-139": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s25-145": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s25-151": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s25-157": {
+    "margin-right": "0px",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s25-194": {
+    "padding-top": "0px"
+   },
+   "s25-228": {
+    "margin-top": "0px"
+   },
+   "s25-233": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ },
+ "pages/ledger/search.uvue": {
+  "main": "s26-16",
+  "rules": {
+   "s26-16": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s26-18": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s26-42": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s26-19": {
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s26-43": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s26-71": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s26-177": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s26-72": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s26-81": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   }
+  }
+ },
+ "pages/wish/list.uvue": {
+  "main": "s27-14",
+  "rules": {
+   "s27-14": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page"
+   },
+   "s27-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s27-26": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-bottom": "0px"
+   },
+   "s27-37": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s27-56": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s27-103": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s27-104": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s27-209": {
+    "margin-right": "0px",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s27-105": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s27-139": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s27-175": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s27-210": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s27-249": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s27-290": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   }
+  }
+ },
+ "pages/wish/deposit.uvue": {
+  "main": "s28-13",
+  "rules": {
+   "s28-13": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s28-14": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s28-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s28-64": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s28-107": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s28-176": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s28-245": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s28-267": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s28-273": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "margin-top": "0px"
+   }
+  }
+ },
+ "pages/wish/edit.uvue": {
+  "main": "s29-14",
+  "rules": {
+   "s29-14": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page"
+   },
+   "s29-15": {
+    "padding-bottom": "0px"
+   },
+   "s29-16": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s29-65": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s29-136": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s29-160": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s29-210": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s29-239": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s29-245": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "margin-top": "0px"
+   },
+   "s29-81": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s29-86": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s29-91": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s29-96": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s29-101": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s29-106": {
+    "margin-right": "0px",
+    "margin-left": "0px"
+   },
+   "s29-115": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s29-122": {
+    "margin-right": "$card",
+    "margin-left": "0px"
+   },
+   "s29-129": {
+    "margin-right": "0px",
+    "margin-left": "0px"
+   }
+  }
+ },
+ "pages/wish/gallery.uvue": {
+  "main": "s30-14",
+  "rules": {
+   "s30-14": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page"
+   },
+   "s30-15": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s30-26": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-bottom": "0px"
+   },
+   "s30-37": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s30-56": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s30-103": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s30-104": {
+    "margin-right": "$card",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s30-209": {
+    "margin-right": "0px",
+    "margin-left": "0px",
+    "margin-bottom": "0px",
+    "width": "0px",
+    "min-width": "0px",
+    "flex": "1"
+   },
+   "s30-105": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s30-139": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s30-175": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s30-210": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s30-249": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s30-290": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   }
+  }
+ },
+ "pages/wish/detail.uvue": {
+  "main": "s31-23",
+  "rules": {
+   "s31-23": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s31-24": {
+    "padding-bottom": "0px"
+   },
+   "s31-25": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px"
+   },
+   "s31-26": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s31-86": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s31-129": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s31-100": {
+    "margin-bottom": "$card",
+    "margin-top": "0px"
+   },
+   "s31-112": {
+    "margin-bottom": "0px",
+    "margin-top": "0px"
+   }
+  }
+ },
+ "pages/wish/withdraw.uvue": {
+  "main": "s32-10",
+  "rules": {
+   "s32-10": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s32-11": {
+    "padding-bottom": "0px"
+   },
+   "s32-12": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s32-39": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s32-76": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s32-144": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s32-161": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ },
+ "pages/auth/login.uvue": {
+  "main": "s33-5",
+  "rules": {
+   "s33-5": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s33-6": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s33-7": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s33-20": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s33-27": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s33-72": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s33-80": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px"
+   },
+   "s33-10": {
+    "margin-bottom": "0px"
+   },
+   "s33-28": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s33-39": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s33-60": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px"
+   },
+   "s33-67": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s33-29": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s33-31": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s33-40": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s33-42": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   }
+  }
+ },
+ "pages/auth/register.uvue": {
+  "main": "s34-9",
+  "rules": {
+   "s34-9": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s34-10": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s34-11": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s34-17": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s34-119": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s34-127": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   }
+  }
+ },
+ "pages/auth/reset.uvue": {
+  "main": "s35-10",
+  "rules": {
+   "s35-10": {
+    "padding-left": "$page",
+    "padding-right": "$page",
+    "padding-top": "$page",
+    "padding-bottom": "$page"
+   },
+   "s35-11": {
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-bottom": "0px"
+   },
+   "s35-12": {
+    "margin-top": "0px",
+    "margin-bottom": "$card",
+    "padding-top": "0px",
+    "padding-bottom": "0px"
+   },
+   "s35-23": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s35-34": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s35-101": {
+    "margin-top": "0px",
+    "margin-bottom": "0px"
+   },
+   "s35-35": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s35-55": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s35-62": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s35-80": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s35-89": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-top": "0px"
+   },
+   "s35-63": {
+    "margin-top": "0px",
+    "margin-bottom": "$card"
+   },
+   "s35-70": {
+    "margin-top": "0px",
+    "margin-bottom": "0px",
+    "padding-left": "0px",
+    "padding-right": "0px",
+    "padding-top": "0px"
+   },
+   "s35-102": {
+    "padding-left": "$page",
+    "padding-right": "$page"
+   }
+  }
+ }
+}

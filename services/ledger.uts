@@ -1,0 +1,119 @@
+import { ref, computed } from 'vue';
+
+export type Transaction = {
+  id: string;
+  kind: string;
+  category: string;
+  amount: number;
+  account: string;
+  targetAccount: string;
+  note: string;
+  date: string;
+};
+export type Account = { id: string; name: string; balance: number; type: string };
+export type Wish = { id: string; name: string; target: number; saved: number; note: string };
+type LedgerSnapshot = { transactions: Transaction[]; accounts: Account[]; wishes: Wish[]; budget: number; nickname: string; openingExpense: number };
+
+const storageKey = 'little-ledger.data.v1';
+export const transactions = ref<Transaction[]>([
+  { id: 'tx-101', kind: 'expense', category: '餐饮', amount: 18, account: '微信支付', targetAccount: '', note: '早餐 · 麦当劳早餐卡', date: '2026-11-28 08:30' },
+  { id: 'tx-102', kind: 'expense', category: '交通', amount: 6, account: '交通卡', targetAccount: '', note: '地铁 · 2号线通勤', date: '2026-11-28 08:15' },
+  { id: 'tx-103', kind: 'expense', category: '餐饮', amount: 35, account: '微信支付', targetAccount: '', note: '午餐 · 商务套餐', date: '2026-11-27 12:15' },
+  { id: 'tx-104', kind: 'expense', category: '购物', amount: 128.5, account: '支付宝', targetAccount: '', note: '超市购物 · 盒马鲜生日常补货', date: '2026-11-27 19:40' },
+  { id: 'tx-105', kind: 'income', category: '工资', amount: 8500, account: '招商银行', targetAccount: '', note: '11月月度薪资', date: '2026-11-25 10:00' },
+  { id: 'tx-106', kind: 'expense', category: '住房', amount: 260, account: '支付宝', targetAccount: '', note: '11月物业与电费', date: '2026-11-25 15:30' },
+  { id: 'tx-107', kind: 'expense', category: '人情', amount: 89, account: '微信支付', targetAccount: '', note: '朋友聚餐 · 周末咖啡聚会', date: '2026-11-22 20:10' }
+]);
+export const accounts = ref<Account[]>([
+  { id: 'cmb', name: '招商银行', balance: 28500, type: '储蓄卡' },
+  { id: 'wechat', name: '微信支付', balance: 1850.5, type: '移动支付' },
+  { id: 'alipay', name: '支付宝', balance: 4620, type: '移动支付' },
+  { id: 'icbc', name: '工商银行', balance: 1549.5, type: '储蓄卡' },
+  { id: 'credit', name: '招商信用卡', balance: -1480, type: '信用卡' },
+  { id: 'cash', name: '现金钱包', balance: 480, type: '现金' }
+]);
+export const wishes = ref<Wish[]>([
+  { id: 'camera', name: '富士 XT-5 微单相机', target: 10000, saved: 6800, note: '带着相机记录认真生活的点点滴滴。' },
+  { id: 'desk', name: '人体工学升降桌', target: 2400, saved: 1200, note: '' },
+  { id: 'kindle', name: 'Kindle 彩墨阅读器', target: 1699, saved: 850, note: '' },
+  { id: 'airpods', name: 'AirPods Pro 2', target: 1899, saved: 1899, note: '' },
+  { id: 'travel', name: '川西自驾基金', target: 8000, saved: 5600, note: '' },
+  { id: 'keyboard', name: '客制化机械键盘', target: 1200, saved: 360, note: '' }
+]);
+export const budget = ref(8000);
+const openingExpense = ref(4283);
+export const nickname = ref('柒小七');
+export const revision = ref(0);
+export const selectedTransaction = ref<Transaction>({ id: 'detail-preview', kind: 'expense', category: '餐饮美食', amount: 32, account: '微信零钱', targetAccount: '', note: '咖啡下午茶 · 燕麦拿铁大杯', date: '今天 14:30' });
+export const loaded = ref(false);
+
+export function loadLedger() {
+  if (loaded.value) return;
+  loaded.value = true;
+  const raw = uni.getStorageSync(storageKey);
+  if (typeof raw != 'string' || raw.length == 0) return;
+  try {
+    const data = JSON.parse(raw) as LedgerSnapshot;
+    transactions.value = data.transactions;
+    accounts.value = data.accounts;
+    wishes.value = data.wishes;
+    budget.value = data.budget;
+    nickname.value = data.nickname;
+    openingExpense.value = typeof data.openingExpense == 'number' ? data.openingExpense : 4283;
+  } catch (_) {
+    uni.showToast({ title: '本地数据暂时无法读取，已显示示例账本', icon: 'none' });
+  }
+}
+export function saveLedger() {
+  const snapshot: LedgerSnapshot = { transactions: transactions.value, accounts: accounts.value, wishes: wishes.value, budget: budget.value, nickname: nickname.value, openingExpense: openingExpense.value };
+  uni.setStorageSync(storageKey, JSON.stringify(snapshot));
+  revision.value += 1;
+}
+export function addTransaction(kind: string, amount: number, category: string, account: string, targetAccount: string, note: string, date: string) {
+  const tx: Transaction = { id: 'tx-' + Date.now().toString(), kind, amount, category, account, targetAccount, note, date };
+  transactions.value.unshift(tx);
+  for (let i = 0; i < accounts.value.length; i++) {
+    const item = accounts.value[i];
+    if (item.name == account) item.balance += kind == 'income' ? amount : -amount;
+    if (kind == 'transfer' && item.name == targetAccount) item.balance += amount;
+  }
+  selectedTransaction.value = tx;
+  saveLedger();
+}
+export function money(value: number): string { return value.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+export function resetLedger() {
+  transactions.value = [];
+  wishes.value = [];
+  accounts.value = [];
+  budget.value = 8000;
+  openingExpense.value = 0;
+  nickname.value = '记账用户';
+  saveLedger();
+}
+
+export function transactionTotal(kind: string): number {
+  return transactions.value.filter((tx) => tx.kind == kind).reduce((total: number, tx: Transaction): number => total + tx.amount, 0);
+}
+
+// The supplied mockup summarizes the full month; seven recent rows are provided.
+// Preserve that opening monthly total and apply every subsequent ledger change.
+export const monthlyExpense = computed(() => openingExpense.value + transactionTotal('expense'));
+export const monthlyIncome = computed(() => transactionTotal('income'));
+export const monthlyBalance = computed(() => monthlyIncome.value - monthlyExpense.value);
+export const cameraSaved = computed<number>(() : number => {
+  const wish = wishes.value.find((item: Wish): boolean => item.id == 'camera');
+  return wish == null ? 0 : wish.saved;
+});
+export const cameraProgress = computed<number>(() : number => cameraSaved.value / 100);
+
+
+export function deleteTransaction(id: string) {
+  const tx = transactions.value.find((item) => item.id == id);
+  if (tx == null) return;
+  accounts.value.forEach((account) => {
+    if (account.name == tx.account) account.balance += tx.kind == 'income' ? -tx.amount : tx.amount;
+    if (tx.kind == 'transfer' && account.name == tx.targetAccount) account.balance -= tx.amount;
+  });
+  transactions.value = transactions.value.filter((item) => item.id != id);
+  saveLedger();
+}

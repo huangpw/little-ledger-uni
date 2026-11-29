@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#3d4945","on-secondary-fixed":"#121e1a","on-primary":"#ffffff","surface-variant":"#e1e2e4","on-tertiary-fixed-variant":"#8b1921","background":"#f8f9fb","primary-container":"#008655","on-background":"#191c1e","on-surface-variant":"#3d4a41","tertiary-fixed":"#ffdad8","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#bccac3","on-error-container":"#93000a","primary":"#006a42","surface-container-high":"#e7e8ea","surface-bright":"#f8f9fb","on-primary-container":"#f6fff6","inverse-on-surface":"#f0f1f3","inverse-primary":"#62dd9e","on-primary-fixed-variant":"#005232","error":"#ba1a1a","on-tertiary-container":"#fffbff","primary-fixed":"#80fab9","on-tertiary-fixed":"#410006","on-error":"#ffffff","on-secondary":"#ffffff","on-tertiary":"#ffffff","on-primary-fixed":"#002111","outline":"#6d7a70","inverse-surface":"#2e3132","tertiary":"#a82f34","primary-fixed-dim":"#62dd9e","on-secondary-container":"#5a6762","secondary":"#54615c","surface-tint":"#006d44","surface":"#f8f9fb","surface-container":"#edeef0","surface-dim":"#d9dadc","error-container":"#ffdad6","outline-variant":"#bccabf","secondary-container":"#d8e6df","tertiary-fixed-dim":"#ffb3b0","on-surface":"#191c1e","surface-container-highest":"#e1e2e4","tertiary-container":"#ca484a","surface-container-low":"#f2f4f6","secondary-fixed":"#d8e6df"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"1.5rem","space-xs":"0.25rem",gutter:"0.75rem",margin:"1rem","space-sm":"0.5rem","space-md":"0.75rem","space-lg":"1rem"},fontFamily:{"body-md":["Noto Sans"],"body-lg":["Noto Sans"],"headline-sm":["Noto Sans"],"headline-lg":["Plus Jakarta Sans"],"currency-num":["Plus Jakarta Sans"],"label-sm":["Noto Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-sm":["Noto Sans"],"keypad-num":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"]},fontSize:{"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["15px",{lineHeight:"22px",fontWeight:"500"}],"headline-sm":["17px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"currency-num":["16px",{lineHeight:"20px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"500"}],"display-hero-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"keypad-num":["24px",{lineHeight:"28px",fontWeight:"500"}],"display-hero":["34px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}};</script><style>body{min-height:max(884px,100dvh);}</style></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="返回" class="w-11 h-11 flex items-center justify-center -ml-2 rounded-full text-on-surface hover:text-primary active:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex items-center gap-2 min-w-0"><img alt="随手记账 App Logo" class="w-7 h-7 rounded-lg object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrAMG-xmQkdvLL8j6yeJac1sADq-Uvs1fXH-A2ldrWnoky7mCol0yl4_auJ_iIIhodEzrfVdeBJkXWI2_3jFAqCT4tnzW2ag-hWCOryv7BTGfR66iSsH2q4rv_oTs4sIos0A7s_sqOYBvGltRbjFSQqehcoVP5UBqcVzf7d3JoSeHnMskCKmdGpPUufyEzUii7Wkmb8G72VRHTimoBZzZLvseSiQKTr0BsCqEV3mnQnWFw"><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">新增收支分类</h1></div></div><div class="flex items-center shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbUmwcvJmsDUwMxvYobtAiVcKirFP2uBAEkUR4GSdlqVlbtU0ZaeGIhReFQ48p63AH3cDBYsIbld6VEvWenRhVljB86HPVRRXpwuGnn_zfHc_WDTw-J6swgeSXyeUzKTAgi9VyPj5JOh7Ksz-K65rXLigaE4qY_yLuXM_-KqyBj0_zF0CNgE9XLViwSkP2vCToUPYjS7OlGK9FPWmjWI5fl_3TOqRtiNgy73xfHysV"></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-10">
+<div class="px-margin flex flex-col gap-space-lg w-full max-w-[480px] mx-auto">
+<!-- Segmented Type Selector -->
+<div class="w-full bg-surface-container-high p-1 rounded-xl flex items-center justify-between shadow-sm">
+<button class="flex-1 py-2 rounded-lg font-headline-sm text-headline-sm transition-all text-on-primary bg-primary shadow-sm flex items-center justify-center gap-1.5" id="btn-expense" onclick="selectType('expense')" type="button">
+<span class="material-symbols-outlined text-[18px]">trending_down</span>
+<span>支出分类</span>
+</button>
+<button class="flex-1 py-2 rounded-lg font-headline-sm text-headline-sm transition-all text-secondary hover:text-on-surface flex items-center justify-center gap-1.5" id="btn-income" onclick="selectType('income')" type="button">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span>收入分类</span>
+</button>
+</div>
+<!-- Live Preview Hero Card -->
+<div class="relative overflow-hidden bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          记账列表呈现预览
+        </span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">
+          实时更新
+        </span>
+</div>
+<!-- Simulated List Row -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full flex items-center justify-center text-on-primary shadow-sm transition-colors duration-200" id="preview-avatar" style="background-color: #006a42;">
+<span class="material-symbols-outlined text-[24px]" id="preview-icon">local_cafe</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate" id="preview-title">咖啡下午茶</span>
+<span class="font-body-sm text-body-sm text-secondary truncate">今天 14:30 · 微信支付</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-currency-num text-currency-num text-tertiary" id="preview-amount">-¥ 32.00</span>
+<span class="font-body-sm text-body-sm text-secondary">日常消遣</span>
+</div>
+</div>
+</div>
+<!-- Category Basic Fields -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Name Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-1">
+          分类名称
+          <span class="text-tertiary text-xs">*</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 px-3 rounded-xl bg-surface-container-low text-on-surface font-body-lg text-body-lg placeholder:text-outline-variant focus:outline-none focus:bg-surface-container transition-colors" id="cat-name-input" maxlength="6" oninput="handleNameChange(this.value)" placeholder="请输入分类名称（最多6个字）" type="text" value="咖啡下午茶">
+<span class="absolute right-3 font-body-sm text-body-sm text-secondary" id="name-count">5/6</span>
+</div>
+</div>
+<!-- Parent Category Selector -->
+<div class="flex flex-col gap-1.5">
+<label class="font-headline-sm text-headline-sm text-on-surface">所属上级大类</label>
+<div class="relative">
+<button class="w-full h-12 px-3 rounded-xl bg-surface-container-low flex items-center justify-between text-left active:bg-surface-container transition-colors" type="button">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[15px]">restaurant</span>
+</span>
+<span class="font-body-lg text-body-lg text-on-surface">餐饮美食</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary">二级子类</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Monthly Budget -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">每月预算限额 (选填)</label>
+<span class="font-body-sm text-body-sm text-secondary">超支预警提示</span>
+</div>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 font-headline-sm text-headline-sm text-secondary">¥</span>
+<input class="w-full h-12 pl-8 pr-3 rounded-xl bg-surface-container-low text-on-surface font-headline-sm text-headline-sm placeholder:text-outline-variant focus:outline-none focus:bg-surface-container transition-colors" placeholder="0.00" step="0.01" type="number" value="300.00">
+</div>
+<p class="font-body-sm text-body-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-primary">info</span>
+          当月此分类支出达到 80% 及 100% 时触发温柔记账提醒
+        </p>
+</div>
+</div>
+<!-- Color Palette Selection -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">图标底色</label>
+<span class="font-body-sm text-body-sm text-primary font-medium" id="selected-color-name">拂晓青绿</span>
+</div>
+<div class="flex items-center gap-3 overflow-x-auto py-1 px-0.5 -mx-1 scrollbar-none">
+<!-- Palette circles -->
+<button class="color-chip w-10 h-10 rounded-full flex items-center justify-center shrink-0 ring-4 ring-secondary-container transition-transform scale-105" onclick="selectColor('#006a42', '拂晓青绿', this)" style="background-color: rgb(0, 106, 66);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-primary">check</span>
+</button>
+<button class="color-chip w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-transform" onclick="selectColor('#008655', '活力翠竹', this)" style="background-color: rgb(0, 134, 85);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-primary hidden">check</span>
+</button>
+<button class="color-chip w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-transform" onclick="selectColor('#2563eb', '晴空静蓝', this)" style="background-color: rgb(37, 99, 235);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-primary hidden">check</span>
+</button>
+<button class="color-chip w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-transform" onclick="selectColor('#d97706', '暖阳落日', this)" style="background-color: rgb(217, 119, 6);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-primary hidden">check</span>
+</button>
+<button class="color-chip w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-transform" onclick="selectColor('#ca484a', '绯红草莓', this)" style="background-color: rgb(202, 72, 74);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-primary hidden">check</span>
+</button>
+<button class="color-chip w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-transform" onclick="selectColor('#7c3aed', '罗兰雾紫', this)" style="background-color: rgb(124, 58, 237);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-primary hidden">check</span>
+</button>
+<button class="color-chip w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-transform" onclick="selectColor('#db2777', '甜心海棠', this)" style="background-color: rgb(219, 39, 119);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-primary hidden">check</span>
+</button>
+<button class="color-chip w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-transform" onclick="selectColor('#54615c', '玄武岩灰', this)" style="background-color: rgb(84, 97, 92);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-primary hidden">check</span>
+</button>
+</div>
+</div>
+<!-- Icon Selection Grid -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">选择图标</label>
+<span class="font-body-sm text-body-sm text-secondary">64 款精选</span>
+</div>
+<!-- Icon Category Filter Chips -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+<button class="px-3 py-1 rounded-full text-xs font-medium bg-primary text-on-primary shrink-0" type="button">全部</button>
+<button class="px-3 py-1 rounded-full text-xs font-medium bg-surface-container-low text-secondary hover:text-on-surface shrink-0" type="button">餐饮</button>
+<button class="px-3 py-1 rounded-full text-xs font-medium bg-surface-container-low text-secondary hover:text-on-surface shrink-0" type="button">购物</button>
+<button class="px-3 py-1 rounded-full text-xs font-medium bg-surface-container-low text-secondary hover:text-on-surface shrink-0" type="button">交通</button>
+<button class="px-3 py-1 rounded-full text-xs font-medium bg-surface-container-low text-secondary hover:text-on-surface shrink-0" type="button">居家</button>
+<button class="px-3 py-1 rounded-full text-xs font-medium bg-surface-container-low text-secondary hover:text-on-surface shrink-0" type="button">娱乐</button>
+<button class="px-3 py-1 rounded-full text-xs font-medium bg-surface-container-low text-secondary hover:text-on-surface shrink-0" type="button">生活</button>
+</div>
+<!-- 5-Column Grid of Icons -->
+<div class="grid grid-cols-5 gap-3 pt-1" id="icon-grid">
+<!-- Selected Item -->
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-secondary-container text-primary shadow-sm ring-2 ring-primary transition-all scale-105" onclick="selectIcon('local_cafe', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">local_cafe</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('restaurant', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">restaurant</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('fastfood', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">fastfood</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('lunch_dining', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">lunch_dining</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('sports_bar', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">sports_bar</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('shopping_bag', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('shopping_cart', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">shopping_cart</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('checkroom', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">checkroom</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('directions_car', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">directions_car</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('subway', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">subway</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('directions_bus', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">directions_bus</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('local_gas_station', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">local_gas_station</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('flight', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">flight</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('sports_esports', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">sports_esports</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('movie', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">movie</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('fitness_center', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">fitness_center</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('menu_book', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('medical_services', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">medical_services</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('pets', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">pets</span>
+</button>
+<button class="icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all" onclick="selectIcon('home', this)" type="button">
+<span class="material-symbols-outlined text-[24px]">home</span>
+</button>
+</div>
+</div>
+<!-- Advanced Settings & Rules -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<label class="font-headline-sm text-headline-sm text-on-surface">分类高级选项</label>
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">计入月度总预算与总支出</span>
+<span class="font-body-sm text-body-sm text-secondary">开启后该分类消费将直接扣减本月结余</span>
+</div>
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative transition-colors cursor-pointer shrink-0" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-5 h-5 bg-surface-container-lowest rounded-full absolute top-1 right-1 shadow-sm transition-transform"></span>
+</button>
+</div>
+<div class="w-full h-[1px] bg-surface-container-highest"></div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">在快捷记账键盘置顶显示</span>
+<span class="font-body-sm text-body-sm text-secondary">常用高频分类，录入时排列在第一屏</span>
+</div>
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative transition-colors cursor-pointer shrink-0" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-5 h-5 bg-surface-container-lowest rounded-full absolute top-1 right-1 shadow-sm transition-transform"></span>
+</button>
+</div>
+</div>
+<!-- Action Section -->
+<div class="flex flex-col gap-space-sm pt-2">
+<button class="w-full h-14 rounded-2xl bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-transform" onclick="saveCategory()" type="button">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+<span>保存分类</span>
+</button>
+<button class="w-full py-2.5 text-center font-body-md text-body-md text-tertiary hover:opacity-80 active:opacity-60 transition-opacity" onclick="confirmDelete()" type="button">
+        删除此分类
+      </button>
+</div>
+</div>
+</div>
+<script>
+  let currentType = 'expense';
+  let currentColor = '#006a42';
+  let currentIcon = 'local_cafe';
+
+  function selectType(type) {
+    currentType = type;
+    const expenseBtn = document.getElementById('btn-expense');
+    const incomeBtn = document.getElementById('btn-income');
+    const previewAmount = document.getElementById('preview-amount');
+
+    if (type === 'expense') {
+      expenseBtn.className = "flex-1 py-2 rounded-lg font-headline-sm text-headline-sm transition-all text-on-primary bg-primary shadow-sm flex items-center justify-center gap-1.5";
+      incomeBtn.className = "flex-1 py-2 rounded-lg font-headline-sm text-headline-sm transition-all text-secondary hover:text-on-surface flex items-center justify-center gap-1.5";
+      previewAmount.textContent = "-¥ 32.00";
+      previewAmount.className = "font-currency-num text-currency-num text-tertiary";
+    } else {
+      incomeBtn.className = "flex-1 py-2 rounded-lg font-headline-sm text-headline-sm transition-all text-on-primary bg-primary shadow-sm flex items-center justify-center gap-1.5";
+      expenseBtn.className = "flex-1 py-2 rounded-lg font-headline-sm text-headline-sm transition-all text-secondary hover:text-on-surface flex items-center justify-center gap-1.5";
+      previewAmount.textContent = "+¥ 800.00";
+      previewAmount.className = "font-currency-num text-currency-num text-primary";
+    }
+  }
+
+  function handleNameChange(value) {
+    const val = value.trim() || '分类名称';
+    document.getElementById('preview-title').textContent = val;
+    document.getElementById('name-count').textContent = `${value.length}/6`;
+  }
+
+  function selectColor(colorHex, name, el) {
+    currentColor = colorHex;
+    document.getElementById('selected-color-name').textContent = name;
+    document.getElementById('preview-avatar').style.backgroundColor = colorHex;
+
+    document.querySelectorAll('.color-chip').forEach(btn => {
+      btn.classList.remove('ring-4', 'ring-secondary-container', 'scale-105');
+      const check = btn.querySelector('.material-symbols-outlined');
+      if (check) check.classList.add('hidden');
+    });
+
+    el.classList.add('ring-4', 'ring-secondary-container', 'scale-105');
+    const icon = el.querySelector('.material-symbols-outlined');
+    if (icon) icon.classList.remove('hidden');
+  }
+
+  function selectIcon(iconName, el) {
+    currentIcon = iconName;
+    document.getElementById('preview-icon').textContent = iconName;
+
+    document.querySelectorAll('.icon-btn').forEach(btn => {
+      btn.className = "icon-btn h-12 rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface active:bg-surface-container transition-all";
+    });
+
+    el.className = "icon-btn h-12 rounded-xl flex items-center justify-center bg-secondary-container text-primary shadow-sm ring-2 ring-primary transition-all scale-105";
+  }
+
+  function toggleSwitch(btn) {
+    const isChecked = btn.getAttribute('aria-checked') === 'true';
+    const thumb = btn.firstElementChild;
+    if (isChecked) {
+      btn.setAttribute('aria-checked', 'false');
+      btn.classList.remove('bg-primary');
+      btn.classList.add('bg-surface-container-highest');
+      thumb.classList.remove('right-1');
+      thumb.classList.add('left-1');
+    } else {
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.remove('bg-surface-container-highest');
+      btn.classList.add('bg-primary');
+      thumb.classList.remove('left-1');
+      thumb.classList.add('right-1');
+    }
+  }
+
+  function saveCategory() {
+    const name = document.getElementById('cat-name-input').value.trim();
+    if (!name) {
+      alert('请填写分类名称');
+      return;
+    }
+    const btn = event.currentTarget;
+    btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[22px]">progress_activity</span><span>正在保存...</span>`;
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[22px]">check_circle</span><span>已保存</span>`;
+      btn.classList.add('bg-primary-container');
+    }, 450);
+  }
+
+  function confirmDelete() {
+    if (confirm('确认删除此收支分类？历史账单将归入“未分类”中。')) {
+      alert('分类已移除');
+    }
+  }
+</script></main>
+
+</body></html>

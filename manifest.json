@@ -1,14 +1,16 @@
 {
-	"name": "cool-unix-base",
-	"appid": "__UNI__651711F",
-	"description": "",
-	"versionName": "1.0.0",
-	"versionCode": "100",
-	"uni-app-x": {},
-	"vueVersion": "3",
-	"web": {
-		"router": {
-			"mode": ""
-		}
-	}
+  "name": "小小记账",
+  "appid": "__UNI__651711F",
+  "description": "基于 uni-app x、Cool Unix 和 UTS 的移动端记账应用",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "uni-app-x": {
+    "styleIsolationVersion": "2"
+  },
+  "vueVersion": "3",
+  "web": {
+    "router": {
+      "mode": ""
+    }
+  }
 }

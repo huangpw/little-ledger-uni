@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="zh-CN"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_blank" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed": "#ffdad8", "on-tertiary-container": "#fffbff", "on-tertiary-fixed-variant": "#8b1921", "on-primary": "#ffffff", "tertiary": "#a82f34", "surface-container-highest": "#e1e2e4", "on-primary-fixed": "#002111", "surface-tint": "#006d44", "surface-container": "#edeef0", "on-secondary-container": "#5a6762", "on-error-container": "#93000a", "background": "#f8f9fb", "on-primary-fixed-variant": "#005232", "inverse-surface": "#2e3132", "surface-container-low": "#f2f4f6", "secondary-container": "#d8e6df", "surface-bright": "#f8f9fb", "on-error": "#ffffff", "on-secondary-fixed": "#121e1a", "on-tertiary-fixed": "#410006", "primary-container": "#008655", "surface-container-high": "#e7e8ea", "primary-fixed-dim": "#62dd9e", "on-primary-container": "#f6fff6", "surface-container-lowest": "#ffffff", "on-secondary": "#ffffff", "on-background": "#191c1e", "on-secondary-fixed-variant": "#3d4945", "inverse-primary": "#62dd9e", "error-container": "#ffdad6", "outline": "#6d7a70", "on-tertiary": "#ffffff", "primary": "#006a42", "inverse-on-surface": "#f0f1f3", "on-surface": "#191c1e", "surface-dim": "#d9dadc", "outline-variant": "#bccabf", "primary-fixed": "#80fab9", "on-surface-variant": "#3d4a41", "tertiary-fixed-dim": "#ffb3b0", "secondary-fixed": "#d8e6df", "tertiary-container": "#ca484a", "secondary": "#54615c", "surface-variant": "#e1e2e4", "surface": "#f8f9fb", "error": "#ba1a1a", "secondary-fixed-dim": "#bccac3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "1.5rem", "gutter": "0.75rem", "space-xs": "0.25rem", "margin": "1rem", "space-lg": "1rem", "space-sm": "0.5rem", "space-md": "0.75rem" }, "fontFamily": { "display-hero-mobile": ["Plus Jakarta Sans"], "body-lg": ["Noto Sans"], "display-hero": ["Plus Jakarta Sans"], "keypad-num": ["Plus Jakarta Sans"], "label-sm": ["Noto Sans"], "body-md": ["Noto Sans"], "currency-num": ["Plus Jakarta Sans"], "headline-sm": ["Noto Sans"], "body-sm": ["Noto Sans"], "headline-lg": ["Plus Jakarta Sans"] }, "fontSize": { "display-hero-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "500" }], "display-hero": ["34px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "keypad-num": ["24px", { "lineHeight": "28px", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "currency-num": ["16px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-sm": ["17px", { "lineHeight": "24px", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } }</script><style>@layer base{html,body{width:100%;height:100%;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}
+/* Custom Sunburst, Floating & Shimmer Animations */
+@keyframes spinRays {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+@keyframes sweepShimmer {
+  0% { transform: translate(-140%, 140%) rotate(25deg); opacity: 0; }
+  12% { opacity: 0.85; }
+  35% { transform: translate(140%, -140%) rotate(25deg); opacity: 0; }
+  100% { transform: translate(140%, -140%) rotate(25deg); opacity: 0; }
+}
+@keyframes particleFloatA {
+  0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.4; }
+  50% { transform: translate(-3px, -6px) scale(1.2); opacity: 0.95; }
+}
+@keyframes particleFloatB {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate(4px, -5px) scale(0.7); opacity: 0.3; }
+}
+@keyframes particleFloatC {
+  0%, 100% { transform: translate(0, 0) scale(0.85); opacity: 0.5; }
+  50% { transform: translate(3px, 4px) scale(1.25); opacity: 1; }
+}
+
+.animate-sunburst-slow {
+  animation: spinRays 18s linear infinite;
+  transform-origin: center center;
+}
+.animate-badge-float {
+  animation: badgeFloat 3.8s ease-in-out infinite;
+}
+.animate-shimmer-sweep {
+  animation: sweepShimmer 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.animate-twinkle-a {
+  animation: particleFloatA 2.8s ease-in-out infinite;
+}
+.animate-twinkle-b {
+  animation: particleFloatB 3.4s ease-in-out infinite 0.6s;
+}
+.animate-twinkle-c {
+  animation: particleFloatC 2.5s ease-in-out infinite 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sunburst-slow,
+  .animate-badge-float,
+  .animate-shimmer-sweep,
+  .animate-twinkle-a,
+  .animate-twinkle-b,
+  .animate-twinkle-c {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+<body class="bg-slate-900 font-body-md text-on-surface antialiased">
+<!-- Main Full Screen Modal Backdrop Wrapper -->
+<main class="min-h-screen w-full bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4 relative overflow-hidden">
+<!-- Subtle Confetti & Sparkles -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden" id="confetti-field">
+<div class="absolute top-1/4 left-1/4 w-2 h-2 rounded-full bg-primary-fixed opacity-70 animate-ping"></div>
+<div class="absolute top-1/3 right-1/4 w-1.5 h-1.5 rounded-full bg-amber-300 opacity-80 animate-pulse"></div>
+<div class="absolute bottom-1/3 left-1/5 w-2 h-2 rounded-full bg-emerald-400 opacity-60"></div>
+<div class="absolute bottom-1/4 right-1/5 w-2.5 h-2.5 rounded-full bg-emerald-300 opacity-70"></div>
+<div class="absolute rounded-full opacity-60 bg-teal-200" style="width: 5.75586px; height: 5.75586px; left: 51.413%; top: 55.8717%;"></div><div class="absolute rounded-full opacity-60 bg-teal-200" style="width: 6.47563px; height: 6.47563px; left: 85.2272%; top: 33.797%;"></div><div class="absolute rounded-full opacity-60 bg-amber-300" style="width: 4.53586px; height: 4.53586px; left: 65.7568%; top: 44.0401%;"></div><div class="absolute rounded-full opacity-60 bg-teal-200" style="width: 5.3805px; height: 5.3805px; left: 46.2845%; top: 60.2266%;"></div><div class="absolute rounded-full opacity-60 bg-teal-200" style="width: 6.50254px; height: 6.50254px; left: 94.3096%; top: 23.4677%;"></div><div class="absolute rounded-full opacity-60 bg-primary-fixed" style="width: 3.19956px; height: 3.19956px; left: 12.2554%; top: 13.9625%;"></div><div class="absolute rounded-full opacity-60 bg-emerald-300" style="width: 5.65812px; height: 5.65812px; left: 30.1364%; top: 68.2994%;"></div><div class="absolute rounded-full opacity-60 bg-emerald-300" style="width: 4.35276px; height: 4.35276px; left: 69.7993%; top: 69.7717%;"></div><div class="absolute rounded-full opacity-60 bg-emerald-300" style="width: 6.95781px; height: 6.95781px; left: 84.3595%; top: 65.5665%;"></div><div class="absolute rounded-full opacity-60 bg-emerald-300" style="width: 3.47923px; height: 3.47923px; left: 78.8104%; top: 47.1897%;"></div><div class="absolute rounded-full opacity-60 bg-primary-fixed" style="width: 5.14212px; height: 5.14212px; left: 53.7919%; top: 17.5869%;"></div><div class="absolute rounded-full opacity-60 bg-amber-300" style="width: 6.99502px; height: 6.99502px; left: 54.9301%; top: 65.397%;"></div><div class="absolute rounded-full opacity-60 bg-primary-fixed" style="width: 3.95689px; height: 3.95689px; left: 66.1303%; top: 60.864%;"></div><div class="absolute rounded-full opacity-60 bg-amber-300" style="width: 5.99978px; height: 5.99978px; left: 38.6796%; top: 50.4278%;"></div></div>
+<!-- Achievement Modal Main Card -->
+<div class="relative w-full max-w-sm mx-auto rounded-[28px] p-6 z-20 flex flex-col items-center text-center overflow-hidden animate-in fade-in zoom-in-95 duration-200 bg-transparent">
+<!-- Top Radial Ambient Glow -->
+<div class="absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 bg-primary-fixed/35 rounded-full blur-2xl pointer-events-none"></div>
+<!-- Close Button -->
+<button aria-label="关闭" class="absolute top-4 right-4 rounded-full p-2 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer z-20 flex items-center justify-center active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<!-- Top Celebration Tag -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/80 text-on-secondary-fixed text-label-sm font-semibold mb-3">
+<span>🎉</span>
+<span>恭喜解锁新成就！</span>
+</div>
+<!-- Badge Icon Section with Golden-Emerald Rotating Sunburst & Floating Dynamics -->
+<div class="relative my-2 flex items-center justify-center w-36 h-36">
+<!-- Ambient Glow Behind Badge -->
+<div class="absolute w-28 h-28 rounded-full bg-primary-fixed/40 blur-xl pointer-events-none"></div>
+<!-- Layer 1: Rotating Sunburst Rays (Gold & Emerald Radial Rays) -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none animate-sunburst-slow">
+<svg class="w-36 h-36" fill="none" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient cx="50%" cy="50%" id="sunburstGrad" r="50%">
+<stop offset="0%" stop-color="#FCD34D" stop-opacity="0.45"></stop>
+<stop offset="45%" stop-color="#80FAB9" stop-opacity="0.32"></stop>
+<stop offset="85%" stop-color="#008655" stop-opacity="0.08"></stop>
+<stop offset="100%" stop-color="#006A42" stop-opacity="0"></stop>
+</radialGradient>
+<linearGradient id="rayGolden" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#FDE68A" stop-opacity="0.6"></stop>
+<stop offset="60%" stop-color="#80FAB9" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#008655" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<!-- Soft diffuse disk behind rays -->
+<circle cx="80" cy="80" fill="url(#sunburstGrad)" r="68"></circle>
+<!-- 16 Sunburst Beams -->
+<g fill="url(#rayGolden)">
+<!-- Pairs of angled rays -->
+<path d="M80 80 L76 12 Q80 8 84 12 Z"></path>
+<path d="M80 80 L76 148 Q80 152 84 148 Z"></path>
+<path d="M80 80 L12 76 Q8 80 12 84 Z"></path>
+<path d="M80 80 L148 76 Q152 80 148 84 Z"></path>
+<path d="M80 80 L31 31 Q35 27 38 34 Z" opacity="0.8"></path>
+<path d="M80 80 L129 129 Q125 133 122 126 Z" opacity="0.8"></path>
+<path d="M80 80 L129 31 Q133 35 126 38 Z" opacity="0.8"></path>
+<path d="M80 80 L31 129 Q27 125 34 122 Z" opacity="0.8"></path>
+<path d="M80 80 L54 18 Q58 16 62 20 Z" opacity="0.5"></path>
+<path d="M80 80 L106 142 Q102 144 98 140 Z" opacity="0.5"></path>
+<path d="M80 80 L18 106 Q16 102 20 98 Z" opacity="0.5"></path>
+<path d="M80 80 L142 54 Q144 58 140 62 Z" opacity="0.5"></path>
+<path d="M80 80 L106 18 Q102 16 98 20 Z" opacity="0.5"></path>
+<path d="M80 80 L54 142 Q58 144 62 140 Z" opacity="0.5"></path>
+<path d="M80 80 L18 54 Q16 58 20 62 Z" opacity="0.5"></path>
+<path d="M80 80 L142 106 Q144 102 140 98 Z" opacity="0.5"></path>
+</g>
+</svg>
+</div>
+<!-- Layer 2: Twinkling & Floating Ambient Sparkle Particles -->
+<div class="absolute inset-0 pointer-events-none">
+<!-- Top Left Gold Sparkle -->
+<div class="absolute top-2 left-4 animate-twinkle-a">
+<svg class="w-3.5 h-3.5 text-amber-300 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z"></path>
+</svg>
+</div>
+<!-- Top Right Emerald Dot -->
+<div class="absolute top-4 right-5 w-2 h-2 rounded-full bg-primary-fixed shadow-sm shadow-emerald-400/50 animate-twinkle-b"></div>
+<!-- Bottom Left Emerald Sparkle -->
+<div class="absolute bottom-4 left-5 animate-twinkle-c">
+<svg class="w-3 h-3 text-emerald-300 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z"></path>
+</svg>
+</div>
+<!-- Right Middle Gold Dot -->
+<div class="absolute top-1/2 -right-1 w-1.5 h-1.5 rounded-full bg-amber-200 animate-twinkle-a"></div>
+<!-- Bottom Right Emerald Little Dot -->
+<div class="absolute bottom-2 right-6 w-2 h-2 rounded-full bg-emerald-400/80 animate-twinkle-b"></div>
+</div>
+<!-- Layer 3: Main Badge with Floating Pulse Animation + Masked Shimmer Sweep -->
+<div class="relative w-24 h-24 flex items-center justify-center drop-shadow-lg z-10 animate-badge-float">
+<!-- Badge SVG -->
+<svg class="w-full h-full" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<!-- Ribbon tails -->
+<path d="M34 68L25 90L38 85L50 90L43 68" fill="url(#ribbon-grad-left)"></path>
+<path d="M66 68L75 90L62 85L50 90L57 68" fill="url(#ribbon-grad-right)"></path>
+<!-- Outer Gold / Emerald Ring -->
+<circle cx="50" cy="46" fill="url(#outer-gold-ring)" r="38"></circle>
+<circle cx="50" cy="46" fill="white" r="35"></circle>
+<!-- Inner Emerald Core -->
+<circle cx="50" cy="46" fill="url(#emerald-core)" r="32"></circle>
+<!-- Inner Decorative Ring -->
+<circle cx="50" cy="46" r="28" stroke="url(#gold-stroke)" stroke-dasharray="2 2" stroke-width="1.5"></circle>
+<!-- Center Trophy Star Icon -->
+<path d="M50 26L54 36.5L65 37.5L56.5 45L59 56L50 50.5L41 56L43.5 45L35 37.5L46 36.5L50 26Z" fill="url(#gold-star)"></path>
+<!-- Bottom 100 Days Badge Accent -->
+<rect fill="#006a42" height="12" rx="6" stroke="#80fab9" stroke-width="1" width="28" x="36" y="60"></rect>
+<text fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="bold" text-anchor="middle" x="50" y="69">100</text>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="emerald-core" x1="18" x2="82" y1="14" y2="78">
+<stop stop-color="#008655"></stop>
+<stop offset="0.6" stop-color="#006a42"></stop>
+<stop offset="1" stop-color="#00472b"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="outer-gold-ring" x1="12" x2="88" y1="8" y2="84">
+<stop stop-color="#FCD34D"></stop>
+<stop offset="0.5" stop-color="#80fab9"></stop>
+<stop offset="1" stop-color="#F59E0B"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="gold-stroke" x1="22" x2="78" y1="18" y2="74">
+<stop stop-color="#FDE68A"></stop>
+<stop offset="1" stop-color="#F59E0B"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="gold-star" x1="35" x2="65" y1="26" y2="56">
+<stop stop-color="#FFFBEB"></stop>
+<stop offset="0.4" stop-color="#FBBF24"></stop>
+<stop offset="1" stop-color="#D97706"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="ribbon-grad-left" x1="25" x2="43" y1="68" y2="90">
+<stop stop-color="#006a42"></stop>
+<stop offset="1" stop-color="#00472b"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="ribbon-grad-right" x1="57" x2="75" y1="68" y2="90">
+<stop stop-color="#008655"></stop>
+<stop offset="1" stop-color="#005232"></stop>
+</linearGradient>
+</defs>
+</svg>
+<!-- Shimmer Sweep Mask Overlay precisely matching the circular badge shape -->
+<div class="absolute inset-0 rounded-full overflow-hidden pointer-events-none" style="clip-path: circle(38px at 50% 46px);">
+<div class="absolute -inset-full animate-shimmer-sweep bg-gradient-to-tr from-transparent via-white/45 to-transparent"></div>
+</div>
+</div>
+</div>
+<!-- Badge Title -->
+<h3 class="font-headline-lg text-headline-lg font-bold mt-2 tracking-tight text-white">
+      「百日自律」勋章
+    </h3>
+<!-- Milestone Capsule Pill -->
+<div class="mt-1.5 inline-flex items-center px-3 py-1 rounded-full bg-secondary-container/70 text-on-secondary-fixed text-label-sm font-medium">
+<span class="material-symbols-outlined text-[13px] text-emerald-700 mr-1" style="font-variation-settings: &quot;FILL&quot; 1;">verified</span>
+<span>已连续记账 100 天 · 打败 95% 记账达人</span>
+</div>
+<!-- Philosophical Warm Statement -->
+<p class="font-body-sm text-[12px] mt-2.5 px-3 leading-relaxed text-slate-200">
+      “让每一次收支，都化作笃定自律的生活秩序。” 感谢你持续100天的认真记录与用心生活。
+    </p>
+<!-- Unlocked Exclusive Rewards Card -->
+<div class="w-full mt-3.5 p-3 rounded-2xl flex flex-col gap-2 text-left bg-transparent">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-emerald-300" style="font-variation-settings: &quot;FILL&quot; 1;">workspace_premium</span>
+<span class="font-label-sm font-semibold text-[12px] text-white">专属特权已解锁</span>
+</div>
+<span class="font-label-sm text-[11px] font-medium flex items-center text-emerald-300">
+          已生效
+          <span class="material-symbols-outlined text-[12px] ml-0.5 text-emerald-300" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-0.5">
+<!-- Reward Item 1 -->
+<div class="flex items-center gap-2 p-2 rounded-xl border border-outline-variant/30 shadow-xs bg-transparent">
+<div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[16px] text-emerald-300">account_circle</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-[11px] font-semibold truncate text-white">翡翠微光挂件</p>
+<p class="font-body-sm text-[10px] truncate text-slate-300">个人头像尊享装扮</p>
+</div>
+</div>
+<!-- Reward Item 2 -->
+<div class="flex items-center gap-2 p-2 rounded-xl border border-outline-variant/30 shadow-xs bg-transparent">
+<div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[16px] text-emerald-300">military_tech</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-[11px] font-semibold truncate text-white">专属铭牌已解锁</p>
+<p class="font-body-sm text-[10px] truncate text-slate-300">已收录至荣誉殿堂</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons Area -->
+<div class="w-full flex flex-col gap-2 mt-4">
+<!-- Primary Action Button -->
+<button class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-medium rounded-xl flex items-center justify-center gap-2 shadow-md shadow-emerald-700/20 transition-all cursor-pointer text-body-md" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>去佩戴并分享成就海报</span>
+</button>
+<!-- Secondary Action Button -->
+<button class="w-full py-3.5 bg-secondary-container/80 hover:bg-secondary-container active:scale-[0.98] text-on-secondary-fixed font-medium rounded-xl flex items-center justify-center transition-all cursor-pointer text-body-md border border-outline-variant/30 shadow-sm" type="button">
+  收入成就陈列室
+</button>
+</div>
+</div>
+</main>
+<script>
+  // Simple celebration sparkles generator
+  (function() {
+    const container = document.getElementById('confetti-field');
+    if (!container) return;
+    const colors = ['bg-primary-fixed', 'bg-emerald-300', 'bg-amber-300', 'bg-teal-200'];
+    for (let i = 0; i < 14; i++) {
+      const dot = document.createElement('div');
+      const size = Math.random() * 4 + 3;
+      const left = Math.random() * 90 + 5;
+      const top = Math.random() * 80 + 10;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      dot.className = `absolute rounded-full opacity-60 ${color}`;
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = left + '%';
+      dot.style.top = top + '%';
+      container.appendChild(dot);
+    }
+  })();
+</script>
+
+
+</body></html>

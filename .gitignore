@@ -5,3 +5,9 @@ unpackage/
 dist/
 .DS_Store
 *.log
+
+# Intermediate design conversion data
+scripts/design-data/
+
+# ZCode CLI local state
+.zcode/

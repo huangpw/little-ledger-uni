@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#3d4945","on-secondary-fixed":"#121e1a","on-primary":"#ffffff","surface-variant":"#e1e2e4","on-tertiary-fixed-variant":"#8b1921","background":"#f8f9fb","primary-container":"#008655","on-background":"#191c1e","on-surface-variant":"#3d4a41","tertiary-fixed":"#ffdad8","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#bccac3","on-error-container":"#93000a","primary":"#006a42","surface-container-high":"#e7e8ea","surface-bright":"#f8f9fb","on-primary-container":"#f6fff6","inverse-on-surface":"#f0f1f3","inverse-primary":"#62dd9e","on-primary-fixed-variant":"#005232","error":"#ba1a1a","on-tertiary-container":"#fffbff","primary-fixed":"#80fab9","on-tertiary-fixed":"#410006","on-error":"#ffffff","on-secondary":"#ffffff","on-tertiary":"#ffffff","on-primary-fixed":"#002111","outline":"#6d7a70","inverse-surface":"#2e3132","tertiary":"#a82f34","primary-fixed-dim":"#62dd9e","on-secondary-container":"#5a6762","secondary":"#54615c","surface-tint":"#006d44","surface":"#f8f9fb","surface-container":"#edeef0","surface-dim":"#d9dadc","error-container":"#ffdad6","outline-variant":"#bccabf","secondary-container":"#d8e6df","tertiary-fixed-dim":"#ffb3b0","on-surface":"#191c1e","surface-container-highest":"#e1e2e4","tertiary-container":"#ca484a","surface-container-low":"#f2f4f6","secondary-fixed":"#d8e6df"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"1.5rem","space-xs":"0.25rem",gutter:"0.75rem",margin:"1rem","space-sm":"0.5rem","space-md":"0.75rem","space-lg":"1rem"},fontFamily:{"body-md":["Noto Sans"],"body-lg":["Noto Sans"],"headline-sm":["Noto Sans"],"headline-lg":["Plus Jakarta Sans"],"currency-num":["Plus Jakarta Sans"],"label-sm":["Noto Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-sm":["Noto Sans"],"keypad-num":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"]},fontSize:{"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["15px",{lineHeight:"22px",fontWeight:"500"}],"headline-sm":["17px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"currency-num":["16px",{lineHeight:"20px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"500"}],"display-hero-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"keypad-num":["24px",{lineHeight:"28px",fontWeight:"500"}],"display-hero":["34px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}};</script><style>body{min-height:max(884px,100dvh);}</style></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="返回" class="w-11 h-11 flex items-center justify-center -ml-2 rounded-full text-on-surface hover:text-primary active:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img src="https://lh3.googleusercontent.com/aida/ALJJyrAMG-xmQkdvLL8j6yeJac1sADq-Uvs1fXH-A2ldrWnoky7mCol0yl4_auJ_iIIhodEzrfVdeBJkXWI2_3jFAqCT4tnzW2ag-hWCOryv7BTGfR66iSsH2q4rv_oTs4sIos0A7s_sqOYBvGltRbjFSQqehcoVP5UBqcVzf7d3JoSeHnMskCKmdGpPUufyEzUii7Wkmb8G72VRHTimoBZzZLvseSiQKTr0BsCqEV3mnQnWFw" alt="随手记账 Logo" class="w-8 h-8 rounded-lg object-contain shrink-0"><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">收支分类</h1></div><div class="flex items-center shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbUmwcvJmsDUwMxvYobtAiVcKirFP2uBAEkUR4GSdlqVlbtU0ZaeGIhReFQ48p63AH3cDBYsIbld6VEvWenRhVljB86HPVRRXpwuGnn_zfHc_WDTw-J6swgeSXyeUzKTAgi9VyPj5JOh7Ksz-K65rXLigaE4qY_yLuXM_-KqyBj0_zF0CNgE9XLViwSkP2vCToUPYjS7OlGK9FPWmjWI5fl_3TOqRtiNgy73xfHysV"></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-28">
+<!-- Top Segmented Filter & Action Header -->
+<div class="px-margin pt-space-sm pb-space-xs flex items-center justify-between gap-space-sm">
+<div class="inline-flex p-1 bg-surface-container rounded-full shadow-inner">
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary font-headline-sm text-body-sm transition-all duration-200 shadow-sm" id="tab-expense" onclick="switchTab('expense')">
+<span>支出分类</span>
+<span class="text-label-sm font-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-lowest/20">16</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-secondary font-headline-sm text-body-sm transition-all duration-200 hover:text-on-surface" id="tab-income" onclick="switchTab('income')">
+<span>收入分类</span>
+<span class="text-label-sm font-label-sm px-1.5 py-0.5 rounded-full bg-surface-variant text-secondary">6</span>
+</button>
+</div>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-sm active:bg-surface-container transition-all" id="btn-reorder" onclick="toggleEditMode()">
+<span class="material-symbols-outlined text-[18px] text-primary" id="reorder-icon">swap_vert</span>
+<span class="font-headline-sm text-body-sm text-primary" id="reorder-label">排序/整理</span>
+</button>
+</div>
+<!-- Micro Tip Banner -->
+<div class="px-margin pt-space-xs pb-space-sm">
+<div class="flex items-center gap-2 px-3 py-2 bg-secondary-container/50 rounded-xl text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0">tips_and_updates</span>
+<p class="font-body-sm text-body-sm truncate">点击分类可设置每月独立预算、自定义图标与关键字</p>
+</div>
+</div>
+<!-- EXPENSE LIST CONTAINER -->
+<div class="flex flex-col gap-space-md px-margin" id="expense-container">
+<!-- Group 1: 日常消费 -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-3.5 bg-primary rounded-full"></span>
+<span class="font-headline-sm text-body-md text-on-surface">日常消费</span>
+<span class="font-body-sm text-body-sm text-secondary">(4个)</span>
+</div>
+<span class="font-currency-num text-body-sm text-secondary">月计 ¥4,192.95</span>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-1.5 flex flex-col gap-1">
+<!-- Item 1: 餐饮美食 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center shrink-0 shadow-sm text-amber-700">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">restaurant</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">餐饮美食</span>
+<span class="px-1.5 py-0.2 bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm rounded-md">预: ¥2,000</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 18 笔 · ¥1,686.80</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Item 2: 日用购物 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0 shadow-sm text-rose-600">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">shopping_bag</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">日用购物</span>
+<span class="px-1.5 py-0.2 bg-surface-container text-secondary text-label-sm font-label-sm rounded-md">超支警报开</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 11 笔 · ¥1,204.88</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Item 3: 市内交通 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center shrink-0 shadow-sm text-teal-700">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">directions_subway</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">市内交通</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 7 笔 · ¥722.93</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Item 4: 住房物业 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center shrink-0 shadow-sm text-slate-700">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">home</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">住房物业</span>
+<span class="px-1.5 py-0.2 bg-secondary-container text-on-secondary-container text-label-sm font-label-sm rounded-md">固定账单</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 2 笔 · ¥578.34</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 2: 娱乐与品质 -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-3.5 bg-primary-container rounded-full"></span>
+<span class="font-headline-sm text-body-md text-on-surface">娱乐与品质</span>
+<span class="font-body-sm text-body-sm text-secondary">(4个)</span>
+</div>
+<span class="font-currency-num text-body-sm text-secondary">月计 ¥715.55</span>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-1.5 flex flex-col gap-1">
+<!-- Item 1: 休闲娱乐 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center shrink-0 shadow-sm text-purple-700">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">sports_esports</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">休闲娱乐</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 3 笔 · ¥385.56</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Item 2: 医疗健康 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-cyan-100 flex items-center justify-center shrink-0 shadow-sm text-cyan-800">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">local_hospital</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">医疗健康</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 1 笔 · ¥240.99</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Item 3: 学习进修 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center shrink-0 shadow-sm text-amber-800">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">menu_book</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">学习进修</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 0 笔 · ¥0.00</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Item 4: 人情往来 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center shrink-0 shadow-sm text-pink-700">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">redeem</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">人情往来</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 1 笔 · ¥89.00</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 3: 其它类别 -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-3.5 bg-outline rounded-full"></span>
+<span class="font-headline-sm text-body-md text-on-surface">其它类别</span>
+<span class="font-body-sm text-body-sm text-secondary">(2个)</span>
+</div>
+<span class="font-currency-num text-body-sm text-secondary">月计 ¥128.00</span>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-1.5 flex flex-col gap-1">
+<!-- Item 1: 通讯网络 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center shrink-0 shadow-sm text-slate-600">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">wifi</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">通讯网络</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 1 笔 · ¥128.00</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Item 2: 其它支出 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center shrink-0 shadow-sm text-neutral-500">
+<span class="material-symbols-outlined text-[22px]">more_horiz</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">其它杂项</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 0 笔 · ¥0.00</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="drag-handle hidden material-symbols-outlined text-outline cursor-grab">drag_indicator</span>
+<span class="action-btn material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- INCOME LIST CONTAINER (Hidden by default) -->
+<div class="hidden flex flex-col gap-space-md px-margin" id="income-container">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-3.5 bg-primary rounded-full"></span>
+<span class="font-headline-sm text-body-md text-on-surface">常规收入</span>
+<span class="font-body-sm text-body-sm text-secondary">(4个)</span>
+</div>
+<span class="font-currency-num text-body-sm text-primary">月计 +¥23,450.00</span>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-1.5 flex flex-col gap-1">
+<!-- Income 1: 工资薪酬 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 shadow-sm text-primary">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">payments</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">工资薪酬</span>
+<span class="px-1.5 py-0.2 bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm rounded-md">核心主业</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 1 笔 · +¥18,000.00</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Income 2: 兼职副业 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center shrink-0 shadow-sm text-blue-700">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">laptop_mac</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">兼职劳务</span>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 2 笔 · +¥3,200.00</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Income 3: 理财投资 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center shrink-0 shadow-sm text-orange-700">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">trending_up</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">理财分红</span>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 4 笔 · +¥1,450.00</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="mx-3 h-[1px] bg-surface-container"></div>
+<!-- Income 4: 奖金红包 -->
+<div class="group flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center shrink-0 shadow-sm text-red-600">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">featured_seasonal_and_gifts</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-lg text-on-surface truncate">人情红包</span>
+<span class="font-body-sm text-body-sm text-secondary truncate">本月 2 笔 · +¥800.00</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action Dock -->
+<div class="fixed bottom-0 inset-x-0 bg-surface-container-lowest/90 backdrop-blur-md pt-3 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-40">
+<div class="px-margin flex flex-col items-center gap-2 pb-2">
+<button class="w-full h-12 bg-primary hover:bg-primary-container active:scale-[0.98] text-on-primary rounded-full shadow-[0_4px_14px_rgba(0,106,66,0.35)] flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[22px]">add</span>
+<span class="font-headline-sm text-headline-sm tracking-wide">新增分类</span>
+</button>
+<p class="font-body-sm text-body-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">touch_app</span>
+<span>长按可拖拽调整分类排序，记账时将按此顺序排列</span>
+</p>
+</div>
+</div>
+</div>
+<script>
+  let isEditMode = false;
+
+  function switchTab(type) {
+    const expenseContainer = document.getElementById('expense-container');
+    const incomeContainer = document.getElementById('income-container');
+    const tabExpense = document.getElementById('tab-expense');
+    const tabIncome = document.getElementById('tab-income');
+
+    if (type === 'expense') {
+      expenseContainer.classList.remove('hidden');
+      incomeContainer.classList.add('hidden');
+
+      tabExpense.className = "flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary font-headline-sm text-body-sm transition-all duration-200 shadow-sm";
+      tabExpense.querySelector('span:last-child').className = "text-label-sm font-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-lowest/20";
+
+      tabIncome.className = "flex items-center gap-1.5 px-4 py-1.5 rounded-full text-secondary font-headline-sm text-body-sm transition-all duration-200 hover:text-on-surface";
+      tabIncome.querySelector('span:last-child').className = "text-label-sm font-label-sm px-1.5 py-0.5 rounded-full bg-surface-variant text-secondary";
+    } else {
+      expenseContainer.classList.add('hidden');
+      incomeContainer.classList.remove('hidden');
+
+      tabIncome.className = "flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary font-headline-sm text-body-sm transition-all duration-200 shadow-sm";
+      tabIncome.querySelector('span:last-child').className = "text-label-sm font-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-lowest/20";
+
+      tabExpense.className = "flex items-center gap-1.5 px-4 py-1.5 rounded-full text-secondary font-headline-sm text-body-sm transition-all duration-200 hover:text-on-surface";
+      tabExpense.querySelector('span:last-child').className = "text-label-sm font-label-sm px-1.5 py-0.5 rounded-full bg-surface-variant text-secondary";
+    }
+  }
+
+  function toggleEditMode() {
+    isEditMode = !isEditMode;
+    const handles = document.querySelectorAll('.drag-handle');
+    const chevrons = document.querySelectorAll('.action-btn');
+    const label = document.getElementById('reorder-label');
+    const icon = document.getElementById('reorder-icon');
+
+    if (isEditMode) {
+      handles.forEach(el => el.classList.remove('hidden'));
+      chevrons.forEach(el => el.classList.add('hidden'));
+      label.innerText = '完成';
+      icon.innerText = 'check';
+    } else {
+      handles.forEach(el => el.classList.add('hidden'));
+      chevrons.forEach(el => el.classList.remove('hidden'));
+      label.innerText = '排序/整理';
+      icon.innerText = 'swap_vert';
+    }
+  }
+</script></main>
+
+</body></html>

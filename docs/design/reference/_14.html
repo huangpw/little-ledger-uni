@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#3d4945","on-secondary-fixed":"#121e1a","on-primary":"#ffffff","surface-variant":"#e1e2e4","on-tertiary-fixed-variant":"#8b1921","background":"#f8f9fb","primary-container":"#008655","on-background":"#191c1e","on-surface-variant":"#3d4a41","tertiary-fixed":"#ffdad8","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#bccac3","on-error-container":"#93000a","primary":"#006a42","surface-container-high":"#e7e8ea","surface-bright":"#f8f9fb","on-primary-container":"#f6fff6","inverse-on-surface":"#f0f1f3","inverse-primary":"#62dd9e","on-primary-fixed-variant":"#005232","error":"#ba1a1a","on-tertiary-container":"#fffbff","primary-fixed":"#80fab9","on-tertiary-fixed":"#410006","on-error":"#ffffff","on-secondary":"#ffffff","on-tertiary":"#ffffff","on-primary-fixed":"#002111","outline":"#6d7a70","inverse-surface":"#2e3132","tertiary":"#a82f34","primary-fixed-dim":"#62dd9e","on-secondary-container":"#5a6762","secondary":"#54615c","surface-tint":"#006d44","surface":"#f8f9fb","surface-container":"#edeef0","surface-dim":"#d9dadc","error-container":"#ffdad6","outline-variant":"#bccabf","secondary-container":"#d8e6df","tertiary-fixed-dim":"#ffb3b0","on-surface":"#191c1e","surface-container-highest":"#e1e2e4","tertiary-container":"#ca484a","surface-container-low":"#f2f4f6","secondary-fixed":"#d8e6df"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"1.5rem","space-xs":"0.25rem",gutter:"0.75rem",margin:"1rem","space-sm":"0.5rem","space-md":"0.75rem","space-lg":"1rem"},fontFamily:{"body-md":["Noto Sans"],"body-lg":["Noto Sans"],"headline-sm":["Noto Sans"],"headline-lg":["Plus Jakarta Sans"],"currency-num":["Plus Jakarta Sans"],"label-sm":["Noto Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-sm":["Noto Sans"],"keypad-num":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"]},fontSize:{"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["15px",{lineHeight:"22px",fontWeight:"500"}],"headline-sm":["17px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"currency-num":["16px",{lineHeight:"20px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"500"}],"display-hero-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"keypad-num":["24px",{lineHeight:"28px",fontWeight:"500"}],"display-hero":["34px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="返回" class="w-11 h-11 flex items-center justify-center -ml-2 rounded-full text-on-surface hover:text-primary active:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="随手记账 App Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBo60ftMu8aGcU_dUzKtcm1re4OKQlN1FAFXg7DXF1Awezuwu7SUkRW06ikcbsIgVUEZ3RL52mPrhaQeBYMyKuJj0ZQbS_z4306iaT-HfBGbSIIuo7HjuqdZYhGg2vWyEGAtFb4_Fr5uYv7seTX4nqq_JHv07DCRq2dLc5B1AbpoxB1NhwM4KKumrd0deW-3shGEpx16C8FMIZs_X1rTs6UDEueVkU4881D-CcC-JLH"><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">记账提醒</h1></div><div class="flex items-center shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbUmwcvJmsDUwMxvYobtAiVcKirFP2uBAEkUR4GSdlqVlbtU0ZaeGIhReFQ48p63AH3cDBYsIbld6VEvWenRhVljB86HPVRRXpwuGnn_zfHc_WDTw-J6swgeSXyeUzKTAgi9VyPj5JOh7Ksz-K65rXLigaE4qY_yLuXM_-KqyBj0_zF0CNgE9XLViwSkP2vCToUPYjS7OlGK9FPWmjWI5fl_3TOqRtiNgy73xfHysV"></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Toast Feedback Simulation Container -->
+<div class="fixed top-16 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px] w-[90%] max-w-sm" id="toast-notify">
+<div class="bg-surface-container-lowest text-on-surface p-space-md rounded-2xl shadow-xl flex items-start gap-space-sm border-l-4 border-primary">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-body-sm font-semibold text-primary">随手记账 · 刚刚</span>
+<span class="font-label-sm text-label-sm text-outline">测试通知</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface mt-0.5 line-clamp-2">🌿 今天有值得记录的美好生活吗？点击快速记一笔。</p>
+</div>
+</div>
+</div>
+<div class="px-margin pt-space-md flex flex-col gap-space-lg">
+<!-- 1. Hero Master Reminder Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm transition-shadow">
+<!-- Toggle Header -->
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">alarm</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">每日记账提醒</div>
+<div class="font-body-sm text-body-sm text-outline">培养轻松记账的微习惯</div>
+</div>
+</div>
+<!-- Master Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="master-switch" type="checkbox">
+<div class="w-12 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Time Display & Tuning -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col items-center text-center my-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">提醒时间</span>
+<div class="flex items-baseline gap-1 my-1">
+<span class="font-display-hero-mobile text-display-hero-mobile text-primary tracking-tight" id="current-time-display">21:30</span>
+<button aria-label="调整具体分秒" class="p-1 text-outline hover:text-primary transition-colors" id="edit-time-trigger" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[280px]">
+          在每晚放松时刻，用 1 分钟回顾今日花销
+        </p>
+<!-- Quick Suggestions Pill Group -->
+<div class="grid grid-cols-2 gap-space-xs w-full mt-space-md">
+<button class="time-chip py-2 px-space-sm bg-surface-container-lowest text-on-surface-variant rounded-lg font-body-sm text-body-sm text-center hover:bg-secondary-container hover:text-primary transition-all" data-time="09:00" type="button">
+            早间 09:00
+          </button>
+<button class="time-chip py-2 px-space-sm bg-surface-container-lowest text-on-surface-variant rounded-lg font-body-sm text-body-sm text-center hover:bg-secondary-container hover:text-primary transition-all" data-time="13:00" type="button">
+            午休 13:00
+          </button>
+<button class="time-chip active-chip py-2 px-space-sm bg-primary-container text-on-primary rounded-lg font-body-sm text-body-sm font-semibold text-center transition-all" data-time="21:30" type="button">
+            晚间 21:30
+          </button>
+<button class="time-chip py-2 px-space-sm bg-surface-container-lowest text-on-surface-variant rounded-lg font-body-sm text-body-sm text-center hover:bg-secondary-container hover:text-primary transition-all" data-time="23:00" type="button">
+            睡前 23:00
+          </button>
+</div>
+</div>
+</div>
+<!-- 2. Repetition & Frequency Section -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">calendar_today</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">重复周期</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary bg-secondary-container px-2 py-0.5 rounded-full font-medium">每天重复</span>
+</div>
+<!-- Quick Preset Segmented Control -->
+<div class="bg-surface-container-low p-1 rounded-xl flex items-center justify-between gap-1 mb-space-md">
+<button class="cycle-preset flex-1 py-1.5 text-center font-body-sm text-body-sm text-on-surface-variant rounded-lg transition-all" data-preset="workdays" type="button">仅工作日</button>
+<button class="cycle-preset flex-1 py-1.5 text-center font-body-sm text-body-sm text-on-surface-variant rounded-lg transition-all" data-preset="weekend" type="button">仅周末</button>
+<button class="cycle-preset active-preset flex-1 py-1.5 text-center font-body-sm text-body-sm font-semibold bg-surface-container-lowest text-primary shadow-sm rounded-lg transition-all" data-preset="daily" type="button">每天</button>
+</div>
+<!-- Day Bubbles -->
+<div class="flex items-center justify-between gap-1">
+<button class="day-toggle w-9 h-9 rounded-full bg-primary text-on-primary font-currency-num text-currency-num flex items-center justify-center transition-transform active:scale-90" data-day="1" type="button">一</button>
+<button class="day-toggle w-9 h-9 rounded-full bg-primary text-on-primary font-currency-num text-currency-num flex items-center justify-center transition-transform active:scale-90" data-day="2" type="button">二</button>
+<button class="day-toggle w-9 h-9 rounded-full bg-primary text-on-primary font-currency-num text-currency-num flex items-center justify-center transition-transform active:scale-90" data-day="3" type="button">三</button>
+<button class="day-toggle w-9 h-9 rounded-full bg-primary text-on-primary font-currency-num text-currency-num flex items-center justify-center transition-transform active:scale-90" data-day="4" type="button">四</button>
+<button class="day-toggle w-9 h-9 rounded-full bg-primary text-on-primary font-currency-num text-currency-num flex items-center justify-center transition-transform active:scale-90" data-day="5" type="button">五</button>
+<button class="day-toggle w-9 h-9 rounded-full bg-primary text-on-primary font-currency-num text-currency-num flex items-center justify-center transition-transform active:scale-90" data-day="6" type="button">六</button>
+<button class="day-toggle w-9 h-9 rounded-full bg-primary text-on-primary font-currency-num text-currency-num flex items-center justify-center transition-transform active:scale-90" data-day="7" type="button">日</button>
+</div>
+</div>
+<!-- 3. Smart Anti-Missing Strategies -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">psychology</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">智能防漏记策略</span>
+</div>
+<!-- Smart Detect 1 -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0 pr-space-sm">
+<div class="font-body-lg text-body-lg text-on-surface">智能防漏记检测</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">若当日已记账则不打扰；若无记录才温和推送</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="w-full h-px bg-surface-container"></div>
+<!-- Smart Detect 2 -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0 pr-space-sm">
+<div class="font-body-lg text-body-lg text-on-surface">大额未记账感知</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">检测到大额账单短信或快捷支付凭据时提醒补记</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="w-full h-px bg-surface-container"></div>
+<!-- Smart Detect 3 -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0 pr-space-sm">
+<div class="font-body-lg text-body-lg text-on-surface">周末轻量模式</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">周六日自动顺延至 22:00，享受悠闲假期</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- 4. Sound & Haptic & Live Notification Preview -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">volume_up</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">声音与触感</span>
+</div>
+<!-- Sound Selector Grid -->
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="sound-option flex items-center justify-between p-space-sm rounded-xl bg-secondary-container text-primary font-body-sm text-body-sm font-semibold transition-all" data-sound="water" type="button">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">water_drop</span>
+            清脆水滴
+          </span>
+<span class="material-symbols-outlined text-[16px] sound-check">check</span>
+</button>
+<button class="sound-option flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm transition-all" data-sound="spring" type="button">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">waves</span>
+            清泉石上
+          </span>
+<span class="material-symbols-outlined text-[16px] sound-check hidden">check</span>
+</button>
+<button class="sound-option flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm transition-all" data-sound="breeze" type="button">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">air</span>
+            林间微风
+          </span>
+<span class="material-symbols-outlined text-[16px] sound-check hidden">check</span>
+</button>
+<button class="sound-option flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm transition-all" data-sound="mute" type="button">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">vibration</span>
+            仅震动
+          </span>
+<span class="material-symbols-outlined text-[16px] sound-check hidden">check</span>
+</button>
+</div>
+<!-- Haptics Toggle -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-outline">vibration</span>
+<span class="font-body-md text-body-md text-on-surface">轻柔触感震动反馈</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Realistic Lock Screen Preview Card -->
+<div class="mt-space-xs bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">锁屏通知卡片效果预览</span>
+<span class="material-symbols-outlined text-[16px] text-outline">preview</span>
+</div>
+<div class="bg-surface-container-lowest/90 backdrop-blur-md rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-1.5">
+<div class="w-4 h-4 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[10px]">edit_note</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">随手记账</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline" id="preview-notify-time">21:30</span>
+</div>
+<div class="font-headline-sm text-body-sm font-medium text-on-surface">🌿 今天有值得记录的美好生活吗？</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">轻触开启，用 10 秒记下今日的咖啡与微风。</div>
+</div>
+</div>
+</div>
+<!-- 5. Do Not Disturb & Vacation Mode -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">do_not_disturb_on</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">免打扰与休假</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col min-w-0 pr-space-sm">
+<div class="font-body-lg text-body-lg text-on-surface">跟随夜间睡眠专注模式</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">系统进入睡眠或勿扰状态时自动保持静音</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="w-full h-px bg-surface-container"></div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col min-w-0 pr-space-sm">
+<div class="font-body-lg text-body-lg text-on-surface">休假免打扰模式</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">自定义假期区间，完全暂停日常提醒</div>
+</div>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-low text-primary font-body-sm text-body-sm font-medium hover:bg-secondary-container transition-colors flex items-center gap-1" type="button">
+<span>未设置</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- 6. Test Button & Save Actions -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<!-- Test Notification Trigger -->
+<button class="w-full py-3 rounded-xl bg-secondary-container text-on-secondary-fixed font-headline-sm text-headline-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-transform" id="btn-test-notify" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary">send</span>
+<span>发送一条测试通知</span>
+</button>
+<!-- Primary Save Button -->
+<button class="w-full py-3.5 rounded-2xl bg-primary text-on-primary font-headline-sm text-headline-sm shadow-md hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2" id="btn-save-settings" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>保存提醒设置</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // 1. Time pill quick switch
+    const timeChips = document.querySelectorAll('.time-chip');
+    const timeDisplay = document.getElementById('current-time-display');
+    const previewTime = document.getElementById('preview-notify-time');
+
+    timeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        timeChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary', 'font-semibold', 'active-chip');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        chip.classList.add('bg-primary-container', 'text-on-primary', 'font-semibold', 'active-chip');
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        
+        const newTime = chip.getAttribute('data-time');
+        if (timeDisplay) timeDisplay.textContent = newTime;
+        if (previewTime) previewTime.textContent = newTime;
+      });
+    });
+
+    // 2. Repetition Presets and Individual Day bubbles
+    const presets = document.querySelectorAll('.cycle-preset');
+    const dayButtons = document.querySelectorAll('.day-toggle');
+
+    function updateDaySelection(daysArray) {
+      dayButtons.forEach(btn => {
+        const d = parseInt(btn.getAttribute('data-day'), 10);
+        if (daysArray.includes(d)) {
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-surface-container-low', 'text-outline');
+        } else {
+          btn.classList.remove('bg-primary', 'text-on-primary');
+          btn.classList.add('bg-surface-container-low', 'text-outline');
+        }
+      });
+    }
+
+    presets.forEach(p => {
+      p.addEventListener('click', () => {
+        presets.forEach(btn => {
+          btn.classList.remove('active-preset', 'bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+          btn.classList.add('text-on-surface-variant');
+        });
+        p.classList.add('active-preset', 'bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+        p.classList.remove('text-on-surface-variant');
+
+        const presetType = p.getAttribute('data-preset');
+        if (presetType === 'workdays') {
+          updateDaySelection([1, 2, 3, 4, 5]);
+        } else if (presetType === 'weekend') {
+          updateDaySelection([6, 7]);
+        } else {
+          updateDaySelection([1, 2, 3, 4, 5, 6, 7]);
+        }
+      });
+    });
+
+    dayButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isSelected = btn.classList.contains('bg-primary');
+        if (isSelected) {
+          btn.classList.remove('bg-primary', 'text-on-primary');
+          btn.classList.add('bg-surface-container-low', 'text-outline');
+        } else {
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-surface-container-low', 'text-outline');
+        }
+      });
+    });
+
+    // 3. Sound options selector
+    const soundOptions = document.querySelectorAll('.sound-option');
+    soundOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        soundOptions.forEach(o => {
+          o.classList.remove('bg-secondary-container', 'text-primary', 'font-semibold');
+          o.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          const check = o.querySelector('.sound-check');
+          if (check) check.classList.add('hidden');
+        });
+        opt.classList.add('bg-secondary-container', 'text-primary', 'font-semibold');
+        opt.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        const activeCheck = opt.querySelector('.sound-check');
+        if (activeCheck) activeCheck.classList.remove('hidden');
+      });
+    });
+
+    // 4. Test Notification Simulation
+    const testBtn = document.getElementById('btn-test-notify');
+    const toast = document.getElementById('toast-notify');
+    let toastTimeout;
+
+    if (testBtn && toast) {
+      testBtn.addEventListener('click', () => {
+        clearTimeout(toastTimeout);
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+        }, 3200);
+      });
+    }
+
+    // 5. Save button micro-interaction
+    const saveBtn = document.getElementById('btn-save-settings');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        const originalContent = saveBtn.innerHTML;
+        saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">sync</span><span>正在保存...</span>';
+        saveBtn.disabled = true;
+
+        setTimeout(() => {
+          saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done_all</span><span>已保存</span>';
+          setTimeout(() => {
+            saveBtn.innerHTML = originalContent;
+            saveBtn.disabled = false;
+          }, 1500);
+        }, 600);
+      });
+    }
+  })();
+</script></main>
+
+
+</body></html>

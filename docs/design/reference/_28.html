@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-fixed": "#121e1a", "primary": "#006a42", "on-tertiary-fixed": "#410006", "secondary": "#54615c", "on-error-container": "#93000a", "secondary-container": "#d8e6df", "surface-tint": "#006d44", "secondary-fixed": "#d8e6df", "surface-container-highest": "#e1e2e4", "on-surface-variant": "#3d4a41", "tertiary-container": "#ca484a", "tertiary-fixed-dim": "#ffb3b0", "error-container": "#ffdad6", "on-surface": "#191c1e", "on-primary-fixed": "#002111", "on-primary-fixed-variant": "#005232", "surface-dim": "#d9dadc", "primary-container": "#008655", "inverse-surface": "#2e3132", "surface-variant": "#e1e2e4", "tertiary-fixed": "#ffdad8", "on-tertiary-container": "#fffbff", "on-primary": "#ffffff", "inverse-primary": "#62dd9e", "surface-container-high": "#e7e8ea", "on-secondary-container": "#5a6762", "surface": "#f8f9fb", "primary-fixed": "#80fab9", "surface-container-low": "#f2f4f6", "on-tertiary": "#ffffff", "on-background": "#191c1e", "on-secondary": "#ffffff", "surface-container": "#edeef0", "tertiary": "#a82f34", "on-tertiary-fixed-variant": "#8b1921", "on-secondary-fixed-variant": "#3d4945", "secondary-fixed-dim": "#bccac3", "background": "#f8f9fb", "surface-container-lowest": "#ffffff", "outline": "#6d7a70", "inverse-on-surface": "#f0f1f3", "error": "#ba1a1a", "on-primary-container": "#f6fff6", "primary-fixed-dim": "#62dd9e", "on-error": "#ffffff", "outline-variant": "#bccabf", "surface-bright": "#f8f9fb" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "1.5rem", "space-xs": "0.25rem", "space-md": "0.75rem", "margin": "1rem", "space-lg": "1rem", "gutter": "0.75rem", "space-sm": "0.5rem" }, fontFamily: { "keypad-num": ["Plus Jakarta Sans"], "headline-sm": ["Noto Sans"], "label-sm": ["Noto Sans"], "body-lg": ["Noto Sans"], "body-md": ["Noto Sans"], "display-hero": ["Plus Jakarta Sans"], "body-sm": ["Noto Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "currency-num": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"] }, fontSize: { "keypad-num": ["24px", { "lineHeight": "28px", "fontWeight": "500" }], "headline-sm": ["17px", { "lineHeight": "24px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "500" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "display-hero": ["34px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "display-hero-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "currency-num": ["16px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script><style>@layer base { html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; }</style></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="返回" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full hover:bg-surface-container active:scale-95 transition-all" onclick="history.back()"><span class="material-symbols-outlined text-on-surface text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">存入心愿金库</h1></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="flex-1 flex flex-col relative w-full pt-14 bg-surface pb-safe"><div class="flex flex-col w-full max-w-[480px] mx-auto px-margin pb-8 space-y-gutter">
+<!-- 1. 心愿标的概览卡片 -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_2px_12px_rgba(0,0,0,0.03)] relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-secondary-fixed/30 pointer-events-none blur-2xl"></div>
+<div class="flex items-start gap-space-md relative z-10">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="A premium classic Fujifilm mirrorless digital camera in elegant matte black finish with vintage dial details on a minimalist aesthetic wood desk under warm studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZeGogaz_AbaTn7GdAxY52-08HofO9-BI3-AKurnhq5eHbXmA8NY5ikwi_eLgEqbmuVzQXFmGBwCqI4JY-d3Rluwi40-x3tik68gBINb76WkbzSCOeRglQD9ROFXtMKyqSuR3deBeN-zof-F3Qty7yYGYClyHppg8mqS3Ah3RCr20tCy-HRd-znF_SFKjnaMHzatM4bs4NM87Jytu2ruXatX8zsf7kHEO1JSgcP0Ae">
+<span class="absolute bottom-1 right-1 bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-sm text-label-sm px-1 rounded">数码</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">富士 XT-5 微单相机</h2>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded-full flex-shrink-0">数码品质</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span>目标总额</span>
+<span class="font-currency-num text-currency-num text-on-surface">¥10,000</span>
+</p>
+</div>
+</div>
+<!-- 进度详情条 -->
+<div class="mt-4 pt-3 border-t-0 space-y-2 relative z-10">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">已存</span>
+<span class="font-currency-num text-currency-num text-primary">¥6,800</span>
+<span class="font-body-sm text-body-sm text-secondary">(68%)</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">还差</span>
+<span class="font-currency-num text-currency-num text-tertiary">¥3,200</span>
+</div>
+</div>
+<!-- 双色进度条容器 -->
+<div class="relative w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+<!-- 基础已存进度 68% -->
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full transition-all duration-500" style="width: 68%;"></div>
+<!-- 本次预计新增预览进度 (68% + 10% = 78%) -->
+<div class="absolute top-0 left-0 h-full bg-primary-fixed-dim/70 rounded-full transition-all duration-500" id="progress-preview" style="width: 78%;"></div>
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full" style="width: 68%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-secondary">
+<span class="flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          现存进度 68%
+        </span>
+<span class="text-primary font-medium flex items-center gap-0.5" id="preview-tag">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed-dim"></span>
+          存入后达 78%
+        </span>
+</div>
+</div>
+</section>
+<!-- 2. 存入金额输入与快捷选择 -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-space-md">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">存入金额</label>
+<span class="font-body-sm text-body-sm text-secondary">自动计算达标倒计时</span>
+</div>
+<!-- 主金额输入显示区域 -->
+<div class="bg-surface-container-low rounded-xl px-4 py-3 flex items-baseline gap-2">
+<span class="font-display-hero-mobile text-display-hero-mobile text-on-surface select-none">¥</span>
+<input class="w-full bg-transparent font-display-hero-mobile text-display-hero-mobile text-on-surface outline-none border-none p-0 focus:ring-0 placeholder:text-outline-variant" id="deposit-input" inputmode="decimal" placeholder="0.00" type="number" value="1000">
+<button class="text-outline hover:text-on-surface p-1 rounded-full flex items-center justify-center transition-colors" id="clear-btn">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+</button>
+</div>
+<!-- 快捷药丸胶囊选择 -->
+<div class="grid grid-cols-5 gap-1.5 pt-1" id="quick-capsules">
+<button class="capsule-btn py-2 px-1 rounded-lg bg-surface-container text-center font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high transition-all active:scale-95" data-val="200" type="button">¥200</button>
+<button class="capsule-btn py-2 px-1 rounded-lg bg-surface-container text-center font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high transition-all active:scale-95" data-val="500" type="button">¥500</button>
+<button class="capsule-btn py-2 px-1 rounded-lg bg-secondary-container text-center font-body-sm text-body-sm text-primary font-medium hover:bg-secondary-fixed transition-all active:scale-95 ring-0" data-val="1000" type="button">¥1,000</button>
+<button class="capsule-btn py-2 px-1 rounded-lg bg-surface-container text-center font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high transition-all active:scale-95" data-val="200" type="button">¥2,000</button>
+<button class="capsule-btn py-2 px-1 rounded-lg bg-surface-container text-center font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high transition-all active:scale-95 flex flex-col items-center justify-center" data-val="3200" type="button">
+<span>全额</span>
+<span class="font-label-sm text-label-sm text-secondary">¥3,200</span>
+</button>
+</div>
+<!-- 智能鼓励提示条 -->
+<div class="bg-surface-container-low rounded-lg p-3 flex items-center gap-space-sm text-on-surface-variant" id="insight-pill">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+</div>
+<p class="font-body-sm text-body-sm leading-tight" id="insight-text">
+        本次存入后，进度将提升至 <span class="text-primary font-semibold">78%</span>，预计提前 <span class="text-primary font-semibold">12</span> 天达成愿望！
+      </p>
+</div>
+</section>
+<!-- 3. 扣款/转出资金账户选择 -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-space-md">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">支出账户</label>
+<span class="font-body-sm text-body-sm text-secondary">优先从可用资金扣除</span>
+</div>
+<!-- 账户列表容器 -->
+<div class="space-y-2" id="account-group">
+<!-- 选项 1: 招商银行 (默认选中) -->
+<label class="account-item flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer transition-all active:scale-[0.99] group">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">招商银行储蓄卡</span>
+<span class="font-body-sm text-body-sm text-secondary">(8829)</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">可用余额 ¥28,500.00</p>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0 ml-2">
+<span class="check-icon material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+<input checked="" class="hidden" name="pay_source" type="radio" value="cmb">
+</label>
+<!-- 选项 2: 微信零钱 -->
+<label class="account-item flex items-center justify-between p-3 rounded-lg bg-surface hover:bg-surface-container-low cursor-pointer transition-all active:scale-[0.99] group">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div class="min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">微信支付零钱</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">可用余额 ¥1,420.50</p>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0 ml-2">
+<span class="check-icon material-symbols-outlined text-outline-variant text-[22px]">radio_button_unchecked</span>
+</div>
+<input class="hidden" name="pay_source" type="radio" value="wechat">
+</label>
+<!-- 选项 3: 支付宝余额 -->
+<label class="account-item flex items-center justify-between p-3 rounded-lg bg-surface hover:bg-surface-container-low cursor-pointer transition-all active:scale-[0.99] group">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div class="min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">支付宝余额</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">可用余额 ¥3,880.00</p>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0 ml-2">
+<span class="check-icon material-symbols-outlined text-outline-variant text-[22px]">radio_button_unchecked</span>
+</div>
+<input class="hidden" name="pay_source" type="radio" value="alipay">
+</label>
+<label class="account-item flex items-center justify-between p-3 rounded-lg bg-surface hover:bg-surface-container-low cursor-pointer transition-all active:scale-[0.99] group"><div class="flex items-center gap-space-sm min-w-0"><div class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-[20px]">credit_card</span></div><div class="min-w-0"><div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-on-surface font-medium truncate">工商银行储蓄卡</span><span class="font-body-sm text-body-sm text-secondary">(1042)</span></div><p class="font-label-sm text-label-sm text-on-surface-variant">可用余额 ¥1,549.50</p></div></div><div class="flex items-center gap-1 flex-shrink-0 ml-2"><span class="check-icon material-symbols-outlined text-outline-variant text-[22px]">radio_button_unchecked</span></div><input class="hidden" name="pay_source" type="radio" value="icbc"></label></div>
+</section><section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-space-md">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">存入账户</label>
+<span class="font-body-sm text-body-sm text-secondary">资金将归集至专属目标金库</span>
+</div>
+<div class="space-y-2"><!-- 选项 1: 招商银行储蓄卡(心愿专款子账户 / 8829) -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer transition-all active:scale-[0.99] group">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">招商银行储蓄卡 (8829)</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm px-1.5 py-0.5 rounded">心愿专户</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">专属子账户 · 专款专用受保护</p>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0 ml-2">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<input checked="" class="hidden" name="target_vault" type="radio" value="cmb_vault">
+</label>
+<!-- 选项 2: 支付宝 - 余额宝心愿专户 -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface hover:bg-surface-container-low cursor-pointer transition-all active:scale-[0.99] group">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">支付宝 - 余额宝心愿专户</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">年化约 1.85% · 边存边赚收益</p>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0 ml-2">
+<span class="material-symbols-outlined text-outline-variant text-[22px]">radio_button_unchecked</span>
+</div>
+<input class="hidden" name="target_vault" type="radio" value="alipay_vault">
+</label>
+<!-- 选项 3: 微信支付 - 零钱理财专户 -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface hover:bg-surface-container-low cursor-pointer transition-all active:scale-[0.99] group">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">微信支付 - 零钱理财专户</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">理财通专属稳健增值</p>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0 ml-2">
+<span class="material-symbols-outlined text-outline-variant text-[22px]">radio_button_unchecked</span>
+</div>
+<input class="hidden" name="target_vault" type="radio" value="wechat_vault">
+</label>
+<!-- 选项 4: 工商银行储蓄卡(心愿存单 / 1042) -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface hover:bg-surface-container-low cursor-pointer transition-all active:scale-[0.99] group">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">工商银行储蓄卡 (1042)</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">定期心愿存单 · 到期自动转存</p>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0 ml-2">
+<span class="material-symbols-outlined text-outline-variant text-[22px]">radio_button_unchecked</span>
+</div>
+<input class="hidden" name="target_vault" type="radio" value="icbc_vault">
+</label></div>
+</section>
+<!-- 4. 存入类型与计划模式 -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-4">
+<!-- 每周定存切换开关 -->
+<div class="flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-medium">开启每周定存计划</span>
+<span class="material-symbols-outlined text-primary text-[18px]">event_repeat</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">每周一同一时间自动存入该金额</p>
+</div>
+<!-- 自定义 Toggle Switch -->
+<button aria-checked="false" class="w-12 h-6 rounded-full bg-surface-container-highest p-0.5 transition-colors duration-200 ease-in-out relative flex items-center focus:outline-none" id="plan-toggle" type="button">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm transition-transform duration-200 transform translate-x-0" id="toggle-circle"></div>
+</button>
+</div>
+<!-- 备注留言卡片 -->
+<div class="space-y-1.5 pt-1">
+<label class="font-body-sm text-body-sm text-on-surface-variant flex items-center justify-between" for="memo-input">
+<span>心愿存入便签</span>
+<span class="text-secondary font-label-sm text-label-sm">仅自己可见</span>
+</label>
+<div class="relative bg-surface rounded-lg p-2.5 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">edit_note</span>
+<input class="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant border-none outline-none p-0 focus:ring-0" id="memo-input" maxlength="30" placeholder="写一句鼓励自己的话..." type="text" value="本周省下的咖啡基金，距离微单又近一步">
+</div>
+</div>
+</section>
+<!-- 5. 行动主按键与资金托管说明 -->
+<section class="pt-2 pb-4 space-y-3">
+<button class="w-full h-13 py-3.5 px-4 bg-primary text-on-primary rounded-xl font-headline-sm text-headline-sm font-semibold tracking-wide shadow-[0_4px_16px_rgba(0,106,66,0.28)] hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-2" id="submit-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span id="btn-label">确认存入 ¥1,000.00</span>
+</button>
+<div class="flex items-center justify-center gap-1 text-center font-body-sm text-body-sm text-secondary px-4">
+<span class="material-symbols-outlined text-[15px] text-outline">verified_user</span>
+<span>存入金额将冻结在心愿专用户头，不计入日常可用流动支出</span>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const input = document.getElementById('deposit-input');
+    const clearBtn = document.getElementById('clear-btn');
+    const btnLabel = document.getElementById('btn-label');
+    const previewBar = document.getElementById('progress-preview');
+    const previewTag = document.getElementById('preview-tag');
+    const insightText = document.getElementById('insight-text');
+    const capsules = document.querySelectorAll('.capsule-btn');
+    const totalGoal = 10000;
+    const currentSaved = 6800;
+
+    function formatCurrency(num) {
+      return Number(num).toLocaleString('zh-CN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function updateCalculations(val) {
+      const amount = parseFloat(val) || 0;
+      const newTotal = Math.min(totalGoal, currentSaved + amount);
+      const newPercent = Math.min(100, Math.round((newTotal / totalGoal) * 100));
+      const remainingDays = Math.max(1, Math.round((amount / 1000) * 12));
+
+      // 更新按钮文本
+      btnLabel.textContent = `确认存入 ¥${formatCurrency(amount)}`;
+
+      // 更新进度条预演宽度
+      if (previewBar) {
+        previewBar.style.width = `${newPercent}%`;
+      }
+
+      // 更新标签
+      if (previewTag) {
+        previewTag.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed-dim"></span> 存入后达 ${newPercent}%`;
+      }
+
+      // 更新文案
+      if (insightText) {
+        if (newPercent >= 100) {
+          insightText.innerHTML = `太棒了！本次存入后将<span class="text-primary font-semibold"> 100% 达成愿望</span>，立即解锁相机购买！`;
+        } else {
+          insightText.innerHTML = `本次存入后，进度将提升至 <span class="text-primary font-semibold">${newPercent}%</span>，预计提前 <span class="text-primary font-semibold">${remainingDays}</span> 天达成愿望！`;
+        }
+      }
+    }
+
+    // 快捷胶囊点击切换高亮
+    capsules.forEach(capsule => {
+      capsule.addEventListener('click', () => {
+        const val = capsule.getAttribute('data-val');
+        input.value = val;
+        
+        capsules.forEach(c => {
+          c.classList.remove('bg-secondary-container', 'text-primary', 'font-medium');
+          c.classList.add('bg-surface-container', 'text-on-surface');
+        });
+
+        capsule.classList.remove('bg-surface-container', 'text-on-surface');
+        capsule.classList.add('bg-secondary-container', 'text-primary', 'font-medium');
+
+        updateCalculations(val);
+      });
+    });
+
+    // 手动输入事件监听
+    input.addEventListener('input', (e) => {
+      const val = e.target.value;
+      capsules.forEach(c => {
+        if (c.getAttribute('data-val') === val) {
+          c.classList.remove('bg-surface-container', 'text-on-surface');
+          c.classList.add('bg-secondary-container', 'text-primary', 'font-medium');
+        } else {
+          c.classList.remove('bg-secondary-container', 'text-primary', 'font-medium');
+          c.classList.add('bg-surface-container', 'text-on-surface');
+        }
+      });
+      updateCalculations(val);
+    });
+
+    // 清空按钮
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      input.focus();
+      capsules.forEach(c => {
+        c.classList.remove('bg-secondary-container', 'text-primary', 'font-medium');
+        c.classList.add('bg-surface-container', 'text-on-surface');
+      });
+      updateCalculations(0);
+    });
+
+    // 扣款账户切换单选
+    const accountItems = document.querySelectorAll('.account-item');
+    accountItems.forEach(item => {
+      item.addEventListener('click', () => {
+        accountItems.forEach(ai => {
+          ai.classList.remove('bg-surface-container-low');
+          ai.classList.add('bg-surface');
+          const icon = ai.querySelector('.check-icon');
+          icon.textContent = 'radio_button_unchecked';
+          icon.classList.remove('text-primary');
+          icon.classList.add('text-outline-variant');
+          icon.style.fontVariationSettings = "'FILL' 0";
+          const radio = ai.querySelector('input[type="radio"]');
+          radio.checked = false;
+        });
+
+        item.classList.remove('bg-surface');
+        item.classList.add('bg-surface-container-low');
+        const activeIcon = item.querySelector('.check-icon');
+        activeIcon.textContent = 'check_circle';
+        activeIcon.classList.remove('text-outline-variant');
+        activeIcon.classList.add('text-primary');
+        activeIcon.style.fontVariationSettings = "'FILL' 1";
+        const activeRadio = item.querySelector('input[type="radio"]');
+        activeRadio.checked = true;
+      });
+    });
+
+    // 周期定存 Switch Toggle
+    const planToggle = document.getElementById('plan-toggle');
+    const toggleCircle = document.getElementById('toggle-circle');
+    let isPlanActive = false;
+
+    planToggle.addEventListener('click', () => {
+      isPlanActive = !isPlanActive;
+      planToggle.setAttribute('aria-checked', isPlanActive.toString());
+      if (isPlanActive) {
+        planToggle.classList.remove('bg-surface-container-highest');
+        planToggle.classList.add('bg-primary');
+        toggleCircle.classList.remove('translate-x-0');
+        toggleCircle.classList.add('translate-x-6');
+      } else {
+        planToggle.classList.remove('bg-primary');
+        planToggle.classList.add('bg-surface-container-highest');
+        toggleCircle.classList.remove('translate-x-6');
+        toggleCircle.classList.add('translate-x-0');
+      }
+    });
+
+    // 提交操作轻微触觉反馈
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.addEventListener('click', () => {
+      const originalText = btnLabel.textContent;
+      btnLabel.textContent = '正在划转存入...';
+      submitBtn.classList.add('opacity-90', 'pointer-events-none');
+
+      setTimeout(() => {
+        btnLabel.textContent = '存入成功！心愿进度已更新';
+        submitBtn.classList.remove('bg-primary');
+        submitBtn.classList.add('bg-primary-container');
+        setTimeout(() => {
+          btnLabel.textContent = originalText;
+          submitBtn.classList.remove('bg-primary-container', 'opacity-90', 'pointer-events-none');
+          submitBtn.classList.add('bg-primary');
+        }, 1500);
+      }, 700);
+    });
+  })();
+</script></main>
+
+</body></html>

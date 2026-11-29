@@ -1,0 +1,119 @@
+<template>
+  <view class="transaction-groups">
+    <view v-if="groups.length == 0" class="empty-state">
+      <image src="/static/design/illustration-24.png" class="empty-image" mode="aspectFit"></image>
+      <text class="empty-title">还没有匹配的账单</text>
+      <text class="muted">试试其他关键词，或记下第一笔收支</text>
+    </view>
+    <view v-for="group in groups" :key="group.date" class="day-group">
+      <view class="day-heading">
+        <view class="row"><text class="day-date">{{ dateLabel(group.date) }}</text><text class="day-badge">{{ dayLabel(group.date) }}</text></view>
+        <text class="day-summary">{{ '出 ¥' + formatAmount(group.expense) + '　入 ¥' + formatAmount(group.income) }}</text>
+      </view>
+      <view class="day-card">
+        <view v-for="(tx, index) in group.items" :key="tx.id" class="transaction" :class="{ 'transaction-border': index > 0 }" @tap="open(tx)">
+          <view class="category-icon" :style="{ 'background-color': tx.kind == 'income' ? '#dcf8e8' : '#f7ecec' }"><text class="glyph" :style="{ color: tx.kind == 'income' ? '#006a42' : '#a82f34' }">{{ iconFor(tx.category) }}</text></view>
+          <view class="transaction-copy">
+            <view class="row"><text class="transaction-title">{{ titleFor(tx) }}</text><text class="category-label">{{ tx.category }}</text></view>
+            <text class="transaction-meta">{{ tx.date.slice(11) + ' · ' + tx.account + ' · ' + tx.note }}</text>
+          </view>
+          <text class="transaction-amount" :style="{ color: tx.kind == 'income' ? '#006a42' : '#a82f34' }">{{ (tx.kind == 'income' ? '+' : tx.kind == 'transfer' ? '' : '−') + '¥' + formatAmount(tx.amount) }}</text>
+        </view>
+      </view>
+    </view>
+    <view class="list-end"><text class="glyph end-icon"></text><text class="muted">{{ '已展示 ' + filtered.length + ' 笔账单' }}</text></view>
+  </view>
+</template>
+<script setup lang="uts">
+import { computed } from 'vue';
+import { transactions, selectedTransaction, money, type Transaction } from '@/services/ledger';
+import { openScreen } from '@/services/screen';
+const props = defineProps({ filter: { type: String, default: '全部' }, query: { type: String, default: '' } });
+type DayGroup = { date: string; items: Transaction[]; expense: number; income: number };
+const filtered = computed((): Transaction[] => transactions.value.filter((tx: Transaction): boolean => {
+  if (props.filter == '支出' && tx.kind != 'expense') return false;
+  if (props.filter == '收入' && tx.kind != 'income') return false;
+  if (props.filter.includes('大额') && tx.amount <= 500) return false;
+  if (props.filter.includes('餐饮') && tx.category != '餐饮') return false;
+  if (['微信支付', '支付宝'].includes(props.filter) && tx.account != props.filter) return false;
+  return props.query.length == 0 || (tx.note + tx.category + tx.account + tx.amount.toString()).toLowerCase().includes(props.query.toLowerCase());
+}));
+const groups = computed((): DayGroup[] => {
+  const result: DayGroup[] = [];
+  filtered.value.forEach((tx: Transaction) => {
+    const date = tx.date.slice(0, 10);
+    let group = result.find((item: DayGroup): boolean => item.date == date);
+    if (group == null) { group = { date, items: [], expense: 0, income: 0 }; result.push(group); }
+    group.items.push(tx);
+    if (tx.kind == 'expense') group.expense += tx.amount;
+    if (tx.kind == 'income') group.income += tx.amount;
+  });
+  return result.sort((a: DayGroup, b: DayGroup): number => a.date == b.date ? 0 : a.date < b.date ? 1 : -1);
+});
+function formatAmount(value: number): string { return money(value); }
+function dateLabel(value: string): string { return parseInt(value.slice(5, 7)).toString() + '月' + parseInt(value.slice(8, 10)).toString() + '日'; }
+function dayLabel(value: string): string { return value == '2026-11-28' ? '今天' : value == '2026-11-27' ? '昨天' : ''; }
+function titleFor(tx: Transaction): string { return tx.note.includes(' · ') ? tx.note.split(' · ')[0] : tx.category; }
+function iconFor(category: string): string {
+  if (category == '餐饮') return '\ue56c';
+  if (category == '交通') return '\ueffa';
+  if (category == '购物') return '\uf1cc';
+  if (category == '工资') return '\ue850';
+  if (category == '住房') return '\ue9b2';
+  return '\ue8f9';
+}
+function open(tx: Transaction) { selectedTransaction.value = tx; openScreen(2); }
+</script>
+
+
+
+<style>
+.transaction-groups { padding: 12px 0; }
+
+.row { flex-direction: row; align-items: center; }
+
+.day-group { margin-bottom: 12px; }
+
+.day-heading { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 8rpx 10rpx; }
+
+.day-date { color: #3d4a41; font-size: 23.077rpx; font-weight: 600; }
+
+.day-badge { color: #6d7a70; font-size: 19.23rpx; margin-left: 10rpx; }
+
+.day-summary { color: #6d7a70; font-size: 21.154rpx; }
+
+.day-card { background-color: #ffffff; border-radius: 23.077rpx; overflow: hidden; }
+
+.transaction { flex-direction: row; align-items: center; padding: 23.077rpx; }
+
+.transaction-border { border-top-width: 1.923rpx; border-top-style: solid; border-top-color: #f2f4f6; }
+
+.category-icon { width: 76.923rpx; height: 76.923rpx; border-radius: 18rpx; align-items: center; justify-content: center; margin-right: 18rpx; }
+
+.glyph { font-family: LedgerSymbols; font-size: 38.462rpx; }
+
+.transaction-copy { flex: 1; min-width: 0; }
+
+.transaction-title { color: #191c1e; font-size: 26.923rpx; font-weight: 600; }
+
+.category-label { color: #6d7a70; background-color: #f2f4f6; border-radius: 6rpx; font-size: 19.23rpx; padding: 2rpx 6rpx; margin-left: 8rpx; }
+
+.transaction-meta { font-size: 21.154rpx; color: #6d7a70; margin-top: 6rpx; lines: 1; text-overflow: ellipsis; }
+
+.transaction-amount { font-family: LedgerNumbers; font-size: 26.923rpx; font-weight: 600; margin-left: 12rpx; }
+
+.list-end { align-items: center; padding: 24rpx; }
+
+.end-icon { color: #006a42; margin-bottom: 12rpx; }
+
+.muted { color: #6d7a70; font-size: 23rpx; }
+
+.empty-state { align-items: center; padding: 48rpx 0; }
+
+.empty-image { width: 230rpx; height: 230rpx; }
+
+.empty-title { font-size: 30rpx; color: #191c1e; margin: 20rpx 0 12rpx; }
+</style>
+
+
+

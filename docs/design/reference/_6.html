@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#3d4945","on-secondary-fixed":"#121e1a","on-primary":"#ffffff","surface-variant":"#e1e2e4","on-tertiary-fixed-variant":"#8b1921","background":"#f8f9fb","primary-container":"#008655","on-background":"#191c1e","on-surface-variant":"#3d4a41","tertiary-fixed":"#ffdad8","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#bccac3","on-error-container":"#93000a","primary":"#006a42","surface-container-high":"#e7e8ea","surface-bright":"#f8f9fb","on-primary-container":"#f6fff6","inverse-on-surface":"#f0f1f3","inverse-primary":"#62dd9e","on-primary-fixed-variant":"#005232","error":"#ba1a1a","on-tertiary-container":"#fffbff","primary-fixed":"#80fab9","on-tertiary-fixed":"#410006","on-error":"#ffffff","on-secondary":"#ffffff","on-tertiary":"#ffffff","on-primary-fixed":"#002111","outline":"#6d7a70","inverse-surface":"#2e3132","tertiary":"#a82f34","primary-fixed-dim":"#62dd9e","on-secondary-container":"#5a6762","secondary":"#54615c","surface-tint":"#006d44","surface":"#f8f9fb","surface-container":"#edeef0","surface-dim":"#d9dadc","error-container":"#ffdad6","outline-variant":"#bccabf","secondary-container":"#d8e6df","tertiary-fixed-dim":"#ffb3b0","on-surface":"#191c1e","surface-container-highest":"#e1e2e4","tertiary-container":"#ca484a","surface-container-low":"#f2f4f6","secondary-fixed":"#d8e6df"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"1.5rem","space-xs":"0.25rem",gutter:"0.75rem",margin:"1rem","space-sm":"0.5rem","space-md":"0.75rem","space-lg":"1rem"},fontFamily:{"body-md":["Noto Sans"],"body-lg":["Noto Sans"],"headline-sm":["Noto Sans"],"headline-lg":["Plus Jakarta Sans"],"currency-num":["Plus Jakarta Sans"],"label-sm":["Noto Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-sm":["Noto Sans"],"keypad-num":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"]},fontSize:{"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["15px",{lineHeight:"22px",fontWeight:"500"}],"headline-sm":["17px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"currency-num":["16px",{lineHeight:"20px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"500"}],"display-hero-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"keypad-num":["24px",{lineHeight:"28px",fontWeight:"500"}],"display-hero":["34px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="返回" class="w-11 h-11 flex items-center justify-center -ml-2 rounded-full text-on-surface hover:text-primary active:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="随手记账 App Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBo60ftMu8aGcU_dUzKtcm1re4OKQlN1FAFXg7DXF1Awezuwu7SUkRW06ikcbsIgVUEZ3RL52mPrhaQeBYMyKuJj0ZQbS_z4306iaT-HfBGbSIIuo7HjuqdZYhGg2vWyEGAtFb4_Fr5uYv7seTX4nqq_JHv07DCRq2dLc5B1AbpoxB1NhwM4KKumrd0deW-3shGEpx16C8FMIZs_X1rTs6UDEueVkU4881D-CcC-JLH"><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">数据导出</h1></div><div class="flex items-center shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbUmwcvJmsDUwMxvYobtAiVcKirFP2uBAEkUR4GSdlqVlbtU0ZaeGIhReFQ48p63AH3cDBYsIbld6VEvWenRhVljB86HPVRRXpwuGnn_zfHc_WDTw-J6swgeSXyeUzKTAgi9VyPj5JOh7Ksz-K65rXLigaE4qY_yLuXM_-KqyBj0_zF0CNgE9XLViwSkP2vCToUPYjS7OlGK9FPWmjWI5fl_3TOqRtiNgy73xfHysV"></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<div class="px-margin pt-space-md space-y-gutter">
+<!-- 顶部核心引导与概览卡片 -->
+<div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-secondary-container/30 pointer-events-none blur-2xl"></div>
+<div class="relative flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-primary font-body-sm">
+<span class="material-symbols-outlined text-[18px]">cloud_download</span>
+<span>离线资产归档</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">导出财务数据</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          生成标准结构化明细报表，便于在 Excel、WPS 等表格软件中统计分析或长久离线备份。
+        </p>
+<div class="mt-space-xs flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: &quot;FILL&quot; 1;">receipt_long</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">当前匹配明细</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-currency-num text-currency-num text-primary" id="export-count-badge">362 笔</span>
+<span class="font-body-sm text-body-sm text-outline">| 2026/01/01 - 至今</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 1. 导出格式选择 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">导出格式</h3>
+<span class="font-body-sm text-body-sm text-outline">推荐 .xlsx</span>
+</div>
+<!-- 格式单选卡片 -->
+<div class="grid grid-cols-2 gap-space-sm" id="format-selector">
+<!-- Excel Option (Selected) -->
+<button class="relative flex flex-col items-start p-space-md rounded-lg bg-secondary-container/40 text-left transition-all" id="format-btn-xlsx" onclick="selectFormat('xlsx')" type="button">
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">推荐</span>
+<div class="w-8 h-8 rounded-lg bg-primary-container/15 flex items-center justify-center text-primary mb-space-xs">
+<span class="material-symbols-outlined text-[20px]">table_chart</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Excel 工作簿</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">.xlsx (含透视表与样式)</span>
+</button>
+<!-- CSV Option -->
+<button class="relative flex flex-col items-start p-space-md rounded-lg bg-surface-container-low text-left opacity-80 hover:opacity-100 transition-all" id="format-btn-csv" onclick="selectFormat('csv')" type="button">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary mb-space-xs">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">纯文本 CSV</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">.csv (逗号分隔通用格式)</span>
+</button>
+</div>
+<!-- 格式增强开关 -->
+<div class="pt-space-xs space-y-space-sm">
+<label class="flex items-center justify-between py-1 cursor-pointer">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">包含表头统计摘要汇总</span>
+<span class="font-body-sm text-body-sm text-outline">在首行追加分类收支总额与结余</span>
+</div>
+<input checked="" class="w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between py-1 cursor-pointer">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">金额千分位格式化</span>
+<span class="font-body-sm text-body-sm text-outline">如 ¥12,345.00，方便阅读</span>
+</div>
+<input checked="" class="w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+</div>
+</div>
+<!-- 2. 数据筛选范围 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">数据筛选范围</h3>
+<span class="font-body-sm text-body-sm text-primary cursor-pointer active:opacity-70" onclick="resetFilters()">重置条件</span>
+</div>
+<!-- 时间区间快捷药丸 -->
+<div class="space-y-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">时间跨度</span>
+<div class="flex flex-wrap gap-1.5" id="date-pills">
+<button class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm bg-surface-container text-on-surface-variant" onclick="setDateRange('this_month', this)" type="button">本月</button>
+<button class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm bg-surface-container text-on-surface-variant" onclick="setDateRange('last_3m', this)" type="button">近 3 个月</button>
+<button class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm bg-primary text-on-primary" onclick="setDateRange('this_year', this)" type="button">本年度(2026)</button>
+<button class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm bg-surface-container text-on-surface-variant" onclick="setDateRange('all', this)" type="button">全部历史</button>
+<button class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm bg-surface-container text-on-surface-variant flex items-center gap-1" onclick="setDateRange('custom', this)" type="button">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>自定义
+          </button>
+</div>
+<div class="flex items-center justify-between px-space-md py-2 mt-1 rounded-lg bg-surface-container-low text-on-surface-variant font-body-sm">
+<span>精准区间</span>
+<span class="font-currency-num text-body-md text-on-surface">2026-01-01 至 2026-11-28</span>
+</div>
+</div>
+<!-- 交易类型复选胶囊 -->
+<div class="space-y-space-xs pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">交易类型</span>
+<div class="grid grid-cols-3 gap-2" id="type-pills">
+<label class="flex items-center justify-center gap-1.5 py-2 px-space-sm rounded-lg bg-secondary-container/40 text-on-surface-variant font-body-md text-center cursor-pointer has-[:checked]:bg-primary-container/15 has-[:checked]:text-primary font-medium">
+<input checked="" class="hidden" onchange="updateCount(220)" type="checkbox">
+<span class="material-symbols-outlined text-[18px]">trending_down</span>
+<span>支出</span>
+</label>
+<label class="flex items-center justify-center gap-1.5 py-2 px-space-sm rounded-lg bg-secondary-container/40 text-on-surface-variant font-body-md text-center cursor-pointer has-[:checked]:bg-primary-container/15 has-[:checked]:text-primary font-medium">
+<input checked="" class="hidden" onchange="updateCount(112)" type="checkbox">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span>收入</span>
+</label>
+<label class="flex items-center justify-center gap-1.5 py-2 px-space-sm rounded-lg bg-secondary-container/40 text-on-surface-variant font-body-md text-center cursor-pointer has-[:checked]:bg-primary-container/15 has-[:checked]:text-primary font-medium">
+<input checked="" class="hidden" onchange="updateCount(30)" type="checkbox">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>转账</span>
+</label>
+</div>
+</div>
+<!-- 账户范围选择 -->
+<div class="flex items-center justify-between p-space-md rounded-lg bg-surface-container-low cursor-pointer active:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface">结算账户范围</span>
+<span class="font-body-sm text-body-sm text-outline truncate">招商银行、微信零钱、支付宝等 6 个账户</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant shrink-0">
+<span class="font-body-sm text-body-sm text-primary">全部 (6)</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- 收支分类选择 -->
+<div class="flex items-center justify-between p-space-md rounded-lg bg-surface-container-low cursor-pointer active:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">category</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface">收支分类</span>
+<span class="font-body-sm text-body-sm text-outline truncate">包含餐饮美食、数码科技、居家日用全部</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant shrink-0">
+<span class="font-body-sm text-body-sm text-primary">全部分类</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- 3. 高级选项与字段定制 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">导出字段预览</h3>
+<p class="font-body-sm text-body-sm text-outline">已预选 8 个核心财务字段</p>
+</div>
+<button class="text-primary flex items-center font-body-sm" onclick="toggleFieldsDetail()" type="button">
+<span id="fields-toggle-text">查看明细</span>
+<span class="material-symbols-outlined text-[18px]" id="fields-toggle-icon">expand_more</span>
+</button>
+</div>
+<!-- 快速标签展示 -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm">交易时间</span>
+<span class="px-2 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm">收支类型</span>
+<span class="px-2 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm">金额 (CNY)</span>
+<span class="px-2 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm">主分类 / 子分类</span>
+<span class="px-2 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm">账户名称</span>
+<span class="px-2 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm">商户 / 对象</span>
+<span class="px-2 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm">备注详情</span>
+<span class="px-2 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-sm">凭证图片链接</span>
+</div>
+<!-- 折叠字段清单 -->
+<div class="hidden pt-space-xs space-y-space-xs" id="fields-detail">
+<label class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface">包含备注与自定义标签 (Tags)</span>
+<input checked="" class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface">包含关联转账信息 (来源/去向账户)</span>
+<input checked="" class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface">包含收据附件标记 (是否有图片凭证)</span>
+<input class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+</div>
+</div>
+<!-- 4. 历史导出记录 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">历史导出记录</h3>
+<span class="font-body-sm text-body-sm text-outline">本地保留 7 天</span>
+</div>
+<!-- 历史条目 1 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">2026年11月财务流水.xlsx</span>
+<span class="font-body-sm text-body-sm text-outline truncate">2026-11-20 18:24 · 24.8 KB · 86 笔</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="分享历史文件" class="w-9 h-9 flex items-center justify-center rounded-full text-secondary hover:text-primary active:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[19px]">share</span>
+</button>
+<button aria-label="下载历史文件" class="w-9 h-9 flex items-center justify-center rounded-full text-secondary hover:text-primary active:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[19px]">download</span>
+</button>
+</div>
+</div>
+<!-- 历史条目 2 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">csv</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">2025全年度收支汇总备份.csv</span>
+<span class="font-body-sm text-body-sm text-outline truncate">2026-01-02 10:15 · 128.2 KB · 1,420 笔</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="分享历史文件" class="w-9 h-9 flex items-center justify-center rounded-full text-secondary hover:text-primary active:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[19px]">share</span>
+</button>
+<button aria-label="下载历史文件" class="w-9 h-9 flex items-center justify-center rounded-full text-secondary hover:text-primary active:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[19px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 5. 底部主操作区 -->
+<div class="pt-space-md space-y-space-sm">
+<button class="w-full h-12 flex items-center justify-center gap-space-xs rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm shadow-md active:scale-[0.98] transition-transform" id="start-export-btn" onclick="triggerExport()" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &quot;FILL&quot; 1;">file_export</span>
+<span id="btn-label">生成并导出数据 (362 笔)</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-outline text-center">
+<span class="material-symbols-outlined text-[15px] text-primary">verified_user</span>
+<span class="font-label-sm text-label-sm">数据均在本地安全脱敏打包，绝不上传第三方服务器</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let currentFormat = 'xlsx';
+  let isDetailsOpen = false;
+
+  function selectFormat(type) {
+    currentFormat = type;
+    const xlsxBtn = document.getElementById('format-btn-xlsx');
+    const csvBtn = document.getElementById('format-btn-csv');
+
+    if (type === 'xlsx') {
+      xlsxBtn.className = "relative flex flex-col items-start p-space-md rounded-lg bg-secondary-container/40 text-left transition-all";
+      csvBtn.className = "relative flex flex-col items-start p-space-md rounded-lg bg-surface-container-low text-left opacity-80 hover:opacity-100 transition-all";
+    } else {
+      csvBtn.className = "relative flex flex-col items-start p-space-md rounded-lg bg-secondary-container/40 text-left transition-all";
+      xlsxBtn.className = "relative flex flex-col items-start p-space-md rounded-lg bg-surface-container-low text-left opacity-80 hover:opacity-100 transition-all";
+    }
+  }
+
+  function setDateRange(rangeKey, el) {
+    const pills = document.querySelectorAll('#date-pills button');
+    pills.forEach(p => {
+      p.className = 'px-space-md py-1.5 rounded-full font-body-sm text-body-sm bg-surface-container text-on-surface-variant flex items-center gap-1';
+    });
+    el.className = 'px-space-md py-1.5 rounded-full font-body-sm text-body-sm bg-primary text-on-primary flex items-center gap-1';
+
+    const countMap = {
+      'this_month': '48 笔',
+      'last_3m': '115 笔',
+      'this_year': '362 笔',
+      'all': '1,420 笔',
+      'custom': '86 笔'
+    };
+    const c = countMap[rangeKey] || '362 笔';
+    document.getElementById('export-count-badge').textContent = c;
+    document.getElementById('btn-label').textContent = '生成并导出数据 (' + c + ')';
+  }
+
+  function resetFilters() {
+    const pills = document.querySelectorAll('#date-pills button');
+    if (pills.length >= 3) {
+      setDateRange('this_year', pills[2]);
+    }
+  }
+
+  function toggleFieldsDetail() {
+    isDetailsOpen = !isDetailsOpen;
+    const detailBox = document.getElementById('fields-detail');
+    const toggleIcon = document.getElementById('fields-toggle-icon');
+    const toggleText = document.getElementById('fields-toggle-text');
+
+    if (isDetailsOpen) {
+      detailBox.classList.remove('hidden');
+      toggleIcon.textContent = 'expand_less';
+      toggleText.textContent = '收起选项';
+    } else {
+      detailBox.classList.add('hidden');
+      toggleIcon.textContent = 'expand_more';
+      toggleText.textContent = '查看明细';
+    }
+  }
+
+  function triggerExport() {
+    const btn = document.getElementById('start-export-btn');
+    const originalText = btn.innerHTML;
+    
+    btn.disabled = true;
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>正在本地编译报表...</span>';
+    
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done</span><span>导出就绪，已唤起系统分享</span>';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }, 2000);
+    }, 1200);
+  }
+</script></main>
+
+
+</body></html>

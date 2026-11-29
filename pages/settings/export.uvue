@@ -1,0 +1,716 @@
+<!-- 数据导出: reconstructed from design _6. Native components, no embedded HTML. -->
+<template>
+<ledger-shell>
+<view class="lv-8"><ledger-navbar title="数据导出" :show-logo="true" show-back :auto-back="false" @back="tap(0)"><template #right><view class="lv-7"><image class="lv-18" src="/static/design/asset-c443370500d6.jpg" mode="aspectFill"></image></view></template></ledger-navbar>
+<view class="s6-13"><view class="s6-14" @tap.stop="tap(23)"><view class="s6-15"><view class="s6-16"><view class="s6-17"></view>
+<view class="lv-100"><view class="s6-19"><text class="lv-164 ledger-symbol"></text>
+<text class="s6-22">离线资产归档</text></view>
+<text class="s6-24">导出财务数据</text>
+<text class="s6-26"> 生成标准结构化明细报表，便于在 Excel、WPS 等表格软件中统计分析或长久离线备份。 </text>
+<view class="lv-199"><view class="lv-1"><text class="lv-51 ledger-symbol"></text>
+<text class="lt-17">当前匹配明细</text></view>
+<view class="lv-1"><text class="lv-198" data-design-id="export-count-badge">362 笔</text>
+<text class="lt-53">| 2026/01/01 - 至今</text></view></view></view></view>
+<view class="s6-39"><view class="lv-6"><text class="lt-7">导出格式</text>
+<text class="lt-53">推荐 .xlsx</text></view>
+<view class="lv-317" data-design-id="format-selector"><view class="s6-46" @tap.stop="tap(1)" :style="choiceStyle(&quot;format&quot;, 'xlsx')" data-design-id="format-btn-xlsx"><text class="s6-47">推荐</text>
+<view class="s6-49"><text class="lt-40 ledger-symbol"></text></view>
+<text class="lt-7">Excel 工作簿</text>
+<text class="lv-200">.xlsx (含透视表与样式)</text></view>
+<view class="s6-56" @tap.stop="tap(2)" :style="choiceStyle(&quot;format&quot;, 'csv')" data-design-id="format-btn-csv"><view class="s6-57"><text class="lt-100 ledger-symbol"></text></view>
+<text class="lt-7">纯文本 CSV</text>
+<text class="lv-200">.csv (逗号分隔通用格式)</text></view></view>
+<view class="lv-201"><view class="lv-288" @tap.stop="tap(3)" :style="choiceStyle(&quot;s6-64&quot;, '包含表头统计摘要汇总 在首行追加分类收支总额与结余')"><view class="lv-5"><text class="lt-15">包含表头统计摘要汇总</text>
+<text class="lt-53">在首行追加分类收支总额与结余</text></view>
+<view class="ledger-checkbox" :class="{ 'ledger-checkbox-on': toggle0 }" @tap="toggle0 = !toggle0"><text class="ledger-symbol ledger-check">{{ toggle0 ? '' : '' }}</text></view></view>
+<view class="s6-72" @tap.stop="tap(4)" :style="choiceStyle(&quot;s6-64&quot;, '金额千分位格式化 如 ¥12,345.00，方便阅读')"><view class="lv-5"><text class="lt-15">金额千分位格式化</text>
+<text class="lt-53">如 ¥12,345.00，方便阅读</text></view>
+<view class="ledger-checkbox" :class="{ 'ledger-checkbox-on': toggle1 }" @tap="toggle1 = !toggle1"><text class="ledger-symbol ledger-check">{{ toggle1 ? '' : '' }}</text></view></view></view></view>
+<view class="s6-79"><view class="lv-6"><text class="lt-7">数据筛选范围</text>
+<text class="lt-229" @tap.stop="tap(5)" :style="choiceStyle(&quot;s6-80&quot;, '重置条件')">重置条件</text></view>
+<view class="lv-21"><text class="lt-17">时间跨度</text>
+<view class="s6-88" data-design-id="date-pills"><view class="lv-202" @tap.stop="tap(6)" :style="choiceStyle(&quot;range&quot;, 'this_month')"><text class="lt-10">本月</text></view>
+<view class="lv-202" @tap.stop="tap(7)" :style="choiceStyle(&quot;range&quot;, 'last_3m')"><text class="lt-10">近 3 个月</text></view>
+<view class="s6-93" @tap.stop="tap(8)" :style="choiceStyle(&quot;range&quot;, 'this_year')"><text class="lt-144">本年度(2026)</text></view>
+<view class="lv-202" @tap.stop="tap(9)" :style="choiceStyle(&quot;range&quot;, 'all')"><text class="lt-10">全部历史</text></view>
+<view class="s6-97" @tap.stop="tap(10)" :style="choiceStyle(&quot;range&quot;, 'custom')"><text class="s6-98 ledger-symbol"></text>
+<text class="lt-10">自定义</text></view></view>
+<view class="s6-101"><text class="lt-158">精准区间</text>
+<text class="s6-104">2026-01-01 至 2026-11-28</text></view></view>
+<view class="lv-201"><text class="lt-17">交易类型</text>
+<view class="s6-109" data-design-id="type-pills"><view class="lv-319" @tap.stop="tap(11)" :style="choiceStyle(&quot;type-pills&quot;, '支出')"><view class="ledger-checkbox" :class="{ 'ledger-checkbox-on': toggle2 }" @tap="toggle2 = !toggle2" style="display: none;" v-if="false"><text class="ledger-symbol ledger-check">{{ toggle2 ? '' : '' }}</text></view>
+<text class="lv-60 ledger-symbol"></text>
+<text class="lt-281">支出</text></view>
+<view class="lv-319" @tap.stop="tap(12)" :style="choiceStyle(&quot;type-pills&quot;, '收入')"><view class="ledger-checkbox" :class="{ 'ledger-checkbox-on': toggle3 }" @tap="toggle3 = !toggle3" style="display: none;" v-if="false"><text class="ledger-symbol ledger-check">{{ toggle3 ? '' : '' }}</text></view>
+<text class="lv-60 ledger-symbol"></text>
+<text class="lt-281">收入</text></view>
+<view class="s6-122" @tap.stop="tap(13)" :style="choiceStyle(&quot;type-pills&quot;, '转账')"><view class="ledger-checkbox" :class="{ 'ledger-checkbox-on': toggle4 }" @tap="toggle4 = !toggle4" style="display: none;" v-if="false"><text class="ledger-symbol ledger-check">{{ toggle4 ? '' : '' }}</text></view>
+<text class="lv-60 ledger-symbol"></text>
+<text class="lt-281">转账</text></view></view></view>
+<view class="lv-321"><view class="lv-2"><view class="lv-204"><text class="lt-196 ledger-symbol"></text></view>
+<view class="lv-3"><text class="lt-15">结算账户范围</text>
+<text class="lt-197">招商银行、微信零钱、支付宝等 6 个账户</text></view></view>
+<view class="lv-7"><text class="lv-320">全部 (6)</text>
+<text class="lt-196 ledger-symbol"></text></view></view>
+<view class="lv-321"><view class="lv-2"><view class="lv-204"><text class="lt-196 ledger-symbol"></text></view>
+<view class="lv-3"><text class="lt-15">收支分类</text>
+<text class="lt-197">包含餐饮美食、数码科技、居家日用全部</text></view></view>
+<view class="lv-7"><text class="lv-320">全部分类</text>
+<text class="lt-196 ledger-symbol"></text></view></view></view>
+<view class="s6-158"><view class="lv-6"><view class="lv-5"><text class="lt-7">导出字段预览</text>
+<text class="lt-53">已预选 8 个核心财务字段</text></view>
+<view class="lv-1" @tap.stop="tap(14)" :style="choiceStyle(&quot;s6-159&quot;, '查看明细')"><text class="s6-166" data-design-id="fields-toggle-text">查看明细</text>
+<text class="lt-407 ledger-symbol" data-design-id="fields-toggle-icon"></text></view></view>
+<view class="s6-170"><text class="lv-56">交易时间</text>
+<text class="lv-56">收支类型</text>
+<text class="lv-56">金额 (CNY)</text>
+<text class="lv-56">主分类 / 子分类</text>
+<text class="lv-56">账户名称</text>
+<text class="lv-56">商户 / 对象</text>
+<text class="lv-56">备注详情</text>
+<text class="s6-185">凭证图片链接</text></view>
+<view class="lv-201" v-if="detailsOpen" data-design-id="fields-detail"><view class="s6-188" @tap.stop="tap(15)" :style="choiceStyle(&quot;fields-detail&quot;, '包含备注与自定义标签 (Tags)')"><text class="lt-15">包含备注与自定义标签 (Tags)</text>
+<view class="ledger-checkbox" :class="{ 'ledger-checkbox-on': toggle5 }" @tap="toggle5 = !toggle5"><text class="ledger-symbol ledger-check">{{ toggle5 ? '' : '' }}</text></view></view>
+<view class="lv-199" @tap.stop="tap(16)" :style="choiceStyle(&quot;fields-detail&quot;, '包含关联转账信息 (来源/去向账户)')"><text class="lt-15">包含关联转账信息 (来源/去向账户)</text>
+<view class="ledger-checkbox" :class="{ 'ledger-checkbox-on': toggle6 }" @tap="toggle6 = !toggle6"><text class="ledger-symbol ledger-check">{{ toggle6 ? '' : '' }}</text></view></view>
+<view class="lv-199" @tap.stop="tap(17)" :style="choiceStyle(&quot;fields-detail&quot;, '包含收据附件标记 (是否有图片凭证)')"><text class="lt-15">包含收据附件标记 (是否有图片凭证)</text>
+<view class="ledger-checkbox" :class="{ 'ledger-checkbox-on': toggle7 }" @tap="toggle7 = !toggle7"><text class="ledger-symbol ledger-check">{{ toggle7 ? '' : '' }}</text></view></view></view></view>
+<view class="s6-200"><view class="lv-6"><text class="lt-7">历史导出记录</text>
+<text class="lt-53">本地保留 7 天</text></view>
+<view class="lv-324"><view class="lv-2"><view class="s6-208"><text class="lt-40 ledger-symbol"></text></view>
+<view class="lv-3"><text class="lt-47">2026年11月财务流水.xlsx</text>
+<text class="lt-197">2026-11-20 18:24 · 24.8 KB · 86 笔</text></view></view>
+<view class="lv-7"><view class="lv-322" @tap.stop="tap(18)" :style="choiceStyle(&quot;s6-216&quot;, '分享历史文件')"><text class="lt-199 ledger-symbol"></text></view>
+<view class="lv-323" @tap.stop="tap(19)" :style="choiceStyle(&quot;s6-216&quot;, '下载历史文件')"><text class="lt-199 ledger-symbol"></text></view></view></view>
+<view class="lv-324"><view class="lv-2"><view class="s6-225"><text class="lt-185 ledger-symbol"></text></view>
+<view class="lv-3"><text class="lt-47">2025全年度收支汇总备份.csv</text>
+<text class="lt-197">2026-01-02 10:15 · 128.2 KB · 1,420 笔</text></view></view>
+<view class="lv-7"><view class="lv-322" @tap.stop="tap(20)" :style="choiceStyle(&quot;s6-233&quot;, '分享历史文件')"><text class="lt-199 ledger-symbol"></text></view>
+<view class="lv-323" @tap.stop="tap(21)" :style="choiceStyle(&quot;s6-233&quot;, '下载历史文件')"><text class="lt-199 ledger-symbol"></text></view></view></view></view>
+<view class="s6-240"><view class="s6-241" @tap.stop="tap(22)" data-design-id="start-export-btn"><text class="lv-163 ledger-symbol"></text>
+<text class="lt-48" data-design-id="btn-label">生成并导出数据 (362 笔)</text></view>
+<view class="s6-246"><text class="lv-235 ledger-symbol"></text>
+<text class="s6-249">数据均在本地安全脱敏打包，绝不上传第三方服务器</text></view></view></view></view></view></view>
+</ledger-shell>
+</template>
+<script setup lang="uts">
+import LedgerNavbar from '@/components/ledger-navbar.uvue';
+import LedgerShell from '@/components/ledger-shell.uvue';
+import { ref, computed, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import LedgerTransactions from '@/components/ledger-transactions.uvue';
+import LedgerAdditions from '@/components/ledger-additions.uvue';
+import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(6);
+
+function formatMoney(value: number): string { return money(value); }
+const toggle0 = ref(true);
+const toggle1 = ref(true);
+const toggle2 = ref(true);
+const toggle3 = ref(true);
+const toggle4 = ref(true);
+const toggle5 = ref(true);
+const toggle6 = ref(true);
+const toggle7 = ref(false);
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.6');
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+
+ if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
+if (typeof values["toggle1"] == 'string') toggle1.value = values["toggle1"] == 'true';
+if (typeof values["toggle2"] == 'string') toggle2.value = values["toggle2"] == 'true';
+if (typeof values["toggle3"] == 'string') toggle3.value = values["toggle3"] == 'true';
+if (typeof values["toggle4"] == 'string') toggle4.value = values["toggle4"] == 'true';
+if (typeof values["toggle5"] == 'string') toggle5.value = values["toggle5"] == 'true';
+if (typeof values["toggle6"] == 'string') toggle6.value = values["toggle6"] == 'true';
+if (typeof values["toggle7"] == 'string') toggle7.value = values["toggle7"] == 'true';
+ } catch (_) {}
+ }
+});
+const actions: string[] = ["back","choice:format:xlsx","choice:format:csv","choice:s6-64:包含表头统计摘要汇总 在首行追加分类收支总额与结余","choice:s6-64:金额千分位格式化 如 ¥12,345.00，方便阅读","choice:s6-80:重置条件","choice:range:this_month","choice:range:last_3m","choice:range:this_year","choice:range:all","choice:range:custom","choice:type-pills:支出","choice:type-pills:收入","choice:type-pills:转账","choice:s6-159:查看明细","choice:fields-detail:包含备注与自定义标签 (Tags)","choice:fields-detail:包含关联转账信息 (来源/去向账户)","choice:fields-detail:包含收据附件标记 (是否有图片凭证)","choice:s6-216:分享历史文件","choice:s6-216:下载历史文件","choice:s6-233:分享历史文件","choice:s6-233:下载历史文件","export","export"];
+const labels: string[] = ["","推荐 Excel 工作簿 .xlsx (含透视表与样式)","纯文本 CSV .csv (逗号分隔通用格式)","包含表头统计摘要汇总 在首行追加分类收支总额与结余","金额千分位格式化 如 ¥12,345.00，方便阅读","重置条件","本月","近 3 个月","本年度(2026)","全部历史","自定义","支出","收入","转账","查看明细","包含备注与自定义标签 (Tags)","包含关联转账信息 (来源/去向账户)","包含收据附件标记 (是否有图片凭证)","","","","","生成并导出数据 (362 笔)","离线资产归档 导出财务数据 生成标准结构化明细报表，便于在 Excel、WPS 等表格软件中统计分析或长久离线备份。 当前匹配明细 362 笔 | 2026/01/01 - 至今 导出格式 推荐 .xlsx 推荐 Excel 工作簿 .xlsx (含透视表与样式) 纯文本 CSV .csv (逗号分隔通用格式) 包含表头统计摘要汇总 在首行追加分类收支总额与结余 金额千分位格式化 如 ¥12,345.00，方便阅读 数据筛选范围 重置条件 时间跨度 本月 近 3 个月 本年度(2026) 全部历史 自定义 精准区间 2026-01-01 至 2026-11-28 交易类型 支出 收入 转账 结算账户范围 招商银行、微信零钱、支付宝等 6 个账户 全部 (6) 收支分类 包含餐饮美食、数码科技、居家日用全部 全部分类 导出字段预览 已预选 8 个核心财务字段 查看明细 交易时间 收支类型 金额 (CNY) 主分类 / 子分类 账户名称 商户 / 对象 备注详情 凭证图片链接 包含备注与自定义标签 (Tags) 包含关联转账信息 (来源/去向账户) 包含收据附件标记 (是否有图片凭证) 历史导出记录 本地保留 7 天 2026年11月财务流水.xlsx 2026-11-20 18:24 · 24.8 KB · 86 笔 2025全年度收支汇总备份.csv 2026-01-02 10:15 · 128.2 KB · 1,420 笔 生成并导出数据 (362 笔) 数据均在本地安全脱敏打包，绝不上传第三方服务器"];
+function tap(index: number) {
+  const values = { "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString(), "toggle2": toggle2.value.toString(), "toggle3": toggle3.value.toString(), "toggle4": toggle4.value.toString(), "toggle5": toggle5.value.toString(), "toggle6": toggle6.value.toString(), "toggle7": toggle7.value.toString() };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+
+<style>
+.s6-17 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  right: -46.154rpx;
+  bottom: -46.154rpx;
+  width: 246.154rpx;
+  height: 246.154rpx;
+  background-color: rgba(216, 230, 223, 0.3);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.s6-22 {
+  color: rgb(0, 106, 66);
+  font-size: 26.923rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 38.462rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.s6-19 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  margin-bottom: 15.385rpx;
+}
+
+.s6-24 {
+  color: rgb(25, 28, 30);
+  font-size: 42.308rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 53.846rpx;
+  letter-spacing: -0.423rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-bottom: 15.385rpx;
+}
+
+.s6-26 {
+  color: rgb(61, 74, 65);
+  font-size: 26.923rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 43.75rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-bottom: 15.385rpx;
+}
+
+.s6-16 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding-top: 30.769rpx;
+  padding-right: 30.769rpx;
+  padding-bottom: 30.769rpx;
+  padding-left: 30.769rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s6-47 {
+  position: absolute;
+  top: 15.385rpx;
+  right: 15.385rpx;
+  padding-top: 3.846rpx;
+  padding-right: 11.538rpx;
+  padding-bottom: 3.846rpx;
+  padding-left: 11.538rpx;
+  background-color: rgb(0, 106, 66);
+  color: rgb(255, 255, 255);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  font-size: 21.154rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 26.923rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.s6-49 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 61.538rpx;
+  height: 61.538rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 7.692rpx;
+  background-color: rgba(0, 134, 85, 0.15);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+}
+
+.s6-46 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  align-items: flex-start;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgba(216, 230, 223, 0.4);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+  width: 48.773%;
+  margin-bottom: 15.385rpx;
+
+  margin-right: 12px;
+  margin-left: 0px;
+}
+
+.s6-57 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 61.538rpx;
+  height: 61.538rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 7.692rpx;
+  background-color: rgb(237, 238, 240);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+}
+
+.s6-56 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  align-items: flex-start;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(242, 244, 246);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+  opacity: 0.8;
+  width: 48.773%;
+  margin-bottom: 15.385rpx;
+
+
+  margin-right: 0px;
+  margin-left: 0px;
+}
+
+.s6-72 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 7.692rpx;
+  padding-bottom: 7.692rpx;
+  margin-top: 15.385rpx;
+}
+
+.s6-39 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 30.769rpx;
+  padding-right: 30.769rpx;
+  padding-bottom: 30.769rpx;
+  padding-left: 30.769rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s6-93 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 11.538rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 11.538rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(0, 106, 66);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  margin-right: 11.538rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.s6-98 {
+  color: rgb(61, 74, 65);
+  font-size: 26.923rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 26.923rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 7.692rpx;
+}
+
+.s6-97 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding-top: 11.538rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 11.538rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(237, 238, 240);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+}
+
+.s6-88 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  flex-wrap: wrap;
+  margin-top: 7.692rpx;
+}
+
+.s6-104 {
+  color: rgb(25, 28, 30);
+  font-size: 26.923rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 38.462rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.s6-101 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 15.385rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 15.385rpx;
+  padding-left: 23.077rpx;
+  margin-top: 7.692rpx;
+  background-color: rgb(242, 244, 246);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+}
+
+.s6-122 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+  padding-top: 15.385rpx;
+  padding-right: 15.385rpx;
+  padding-bottom: 15.385rpx;
+  padding-left: 15.385rpx;
+  background-color: rgba(0, 134, 85, 0.15);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+  width: 31.6973%;
+  margin-bottom: 15.385rpx;
+}
+
+.s6-109 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  margin-top: 7.692rpx;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.s6-79 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 30.769rpx;
+  padding-right: 30.769rpx;
+  padding-bottom: 30.769rpx;
+  padding-left: 30.769rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s6-166 {
+  color: rgb(0, 106, 66);
+  font-size: 26.923rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 38.462rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.s6-185 {
+  padding-top: 7.692rpx;
+  padding-right: 15.385rpx;
+  padding-bottom: 7.692rpx;
+  padding-left: 15.385rpx;
+  background-color: rgb(242, 244, 246);
+  color: rgb(61, 74, 65);
+  border-top-left-radius: 7.692rpx;
+  border-top-right-radius: 7.692rpx;
+  border-bottom-left-radius: 7.692rpx;
+  border-bottom-right-radius: 7.692rpx;
+  font-size: 26.923rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 38.462rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.s6-170 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  flex-wrap: wrap;
+  padding-top: 7.692rpx;
+  margin-top: 23.077rpx;
+}
+
+.s6-188 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 15.385rpx;
+  padding-right: 15.385rpx;
+  padding-bottom: 15.385rpx;
+  padding-left: 15.385rpx;
+  background-color: rgb(242, 244, 246);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+}
+
+.s6-158 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 30.769rpx;
+  padding-right: 30.769rpx;
+  padding-bottom: 30.769rpx;
+  padding-left: 30.769rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s6-208 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 69.231rpx;
+  height: 69.231rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 134, 85, 0.15);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+  margin-right: 15.385rpx;
+}
+
+.s6-225 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 69.231rpx;
+  height: 69.231rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(216, 230, 223);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+  margin-right: 15.385rpx;
+}
+
+.s6-200 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 30.769rpx;
+  padding-right: 30.769rpx;
+  padding-bottom: 30.769rpx;
+  padding-left: 30.769rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s6-241 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  height: 92.308rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(0, 106, 66);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 3.846rpx 7.692rpx -3.846rpx rgba(0, 0, 0, 0.1);
+}
+
+.s6-249 {
+  color: rgb(109, 122, 112);
+  font-size: 21.154rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 26.923rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.s6-246 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 0px;
+}
+
+.s6-240 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding-top: 0px;
+}
+
+.s6-15 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+
+  padding-left: 0px;
+  padding-right: 0px;
+  padding-top: 0px;
+}
+
+.s6-14 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+
+  padding-bottom: 0px;
+}
+
+.s6-13 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  min-height: 1623.077rpx;
+  background-color: rgb(248, 249, 251);
+
+  padding-left: 12px;
+  padding-right: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+</style>
+
+
+

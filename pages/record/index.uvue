@@ -1,0 +1,82 @@
+<template>
+  <ledger-shell>
+    <ledger-navbar title="记一笔" show-back avatar="/static/design/asset-c443370500d6.jpg" />
+    <view class="record-content">
+      <view class="record-tabs-wrap">
+        <view class="record-tabs">
+          <view
+            v-for="tab in tabs"
+            :key="tab.value"
+            class="record-tab"
+            :class="{ 'record-tab-active': activeTab == tab.value }"
+            @tap="selectTab(tab.value)"
+          >
+            <text class="record-tab-label" :class="{ 'record-tab-label-active': activeTab == tab.value }">{{ tab.label }}</text>
+          </view>
+        </view>
+      </view>
+      <ledger-record-expense v-show="activeTab == 'expense'" />
+      <ledger-record-income v-show="activeTab == 'income'" />
+      <ledger-record-transfer v-show="activeTab == 'transfer'" />
+    </view>
+  </ledger-shell>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+import { onLoad } from '@dcloudio/uni-app';
+import LedgerNavbar from '@/components/ledger-navbar.uvue';
+import LedgerShell from '@/components/ledger-shell.uvue';
+import LedgerRecordExpense from '@/components/ledger-record-expense.uvue';
+import LedgerRecordIncome from '@/components/ledger-record-income.uvue';
+import LedgerRecordTransfer from '@/components/ledger-record-transfer.uvue';
+
+type RecordTab = { value: string; label: string };
+const tabs: RecordTab[] = [
+  { value: 'expense', label: '支出' },
+  { value: 'income', label: '收入' },
+  { value: 'transfer', label: '转账' }
+];
+const activeTab = ref('expense');
+
+function selectTab(value: string) {
+  uni.hideKeyboard();
+  if (value == 'expense' || value == 'income' || value == 'transfer') activeTab.value = value;
+}
+
+onLoad((options) => {
+  if (options != null) {
+    const type = options['type'];
+    if (typeof type == 'string') selectTab(type);
+  }
+});
+
+</script>
+
+
+
+
+<style>
+.record-content { background-color: #f8f9fb; }
+
+.record-tabs-wrap { padding: 12px; }
+
+.record-tabs {
+  flex-direction: row;
+  height: 40px;
+  padding: 4px;
+  border-radius: 20px;
+  background-color: #e7e8ea;
+}
+
+.record-tab { flex: 1; align-items: center; justify-content: center; border-radius: 16px; }
+
+.record-tab-active { background-color: #006a42; }
+
+.record-tab-label { font-size: 14px; font-weight: 500; color: #54615c; }
+
+.record-tab-label-active { color: #ffffff; }
+</style>
+
+
+

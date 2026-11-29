@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#3d4945","on-secondary-fixed":"#121e1a","on-primary":"#ffffff","surface-variant":"#e1e2e4","on-tertiary-fixed-variant":"#8b1921","background":"#f8f9fb","primary-container":"#008655","on-background":"#191c1e","on-surface-variant":"#3d4a41","tertiary-fixed":"#ffdad8","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#bccac3","on-error-container":"#93000a","primary":"#006a42","surface-container-high":"#e7e8ea","surface-bright":"#f8f9fb","on-primary-container":"#f6fff6","inverse-on-surface":"#f0f1f3","inverse-primary":"#62dd9e","on-primary-fixed-variant":"#005232","error":"#ba1a1a","on-tertiary-container":"#fffbff","primary-fixed":"#80fab9","on-tertiary-fixed":"#410006","on-error":"#ffffff","on-secondary":"#ffffff","on-tertiary":"#ffffff","on-primary-fixed":"#002111","outline":"#6d7a70","inverse-surface":"#2e3132","tertiary":"#a82f34","primary-fixed-dim":"#62dd9e","on-secondary-container":"#5a6762","secondary":"#54615c","surface-tint":"#006d44","surface":"#f8f9fb","surface-container":"#edeef0","surface-dim":"#d9dadc","error-container":"#ffdad6","outline-variant":"#bccabf","secondary-container":"#d8e6df","tertiary-fixed-dim":"#ffb3b0","on-surface":"#191c1e","surface-container-highest":"#e1e2e4","tertiary-container":"#ca484a","surface-container-low":"#f2f4f6","secondary-fixed":"#d8e6df"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"1.5rem","space-xs":"0.25rem",gutter:"0.75rem",margin:"1rem","space-sm":"0.5rem","space-md":"0.75rem","space-lg":"1rem"},fontFamily:{"body-md":["Noto Sans"],"body-lg":["Noto Sans"],"headline-sm":["Noto Sans"],"headline-lg":["Plus Jakarta Sans"],"currency-num":["Plus Jakarta Sans"],"label-sm":["Noto Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-sm":["Noto Sans"],"keypad-num":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"]},fontSize:{"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["15px",{lineHeight:"22px",fontWeight:"500"}],"headline-sm":["17px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"currency-num":["16px",{lineHeight:"20px",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"500"}],"display-hero-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"keypad-num":["24px",{lineHeight:"28px",fontWeight:"500"}],"display-hero":["34px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="返回" class="w-11 h-11 flex items-center justify-center -ml-2 rounded-full text-on-surface hover:text-primary active:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="随手记账 App Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBo60ftMu8aGcU_dUzKtcm1re4OKQlN1FAFXg7DXF1Awezuwu7SUkRW06ikcbsIgVUEZ3RL52mPrhaQeBYMyKuJj0ZQbS_z4306iaT-HfBGbSIIuo7HjuqdZYhGg2vWyEGAtFb4_Fr5uYv7seTX4nqq_JHv07DCRq2dLc5B1AbpoxB1NhwM4KKumrd0deW-3shGEpx16C8FMIZs_X1rTs6UDEueVkU4881D-CcC-JLH"><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">主题设置</h1></div><div class="flex items-center shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbUmwcvJmsDUwMxvYobtAiVcKirFP2uBAEkUR4GSdlqVlbtU0ZaeGIhReFQ48p63AH3cDBYsIbld6VEvWenRhVljB86HPVRRXpwuGnn_zfHc_WDTw-J6swgeSXyeUzKTAgi9VyPj5JOh7Ksz-K65rXLigaE4qY_yLuXM_-KqyBj0_zF0CNgE9XLViwSkP2vCToUPYjS7OlGK9FPWmjWI5fl_3TOqRtiNgy73xfHysV"></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Subtle Ambient Glow Banner -->
+<div class="px-margin pt-space-md pb-space-xs">
+<div class="bg-secondary-container/40 rounded-2xl p-space-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-sm text-body-lg text-on-surface font-semibold truncate">个性化视觉工坊</p>
+<p class="font-body-sm text-body-sm text-secondary truncate">定制专属的 Zen Ledger 极简理财空间</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm shrink-0">实时生效</span>
+</div>
+</div>
+<!-- SECTION 1: Theme Mode Appearance -->
+<section class="px-margin mt-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">外观显示模式</h2>
+<p class="font-body-sm text-body-sm text-secondary">选择符合个人阅读与护眼偏好的界面基调</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-medium">3 种模式</span>
+</div>
+<!-- 3 Mini Preview Cards (Radio Group) -->
+<div class="grid grid-cols-3 gap-space-sm mt-space-xs" id="appearance-modes">
+<!-- Light Theme Card (Active Default) -->
+<button class="mode-card relative flex flex-col items-center bg-surface-container-lowest rounded-2xl p-space-sm text-left shadow-sm transition-all duration-200" data-mode="light" onclick="selectAppearance(this, 'light')" type="button">
+<div class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm check-badge">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+<!-- Mini Preview SVG -->
+<div class="w-full aspect-[4/5] rounded-xl bg-[#F4F6F8] p-1.5 flex flex-col gap-1 shadow-inner overflow-hidden mb-2">
+<div class="h-2 w-3/5 rounded-full bg-slate-200"></div>
+<div class="h-6 w-full rounded-lg bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] flex items-center px-1 gap-1">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+<div class="h-1.5 w-1/2 rounded bg-slate-100"></div>
+</div>
+<div class="h-4 w-full rounded-md bg-white/70 flex items-center px-1">
+<div class="h-1 w-2/3 rounded bg-slate-200"></div>
+</div>
+<div class="mt-auto h-3 w-7 rounded-full bg-primary self-center flex items-center justify-center">
+<div class="w-1.5 h-0.5 bg-white rounded-full"></div>
+</div>
+</div>
+<span class="font-body-md text-body-sm text-on-surface font-semibold text-center">清爽浅色</span>
+<span class="font-label-sm text-label-sm text-secondary text-center mt-0.5">明亮透彻</span>
+</button>
+<!-- Dark Theme Card -->
+<button class="mode-card relative flex flex-col items-center bg-surface-container-lowest rounded-2xl p-space-sm text-left shadow-sm transition-all duration-200" data-mode="dark" onclick="selectAppearance(this, 'dark')" type="button">
+<div class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary text-on-primary items-center justify-center shadow-sm check-badge hidden">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+<!-- Mini Preview SVG Dark -->
+<div class="w-full aspect-[4/5] rounded-xl bg-[#1E2229] p-1.5 flex flex-col gap-1 shadow-inner overflow-hidden mb-2">
+<div class="h-2 w-3/5 rounded-full bg-slate-700"></div>
+<div class="h-6 w-full rounded-lg bg-[#292E38] shadow-[0_1px_3px_rgba(0,0,0,0.4)] flex items-center px-1 gap-1">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-fixed"></div>
+<div class="h-1.5 w-1/2 rounded bg-slate-600"></div>
+</div>
+<div class="h-4 w-full rounded-md bg-[#252A34] flex items-center px-1">
+<div class="h-1 w-2/3 rounded bg-slate-700"></div>
+</div>
+<div class="mt-auto h-3 w-7 rounded-full bg-primary self-center flex items-center justify-center">
+<div class="w-1.5 h-0.5 bg-white rounded-full"></div>
+</div>
+</div>
+<span class="font-body-md text-body-sm text-on-surface font-semibold text-center">深色暗黑</span>
+<span class="font-label-sm text-label-sm text-secondary text-center mt-0.5">夜间护眼</span>
+</button>
+<!-- System Auto Theme Card -->
+<button class="mode-card relative flex flex-col items-center bg-surface-container-lowest rounded-2xl p-space-sm text-left shadow-sm transition-all duration-200" data-mode="auto" onclick="selectAppearance(this, 'auto')" type="button">
+<div class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary text-on-primary items-center justify-center shadow-sm check-badge hidden">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+<!-- Mini Preview SVG Split -->
+<div class="w-full aspect-[4/5] rounded-xl bg-gradient-to-r from-[#F4F6F8] via-[#E8ECEF] to-[#1E2229] p-1.5 flex flex-col gap-1 shadow-inner overflow-hidden mb-2 relative">
+<div class="h-2 w-3/5 rounded-full bg-slate-400"></div>
+<div class="h-6 w-full rounded-lg bg-white/80 dark:bg-slate-800 flex items-center px-1 justify-between shadow-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+<span class="material-symbols-outlined text-[10px] text-secondary">brightness_auto</span>
+</div>
+<div class="h-4 w-full rounded-md bg-white/40 flex items-center px-1">
+<div class="h-1 w-1/2 rounded bg-slate-400"></div>
+</div>
+<div class="mt-auto h-3 w-7 rounded-full bg-secondary-container self-center flex items-center justify-center">
+<div class="w-1.5 h-0.5 bg-on-secondary-container rounded-full"></div>
+</div>
+</div>
+<span class="font-body-md text-body-sm text-on-surface font-semibold text-center">跟随系统</span>
+<span class="font-label-sm text-label-sm text-secondary text-center mt-0.5">昼夜平滑</span>
+</button>
+</div>
+<!-- Toggle Card: Follow System Switch -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md flex items-center justify-between shadow-sm mt-space-xs">
+<div class="flex items-center gap-space-sm min-w-0 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">routine</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">跟随手机系统无感切换</p>
+<p class="font-body-sm text-body-sm text-secondary">开启后将根据 iOS / Android 系统外观在日出与黄昏自动切换</p>
+</div>
+</div>
+<button aria-checked="true" class="w-12 h-7 rounded-full bg-primary p-0.5 transition-colors duration-200 shrink-0 focus:outline-none flex items-center" onclick="toggleSwitch(this)" role="switch" type="button">
+<div class="w-6 h-6 rounded-full bg-white shadow-md transform translate-x-5 transition-transform duration-200 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[12px]">done</span>
+</div>
+</button>
+</div>
+</section>
+<!-- SECTION 2: Accent Color Customization -->
+<section class="px-margin mt-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">品牌强调色定制</h2>
+<p class="font-body-sm text-body-sm text-secondary">自定义 App 核心按钮、焦点趋势与重点图表的高亮着色</p>
+</div>
+<div class="h-6 px-2 rounded-full bg-secondary-container/60 flex items-center gap-1 text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary" id="accent-indicator-dot"></span>
+<span id="accent-name-label">翡翠青绿</span>
+</div>
+</div>
+<!-- Palette Circles Selector -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
+<div class="grid grid-cols-6 gap-2 place-items-center" id="color-palette-group">
+<!-- Zen Green (Default) -->
+<button class="palette-btn relative w-11 h-11 rounded-full flex items-center justify-center transition-transform active:scale-90 bg-emerald-600 shadow-md" onclick="selectAccent(this, '#006a42', '翡翠青绿', '#80fab9', 'rgba(0,106,66,0.12)')" type="button">
+<span class="material-symbols-outlined text-white text-[20px] check-icon font-bold">check</span>
+</button>
+<!-- Ocean Blue -->
+<button class="palette-btn relative w-11 h-11 rounded-full flex items-center justify-center transition-transform active:scale-90 bg-blue-600 shadow-sm opacity-80 hover:opacity-100" onclick="selectAccent(this, '#1d4ed8', '晨曦海蓝', '#93c5fd', 'rgba(29,78,216,0.12)')" type="button">
+<span class="material-symbols-outlined text-white text-[20px] check-icon font-bold hidden">check</span>
+</button>
+<!-- Warm Amber -->
+<button class="palette-btn relative w-11 h-11 rounded-full flex items-center justify-center transition-transform active:scale-90 bg-amber-600 shadow-sm opacity-80 hover:opacity-100" onclick="selectAccent(this, '#b45309', '暖阳琥珀', '#fcd34d', 'rgba(180,83,9,0.12)')" type="button">
+<span class="material-symbols-outlined text-white text-[20px] check-icon font-bold hidden">check</span>
+</button>
+<!-- Morandi Violet -->
+<button class="palette-btn relative w-11 h-11 rounded-full flex items-center justify-center transition-transform active:scale-90 bg-violet-600 shadow-sm opacity-80 hover:opacity-100" onclick="selectAccent(this, '#6d28d9', '莫兰迪紫', '#c4b5fd', 'rgba(109,40,217,0.12)')" type="button">
+<span class="material-symbols-outlined text-white text-[20px] check-icon font-bold hidden">check</span>
+</button>
+<!-- Rose Red -->
+<button class="palette-btn relative w-11 h-11 rounded-full flex items-center justify-center transition-transform active:scale-90 bg-rose-600 shadow-sm opacity-80 hover:opacity-100" onclick="selectAccent(this, '#be123c', '胭脂微红', '#fda4af', 'rgba(190,18,60,0.12)')" type="button">
+<span class="material-symbols-outlined text-white text-[20px] check-icon font-bold hidden">check</span>
+</button>
+<!-- Mint Teal -->
+<button class="palette-btn relative w-11 h-11 rounded-full flex items-center justify-center transition-transform active:scale-90 bg-teal-600 shadow-sm opacity-80 hover:opacity-100" onclick="selectAccent(this, '#0f766e', '极光薄荷', '#5eead4', 'rgba(15,118,110,0.12)')" type="button">
+<span class="material-symbols-outlined text-white text-[20px] check-icon font-bold hidden">check</span>
+</button>
+</div>
+<!-- Accent Live Sandbox Showcase -->
+<div class="mt-space-md pt-space-md bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-medium tracking-wide">强调色即时渲染预览</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Zen Component Live Preview</span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<!-- Button sample -->
+<div class="flex-1 flex flex-col gap-1 items-start">
+<span class="font-body-sm text-body-sm text-secondary">记账核心按钮</span>
+<button class="w-full h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center gap-1 font-body-md text-body-md font-medium shadow-md shadow-primary/20" id="preview-btn">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>记一笔</span>
+</button>
+</div>
+<!-- Chip & Chart Sparkline sample -->
+<div class="flex-1 flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-secondary">今日结余 &amp; 趋势</span>
+<div class="h-10 rounded-xl bg-surface-container-lowest px-space-sm flex items-center justify-between shadow-sm">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary/10 text-primary font-semibold" id="preview-badge">结余健康</span>
+<!-- Sparkline SVG -->
+<svg class="w-16 h-6 shrink-0" fill="none" viewBox="0 0 64 24">
+<path d="M0,20 Q16,8 32,15 T64,4 L64,24 L0,24 Z" fill="rgba(0,106,66,0.15)" id="preview-sparkline-area"></path>
+<path d="M0,20 Q16,8 32,15 T64,4" id="preview-sparkline-line" stroke="#006a42" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="64" cy="4" fill="#006a42" id="preview-sparkline-dot" r="2.5"></circle>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Accounting Color Convention (Red/Green Culture) -->
+<section class="px-margin mt-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">收支色彩习惯</h2>
+<p class="font-body-sm text-body-sm text-secondary">适应不同国家与股市交易的财务红绿认知逻辑</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">swap_horiz</span>
+</div>
+<!-- Options Group -->
+<div class="grid grid-cols-1 gap-space-sm mt-space-xs" id="accounting-convention-group">
+<!-- Option B: International Standard (Green Income, Red Expense) - ACTIVE DEFAULT -->
+<button class="convention-card relative text-left bg-surface-container-lowest rounded-2xl p-space-md shadow-sm transition-all duration-200" data-convention="intl" onclick="selectConvention(this, 'intl')" type="button">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 radio-circle">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">国际通用惯例</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">默认推荐</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5">绿色代表资产流入(入账)，红色代表资金扣除(支出)</p>
+</div>
+</div>
+</div>
+<!-- Flow Preview Pill Comparison -->
+<div class="mt-space-sm pt-space-xs flex items-center gap-space-sm">
+<div class="flex-1 bg-surface-container-low rounded-xl p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#16A36A]"></span>
+<span class="font-body-sm text-body-sm text-secondary">本月工资入账</span>
+</div>
+<span class="font-currency-num text-currency-num text-[#16A36A] font-semibold">+¥5,200.00</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-xl p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#F06464]"></span>
+<span class="font-body-sm text-body-sm text-secondary">餐饮日常支出</span>
+</div>
+<span class="font-currency-num text-currency-num text-[#F06464] font-semibold">-¥128.50</span>
+</div>
+</div>
+</button>
+<!-- Option A: Chinese Market Habit (Green Expense, Red Income / Stock Market Style) -->
+<button class="convention-card relative text-left bg-surface-container-lowest rounded-2xl p-space-md shadow-sm transition-all duration-200" data-convention="cn" onclick="selectConvention(this, 'cn')" type="button">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0 radio-circle">
+<span class="material-symbols-outlined text-[14px] hidden">check</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">传统股市习惯 (红涨绿跌)</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5">红色代表盈余与入账，绿色代表扣减与消费支出</p>
+</div>
+</div>
+</div>
+<!-- Flow Preview Pill Comparison -->
+<div class="mt-space-sm pt-space-xs flex items-center gap-space-sm">
+<div class="flex-1 bg-surface-container-low rounded-xl p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#F06464]"></span>
+<span class="font-body-sm text-body-sm text-secondary">本月工资入账</span>
+</div>
+<span class="font-currency-num text-currency-num text-[#F06464] font-semibold">+¥5,200.00</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-xl p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#16A36A]"></span>
+<span class="font-body-sm text-body-sm text-secondary">餐饮日常支出</span>
+</div>
+<span class="font-currency-num text-currency-num text-[#16A36A] font-semibold">-¥128.50</span>
+</div>
+</div>
+</button>
+</div>
+</section>
+<!-- SECTION 4: Typography & Visual Nuances -->
+<section class="px-margin mt-space-lg flex flex-col gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">版式与微质感微调</h2>
+<p class="font-body-sm text-body-sm text-secondary">打造最顺手的美学细节与触觉交互反馈</p>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Currency Font Choice -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">numbers</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">金额数字排版字体</p>
+<p class="font-body-sm text-body-sm text-secondary">优化对齐与高位金融可读性</p>
+</div>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-container-low text-on-surface font-body-md text-body-sm font-medium py-1.5 pl-3 pr-8 rounded-xl focus:outline-none">
+<option selected="">Plus Jakarta (推荐)</option>
+<option>DIN Financial Condensed</option>
+<option>San Francisco Pro</option>
+<option>Monospace 等宽金融</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-2 text-secondary text-[16px]">expand_more</span>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-[1px] bg-surface-container"></div>
+<!-- Corner Radius Aesthetic -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">rounded_corner</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">界面倒角曲率</p>
+<p class="font-body-sm text-body-sm text-secondary">卡片与输入框的外观圆滑度</p>
+</div>
+</div>
+<div class="flex items-center p-0.5 bg-surface-container-low rounded-xl">
+<button class="radius-btn px-2.5 py-1 rounded-lg text-body-sm font-medium transition-colors bg-white shadow-sm text-primary" onclick="setRadius(this, 'smooth')" type="button">极简圆润</button>
+<button class="radius-btn px-2.5 py-1 rounded-lg text-body-sm font-medium transition-colors text-secondary hover:text-on-surface" onclick="setRadius(this, 'compact')" type="button">硬朗干练</button>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-[1px] bg-surface-container"></div>
+<!-- Soft Shadow & Glass Effect Switch -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">blur_on</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">磨砂微光与柔和阴影</p>
+<p class="font-body-sm text-body-sm text-secondary">顶部导航毛玻璃模糊与轻微卡片立体层级</p>
+</div>
+</div>
+<button aria-checked="true" class="w-12 h-7 rounded-full bg-primary p-0.5 transition-colors duration-200 shrink-0 focus:outline-none flex items-center" onclick="toggleSwitch(this)" role="switch" type="button">
+<div class="w-6 h-6 rounded-full bg-white shadow-md transform translate-x-5 transition-transform duration-200 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[12px]">done</span>
+</div>
+</button>
+</div>
+<!-- Divider -->
+<div class="h-[1px] bg-surface-container"></div>
+<!-- High Density / Compact Layout Switch -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">density_medium</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">高密度流水紧凑布局</p>
+<p class="font-body-sm text-body-sm text-secondary">单屏容纳更多收支笔数，减少滚动频率</p>
+</div>
+</div>
+<button aria-checked="false" class="w-12 h-7 rounded-full bg-surface-container-highest p-0.5 transition-colors duration-200 shrink-0 focus:outline-none flex items-center" onclick="toggleSwitch(this)" role="switch" type="button">
+<div class="w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0 transition-transform duration-200 flex items-center justify-center text-secondary">
+</div>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION 5: Floating Bottom Action Dock -->
+<div class="px-margin mt-space-xl flex flex-col gap-space-sm">
+<button class="w-full h-13 py-3.5 rounded-2xl bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-2 shadow-lg shadow-primary/25 active:scale-[0.98] transition-all duration-150" id="apply-btn" onclick="applyThemeSettings()" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>应用并保存主题设置</span>
+</button>
+<button class="w-full h-11 rounded-2xl bg-transparent text-secondary hover:text-on-surface font-body-md text-body-md font-medium flex items-center justify-center gap-1 active:bg-surface-container transition-colors" onclick="resetToDefaults()" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>恢复初始默认美学配置</span>
+</button>
+</div>
+<!-- Toast Notification Feedback Component -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 font-body-md text-body-sm opacity-0 pointer-events-none transition-all duration-300 z-50" id="toast-pill">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">verified</span>
+<span id="toast-text">新主题配置已保存生效</span>
+</div>
+</div>
+<script>
+  function selectAppearance(el, mode) {
+    const parent = document.getElementById('appearance-modes');
+    const cards = parent.querySelectorAll('.mode-card');
+    cards.forEach(card => {
+      const badge = card.querySelector('.check-badge');
+      if (badge) badge.classList.add('hidden');
+    });
+
+    const currentBadge = el.querySelector('.check-badge');
+    if (currentBadge) currentBadge.classList.remove('hidden');
+
+    showToast(mode === 'light' ? '已切换至清爽浅色模式' : mode === 'dark' ? '已切换至深色暗黑模式' : '已设为跟随系统自动切换');
+  }
+
+  function selectAccent(btn, hex, name, lightHex, fillRgba) {
+    const group = document.getElementById('color-palette-group');
+    const allBtns = group.querySelectorAll('.palette-btn');
+    allBtns.forEach(b => {
+      b.classList.remove('ring-4', 'ring-offset-2', 'opacity-100');
+      b.classList.add('opacity-80');
+      const icon = b.querySelector('.check-icon');
+      if (icon) icon.classList.add('hidden');
+    });
+
+    btn.classList.add('opacity-100');
+    const curIcon = btn.querySelector('.check-icon');
+    if (curIcon) curIcon.classList.remove('hidden');
+
+    // Update labels and indicators
+    const dot = document.getElementById('accent-indicator-dot');
+    const label = document.getElementById('accent-name-label');
+    if (dot) dot.style.backgroundColor = hex;
+    if (label) label.textContent = name;
+
+    // Sandbox Preview Reactivity
+    const previewBtn = document.getElementById('preview-btn');
+    const previewBadge = document.getElementById('preview-badge');
+    const sparklineArea = document.getElementById('preview-sparkline-area');
+    const sparklineLine = document.getElementById('preview-sparkline-line');
+    const sparklineDot = document.getElementById('preview-sparkline-dot');
+
+    if (previewBtn) {
+      previewBtn.style.backgroundColor = hex;
+      previewBtn.style.boxShadow = '0 4px 14px ' + hex + '40';
+    }
+    if (previewBadge) {
+      previewBadge.style.color = hex;
+      previewBadge.style.backgroundColor = fillRgba;
+    }
+    if (sparklineArea) sparklineArea.setAttribute('fill', fillRgba);
+    if (sparklineLine) sparklineLine.setAttribute('stroke', hex);
+    if (sparklineDot) sparklineDot.setAttribute('fill', hex);
+  }
+
+  function selectConvention(card, type) {
+    const group = document.getElementById('accounting-convention-group');
+    const allCards = group.querySelectorAll('.convention-card');
+    allCards.forEach(c => {
+      const circle = c.querySelector('.radio-circle');
+      if (circle) {
+        circle.className = 'w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0 radio-circle';
+        const icon = circle.querySelector('.material-symbols-outlined');
+        if (icon) icon.classList.add('hidden');
+      }
+    });
+
+    const activeCircle = card.querySelector('.radio-circle');
+    if (activeCircle) {
+      activeCircle.className = 'w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 radio-circle';
+      const activeIcon = activeCircle.querySelector('.material-symbols-outlined');
+      if (activeIcon) activeIcon.classList.remove('hidden');
+    }
+
+    showToast(type === 'intl' ? '已选择国际通用收支习惯 (入绿/出红)' : '已选择传统习惯 (入红/出绿)');
+  }
+
+  function setRadius(btn, style) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.radius-btn').forEach(b => {
+      b.className = 'radius-btn px-2.5 py-1 rounded-lg text-body-sm font-medium transition-colors text-secondary hover:text-on-surface';
+    });
+    btn.className = 'radius-btn px-2.5 py-1 rounded-lg text-body-sm font-medium transition-colors bg-white shadow-sm text-primary';
+    showToast(style === 'smooth' ? '已设定为极简圆润倒角' : '已设定为硬朗干练倒角');
+  }
+
+  function toggleSwitch(btn) {
+    const isChecked = btn.getAttribute('aria-checked') === 'true';
+    const thumb = btn.firstElementChild;
+    const checkIcon = thumb ? thumb.querySelector('.material-symbols-outlined') : null;
+
+    if (isChecked) {
+      btn.setAttribute('aria-checked', 'false');
+      btn.classList.remove('bg-primary');
+      btn.classList.add('bg-surface-container-highest');
+      if (thumb) {
+        thumb.classList.remove('translate-x-5');
+        thumb.classList.add('translate-x-0');
+        if (checkIcon) checkIcon.classList.add('hidden');
+      }
+    } else {
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.add('bg-primary');
+      btn.classList.remove('bg-surface-container-highest');
+      if (thumb) {
+        thumb.classList.add('translate-x-5');
+        thumb.classList.remove('translate-x-0');
+        if (checkIcon) checkIcon.classList.remove('hidden');
+      }
+    }
+  }
+
+  function applyThemeSettings() {
+    const btn = document.getElementById('apply-btn');
+    btn.classList.add('scale-95');
+    setTimeout(() => btn.classList.remove('scale-95'), 150);
+    showToast('✨ 主题调色与视觉偏好已同步生效');
+  }
+
+  function resetToDefaults() {
+    const lightCard = document.querySelector('[data-mode="light"]');
+    if (lightCard) selectAppearance(lightCard, 'light');
+
+    const firstColor = document.querySelector('#color-palette-group .palette-btn');
+    if (firstColor) selectAccent(firstColor, '#006a42', '翡翠青绿', '#80fab9', 'rgba(0,106,66,0.12)');
+
+    const intlCard = document.querySelector('[data-convention="intl"]');
+    if (intlCard) selectConvention(intlCard, 'intl');
+
+    showToast('已重置回 Zen Ledger 默认美学设置');
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById('toast-pill');
+    const toastText = document.getElementById('toast-text');
+    if (!toast || !toastText) return;
+    toastText.textContent = msg;
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100', '-translate-y-2');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0', 'pointer-events-none');
+      toast.classList.remove('opacity-100', '-translate-y-2');
+    }, 2200);
+  }
+</script></main>
+
+
+</body></html>

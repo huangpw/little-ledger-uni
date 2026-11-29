@@ -1,0 +1,541 @@
+<!-- 绑定备用邮箱: reconstructed from design _9. Native components, no embedded HTML. -->
+<template>
+<ledger-shell>
+<view class="lv-8"><ledger-navbar title="绑定备用邮箱" :show-logo="false" show-back :auto-back="false" @back="tap(0)" back-icon=""><template #right><view class="s9-10"><text class="lt-174 ledger-symbol"></text></view></template></ledger-navbar>
+<view class="s9-13"><view class="s9-14"><view class="s9-15"><view class="s9-16"><view class="s9-17"></view>
+<text class="s9-18 ledger-symbol"></text>
+<view class="s9-20"><text class="lt-175 ledger-symbol"></text></view></view>
+<text class="s9-23"> 绑定电子邮箱 </text>
+<text class="s9-25"> 用于端到端加密数据找回、重要异常登录告警及加密月度账单推送 </text>
+<view class="s9-27"><text class="s9-28 ledger-symbol"></text>
+<text class="s9-30">仅端侧密钥本地验签 · 绝不上报第三方</text></view></view>
+<view class="s9-32"><view class="lv-20"><view class="lv-14"><view class="lv-4" @tap.stop="tap(1)"><text class="lt-249">邮箱地址</text></view>
+<text class="lv-98" v-if="false" data-design-id="email-valid-indicator"> <text class="lt-160 ledger-symbol"></text> 格式正确 </text></view>
+<view class="s9-43"><text class="s9-44 ledger-symbol"></text>
+<input class="lv-250" v-model="field0" placeholder="yourname@domain.com" :maxlength="140" placeholder-class="ledger-placeholder" data-field="email-input" data-design-id="email-input" />
+<view class="s9-47" @tap.stop="tap(2)" data-design-id="clear-email-btn"><text class="lt-401 ledger-symbol"></text></view></view>
+<view class="s9-50"><text class="lv-276">快捷填充:</text>
+<view class="lv-192" @tap.stop="tap(3)" :style="choiceStyle(&quot;s9-50&quot;, '@gmail.com')"><text class="lt-21">@gmail.com</text></view>
+<view class="lv-192" @tap.stop="tap(4)" :style="choiceStyle(&quot;s9-50&quot;, '@qq.com')"><text class="lt-21">@qq.com</text></view>
+<view class="lv-192" @tap.stop="tap(5)" :style="choiceStyle(&quot;s9-50&quot;, '@163.com')"><text class="lt-21">@163.com</text></view>
+<view class="s9-59" @tap.stop="tap(6)" :style="choiceStyle(&quot;s9-50&quot;, '@outlook.com')"><text class="lt-21">@outlook.com</text></view></view></view>
+<view class="lv-175"><view class="lv-17"><view class="lv-4" @tap.stop="tap(7)" :style="choiceStyle(&quot;s9-62&quot;, '6位验证码')"><text class="lt-249">6位验证码</text></view>
+<view class="lv-1" @tap.stop="tap(8)" data-design-id="otp-btn"><text class="lv-305 ledger-symbol"></text>
+<text class="s9-68" data-design-id="otp-btn-text">获取验证码</text></view></view>
+<view class="s9-70"><input class="s9-71" v-model="field1" placeholder="" :maxlength="6" type="digit" placeholder-class="ledger-placeholder" data-field="real-otp" data-design-id="real-otp" />
+<view class="lv-310"><view class="lv-193" data-design-id="otp-box-0"><text class="lt-272">8</text></view>
+<view class="lv-193" data-design-id="otp-box-1"><text class="lt-272">2</text></view>
+<view class="lv-193" data-design-id="otp-box-2"><text class="lt-272">9</text></view>
+<view class="lv-309" data-design-id="otp-box-3"><text class="lv-194"></text></view>
+<view class="lv-309" data-design-id="otp-box-4"><text class="lv-194"></text></view>
+<view class="s9-83" data-design-id="otp-box-5"><text class="lv-194"></text></view></view></view>
+<text class="lv-268" data-design-id="otp-sent-tip"> 验证码将发送至您所填写的备用邮箱，10分钟内有效 </text></view></view>
+<view class="s9-87"><view class="s9-88"><text class="lt-19 ledger-symbol"></text></view>
+<view class="lv-13"><text class="s9-92">收不到验证码？</text>
+<text class="s9-94"><text class="s9-94"> 请排查垃圾邮件箱，或将官方发送域 </text><text class="lt-404">notice@zenledger.app</text><text class="s9-94"> 移入发信白名单列表。 </text></text></view></view>
+<view class="s9-101"><text class="s9-102 ledger-symbol"></text>
+<view class="lv-5"><text class="lt-24">绑定即代表您已知悉并同意</text>
+<view class="lv-4" @tap.stop="tap(9)"><text class="lt-176">《Zen Ledger 离线数据与隐私保护条款》</text></view></view></view>
+<view class="s9-108"><view class="s9-109" @tap.stop="tap(10)" data-design-id="submit-bind-btn"><text class="lv-163 ledger-symbol"></text>
+<text class="lt-48">确认并完成绑定</text></view>
+<view class="lv-290" @tap.stop="tap(11)"><text class="lt-149">暂不绑定，返回个人中心</text></view></view></view></view></view>
+</ledger-shell>
+</template>
+<script setup lang="uts">
+import LedgerNavbar from '@/components/ledger-navbar.uvue';
+import LedgerShell from '@/components/ledger-shell.uvue';
+import { ref, computed, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import LedgerTransactions from '@/components/ledger-transactions.uvue';
+import LedgerAdditions from '@/components/ledger-additions.uvue';
+import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(9);
+
+function formatMoney(value: number): string { return money(value); }
+const field0 = ref("alex.chen");
+const field1 = ref("829");
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.9');
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+ if (typeof values["email-input"] == 'string') field0.value = values["email-input"] as string;
+if (typeof values["real-otp"] == 'string') field1.value = values["real-otp"] as string;
+
+ } catch (_) {}
+ }
+});
+const actions: string[] = ["back","go:9","clear","choice:s9-50:@gmail.com","choice:s9-50:@qq.com","choice:s9-50:@163.com","choice:s9-50:@outlook.com","choice:s9-62:6位验证码","code","go:4","save:email","back"];
+const labels: string[] = ["","邮箱地址","","@gmail.com","@qq.com","@163.com","@outlook.com","6位验证码","获取验证码","《Zen Ledger 离线数据与隐私保护条款》","确认并完成绑定","暂不绑定，返回个人中心"];
+function tap(index: number) {
+  const values = { "email-input": field0.value, "real-otp": field1.value };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+
+<style>
+.s9-10 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 61.538rpx;
+  height: 61.538rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(0, 106, 66);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+}
+
+.s9-17 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 0rpx;
+  right: 0rpx;
+  bottom: 0rpx;
+  left: 0rpx;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-top-left-radius: 30.769rpx;
+  border-top-right-radius: 30.769rpx;
+  border-bottom-left-radius: 30.769rpx;
+  border-bottom-right-radius: 30.769rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.s9-18 {
+  color: rgb(255, 255, 255);
+  font-size: 73.077rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 73.077rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.s9-20 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: -7.692rpx;
+  right: -7.692rpx;
+  width: 38.462rpx;
+  height: 38.462rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.s9-16 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 153.846rpx;
+  height: 153.846rpx;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(to right top, rgb(0, 106, 66), rgb(0, 134, 85));
+  border-top-left-radius: 30.769rpx;
+  border-top-right-radius: 30.769rpx;
+  border-bottom-left-radius: 30.769rpx;
+  border-bottom-right-radius: 30.769rpx;
+  box-shadow: 0rpx 7.692rpx 11.538rpx -7.692rpx rgba(0, 106, 66, 0.2);
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s9-23 {
+  color: rgb(25, 28, 30);
+  font-size: 42.308rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 53.846rpx;
+  letter-spacing: -1.058rpx;
+  text-align: center;
+  flex-shrink: 1;
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s9-25 {
+  max-width: 557.692rpx;
+  color: rgb(84, 97, 92);
+  font-size: 23.077rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 37.5rpx;
+  text-align: center;
+  flex-shrink: 1;
+
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s9-28 {
+  color: rgb(0, 106, 66);
+  font-size: 25rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 25rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 7.692rpx;
+}
+
+.s9-30 {
+  color: rgb(90, 103, 98);
+  font-size: 21.154rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 26.923rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.s9-27 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  background-color: rgba(216, 230, 223, 0.4);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding-left: 0px;
+  padding-right: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.s9-15 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.s9-44 {
+  flex-shrink: 0;
+  margin-right: 15.385rpx;
+  color: rgb(109, 122, 112);
+  font-size: 38.462rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38.462rpx;
+  text-align: left;
+}
+
+.s9-47 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding-top: 7.692rpx;
+  padding-right: 7.692rpx;
+  padding-bottom: 7.692rpx;
+  padding-left: 7.692rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.s9-43 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  height: 92.308rpx;
+  align-items: center;
+  padding-right: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(242, 244, 246);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+  margin-bottom: 7.692rpx;
+}
+
+.s9-59 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 7.692rpx;
+  padding-right: 19.231rpx;
+  padding-bottom: 7.692rpx;
+  padding-left: 19.231rpx;
+  background-color: rgb(237, 238, 240);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.s9-50 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 7.692rpx;
+}
+
+.s9-68 {
+  color: rgb(0, 106, 66);
+  font-size: 21.154rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 26.923rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.s9-71 {
+  position: absolute;
+  top: 0rpx;
+  right: 0rpx;
+  bottom: 0rpx;
+  left: 0rpx;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  color: rgb(25, 28, 30);
+  opacity: 0;
+  font-size: 30.769rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 46.154rpx;
+  text-align: left;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.s9-83 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  height: 92.308rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(242, 244, 246);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+  width: 14.7173%;
+  margin-bottom: 15.385rpx;
+}
+
+.s9-70 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  margin-bottom: 15.385rpx;
+}
+
+.s9-32 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgb(255, 255, 255);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+  box-shadow: 0rpx 1.923rpx 3.846rpx 0rpx rgba(0, 0, 0, 0.05);
+
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s9-88 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 61.538rpx;
+  height: 61.538rpx;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3.846rpx;
+  background-color: rgba(216, 230, 223, 0.5);
+  border-top-left-radius: 19228.846rpx;
+  border-top-right-radius: 19228.846rpx;
+  border-bottom-left-radius: 19228.846rpx;
+  border-bottom-right-radius: 19228.846rpx;
+  margin-right: 15.385rpx;
+}
+
+.s9-92 {
+  color: rgb(25, 28, 30);
+  font-size: 23.077rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 30.769rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-bottom: 7.692rpx;
+}
+
+.s9-94 {
+  color: rgb(84, 97, 92);
+  font-size: 23.077rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 31.731rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.s9-87 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-start;
+  padding-top: 23.077rpx;
+  padding-right: 23.077rpx;
+  padding-bottom: 23.077rpx;
+  padding-left: 23.077rpx;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-top-left-radius: 23.077rpx;
+  border-top-right-radius: 23.077rpx;
+  border-bottom-left-radius: 23.077rpx;
+  border-bottom-right-radius: 23.077rpx;
+
+  margin-top: 0px;
+  margin-bottom: 12px;
+}
+
+.s9-102 {
+  flex-shrink: 0;
+  color: rgb(0, 106, 66);
+  font-size: 30.769rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 30.769rpx;
+  text-align: center;
+  margin-right: 7.692rpx;
+}
+
+.s9-101 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.s9-109 {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-top: 26.923rpx;
+  padding-right: 30.769rpx;
+  padding-bottom: 26.923rpx;
+  padding-left: 30.769rpx;
+  background-color: rgb(0, 106, 66);
+  border-top-left-radius: 15.385rpx;
+  border-top-right-radius: 15.385rpx;
+  border-bottom-left-radius: 15.385rpx;
+  border-bottom-right-radius: 15.385rpx;
+  box-shadow: 0rpx 3.846rpx 7.692rpx -3.846rpx rgba(0, 106, 66, 0.25);
+  margin-bottom: 15.385rpx;
+}
+
+.s9-108 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.s9-14 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+
+  padding-left: 0px;
+  padding-right: 0px;
+  padding-bottom: 0px;
+}
+
+.s9-13 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  max-width: 923.077rpx;
+  flex-grow: 1;
+  flex-basis: 0%;
+  background-color: rgb(248, 249, 251);
+
+  padding-left: 12px;
+  padding-right: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+</style>
+
+
+

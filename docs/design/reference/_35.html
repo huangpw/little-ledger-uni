@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-fixed-variant": "#3d4945", "on-tertiary": "#ffffff", "error-container": "#ffdad6", "primary-container": "#008655", "outline": "#6d7a70", "surface-tint": "#006d44", "secondary": "#54615c", "primary-fixed": "#80fab9", "on-error": "#ffffff", "on-secondary-fixed": "#121e1a", "primary-fixed-dim": "#62dd9e", "secondary-container": "#d8e6df", "on-tertiary-fixed": "#410006", "on-primary-container": "#f6fff6", "on-background": "#191c1e", "surface-dim": "#d9dadc", "on-tertiary-fixed-variant": "#8b1921", "surface-container-lowest": "#ffffff", "outline-variant": "#bccabf", "surface-bright": "#f8f9fb", "on-surface-variant": "#3d4a41", "surface": "#f8f9fb", "inverse-surface": "#2e3132", "error": "#ba1a1a", "on-secondary-container": "#5a6762", "tertiary": "#a82f34", "on-tertiary-container": "#fffbff", "surface-variant": "#e1e2e4", "tertiary-fixed": "#ffdad8", "tertiary-fixed-dim": "#ffb3b0", "on-surface": "#191c1e", "tertiary-container": "#ca484a", "background": "#f8f9fb", "inverse-primary": "#62dd9e", "surface-container": "#edeef0", "on-primary-fixed-variant": "#005232", "secondary-fixed-dim": "#bccac3", "on-primary-fixed": "#002111", "primary": "#006a42", "surface-container-high": "#e7e8ea", "secondary-fixed": "#d8e6df", "on-error-container": "#93000a", "inverse-on-surface": "#f0f1f3", "surface-container-low": "#f2f4f6", "on-primary": "#ffffff", "surface-container-highest": "#e1e2e4", "on-secondary": "#ffffff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "1.5rem", "space-xs": "0.25rem", "gutter": "0.75rem", "margin": "1rem", "space-md": "0.75rem", "space-sm": "0.5rem", "space-lg": "1rem" }, fontFamily: { "currency-num": ["Plus Jakarta Sans"], "body-lg": ["Noto Sans"], "display-hero": ["Plus Jakarta Sans"], "headline-sm": ["Noto Sans"], "keypad-num": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "label-sm": ["Noto Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-sm": ["Noto Sans"], "body-md": ["Noto Sans"] }, fontSize: { "currency-num": ["16px", { lineHeight: "20px", fontWeight: "600" }], "body-lg": ["15px", { lineHeight: "22px", fontWeight: "500" }], "display-hero": ["34px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-sm": ["17px", { lineHeight: "24px", fontWeight: "600" }], "keypad-num": ["24px", { lineHeight: "28px", fontWeight: "500" }], "display-hero-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-sm": ["11px", { lineHeight: "14px", fontWeight: "500" }], "headline-lg": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/80 backdrop-blur-xl pt-safe"><div class="h-14 px-margin flex items-center justify-between max-w-[480px] mx-auto"><div class="flex items-center gap-space-xs"><button aria-label="返回" class="w-11 h-11 -ml-2 flex items-center justify-center text-on-surface active:text-on-surface-variant transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm font-semibold text-on-surface tracking-tight">找回密码</h1></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin pt-14 pb-safe bg-surface max-w-[480px] mx-auto"><div class="flex flex-col w-full px-3 pb-8 gap-3">
+<!-- Brand & Identity Security Header -->
+<div class="flex flex-col items-center text-center pt-2 pb-1 gap-2">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/60 text-primary flex items-center justify-center shadow-sm relative">
+<span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;">lock_reset</span>
+<span class="material-symbols-outlined text-primary text-[14px] absolute bottom-1.5 right-1.5" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">重置登录密码</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[300px] leading-relaxed">
+        验证身份后即可重设新密码，资金账户数据将受到端到端安全沙盒保护
+      </p>
+</div>
+</div>
+<!-- Segmented Tabs (Phone / Email) -->
+<div class="flex p-1 bg-surface-container rounded-xl gap-1">
+<button class="flex-1 py-2 text-center rounded-lg font-body-md text-body-md font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center gap-1.5" id="tab-phone" onclick="switchMethod('phone')" type="button">
+<span class="material-symbols-outlined text-[18px]">smartphone</span>
+<span>手机号找回</span>
+</button>
+<button class="flex-1 py-2 text-center rounded-lg font-body-md text-body-md font-medium text-secondary hover:text-on-surface transition-all flex items-center justify-center gap-1.5" id="tab-email" onclick="switchMethod('email')" type="button">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>绑定邮箱找回</span>
+</button>
+</div>
+<!-- Main Transparent Form Flow (Strict 12px / gap-3, rounded-xl, no wrapping card) -->
+<form class="flex flex-col gap-3" id="reset-form" onsubmit="event.preventDefault(); handleSubmit();">
+<!-- Phone Input Mode -->
+<div class="flex flex-col gap-1.5" id="phone-field-group">
+<div class="relative flex items-center bg-surface-container-lowest rounded-xl shadow-sm px-3.5 h-[52px]">
+<div class="flex items-center gap-1 pr-2.5 text-on-surface font-currency-num text-currency-num">
+<span class="font-semibold">+86</span>
+<span class="material-symbols-outlined text-outline-variant text-[16px]">expand_more</span>
+</div>
+<div class="h-4 w-[1px] bg-surface-container-high mx-1"></div>
+<input class="w-full bg-transparent border-0 outline-none font-body-md text-body-md text-on-surface placeholder:text-outline-variant px-2" id="input-phone" maxlength="11" oninput="handleAccountInput(this, 'phone-clear')" placeholder="请输入注册手机号" type="tel">
+<button class="hidden p-1 text-outline-variant hover:text-on-surface-variant transition-colors" id="phone-clear" onclick="clearField('input-phone', 'phone-clear')" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+</div>
+<!-- Email Input Mode (Initially Hidden) -->
+<div class="flex-col gap-1.5 hidden" id="email-field-group">
+<div class="relative flex items-center bg-surface-container-lowest rounded-xl shadow-sm px-3.5 h-[52px]">
+<span class="material-symbols-outlined text-outline-variant text-[20px] mr-2">mail</span>
+<input class="w-full bg-transparent border-0 outline-none font-body-md text-body-md text-on-surface placeholder:text-outline-variant" id="input-email" oninput="handleAccountInput(this, 'email-clear')" placeholder="请输入绑定的备用邮箱" type="email">
+<button class="hidden p-1 text-outline-variant hover:text-on-surface-variant transition-colors" id="email-clear" onclick="clearField('input-email', 'email-clear')" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+</div>
+<!-- Verification Code Input -->
+<div class="flex items-center bg-surface-container-lowest rounded-xl shadow-sm px-3.5 h-[52px] gap-2">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">shield</span>
+<input class="flex-1 min-w-0 bg-transparent border-0 outline-none font-body-md text-body-md text-on-surface placeholder:text-outline-variant" id="input-code" inputmode="numeric" maxlength="6" placeholder="6位数字验证码" type="number">
+<button class="h-9 px-3.5 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold active:scale-95 transition-all flex items-center justify-center shrink-0 shadow-sm" id="code-btn" onclick="sendCode()" type="button">
+<span id="code-btn-text">获取验证码</span>
+</button>
+</div>
+<!-- New Password -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center bg-surface-container-lowest rounded-xl shadow-sm px-3.5 h-[52px] gap-2">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">lock</span>
+<input class="flex-1 bg-transparent border-0 outline-none font-body-md text-body-md text-on-surface placeholder:text-outline-variant" id="new-password" maxlength="20" oninput="checkStrength(this.value)" placeholder="设置新密码 (8-20位字符)" type="password">
+<button class="p-1 text-outline-variant hover:text-on-surface-variant transition-colors" onclick="toggleVisibility('new-password', 'pwd-toggle-icon-1')" type="button">
+<span class="material-symbols-outlined text-[20px]" id="pwd-toggle-icon-1">visibility_off</span>
+</button>
+</div>
+<!-- Password Strength Indicator -->
+<div class="flex items-center justify-between px-1.5 pt-0.5">
+<div class="flex items-center gap-1.5 flex-1 max-w-[160px]">
+<div class="h-1 flex-1 rounded-full bg-surface-container-high transition-colors" id="bar-1"></div>
+<div class="h-1 flex-1 rounded-full bg-surface-container-high transition-colors" id="bar-2"></div>
+<div class="h-1 flex-1 rounded-full bg-surface-container-high transition-colors" id="bar-3"></div>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-outline" id="strength-label">未输入</span>
+<span class="font-label-sm text-label-sm text-outline-variant">· 建议字母+数字</span>
+</div>
+</div>
+</div>
+<!-- Confirm New Password -->
+<div class="flex items-center bg-surface-container-lowest rounded-xl shadow-sm px-3.5 h-[52px] gap-2">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">check_circle</span>
+<input class="flex-1 bg-transparent border-0 outline-none font-body-md text-body-md text-on-surface placeholder:text-outline-variant" id="confirm-password" maxlength="20" oninput="checkMatch()" placeholder="再次确认新密码" type="password">
+<span class="material-symbols-outlined text-[20px] text-primary opacity-0 transition-opacity" id="pwd-match-indicator">done_all</span>
+<button class="p-1 text-outline-variant hover:text-on-surface-variant transition-colors" onclick="toggleVisibility('confirm-password', 'pwd-toggle-icon-2')" type="button">
+<span class="material-symbols-outlined text-[20px]" id="pwd-toggle-icon-2">visibility_off</span>
+</button>
+</div>
+<!-- Submit Primary Button -->
+<div class="pt-2 flex flex-col gap-3">
+<button class="w-full h-13 py-3.5 px-4 bg-primary text-on-primary rounded-xl font-headline-sm text-headline-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-md" type="submit">
+<span>确认重置并登录</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Back to Login Link -->
+<div class="flex items-center justify-center">
+<button class="flex items-center gap-1 font-body-md text-body-md text-primary font-semibold py-1 px-3 active:opacity-70 transition-opacity" onclick="history.back()" type="button">
+<span>想起密码？去登录</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</form>
+<!-- Security End-to-End Guarantee Footer Badge -->
+<div class="mt-4 flex flex-col items-center justify-center text-center gap-1">
+
+</div>
+<!-- Micro Interaction Toast -->
+<div class="fixed bottom-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-xl text-body-sm font-body-sm shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2 z-50" id="toast">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed" id="toast-icon">info</span>
+<span id="toast-text">验证码已发送</span>
+</div>
+</div>
+<script>
+  let currentMethod = 'phone';
+  let countdownTimer = null;
+  let countdown = 60;
+
+  function switchMethod(method) {
+    if (currentMethod === method) return;
+    currentMethod = method;
+
+    const phoneTab = document.getElementById('tab-phone');
+    const emailTab = document.getElementById('tab-email');
+    const phoneGroup = document.getElementById('phone-field-group');
+    const emailGroup = document.getElementById('email-field-group');
+
+    if (method === 'phone') {
+      phoneTab.className = "flex-1 py-2 text-center rounded-lg font-body-md text-body-md font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center gap-1.5";
+      emailTab.className = "flex-1 py-2 text-center rounded-lg font-body-md text-body-md font-medium text-secondary hover:text-on-surface transition-all flex items-center justify-center gap-1.5";
+      phoneGroup.classList.remove('hidden');
+      emailGroup.classList.add('hidden');
+    } else {
+      emailTab.className = "flex-1 py-2 text-center rounded-lg font-body-md text-body-md font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center gap-1.5";
+      phoneTab.className = "flex-1 py-2 text-center rounded-lg font-body-md text-body-md font-medium text-secondary hover:text-on-surface transition-all flex items-center justify-center gap-1.5";
+      emailGroup.classList.remove('hidden');
+      phoneGroup.classList.add('hidden');
+    }
+  }
+
+  function handleAccountInput(input, clearBtnId) {
+    const btn = document.getElementById(clearBtnId);
+    if (input.value.length > 0) {
+      btn.classList.remove('hidden');
+    } else {
+      btn.classList.add('hidden');
+    }
+  }
+
+  function clearField(inputId, clearBtnId) {
+    const input = document.getElementById(inputId);
+    input.value = '';
+    document.getElementById(clearBtnId).classList.add('hidden');
+    input.focus();
+  }
+
+  function toggleVisibility(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.innerText = 'visibility';
+    } else {
+      input.type = 'password';
+      icon.innerText = 'visibility_off';
+    }
+  }
+
+  function checkStrength(value) {
+    const bar1 = document.getElementById('bar-1');
+    const bar2 = document.getElementById('bar-2');
+    const bar3 = document.getElementById('bar-3');
+    const label = document.getElementById('strength-label');
+
+    bar1.className = 'h-1 flex-1 rounded-full bg-surface-container-high transition-colors';
+    bar2.className = 'h-1 flex-1 rounded-full bg-surface-container-high transition-colors';
+    bar3.className = 'h-1 flex-1 rounded-full bg-surface-container-high transition-colors';
+
+    if (!value || value.length === 0) {
+      label.innerText = '未输入';
+      label.className = 'font-label-sm text-label-sm text-outline';
+      return;
+    }
+
+    let score = 0;
+    if (value.length >= 8) score++;
+    if (/[a-zA-Z]/.test(value) && /[0-9]/.test(value)) score++;
+    if (/[^a-zA-Z0-9]/.test(value) || value.length >= 12) score++;
+
+    if (score === 1) {
+      bar1.classList.remove('bg-surface-container-high');
+      bar1.classList.add('bg-error');
+      label.innerText = '弱';
+      label.className = 'font-label-sm text-label-sm text-error font-medium';
+    } else if (score === 2) {
+      bar1.classList.remove('bg-surface-container-high');
+      bar2.classList.remove('bg-surface-container-high');
+      bar1.classList.add('bg-secondary');
+      bar2.classList.add('bg-secondary');
+      label.innerText = '中等';
+      label.className = 'font-label-sm text-label-sm text-secondary font-medium';
+    } else if (score >= 3) {
+      bar1.classList.remove('bg-surface-container-high');
+      bar2.classList.remove('bg-surface-container-high');
+      bar3.classList.remove('bg-surface-container-high');
+      bar1.classList.add('bg-primary');
+      bar2.classList.add('bg-primary');
+      bar3.classList.add('bg-primary');
+      label.innerText = '强';
+      label.className = 'font-label-sm text-label-sm text-primary font-semibold';
+    }
+    checkMatch();
+  }
+
+  function checkMatch() {
+    const p1 = document.getElementById('new-password').value;
+    const p2 = document.getElementById('confirm-password').value;
+    const matchIndicator = document.getElementById('pwd-match-indicator');
+
+    if (p1 && p2 && p1 === p2) {
+      matchIndicator.classList.remove('opacity-0');
+      matchIndicator.classList.add('opacity-100');
+    } else {
+      matchIndicator.classList.add('opacity-0');
+      matchIndicator.classList.remove('opacity-100');
+    }
+  }
+
+  function sendCode() {
+    if (countdownTimer) return;
+    const accountInput = currentMethod === 'phone' ? document.getElementById('input-phone') : document.getElementById('input-email');
+    if (!accountInput.value.trim()) {
+      showToast('请先输入' + (currentMethod === 'phone' ? '手机号码' : '电子邮箱'), 'warning');
+      accountInput.focus();
+      return;
+    }
+
+    const btn = document.getElementById('code-btn');
+    const btnText = document.getElementById('code-btn-text');
+    btn.disabled = true;
+    btn.classList.add('opacity-70');
+
+    showToast('验证码已发送，请查收');
+    countdown = 60;
+    btnText.innerText = `${countdown}s 后重发`;
+
+    countdownTimer = setInterval(() => {
+      countdown--;
+      if (countdown > 0) {
+        btnText.innerText = `${countdown}s 后重发`;
+      } else {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+        btnText.innerText = '重新获取';
+      }
+    }, 1000);
+  }
+
+  function handleSubmit() {
+    const code = document.getElementById('input-code').value;
+    const p1 = document.getElementById('new-password').value;
+    const p2 = document.getElementById('confirm-password').value;
+
+    if (!code || code.length < 4) {
+      showToast('请输入有效的验证码', 'error');
+      return;
+    }
+    if (!p1 || p1.length < 8) {
+      showToast('新密码至少需要8位字符', 'error');
+      return;
+    }
+    if (p1 !== p2) {
+      showToast('两次输入的密码不一致', 'error');
+      return;
+    }
+
+    showToast('密码重置成功，正在登录...', 'check_circle');
+    setTimeout(() => {
+      history.back();
+    }, 1200);
+  }
+
+  function showToast(message, iconName = 'check_circle') {
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    const toastIcon = document.getElementById('toast-icon');
+    toastText.innerText = message;
+    toastIcon.innerText = iconName;
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 2400);
+  }
+</script></main>
+
+</body></html>

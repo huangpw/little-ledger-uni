@@ -1,0 +1,13 @@
+{
+  "tabs": 3,
+  "singleRoute": true,
+  "preservedDrafts": true,
+  "queryEntry": true,
+  "savedTypes": [
+    "expense",
+    "income",
+    "transfer"
+  ],
+  "noteSaved": true,
+  "errors": []
+}

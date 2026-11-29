@@ -1,0 +1,167 @@
+[
+  {
+    "path": "pages/index/index",
+    "textLength": 784,
+    "errors": []
+  },
+  {
+    "path": "pages/ledger/detail",
+    "textLength": 170,
+    "errors": []
+  },
+  {
+    "path": "pages/category/edit",
+    "textLength": 324,
+    "errors": []
+  },
+  {
+    "path": "pages/settings/privacy",
+    "textLength": 532,
+    "errors": []
+  },
+  {
+    "path": "pages/budget/index",
+    "textLength": 581,
+    "errors": []
+  },
+  {
+    "path": "pages/settings/export",
+    "textLength": 659,
+    "errors": []
+  },
+  {
+    "path": "pages/settings/about",
+    "textLength": 278,
+    "errors": []
+  },
+  {
+    "path": "pages/ledger/index",
+    "textLength": 751,
+    "errors": []
+  },
+  {
+    "path": "pages/profile/email",
+    "textLength": 295,
+    "errors": []
+  },
+  {
+    "path": "pages/statistics/index",
+    "textLength": 462,
+    "errors": []
+  },
+  {
+    "path": "pages/account/index",
+    "textLength": 475,
+    "errors": []
+  },
+  {
+    "path": "pages/settings/theme",
+    "textLength": 701,
+    "errors": []
+  },
+  {
+    "path": "pages/category/index",
+    "textLength": 435,
+    "errors": []
+  },
+  {
+    "path": "pages/settings/reminder",
+    "textLength": 480,
+    "errors": []
+  },
+  {
+    "path": "pages/achievement/index",
+    "textLength": 581,
+    "errors": []
+  },
+  {
+    "path": "pages/achievement/unlocked",
+    "textLength": 168,
+    "errors": []
+  },
+  {
+    "path": "pages/record/income",
+    "textLength": 267,
+    "errors": []
+  },
+  {
+    "path": "pages/record/transfer",
+    "textLength": 242,
+    "errors": []
+  },
+  {
+    "path": "pages/account/edit",
+    "textLength": 304,
+    "errors": []
+  },
+  {
+    "path": "pages/profile/index",
+    "textLength": 502,
+    "errors": []
+  },
+  {
+    "path": "pages/record/expense",
+    "textLength": 219,
+    "errors": []
+  },
+  {
+    "path": "pages/profile/edit",
+    "textLength": 362,
+    "errors": []
+  },
+  {
+    "path": "pages/achievement/poster",
+    "textLength": 427,
+    "errors": []
+  },
+  {
+    "path": "pages/ledger/search",
+    "textLength": 370,
+    "errors": []
+  },
+  {
+    "path": "pages/wish/list",
+    "textLength": 675,
+    "errors": []
+  },
+  {
+    "path": "pages/wish/deposit",
+    "textLength": 557,
+    "errors": []
+  },
+  {
+    "path": "pages/wish/edit",
+    "textLength": 550,
+    "errors": []
+  },
+  {
+    "path": "pages/wish/gallery",
+    "textLength": 675,
+    "errors": []
+  },
+  {
+    "path": "pages/wish/detail",
+    "textLength": 958,
+    "errors": []
+  },
+  {
+    "path": "pages/wish/withdraw",
+    "textLength": 469,
+    "errors": []
+  },
+  {
+    "path": "pages/auth/login",
+    "textLength": 138,
+    "errors": []
+  },
+  {
+    "path": "pages/auth/register",
+    "textLength": 278,
+    "errors": []
+  },
+  {
+    "path": "pages/auth/reset",
+    "textLength": 175,
+    "errors": []
+  }
+]
