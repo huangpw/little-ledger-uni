@@ -1,0 +1,25 @@
+<template>
+  <cl-switch
+    :model-value="modelValue"
+    :active-color="activeColor"
+    :disabled="disabled"
+    :readonly="readonly"
+    @update:modelValue="updateValue"
+  ></cl-switch>
+</template>
+
+<script setup lang="uts">
+defineProps({
+  modelValue: { type: Boolean, default: false },
+  activeColor: { type: String, default: '#006a42' },
+  disabled: { type: Boolean, default: false },
+  readonly: { type: Boolean, default: false }
+});
+const emit = defineEmits<{
+  (event: 'update:modelValue', value: boolean): void
+}>();
+
+function updateValue(value: boolean) {
+  emit('update:modelValue', value);
+}
+</script>

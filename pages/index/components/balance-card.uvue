@@ -1,0 +1,298 @@
+<template>
+  <view class="balance-card">
+    <view class="home-balance-decor">
+      <view class="home-balance-glow"></view>
+      <view class="home-balance-orbit"></view>
+    </view>
+    <view class="stack-front">
+      <view class="section-header">
+        <view class="inline-row"><text class="home-balance-label">本月结余</text>
+          <text class="home-xs-accent">实时结算</text>
+        </view>
+        <view class="inline-row"><text class="icon-body-gray-xs"></text>
+          <text class="text-cap-gray-md">已安全加密</text>
+        </view>
+      </view>
+      <view class="home-balance-value"><text v-if="balanceVisible" class="num-base-strong-xs">¥</text>
+        <text class="num-hero-bold"
+          data-design-id="heroBalance">{{ balanceVisible ? formatMoney(monthlyBalance) : '••••' }}</text>
+      </view>
+      <view class="home-bal-breakdown">
+        <view class="home-income">
+          <view class="ledger-row-spaced">
+            <view class="home-badge-forest">
+              <text class="home-icon-forest"></text>
+            </view>
+            <text class="text-gray">本月收入</text>
+          </view>
+          <text class="home-hero-income"
+            data-design-id="heroIncome">{{ balanceVisible ? '+¥' + formatMoney(monthlyIncome) : '••••' }}</text>
+        </view>
+        <view class="home-breakdown-space" aria-hidden="true" />
+        <view class="home-expense">
+          <view class="ledger-row-spaced">
+            <view class="home-badge-red">
+              <text class="home-icon-sm-red"></text>
+            </view>
+            <text class="text-gray">本月支出</text>
+          </view>
+          <text class="home-hero-expense"
+            data-design-id="heroExpense">{{ balanceVisible ? '−¥' + formatMoney(monthlyExpense) : '••••' }}</text>
+        </view>
+      </view>
+      <view class="stack-top-inset">
+        <view class="row-between-sm"><text class="home-budget-label">月度预算使用率</text>
+          <text class="text-cap-accent">56.7% <text v-if="balanceVisible" class="home-cap-neutral-a">(4,819.50 / 8,500)</text></text>
+        </view>
+        <view class="home-budget-track">
+          <view class="home-budget-prog"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { money, monthlyBalance, monthlyIncome, monthlyExpense } from '@/services/ledger';
+
+defineProps({ balanceVisible: { type: Boolean, required: true } });
+
+defineOptions({ styleIsolation: 'app' });
+
+function formatMoney(value: number): string {
+  return money(value);
+}
+</script>
+
+<style>
+.balance-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding: 30rpx 26rpx;
+  background-image: linear-gradient(to right bottom, rgb(216, 230, 223), rgb(255, 255, 255), rgb(242, 244, 246));
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.home-balance-decor {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.home-balance-glow {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: -92rpx;
+  right: -92rpx;
+  width: 276rpx;
+  height: 276rpx;
+  background-color: rgba(128, 250, 185, 0.3);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.home-balance-orbit {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  bottom: -76rpx;
+  left: -76rpx;
+  width: 216rpx;
+  height: 216rpx;
+  background-color: rgba(216, 230, 223, 0.4);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.home-balance-label {
+  color: rgb(90, 103, 98);
+  font-size: 28rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  /* letter-spacing: 2rpx; */
+  letter-spacing: 0rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.home-xs-accent {
+  padding: 4rpx 12rpx;
+  background-color: rgba(0, 106, 66, 0.1);
+  color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.home-balance-value {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-end;
+  margin-top: 4rpx;
+  margin-bottom: 24rpx;
+}
+
+.home-bal-breakdown {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  margin-bottom: 24rpx;
+  align-items: stretch;
+}
+
+.home-breakdown-space {
+  width: 24rpx;
+  flex-shrink: 0;
+}
+
+.home-income,
+.home-expense {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0rpx;
+  padding: 16rpx 20rpx 20rpx;
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 2rpx solid rgba(0, 106, 66, 0.1);
+  border-radius: 24rpx;
+}
+
+.home-badge-forest,
+.home-badge-red {
+  display: flex;
+  flex-direction: row;
+  width: 30rpx;
+  height: 30rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  margin-right: 8rpx;
+}
+
+.home-badge-forest {
+  background-color: rgb(128, 250, 185);
+}
+
+.home-badge-red {
+  background-color: rgb(255, 218, 216);
+}
+
+.home-icon-forest,
+.home-icon-sm-red {
+  width: 30rpx;
+  height: 30rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 30rpx;
+  text-align: center;
+}
+
+.home-icon-forest {
+  color: rgb(0, 33, 17);
+}
+
+.home-icon-sm-red {
+  color: rgb(65, 0, 6);
+}
+
+.home-hero-income {
+  color: rgb(0, 106, 66);
+  overflow: hidden;
+  font-size: 30rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-hero-expense {
+  color: rgb(168, 47, 52);
+  overflow: hidden;
+  font-size: 30rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-budget-label {
+  color: rgb(25, 28, 30);
+  font-size: 26rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.home-cap-neutral-a {
+  color: rgb(61, 74, 65);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.home-budget-track {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  height: 16rpx;
+  padding: 4rpx;
+  background-color: rgb(237, 238, 240);
+  border-radius: 19228rpx;
+  overflow: hidden;
+}
+
+.home-budget-prog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 56.7%;
+  height: 100%;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+</style>

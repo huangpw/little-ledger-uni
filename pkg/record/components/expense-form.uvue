@@ -1,0 +1,606 @@
+<template>
+	<view class="ledger-record-form" data-record-mode="expense">
+		<view class="ledger-page">
+			<view class="ledger-page-column">
+				<view class="page-content">
+					<view class="ledger-amount-card">
+						<view class="ledger-amount-head">
+							<view class="amount-badge" data-design-id="selected-category-badge">
+								<text class="amt-badge-symbol" aria-hidden="true"></text>
+								<text class="amount-badge-text" data-design-id="label-category-name">餐饮美食</text>
+							</view>
+							<text class="ledger-hint">点击金额输入</text>
+						</view>
+						<view class="ledger-amount-row">
+							<view class="amount-value"><text class="ledger-amount-cny">¥</text>
+								<amount-input v-model="amount" expense />
+
+							</view>
+							<text class="calc-preview" v-if="false" data-design-id="calc-preview"></text>
+						</view>
+						<view class="ledger-amount-line"></view>
+					</view>
+					<category-grid :selected="selectedCategory" @select="selectCategory">
+						<template #title>
+							<field-title icon="" label="常用支出分类" />
+						</template>
+						<template #hint>
+							<text class="ledger-hint" data-design-id="cat-mode-hint">精选分类</text>
+						</template>
+					</category-grid>
+					<view class="ledger-card">
+						<view class="ledger-field">
+							<field-title icon="" label="支付账户" />
+							<view class="ledger-row" data-design-id="account-pills">
+								<view class="ledger-pill-on" @tap.stop="tap(0)"
+									:style="choiceStyle(&quot;account-pills&quot;, '微信支付')"><text
+										class="pill-on">微信支付</text></view>
+								<view class="ledger-pill" @tap.stop="tap(1)"
+									:style="choiceStyle(&quot;account-pills&quot;, '支付宝')"><text
+										class="ledger-pill-text">支付宝</text></view>
+								<view class="ledger-pill" @tap.stop="tap(2)"
+									:style="choiceStyle(&quot;account-pills&quot;, '银行卡')"><text
+										class="ledger-pill-text">银行卡</text></view>
+								<view class="ledger-pill-last" @tap.stop="tap(3)"
+									:style="choiceStyle(&quot;account-pills&quot;, '现金')"><text
+										class="ledger-pill-text">现金</text></view>
+							</view>
+						</view>
+						<view class="ledger-divider"></view>
+						<view class="ledger-field">
+							<view class="ledger-row"><text class="ledger-row-symbol"></text>
+								<text class="ledger-row-title">记账日期</text>
+							</view>
+							<view class="date-btn" @tap.stop="tap(4)" data-design-id="date-display-btn"><text
+									class="ledger-date-text" data-design-id="date-label">今天 11月28日 14:20</text>
+								<text class="row-symbol-sm"></text>
+							</view>
+						</view>
+						<view class="ledger-divider"></view>
+						<view class="ledger-note-row"><text class="ledger-row-symbol"></text>
+							<input class="ledger-note-input" v-model="field0" placeholder="添加备注 (如：和同事在小酒馆聚餐)..." :maxlength="140"
+								placeholder-class="placeholder" data-field="note-input"
+								data-design-id="note-input" />
+							<view class="ledger-note-btn" @tap.stop="tap(5)"><input class="note-btn-input" v-model="field1"
+									placeholder="" :maxlength="140" placeholder-class="placeholder"
+									v-if="false" />
+								<text class="note-btn-symbol"></text>
+							</view>
+						</view>
+						<view class="ledger-receipt" v-if="false" data-design-id="receipt-preview-chip">
+							<view class="receipt-info"><text class="receipt-symbol"></text>
+								<text class="receipt-text">已关联发票票据: receipt_1128.jpg</text>
+							</view>
+							<view class="receipt-remove" @tap.stop="tap(6)"><text class="row-symbol-sm"></text>
+							</view>
+						</view>
+					</view>
+					<save-btn label="保存支出" ai-entry @submit="submitRecord" />
+					<view class="ledger-toast" data-design-id="toast-success"><text class="toast-symbol"></text>
+						<text class="ledger-toast-text" data-design-id="toast-text">记录成功！</text>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</template>
+<script setup lang="uts">
+import FieldTitle from './field-title.uvue';
+import CategoryGrid from './category-grid.uvue';
+import SaveBtn from './save-btn.uvue';
+import AmountInput from './amount-input.uvue';
+	import { computed, ref, onMounted } from 'vue';
+	import { useLedgerScreen } from '@/services/screen';
+	defineOptions({ styleIsolation: 'app' });
+	const { dispatch, amount, choiceStyle, choices } = useLedgerScreen(21);
+	const categoryGroup = 'grid-expense';
+	const selectedCategory = computed((): string => {
+	  const choice = choices.value.find(item => item.group == categoryGroup);
+	  return choice == null ? '餐饮' : choice.value;
+	});
+
+	const field0 = ref("");
+	const field1 = ref("");
+
+	function selectCategory(label: string) {
+		dispatch('choice:' + categoryGroup + ':' + label, label, { "note-input": field0.value, "field1": field1.value });
+	}
+
+	onMounted(() => {
+		const raw = uni.getStorageSync('little-ledger.screen.21');
+		if (typeof raw == 'string' && raw.length > 0) {
+			try {
+
+				const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+				if (typeof values["note-input"] == 'string') field0.value = values["note-input"] as string;
+				if (typeof values["field1"] == 'string') field1.value = values["field1"] as string;
+
+			} catch (_) { }
+		}
+	});
+	const actions : string[] = ["choice:account-pills:微信支付", "choice:account-pills:支付宝", "choice:account-pills:银行卡", "choice:account-pills:现金", "date", "avatar", "back", "save:record"];
+	const labels : string[] = ["微信支付", "支付宝", "银行卡", "现金", "今天 11月28日 14:20", "", "", "完成"];
+	function tap(index : number) {
+		const values = { "note-input": field0.value, "field1": field1.value };
+		dispatch(actions[index], labels[index], values);
+	}
+
+function submitRecord() {
+  tap(7);
+}
+</script>
+
+
+<style>
+.ledger-page {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		width: 100%;
+		background-color: rgb(248, 249, 251);
+
+
+  padding: 0rpx 24rpx 24rpx;
+}
+
+.ledger-page-column {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		max-width: 924rpx;
+
+  padding-bottom: 0rpx;
+}
+
+.page-content {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+
+  padding-left: 0rpx;
+  padding-right: 0rpx;
+  padding-top: 0rpx;
+}
+
+.ledger-amount-card {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		padding: 24rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 24rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+		overflow: hidden;
+
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.ledger-amount-head {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 8rpx;
+	}
+
+.amount-badge {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		flex-shrink: 1;
+		padding: 8rpx 20rpx;
+		background-color: rgba(216, 230, 223, 0.6);
+		border-radius: 24rpx;
+	}
+
+.amt-badge-symbol {
+		color: rgb(0, 106, 66);
+		font-size: 30rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 30rpx;
+		text-align: left;
+		flex-shrink: 0;
+		margin-right: 8rpx;
+	}
+
+.amount-badge-text {
+		color: rgb(0, 106, 66);
+		font-size: 24rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+.ledger-hint {
+		color: rgb(109, 122, 112);
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+.ledger-amount-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-end;
+		justify-content: space-between;
+		padding-top: 8rpx;
+		padding-bottom: 8rpx;
+	}
+
+.amount-value {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+	}
+
+.ledger-amount-cny {
+		color: rgb(0, 106, 66);
+		font-size: 30rpx;
+		font-weight: 700;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+.calc-preview {
+		color: rgb(109, 122, 112);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+.ledger-amount-line {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		height: 8rpx;
+		margin-top: 8rpx;
+		background-image: linear-gradient(to right, rgba(0, 106, 66, 0.3), rgb(0, 106, 66), rgba(0, 106, 66, 0.1));
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+.ledger-card {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 24rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 24rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.ledger-field {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 8rpx;
+		padding-bottom: 8rpx;
+		margin-bottom: 20rpx;
+	}
+
+.ledger-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+	}
+
+.ledger-row-symbol {
+		color: rgb(109, 122, 112);
+		font-size: 34rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+.ledger-row-title {
+		color: rgb(61, 74, 65);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+.ledger-divider {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		height: 2rpx;
+		background-color: rgb(237, 238, 240);
+		margin-bottom: 20rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+.row-symbol-sm {
+		color: rgb(109, 122, 112);
+		font-size: 30rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 30rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+.ledger-pill {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 8rpx 20rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		margin-right: 12rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+.ledger-pill-on {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 8rpx 20rpx;
+		background-color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		margin-right: 12rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+.ledger-pill-last {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 8rpx 20rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+.ledger-pill-text {
+		color: rgb(84, 97, 92);
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+	}
+
+.pill-on {
+		color: rgb(255, 255, 255);
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+	}
+
+.date-btn {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding: 8rpx 20rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 16rpx;
+	}
+
+.ledger-date-text {
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+.ledger-note-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding-top: 4rpx;
+		padding-bottom: 4rpx;
+		margin-bottom: 20rpx;
+	}
+
+.ledger-note-input {
+		flex-grow: 1;
+		flex-shrink: 1;
+		flex-basis: 0%;
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		/* #ifndef APP-ANDROID */
+		line-height: 34rpx;
+		/* #endif */
+		text-align: left;
+		margin-right: 16rpx;
+		height: 44rpx;
+		min-width: 0;
+		flex: 1;
+	}
+
+.ledger-note-btn {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: center;
+		padding: 12rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 16rpx;
+	}
+
+.note-btn-input {
+		color: rgb(61, 74, 65);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		/* #ifndef APP-ANDROID */
+		line-height: 38rpx;
+		/* #endif */
+		text-align: left;
+		flex-shrink: 1;
+		height: 44rpx;
+		min-width: 0;
+		flex: 1;
+	}
+
+.note-btn-symbol {
+		color: rgb(61, 74, 65);
+		font-size: 34rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+.ledger-receipt {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 12rpx 24rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 16rpx;
+	}
+
+.receipt-info {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		min-width: 0rpx;
+		align-items: center;
+	}
+
+.receipt-symbol {
+		color: rgb(0, 106, 66);
+		font-size: 34rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+.receipt-text {
+		color: rgb(25, 28, 30);
+		overflow: hidden;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+.receipt-remove {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+.ledger-toast {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: fixed;
+		bottom: 46rpx;
+		left: 50%;
+		z-index: 50;
+		align-items: center;
+		padding: 16rpx 24rpx;
+		background-color: rgb(46, 49, 50);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 16rpx 20rpx -12rpx rgba(0, 0, 0, 0.1);
+		opacity: 0;
+		transform: translate(-188rpx, 0rpx);
+}
+
+.toast-symbol {
+		color: rgb(98, 221, 158);
+		font-size: 34rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+.ledger-toast-text {
+		color: rgb(240, 241, 243);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+</style>

@@ -1,6 +1,7 @@
 <template>
 	<!-- #ifdef APP -->
 	<scroll-view
+		v-if="scrollable"
 		:style="{ flex: 1 }"
 		:scroll-top="scrollViewTop"
 		:scroll-with-animation="true"
@@ -11,6 +12,11 @@
 		<ui></ui>
 		<slot></slot>
 	</scroll-view>
+	<template v-else>
+		<theme></theme>
+		<ui></ui>
+		<slot></slot>
+	</template>
 	<!-- #endif -->
 
 	<!-- #ifndef APP -->
@@ -22,7 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import Theme from "./theme.uvue";
 import Ui from "./ui.uvue";
 import { config } from "@/config";
@@ -33,6 +39,11 @@ defineOptions({
 });
 
 defineProps({
+	// 页面已有滚动容器时，只挂载公共页面组件。
+	scrollable: {
+		type: Boolean,
+		default: true
+	},
 	// 是否显示回到顶部按钮
 	backTop: {
 		type: Boolean,
@@ -53,8 +64,14 @@ function onScroll(e: UniScrollEvent) {
 }
 
 // 页面滚动事件
-scroller.on((top) => {
-	scrollTop.value = top;
+let unsubscribe: (() => void) | null = null;
+onMounted(() => {
+	unsubscribe = scroller.subscribe((top) => {
+		scrollTop.value = top;
+	});
+});
+onUnmounted(() => {
+	unsubscribe?.();
 });
 
 // 滚动到指定位置

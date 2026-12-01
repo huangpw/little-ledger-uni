@@ -1,0 +1,87 @@
+<template>
+  <page-shell>
+    <view class="screen">
+      <nav-bar title="新增收支分类" show-back avatar="/static/design/asset-c443370500d6.jpg" />
+      <view class="page-content-pad">
+        <view class="stack-full">
+          <view class="cat-form-stack">
+            <view class="cat-expense-card">
+              <view
+                v-for="option in categoryTypes"
+                :key="option.label"
+                :class="categoryKind == option.kind ? 'cat-btn-expense' : 'panel-flex'"
+                :data-design-id="option.designId"
+                :aria-pressed="categoryKind == option.kind"
+                @tap.stop="categoryKind = option.kind"
+              >
+                <text :class="categoryKind == option.kind ? 'icon-lg-white-sm' : 'icon-lg-muted-sm'" aria-hidden="true">{{ option.icon }}</text>
+                <text :class="categoryKind == option.kind ? 'text-sub-white' : 'text-sub-muted'" style="font-size: 26rpx">{{ option.label }}</text>
+              </view>
+            </view>
+            <expense-category-form v-show="categoryKind == 'expense'" />
+            <income-category-form v-show="categoryKind == 'income'" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import ExpenseCategoryForm from './components/expense-category-form.uvue';
+import IncomeCategoryForm from './components/income-category-form.uvue';
+import { savedCategoryKind } from './components/category-draft';
+
+type CategoryType = { kind: string; label: string; icon: string; designId: string };
+const categoryTypes: CategoryType[] = [
+  { kind: 'expense', label: '支出分类', icon: '', designId: 'btn-expense' },
+  { kind: 'income', label: '收入分类', icon: '', designId: 'btn-income' }
+];
+const categoryKind = ref(savedCategoryKind());
+</script>
+
+<style>
+.cat-form-stack {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  max-width: 924rpx;
+  padding-left: 0rpx;
+  padding-right: 0rpx;
+}
+
+.cat-expense-card {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx;
+  background-color: #e7e8ea;
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.cat-btn-expense {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  background-color: rgb(0, 106, 66);
+  border-radius: 16rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+</style>

@@ -1,0 +1,203 @@
+<template>
+  <view class="ledger-record-form" data-record-mode="transfer">
+    <view class="page-body">
+      <amount-card v-model="amount" icon="" label="账户互转" currency="¥">
+        <view class="ledger-panel">
+          <view class="inline-row">
+            <text class="icon-md-accent"></text>
+            <text class="text-cap-muted-md">不影响本月总收支统计</text>
+          </view>
+          <text class="transfer-amt-hint">实时到账 · 0手续费</text>
+        </view>
+      </amount-card>
+
+      <view class="transfer-accounts">
+        <view class="transfer-heading">
+          <field-title icon="" label="资金流转账户" />
+          <text class="text-cap-muted-md">内部互转</text>
+        </view>
+
+        <template v-for="(account, index) in transferAccounts" :key="account.role">
+          <view
+            class="transfer-acct"
+            :style="choiceStyle('transfer-accounts', account.role + ' ' + account.name + ' ' + account.balance)"
+            @tap.stop="selectAccount(account)"
+          >
+            <view
+              class="transfer-acct-icon"
+              :style="{ backgroundColor: account.background }"
+            >
+              <text class="icon-lg-title">{{ account.icon }}</text>
+            </view>
+            <view class="transfer-acct-copy">
+              <text class="text-cap-muted-md">{{ account.role }}</text>
+              <text class="text-md-clip">{{ account.name }}</text>
+              <text class="transfer-bal-label">{{ account.balance }}</text>
+            </view>
+            <text class="icon-title-fixed"></text>
+          </view>
+
+          <view v-if="index == 0" class="transfer-swap-row">
+            <view class="transfer-divider"></view>
+            <view
+              class="transfer-swap"
+              :style="choiceStyle('swap-accounts', '互换账户')"
+              @tap.stop="selectSwap"
+            >
+              <text class="icon-white-title"></text>
+            </view>
+            <view class="transfer-divider"></view>
+          </view>
+        </template>
+      </view>
+
+      <view class="transfer-details">
+        <detail-row
+          label="转账日期"
+          value="今天 11月28日"
+          style="width: 100%; margin-right: 0; margin-bottom: 24rpx;"
+          @select="selectDate"
+        />
+        <detail-row
+          note
+          label="备忘备注"
+          value="日常零花钱划转..."
+          style="width: 100%; margin-bottom: 0;"
+          :style="choiceStyle('transfer-note', '备忘备注 日常零花钱划转...')"
+          @select="selectNote"
+        />
+      </view>
+
+      <save-btn label="保存转账" ai-entry @submit="submitRecord" />
+      <view class="fixed-footer" data-design-id="save-toast">
+        <text class="icon-title-mint-sm"></text>
+        <text class="text-body-off">收入记账已保存，结余已自动更新！</text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import AmountCard from './amount-card.uvue';
+import DetailRow from './detail-row.uvue';
+import FieldTitle from './field-title.uvue';
+import SaveBtn from './save-btn.uvue';
+import { useLedgerScreen } from '@/services/screen';
+
+defineOptions({ styleIsolation: 'app' });
+const { dispatch, amount, choiceStyle } = useLedgerScreen(18);
+
+type TransferAccount = { role: string; name: string; balance: string; icon: string; background: string };
+const transferAccounts: TransferAccount[] = [
+  { role: '转出账户', name: '招商银行(储蓄卡 4829)', balance: '余额 ¥28,500.00', icon: '', background: '#d8e6df' },
+  { role: '转入账户', name: '微信零钱', balance: '余额 ¥1,850.50', icon: '', background: '#edeef0' }
+];
+
+function selectAccount(account: TransferAccount) {
+  const label = account.role + ' ' + account.name + ' ' + account.balance;
+  dispatch('choice:transfer-accounts:' + label, label, {});
+}
+
+function selectSwap() {
+  dispatch('choice:swap-accounts:互换账户', '', {});
+}
+
+function selectDate() {
+  dispatch('date', '转账日期 今天 11月28日', {});
+}
+
+function selectNote() {
+  dispatch('choice:transfer-note:备忘备注 日常零花钱划转...', '备忘备注 日常零花钱划转...', {});
+}
+
+function submitRecord() {
+  dispatch('save:record', '完成', {});
+}
+</script>
+
+<style>
+.transfer-amt-hint {
+  color: #006a42;
+  font-size: 24rpx;
+  font-weight: 500;
+  line-height: 32rpx;
+  text-align: right;
+  margin-left: 16rpx;
+}
+
+.transfer-accounts {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  background-color: #ffffff;
+  border-radius: 30rpx;
+  box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(0, 0, 0, 0.02);
+}
+
+.transfer-heading {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.transfer-acct {
+  flex-direction: row;
+  align-items: center;
+  padding: 16rpx 0;
+  border-radius: 24rpx;
+}
+
+.transfer-acct-icon {
+  flex-direction: row;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 84rpx;
+  height: 84rpx;
+  margin-right: 24rpx;
+  border-radius: 30rpx;
+}
+
+.transfer-acct-copy {
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+
+.transfer-bal-label {
+  margin-top: 4rpx;
+  color: #54615c;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+}
+
+.transfer-swap-row {
+  flex-direction: row;
+  align-items: center;
+}
+
+.transfer-divider {
+  flex: 1;
+  height: 2rpx;
+  background-color: #edf1ee;
+}
+
+.transfer-swap {
+  flex-direction: row;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 70rpx;
+  height: 70rpx;
+  margin: 0 16rpx;
+  border-radius: 34rpx;
+  background-color: #006a42;
+  box-shadow: 0rpx 4rpx 8rpx -4rpx rgba(0, 0, 0, 0.1);
+}
+
+.transfer-details {
+  margin-bottom: 24rpx;
+}
+</style>

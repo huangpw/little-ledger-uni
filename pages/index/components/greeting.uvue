@@ -1,0 +1,107 @@
+<template>
+  <view class="home-head">
+    <view class="greeting">
+      <view class="inline-row"><text class="text-sm-gray-xs">早上好</text>
+        <text class="body-text">✨</text>
+      </view>
+      <text class="greet-title">邓紫棋，开启省钱一天</text>
+    </view>
+    <view class="home-tools">
+      <view class="month-btn" @tap.stop="emit('month')"><text class="home-date-label">2026年11月</text>
+        <text class="icon-base-gray-ctr"></text>
+      </view>
+      <view class="home-btn" @tap.stop="emit('toggle-balance')" data-design-id="toggleBalanceBtn">
+        <text class="home-icon" data-design-id="toggleBalanceIcon">{{ balanceVisible ? '' : '' }}</text>
+      </view>
+      <view class="home-btn" @tap.stop="emit('messages')" data-design-id="reminderBtn">
+        <text class="home-icon"></text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+defineProps({ balanceVisible: { type: Boolean, required: true } });
+const emit = defineEmits(['month', 'toggle-balance', 'messages']);
+
+defineOptions({ styleIsolation: 'app' });
+</script>
+
+<style>
+.home-head {
+  flex-direction: row;
+  flex-shrink: 0;
+  align-items: center;
+  padding-bottom: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.home-tools {
+  flex-direction: row;
+  flex-shrink: 0;
+  align-items: center;
+  overflow: visible;
+}
+
+.greeting {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12rpx;
+}
+
+.greet-title {
+  color: rgb(25, 28, 30);
+  font-size: 30rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 44rpx;
+  flex-shrink: 0;
+}
+
+.month-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.home-date-label {
+  color: rgb(25, 28, 30);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.home-btn {
+  flex-shrink: 0;
+  position: relative;
+  width: 68rpx;
+  height: 68rpx;
+  margin-left: 12rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(242, 244, 246);
+  border-radius: 50%;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.home-icon {
+  flex-shrink: 0;
+  width: 40rpx;
+  height: 40rpx;
+  color: #3d4a41;
+  font-family: LedgerSymbols;
+  font-size: 34rpx;
+  line-height: 40rpx;
+  text-align: center;
+}
+</style>

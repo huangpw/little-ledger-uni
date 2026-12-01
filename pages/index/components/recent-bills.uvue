@@ -1,0 +1,129 @@
+<template>
+  <view class="stack-space">
+    <view class="spaced-heading">
+      <view class="inline-row"><text class="text-sub-strong-lg">最近账单</text>
+        <text class="home-badge-body"></text>
+      </view>
+      <view class="inline-row" @tap.stop="openBills"><text class="home-view-all">查看全部</text>
+        <text class="icon-body-accent"></text>
+      </view>
+    </view>
+    <view class="recent-list">
+      <text v-if="recentBills.length == 0" class="text-sm-gray-clip">暂无账单</text>
+      <template v-for="(transaction, index) in recentBills" :key="transaction.id">
+        <view v-if="index > 0" class="recent-divider"></view>
+        <bill-row
+          :title="transaction.title"
+          :details="transaction.details"
+          :icon="transaction.icon"
+          :icon-box-class="transaction.iconBoxClass"
+          :icon-class="transaction.iconClass"
+          :amount="transaction.amount"
+          :note="transaction.note"
+          :income="transaction.income"
+          @open="openBill(transaction.id)"
+        />
+      </template>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+import BillRow from './bill-row.uvue';
+import { money, transactions, type Transaction } from '@/services/ledger';
+import { screenPaths } from '@/services/routes';
+import { openScreen } from '@/services/screen';
+
+type RecentTransaction = {
+  id: string;
+  title: string;
+  details: string;
+  icon: string;
+  iconBoxClass: string;
+  iconClass: string;
+  amount: string;
+  note: string;
+  income: boolean;
+};
+
+defineOptions({ styleIsolation: 'app' });
+
+const recentBills = computed((): RecentTransaction[] => transactions.value.slice(0, 5).map((bill: Transaction): RecentTransaction => {
+  const parts = bill.note.split(' · ');
+  const title = parts[0].trim();
+  const income = bill.kind == 'income';
+  const transfer = bill.kind == 'transfer';
+  return {
+    id: bill.id,
+    title: title.length > 0 && title != bill.category ? title + ' - ' + bill.category : bill.category,
+    details: bill.date + ' · ' + bill.account,
+    icon: income ? '' : bill.category == '餐饮' ? '' : bill.category == '交通' ? '' : bill.category == '购物' ? '' : '',
+    iconBoxClass: income ? 'icon-box-mint' : bill.category == '餐饮' ? 'home-icon-space' : bill.category == '交通' ? 'icon-box-sage' : 'icon-box',
+    iconClass: income ? 'icon-title-accent' : bill.category == '餐饮' ? 'icon-danger' : bill.category == '交通' ? 'icon-title-forest' : 'icon-title-muted',
+    amount: (income ? '+' : transfer ? '' : '−') + '¥' + money(bill.amount),
+    note: parts.slice(1).join(' · '),
+    income
+  };
+}));
+
+function openBill(id: string) {
+  uni.navigateTo({ url: screenPaths[8] + '?billId=' + encodeURIComponent(id) });
+}
+
+function openBills() {
+  openScreen(8);
+}
+</script>
+
+<style>
+.home-badge-body {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: rgb(0, 106, 66);
+  color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.home-view-all {
+  color: rgb(0, 106, 66);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 4rpx;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 16rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-top: 0rpx;
+  margin-bottom: 0rpx;
+}
+
+.recent-divider {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  height: 2rpx;
+  margin: 4rpx 24rpx;
+  background-color: rgb(237, 238, 240);
+  flex-wrap: wrap;
+  align-items: center;
+}
+</style>

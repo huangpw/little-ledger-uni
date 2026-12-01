@@ -1,0 +1,43 @@
+import { ref, type Ref } from 'vue';
+import { onReady, onUnload } from '@dcloudio/uni-app';
+import { scroller } from '@/.cool/scroller';
+
+type TabbarScroll = { hidden: Ref<boolean> };
+
+export function useTabbarScroll(): TabbarScroll {
+  const hidden = ref(false);
+  let scrollAnchor = 0;
+  const hideDistance = Math.max(1, uni.rpx2px(96));
+  const showDistance = Math.max(1, uni.rpx2px(64));
+  const topDistance = Math.max(1, uni.rpx2px(8));
+
+  const update = (scrollTop: number): void => {
+    const top = Math.max(0, scrollTop);
+    if (top <= topDistance) {
+      hidden.value = false;
+      scrollAnchor = top;
+    } else if (hidden.value) {
+      scrollAnchor = Math.max(scrollAnchor, top);
+      if (scrollAnchor - top >= showDistance) {
+        hidden.value = false;
+        scrollAnchor = top;
+      }
+    } else {
+      scrollAnchor = Math.min(scrollAnchor, top);
+      if (top - scrollAnchor >= hideDistance) {
+        hidden.value = true;
+        scrollAnchor = top;
+      }
+    }
+  }
+
+  let unsubscribe: (() => void) | null = null;
+  onReady(() => {
+    unsubscribe = scroller.subscribe(update);
+  });
+  onUnload(() => {
+    unsubscribe?.();
+  });
+
+  return { hidden };
+}

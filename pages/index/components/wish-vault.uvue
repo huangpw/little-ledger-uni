@@ -1,0 +1,179 @@
+<template>
+  <view class="home-wish-vault">
+    <view class="section-header">
+      <view class="ledger-icon-row">
+        <view class="home-icon-box"><text class="icon-lg-accent"></text></view>
+        <text class="text-sub-strong">心愿金库</text>
+      </view>
+      <view class="end-row">
+        <view class="row-right-gap" aria-hidden="true">
+          <view
+            v-for="(wish, index) in wishCards"
+            :key="wish.id"
+            :class="index == Math.min(activeWish, wishCards.length - 1) ? 'wish-dot-active' : 'wish-dot'"
+            :style="{ marginRight: index == wishCards.length - 1 ? '0rpx' : '8rpx' }"
+          />
+        </view>
+        <view class="inline-row" @tap.stop="openWishes">
+          <text class="home-wish-label">全部心愿</text>
+          <text class="icon-body-neutral"></text>
+        </view>
+      </view>
+    </view>
+    <scroll-view v-if="wishCards.length > 0" class="home-wish-carousel" direction="horizontal" :show-scrollbar="false" @scroll="updateActiveWish">
+      <view class="h-row">
+        <wish-card
+          v-for="(wish, index) in wishCards"
+          :key="wish.id"
+          :cover="wish.cover"
+          :rank="wish.rank"
+          :category="wish.category"
+          :title="wish.title"
+          :progress-label="wish.id == 'camera' ? cameraProgress.toFixed(0) + '%' : wish.barWidth"
+          :bar-width="wish.barWidth"
+          :saved="wish.id == 'camera' ? cameraSavedLabel : wish.saved"
+          :target="wish.target"
+          :remaining="wish.remaining"
+          :note="wish.note"
+          :icon="wish.icon"
+          :featured="index == 0"
+          :last="index == wishCards.length - 1"
+        />
+      </view>
+    </scroll-view>
+    <text v-else class="text-sm-neutral">暂无精选心愿</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed, ref } from 'vue';
+import WishCard from './wish-card.uvue';
+import { money, cameraSaved, cameraProgress, wishes, type Wish } from '@/services/ledger';
+import { openScreen } from '@/services/screen';
+
+defineOptions({ styleIsolation: 'app' });
+
+const cameraSavedLabel = computed((): string => '¥' + money(cameraSaved.value).replace('.00', ''));
+
+type WishCardData = {
+  id: string;
+  cover: string;
+  rank: string;
+  category: string;
+  title: string;
+  barWidth: string;
+  saved: string;
+  target: string;
+  remaining: string;
+  note: string;
+  icon: string;
+};
+
+const featuredWishes: WishCardData[] = [
+  {
+    id: 'camera', cover: '/static/design/asset-52a893e439ad.jpg', rank: 'TOP 1', category: '数码品质',
+    title: '富士 XT-5 微单相机', barWidth: '68%', saved: '', target: '¥10,000',
+    remaining: '¥3,200', note: '预计 45 天后达成', icon: ''
+  },
+  {
+    id: 'travel', cover: '/static/design/asset-8a986bc9d9f8.jpg', rank: 'TOP 2', category: '体验生活',
+    title: '川西自驾基金', barWidth: '70%', saved: '¥5,600', target: '¥8,000',
+    remaining: '¥2,400', note: '每月定存 ¥1,000', icon: ''
+  },
+  {
+    id: 'desk', cover: '/static/design/asset-3db4d118347d.jpg', rank: 'TOP 3', category: '居家改善',
+    title: '人体工学升降桌', barWidth: '50%', saved: '¥1,200', target: '¥2,400',
+    remaining: '¥1,200', note: '已坚持定投 2 周', icon: ''
+  }
+];
+
+const wishCards = computed((): WishCardData[] => {
+  const wishIds = wishes.value.map((wish: Wish): string => wish.id);
+  return featuredWishes.filter((card: WishCardData): boolean => wishIds.includes(card.id));
+});
+const activeWish = ref(0);
+
+function updateActiveWish(event: UniScrollEvent) {
+  const { scrollLeft, scrollWidth } = event.detail;
+  if (scrollWidth <= 0 || wishCards.value.length == 0) return;
+  // The cards share a width, and only the final card has no trailing gap.
+  const stride = (scrollWidth + uni.rpx2px(24)) / wishCards.value.length;
+  const index = Math.round(scrollLeft / stride);
+  activeWish.value = Math.max(0, Math.min(index, wishCards.value.length - 1));
+}
+
+function openWishes() {
+  openScreen(27);
+}
+</script>
+
+<style>
+.home-wish-vault {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 30rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.home-icon-box {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 54rpx;
+  height: 54rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(128, 250, 185, 0.4);
+  border-radius: 19228rpx;
+  margin-right: 16rpx;
+}
+
+.wish-dot,
+.wish-dot-active {
+  height: 12rpx;
+  border-radius: 6rpx;
+  flex-shrink: 0;
+}
+
+.wish-dot {
+  width: 12rpx;
+  background-color: #e7e8ea;
+}
+
+.wish-dot-active {
+  width: 30rpx;
+  background-color: #006a42;
+}
+
+.home-wish-label {
+  color: rgb(61, 74, 65);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 4rpx;
+}
+
+.home-wish-carousel {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-right: 30rpx;
+  padding-bottom: 8rpx;
+  padding-left: 30rpx;
+  margin-right: -30rpx;
+  margin-left: -30rpx;
+  height: 304rpx;
+}
+</style>

@@ -1,0 +1,398 @@
+<template>
+  <view class="ledger-card-white">
+    <view class="section-header">
+      <view class="inline-row"><text class="icon-title-gap"></text>
+        <text class="text-sub-strong">收支对比</text>
+      </view>
+      <view class="cashflow-legend">
+        <view class="legend-income">
+          <view class="income-dot" />
+          <text class="legend-label">收入</text>
+        </view>
+        <view class="legend-expense">
+          <view class="expense-dot" />
+          <text class="legend-label">支出</text>
+        </view>
+      </view>
+    </view>
+    <view class="stats-stack-mb">
+      <view class="stats-row-around">
+        <view class="stats-decor-fog"></view>
+        <view class="stats-decor-fog-a"></view>
+        <view class="stats-decor-fog-b"></view>
+        <view class="stats-stack-end">
+          <view class="stats-row-space">
+            <view class="statistics-dot"></view>
+            <view class="statistics-dot-a"></view>
+          </view>
+          <text class="text-sm-muted">10月</text>
+        </view>
+        <view class="stats-stack-end-a">
+          <text class="stats-badge-mint">本月</text>
+          <view class="stats-row-space">
+            <view class="stats-dot-accent"></view>
+            <view class="stats-dot-danger"></view>
+          </view>
+          <text class="stats-date-label">11月</text>
+        </view>
+        <view class="stats-stack-end-b">
+          <view class="stats-row-space">
+            <view class="statistics-card">
+              <view class="statistics-dot-b"></view>
+            </view>
+            <view class="statistics-card-a">
+              <view class="statistics-dot-c"></view>
+            </view>
+          </view>
+          <text class="text-inline-pale"> 12月<text class="stats-xs-subtle">预测</text> </text>
+        </view>
+      </view>
+    </view>
+    <view class="stats-expense-card"><text class="text-sm-muted"><text
+          class="text-sm-muted">相比上月支出减少 </text><text
+          class="stats-a-accent">¥280.50</text><text class="text-sm-muted">
+          (-5.5%)</text></text>
+      <text class="icon-base-accent"></text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+defineOptions({ styleIsolation: 'app' });
+</script>
+
+<style>
+.cashflow-legend {
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.legend-income,
+.legend-expense {
+  flex-direction: row;
+  align-items: center;
+  padding: 6rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.legend-income {
+  background-color: #edf5ef;
+  margin-right: 12rpx;
+}
+
+.legend-expense {
+  background-color: #faeeee;
+}
+
+.income-dot,
+.expense-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+
+.income-dot { background-color: #006a42; }
+.expense-dot { background-color: #a82f34; }
+
+.legend-label {
+  color: #3d4a41;
+  font-size: 24rpx;
+  font-weight: 500;
+  line-height: 32rpx;
+}
+
+.stats-stack-mb {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 16rpx;
+  padding-bottom: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.stats-row-around {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  height: 338rpx;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding-right: 16rpx;
+  padding-left: 16rpx;
+}
+
+.stats-decor-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 0rpx;
+  right: 16rpx;
+  left: 16rpx;
+  height: 2rpx;
+  background-color: rgb(237, 238, 240);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stats-decor-fog-a {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 50%;
+  right: 16rpx;
+  left: 16rpx;
+  height: 2rpx;
+  background-color: rgb(237, 238, 240);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stats-decor-fog-b {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  right: 16rpx;
+  bottom: 46rpx;
+  left: 16rpx;
+  height: 2rpx;
+  background-color: rgb(225, 226, 228);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stats-stack-end {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  z-index: 10;
+  width: 124rpx;
+  height: 100%;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.stats-row-space {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  height: 246rpx;
+  align-items: flex-end;
+  margin-bottom: 12rpx;
+}
+
+.statistics-dot {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 26rpx;
+  height: 200rpx;
+  background-color: rgba(0, 106, 66, 0.75);
+  border-top-left-radius: 4rpx;
+  border-top-right-radius: 4rpx;
+  margin-right: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.statistics-dot-a {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 26rpx;
+  height: 126rpx;
+  background-color: rgba(168, 47, 52, 0.75);
+  border-top-left-radius: 4rpx;
+  border-top-right-radius: 4rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stats-stack-end-a {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  z-index: 10;
+  width: 124rpx;
+  height: 100%;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.stats-badge-mint {
+  position: absolute;
+  top: 4rpx;
+  box-sizing: border-box;
+  min-width: 72rpx;
+  padding: 4rpx 12rpx;
+  background-color: rgb(128, 250, 185);
+  color: rgb(0, 33, 17);
+  border-radius: 19228rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.stats-dot-accent {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 30rpx;
+  height: 210rpx;
+  background-color: rgb(0, 106, 66);
+  border-top-left-radius: 8rpx;
+  border-top-right-radius: 8rpx;
+  box-shadow: 0rpx 4rpx 16rpx 0rpx rgba(0, 106, 66, 0.3);
+  margin-right: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stats-dot-danger {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 30rpx;
+  height: 120rpx;
+  background-color: rgb(168, 47, 52);
+  border-top-left-radius: 8rpx;
+  border-top-right-radius: 8rpx;
+  box-shadow: 0rpx 4rpx 16rpx 0rpx rgba(168, 47, 52, 0.3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stats-date-label {
+  color: rgb(25, 28, 30);
+  font-size: 26rpx;
+  font-weight: 700;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.stats-stack-end-b {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  z-index: 10;
+  width: 124rpx;
+  height: 100%;
+  align-items: center;
+  justify-content: flex-end;
+  opacity: 0.75;
+}
+
+.statistics-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 26rpx;
+  height: 204rpx;
+  justify-content: flex-end;
+  background-color: rgba(0, 106, 66, 0.2);
+  border-top-left-radius: 4rpx;
+  border-top-right-radius: 4rpx;
+  margin-right: 12rpx;
+}
+
+.statistics-dot-b {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 106, 66, 0.3);
+  border-top-left-radius: 4rpx;
+  border-top-right-radius: 4rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.statistics-card-a {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 26rpx;
+  height: 114rpx;
+  justify-content: flex-end;
+  background-color: rgba(168, 47, 52, 0.2);
+  border-top-left-radius: 4rpx;
+  border-top-right-radius: 4rpx;
+}
+
+.statistics-dot-c {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(168, 47, 52, 0.3);
+  border-top-left-radius: 4rpx;
+  border-top-right-radius: 4rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stats-xs-subtle {
+  color: rgb(109, 122, 112);
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  transform: translate(0rpx, 0rpx) scale(0.9, 0.9);
+  flex-shrink: 1;
+}
+
+.stats-expense-card {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 16rpx;
+}
+
+.stats-a-accent {
+  color: rgb(0, 106, 66);
+  font-size: 26rpx;
+  font-weight: 700;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+</style>

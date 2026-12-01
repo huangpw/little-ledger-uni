@@ -1,0 +1,122 @@
+<template>
+  <view class="action-host">
+    <view v-if="fixed" class="action-space" :style="{ height: reservedHeight + 'rpx' }"></view>
+    <view :class="fixed ? 'action-fixed' : 'action-flow'" :style="{ paddingBottom: bottomPadding + 'rpx' }">
+      <view class="action-inner">
+        <view :class="row ? 'action-row' : 'action-stack'">
+          <slot></slot>
+        </view>
+        <view v-if="hint.length > 0" class="action-hint">
+          <text v-if="hintIcon.length > 0" class="action-hint-icon" aria-hidden="true">{{ hintIcon }}</text>
+          <text class="action-hint-text">{{ hint }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed, getCurrentInstance, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { safeInsetRpx } from '@/services/layout';
+
+const props = defineProps({
+  fixed: { type: Boolean, default: false },
+  row: { type: Boolean, default: false },
+  safeArea: { type: Boolean, default: false },
+  hint: { type: String, default: '' },
+  hintIcon: { type: String, default: '' }
+});
+
+const instance = getCurrentInstance()!.proxy;
+const inset = ref(0);
+const measuredHeight = ref(0);
+const bottomPadding = computed((): number => {
+  return props.fixed || props.safeArea ? 8 + Math.ceil(inset.value / 4) * 2 : 0;
+});
+const reservedHeight = computed((): number => {
+  const initialHeight = 98 + bottomPadding.value + (props.hint.length > 0 ? 76 : 0);
+  return measuredHeight.value > 0 ? measuredHeight.value : initialHeight;
+});
+
+function updateLayout() {
+  if (!props.fixed && !props.safeArea) return;
+
+  const info = uni.getWindowInfo();
+  const width = info.windowWidth > 0 ? info.windowWidth : info.screenWidth;
+  inset.value = safeInsetRpx(info.safeAreaInsets.bottom, width);
+  if (!props.fixed) return;
+
+  nextTick(() => {
+    uni.createSelectorQuery().in(instance).select('.action-fixed').boundingClientRect(result => {
+      const rect = result as NodeInfo | null;
+      const height = rect?.height ?? 0;
+      if (height > 0) measuredHeight.value = safeInsetRpx(height, width);
+    }).exec();
+  });
+}
+
+onMounted(() => {
+  updateLayout();
+  // #ifdef WEB || MP-WEIXIN
+  if (props.fixed || props.safeArea) uni.onWindowResize(updateLayout);
+  // #endif
+});
+
+// #ifdef WEB || MP-WEIXIN
+onUnmounted(() => {
+  if (props.fixed || props.safeArea) uni.offWindowResize(updateLayout);
+});
+// #endif
+
+watch(computed((): string => props.hint), () => {
+  if (props.fixed) updateLayout();
+});
+</script>
+
+<style>
+.action-host, .action-inner, .action-space, .action-row, .action-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.action-flow, .action-fixed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.action-fixed {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 16rpx 24rpx 0;
+  background-color: #ffffff;
+  border-top: 2rpx solid #eef0ee;
+}
+
+.action-inner { max-width: 702rpx; }
+.action-row { flex-direction: row; }
+
+.action-hint {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12rpx;
+}
+
+.action-hint-text, .action-hint-icon {
+  color: #54615c;
+  font-size: 22rpx;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.action-hint-text { flex-shrink: 1; }
+.action-hint-icon { font-family: LedgerSymbols; margin-right: 8rpx; flex-shrink: 0; }
+</style>

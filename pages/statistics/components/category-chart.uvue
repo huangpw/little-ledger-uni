@@ -1,0 +1,242 @@
+<template>
+  <view class="ledger-card-white">
+    <view class="section-header">
+      <view class="inline-row"><text class="icon-title-gap"></text>
+        <text class="text-sub-strong">支出分类占比</text>
+      </view>
+      <view class="inline-row" @tap.stop="openCategories"><text class="text-cap-ctr">全部维度</text>
+        <text class="icon-body-muted"></text>
+      </view>
+    </view>
+    <view class="stats-expense-ctr">
+      <view class="stats-row-ctr">
+        <image class="stats-img-full-sq" src="/static/design/vector-61f05078404d.png"
+          mode="scaleToFill"></image>
+        <view class="statistics-overlay"><text class="text-sm-muted-ctr">总支出</text>
+          <text class="stats-num">¥4,819.50</text>
+        </view>
+      </view>
+      <view class="ledger-grid-full">
+        <view class="stats-between-row">
+          <view class="ledger-icon-row"><text class="stats-badge-sm-sm"></text>
+            <text class="text-sm-clip">餐饮</text>
+          </view>
+          <text class="number-sm-muted">35%</text>
+        </view>
+        <view class="stats-row-between">
+          <view class="ledger-icon-row"><text class="stats-badge-lt"></text>
+            <text class="text-sm-clip">购物</text>
+          </view>
+          <text class="number-sm-muted">25%</text>
+        </view>
+        <view class="stats-between-row">
+          <view class="ledger-icon-row"><text class="stats-badge-amber"></text>
+            <text class="text-sm-clip">交通</text>
+          </view>
+          <text class="number-sm-muted">15%</text>
+        </view>
+        <view class="stats-row-between">
+          <view class="ledger-icon-row"><text class="stats-badge-a"></text>
+            <text class="text-sm-clip">住房</text>
+          </view>
+          <text class="number-sm-muted">12%</text>
+        </view>
+        <view class="stats-between-row">
+          <view class="ledger-icon-row"><text class="stats-badge-pink"></text>
+            <text class="text-sm-clip">娱乐</text>
+          </view>
+          <text class="number-sm-muted">8%</text>
+        </view>
+        <view class="stats-row-between">
+          <view class="ledger-icon-row"><text class="stats-badge-navy"></text>
+            <text class="text-sm-clip">其他</text>
+          </view>
+          <text class="number-sm-muted">5%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { openScreen } from '@/services/screen';
+
+function openCategories() {
+  openScreen(13);
+}
+
+defineOptions({ styleIsolation: 'app' });
+</script>
+
+<style>
+.stats-expense-ctr {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+}
+
+.stats-row-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  width: 338rpx;
+  height: 338rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.stats-img-full-sq {
+  display: flex;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  height: 100%;
+  transform: translate(0rpx, 0rpx) rotate(-90deg);
+}
+
+.statistics-overlay {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 0rpx;
+  right: 0rpx;
+  bottom: 0rpx;
+  left: 0rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+.stats-num {
+  color: rgb(25, 28, 30);
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  letter-spacing: -2rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.stats-between-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  width: 47.546%;
+  margin-right: 4.908%;
+  margin-bottom: 16rpx;
+}
+
+.stats-badge-sm-sm {
+  width: 20rpx;
+  height: 20rpx;
+  flex-shrink: 0;
+  background-color: rgb(22, 163, 106);
+  color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  margin-right: 12rpx;
+}
+
+.stats-row-between {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  width: 47.546%;
+  margin-bottom: 16rpx;
+}
+
+.stats-badge-lt {
+  width: 20rpx;
+  height: 20rpx;
+  flex-shrink: 0;
+  background-color: rgb(59, 130, 246);
+  color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  margin-right: 12rpx;
+}
+
+.stats-badge-amber {
+  width: 20rpx;
+  height: 20rpx;
+  flex-shrink: 0;
+  background-color: rgb(245, 158, 11);
+  color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  margin-right: 12rpx;
+}
+
+.stats-badge-a {
+  width: 20rpx;
+  height: 20rpx;
+  flex-shrink: 0;
+  background-color: rgb(139, 92, 246);
+  color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  margin-right: 12rpx;
+}
+
+.stats-badge-pink {
+  width: 20rpx;
+  height: 20rpx;
+  flex-shrink: 0;
+  background-color: rgb(236, 72, 153);
+  color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  margin-right: 12rpx;
+}
+
+.stats-badge-navy {
+  width: 20rpx;
+  height: 20rpx;
+  flex-shrink: 0;
+  background-color: rgb(156, 163, 175);
+  color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  margin-right: 12rpx;
+}
+</style>

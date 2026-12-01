@@ -1,0 +1,704 @@
+<!-- 新增账户: reconstructed from design _19. Native components, no embedded HTML. -->
+<template>
+	<page-shell>
+		<view class="screen">
+			<nav-bar title="新增账户" :show-logo="true" show-back :auto-back="false" @back="tap(0)">
+				<template #right>
+					<view class="panel-accent" style="padding: 8rpx 20rpx;" @tap.stop="tap(3)"
+						data-design-id="top-save-btn"><text
+							class="icon-lg-white-xs"></text>
+						<text class="text-white">保存</text>
+					</view>
+				</template>
+			</nav-bar>
+			<view class="page-content-pad">
+				<view class="stack-full">        
+					<!--
+					<view class="row-between-xs">
+						<view class="acct-edit-card">
+							<view class="acct-mode-add-btn" @tap.stop="tap(1)"
+								:style="choiceStyle(&quot;s19-16&quot;, '新增模式')" data-design-id="mode-add-btn"><text
+									class="text-accent-strong">新增模式</text></view>
+							<view class="pill-pad" @tap.stop="tap(2)" :style="choiceStyle(&quot;s19-16&quot;, '编辑示例')"
+								data-design-id="mode-edit-btn"><text class="text-muted">编辑示例</text></view>
+						</view>
+						<view class="panel-accent" @tap.stop="tap(3)" data-design-id="top-save-btn"><text
+								class="icon-lg-white-xs"></text>
+							<text class="text-white">保存</text>
+						</view>
+					</view>
+					-->
+					<view class="account-form" data-design-id="account-form">
+						<view class="card-soft-shadow">
+							<view class="row-between-space">
+								<view class="ledger-wrapped-row" @tap.stop="tap(4)"
+									:style="choiceStyle(&quot;s19-28&quot;, '选择账户类型')">
+										<text class="acct-badge-body-sm"></text>
+										<text class="text-sub-strong">选择账户类型</text>
+									</view>
+								<text class="text-cap-subtle-md" data-design-id="selected-type-indicator">储蓄卡 /
+									银行卡</text>
+							</view>
+							<view class="grid-top-inset" data-design-id="account-type-grid">
+								<view class="acct-card-sage" @tap.stop="tap(5)"
+									:style="choiceStyle(&quot;account-type-grid&quot;, '储蓄卡')">
+									<view class="acct-form-icon-box"><text class="icon-ctr-title"></text></view>
+									<text class="text-sm-ctr">储蓄卡</text>
+								</view>
+								<view class="acct-card-surf" @tap.stop="tap(6)"
+									:style="choiceStyle(&quot;account-type-grid&quot;, '信用卡')">
+									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
+									<text class="text-sm-muted-ctr">信用卡</text>
+								</view>
+								<view class="acct-card-surf" @tap.stop="tap(7)"
+									:style="choiceStyle(&quot;account-type-grid&quot;, '微信支付')">
+									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
+									<text class="text-sm-muted-ctr">微信支付</text>
+								</view>
+								<view class="acct-payment-ctr" @tap.stop="tap(8)"
+									:style="choiceStyle(&quot;account-type-grid&quot;, '支付宝')">
+									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
+									<text class="text-sm-muted-ctr">支付宝</text>
+								</view>
+								<view class="acct-card-surf" @tap.stop="tap(9)"
+									:style="choiceStyle(&quot;account-type-grid&quot;, '现金零钱')">
+									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
+									<text class="text-sm-muted-ctr">现金零钱</text>
+								</view>
+								<view class="acct-card-surf" @tap.stop="tap(10)"
+									:style="choiceStyle(&quot;account-type-grid&quot;, '理财投资')">
+									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
+									<text class="text-sm-muted-ctr">理财投资</text>
+								</view>
+								<view class="acct-card-surf" @tap.stop="tap(11)"
+									:style="choiceStyle(&quot;account-type-grid&quot;, '梦想金')">
+									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
+									<text class="text-sm-muted-ctr">梦想金</text>
+								</view>
+								<view class="acct-payment-ctr" @tap.stop="tap(12)"
+									:style="choiceStyle(&quot;account-type-grid&quot;, '其他账户')">
+									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
+									<text class="text-sm-muted-ctr">其他账户</text>
+								</view>
+							</view>
+						</view>
+						<view class="card-soft-shadow">
+							<view class="acct-row-space"><text class="acct-badge-body-sm"></text>
+								<text class="text-sub-strong">基本信息</text>
+							</view>
+							<view class="acct-form-card">
+								<view class="heading-stack"><text class="text-cap-muted-md"
+										data-design-id="balance-label">当前初始余额</text>
+									<text class="text-cap-subtle-md">精确到分 (¥)</text>
+								</view>
+								<view class="account-form-row"><text class="acct-form-currency">¥</text>
+									<input class="input-num-primary" v-model="field0" placeholder="0.00"
+										:maxlength="140" type="digit" placeholder-class="placeholder"
+										data-field="balance-input" data-design-id="balance-input" />
+								</view>
+							</view>
+							<view class="acct-form-stack">
+								<view class="row-wrap-space" @tap.stop="tap(13)"
+									:style="choiceStyle(&quot;s19-97&quot;, '账户名称 *')"><text
+										class="text-sm-fixed">账户名称</text>
+									<text class="acct-sm-danger">*</text>
+								</view>
+								<view class="acct-panel-surf"><text class="icon-title-pale-sm"></text>
+									<input class="input-primary-md" v-model="field1" placeholder="例如：招商银行储蓄卡、常用微信零钱"
+										:maxlength="140" placeholder-class="placeholder" data-field="account-name"
+										data-design-id="account-name" />
+								</view>
+							</view>
+							<view class="acct-form-stack" data-design-id="card-digits-wrapper">
+								<view class="row-wrap-space" @tap.stop="tap(14)"
+									:style="choiceStyle(&quot;card-digits-wrapper&quot;, '卡号 / 账号末四位 (选填)')"><text
+										class="text-sm-fixed">卡号 / 账号末四位 (选填)</text></view>
+								<view class="acct-panel-surf"><text class="icon-title-pale-sm"></text>
+									<input class="acct-digits" v-model="field2" placeholder="例如：8829" :maxlength="4"
+										placeholder-class="placeholder" data-field="account-digits"
+										data-design-id="account-digits" />
+								</view>
+							</view>
+							<view class="account-form-panel">
+								<view class="account-form-stack"><text class="text-body-md">计入净资产总额</text>
+									<text class="text-cap-subtle-md">开启后，账户余额参与全账本总资产与结余统计</text>
+								</view>
+								<app-switch v-model="includeInNetAssets" data-design-id="switch-net-asset" />
+							</view>
+						</view>
+						<view class="acct-form-credit" v-if="false" data-design-id="credit-card-panel">
+							<view class="row-between-lg">
+								<view class="inline-row"><text class="acct-badge-pink"></text>
+									<text class="text-sub-strong">信用卡专属设置</text>
+								</view>
+								<text class="acct-badge-red">防逾期助手</text>
+							</view>
+							<view class="acct-form-stack">
+								<view class="row-wrap-space" @tap.stop="tap(15)"
+									:style="choiceStyle(&quot;s19-129&quot;, '信用总额度')"><text
+										class="text-sm-fixed">信用总额度</text></view>
+								<view class="acct-panel-surf"><text class="acct-currency-a">¥</text>
+									<input class="acct-digits" v-model="field3" placeholder="例如：50000.00"
+										:maxlength="140" type="digit" placeholder-class="placeholder"
+										data-field="credit-limit" data-design-id="credit-limit" />
+								</view>
+							</view>
+							<view class="ledger-wrap">
+								<view class="acct-stack-form">
+									<view class="row-wrap-space" @tap.stop="tap(16)"
+										:style="choiceStyle(&quot;s19-137&quot;, '每月账单日')"><text
+											class="text-sm-fixed">每月账单日</text></view>
+									<view class="acct-form-panel"><text class="body-text"
+											data-design-id="bill-day-label">每月 5 日</text>
+										<text class="acct-icon-lg-pale"></text>
+									</view>
+								</view>
+								<view class="acct-stack-form">
+									<view class="row-wrap-space" @tap.stop="tap(17)"
+										:style="choiceStyle(&quot;s19-145&quot;, '每月还款日')"><text
+											class="text-sm-fixed">每月还款日</text></view>
+									<view class="acct-form-panel"><text class="body-text"
+											data-design-id="repay-day-label">每月 25 日</text>
+										<text class="acct-icon-lg-pale"></text>
+									</view>
+								</view>
+							</view>
+						</view>
+						<view class="card-soft-shadow">
+							<view class="acct-row-space"><text class="acct-badge-body-sm"></text>
+								<text class="text-sub-strong">外观与个性化</text>
+							</view>
+							<view class="acct-form-stack">
+								<view class="acct-color-heading">
+									<text class="text-sm-muted">账户主题色</text>
+									<text class="text-cap-accent-md" data-design-id="color-label">{{ themeColorName }}</text>
+								</view>
+								<view class="acct-form-color" data-design-id="color-picker-row">
+									<view v-for="option in themeColors" :key="option.color" class="account-color-option"
+										:style="{ backgroundColor: option.color }" :aria-label="option.name"
+										:aria-pressed="themeColor == option.color" @tap.stop="themeColor = option.color">
+										<text v-if="themeColor == option.color" class="icon-white-title" aria-hidden="true"></text>
+									</view>
+								</view>
+							</view>
+							<view class="acct-form-stack">
+								<view class="row-wrap-space" @tap.stop="tap(18)"
+									:style="choiceStyle(&quot;s19-180&quot;, '备注信息 (选填)')"><text
+										class="text-sm-fixed">备注信息 (选填)</text></view>
+								<view class="acct-form-panel-a"><text class="acct-icon-pale"></text>
+									<textarea class="acct-notes" v-model="field4" placeholder="如：日常餐饮开销专用户头、房贷自动扣款卡..."
+										:maxlength="140" placeholder-class="placeholder" data-field="account-notes"
+										data-design-id="account-notes"></textarea>
+								</view>
+							</view>
+							<view class="account-form-panel">
+								<view class="account-form-stack"><text class="text-body-md">设为默认记账账户</text>
+									<text class="text-cap-subtle-md">日常快速记一笔时优先自动选定</text>
+								</view>
+								<view class="acct-switch-def" @tap.stop="tap(19)"
+									:style="choiceStyle(&quot;s19-187&quot;, '')"
+									data-design-id="switch-default-account"><text class="acct-form-default"
+										data-design-id="default-account-thumb"></text></view>
+							</view>
+						</view>
+						<action-bar safe-area hint="账户数据保存在本地加密沙盒中，可随时在“我的-数据备份”导出">
+							<action-btn label="保存并开启记账" icon="" design-id="main-submit-btn" label-id="submit-btn-text"
+								@press="tap(20)" />
+							<action-btn v-if="false" label="删除此账户" icon="" variant="danger" spaced
+								design-id="delete-account-btn" @press="tap(21)" />
+						</action-bar>
+					</view>
+					<view class="acct-toast-notify" data-design-id="toast-notify"><text
+							class="icon-title-mint-sm"></text>
+						<text class="text-sm-off-white" data-design-id="toast-text">账户信息已保存</text>
+					</view>
+				</view>
+			</view>
+		</view>
+	</page-shell>
+</template>
+<script setup lang="uts">
+	import ActionBar from '@/components/action-bar.uvue';
+	import ActionBtn from '@/components/action-btn.uvue';
+	import AppSwitch from '@/components/app-switch.uvue';
+	import NavBar from '@/components/nav-bar.uvue';
+	import PageShell from '@/components/page-shell.uvue';
+	import { ref, computed, onMounted } from 'vue';
+	import { useLedgerScreen } from '@/services/screen';
+	import BillList from '@/components/bill-list.uvue';
+	import AddList from '@/components/add-list.uvue';
+	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(19);
+
+	function formatMoney(value : number) : string { return money(value); }
+	const field0 = ref("0.00");
+	const field1 = ref("招商银行储蓄卡");
+	const field2 = ref("8829");
+	const field3 = ref("");
+	const field4 = ref("");
+	const includeInNetAssets = ref(true);
+
+	type ThemeColor = { name: string; color: string };
+	const themeColors: ThemeColor[] = [
+		{ name: '翡翠绿', color: '#006a42' },
+		{ name: '岩石灰', color: '#54615c' },
+		{ name: '珊瑚红', color: '#ca484a' },
+		{ name: '深莓红', color: '#a82f34' },
+		{ name: '苔灰绿', color: '#6d7a70' }
+	];
+	const themeColor = ref(themeColors[0].color);
+	const themeColorName = computed((): string =>
+		themeColors.find((option: ThemeColor): boolean => option.color == themeColor.value)?.name ?? themeColors[0].name
+	);
+	onMounted(() => {
+		const raw = uni.getStorageSync('little-ledger.screen.19');
+		if (typeof raw == 'string' && raw.length > 0) {
+			try {
+
+				const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+				if (typeof values["balance-input"] == 'string') field0.value = values["balance-input"] as string;
+				if (typeof values["account-name"] == 'string') field1.value = values["account-name"] as string;
+				if (typeof values["account-digits"] == 'string') field2.value = values["account-digits"] as string;
+				if (typeof values["credit-limit"] == 'string') field3.value = values["credit-limit"] as string;
+				if (typeof values["account-notes"] == 'string') field4.value = values["account-notes"] as string;
+				includeInNetAssets.value = values['toggle-net-asset'] != 'false';
+				const savedColor = values['account-color'];
+				if (typeof savedColor == 'string' && themeColors.some((option: ThemeColor): boolean => option.color == savedColor)) {
+					themeColor.value = savedColor;
+				}
+
+			} catch (_) { }
+		}
+	});
+	const actions : string[] = ["back", "choice:s19-16:新增模式", "choice:s19-16:编辑示例", "save:settings", "choice:s19-28:选择账户类型", "choice:account-type-grid:储蓄卡", "choice:account-type-grid:信用卡", "choice:account-type-grid:微信支付", "choice:account-type-grid:支付宝", "choice:account-type-grid:现金零钱", "choice:account-type-grid:理财投资", "choice:account-type-grid:梦想金", "choice:account-type-grid:其他账户", "choice:s19-97:账户名称 *", "choice:card-digits-wrapper:卡号 / 账号末四位 (选填)", "choice:s19-129:信用总额度", "choice:s19-137:每月账单日", "choice:s19-145:每月还款日", "choice:s19-180:备注信息 (选填)", "choice:s19-187:", "save:reminder", "delete"];
+	const labels : string[] = ["", "新增模式", "编辑示例", "保存", "选择账户类型", "储蓄卡", "信用卡", "微信支付", "支付宝", "现金零钱", "理财投资", "梦想金", "其他账户", "账户名称 *", "卡号 / 账号末四位 (选填)", "信用总额度", "每月账单日", "每月还款日", "备注信息 (选填)", "", "保存并开启记账", "删除此账户"];
+	function tap(index : number) {
+		const values = { "balance-input": field0.value, "account-name": field1.value, "account-digits": field2.value, "credit-limit": field3.value, "account-notes": field4.value, "account-color": themeColor.value, "toggle-net-asset": includeInNetAssets.value.toString() };
+		dispatch(actions[index], labels[index], values);
+	}
+</script>
+
+
+<style>
+	.acct-edit-card {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		padding: 0rpx;
+	}
+
+	.acct-mode-add-btn {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 8rpx 24rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.account-form {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		margin-top: 0rpx;
+		margin-bottom: 0rpx;
+		padding-left: 0rpx;
+		padding-right: 0rpx;
+		padding-top: 0rpx;
+	}
+
+	.acct-card-sage {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: center;
+		padding: 20rpx;
+		background-color: rgb(216, 230, 223);
+		border-radius: 24rpx;
+		width: 23.2036%;
+		margin-right: 2.3952%;
+		margin-bottom: 16rpx;
+	}
+
+	.acct-form-icon-box {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 76rpx;
+		height: 76rpx;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 8rpx;
+		background-color: rgba(0, 106, 66, 0.1);
+		border-radius: 19228rpx;
+	}
+
+	.acct-card-surf {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: center;
+		padding: 20rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+		width: 23.2036%;
+		margin-right: 2.3952%;
+		margin-bottom: 16rpx;
+	}
+
+	.acct-icon-box-fog {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 76rpx;
+		height: 76rpx;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 8rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+	}
+
+	.acct-payment-ctr {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: center;
+		padding: 20rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+		width: 23.2036%;
+		margin-bottom: 16rpx;
+	}
+
+	.acct-row-space {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		margin-bottom: 30rpx;
+	}
+
+	.acct-badge-body-sm {
+		width: 12rpx;
+		height: 30rpx;
+		background-color: rgb(0, 106, 66);
+		color: rgb(25, 28, 30);
+		border-radius: 19228rpx;
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+	.acct-form-card {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+		margin-bottom: 30rpx;
+	}
+
+	.account-form-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-end;
+		padding-top: 8rpx;
+	}
+
+	.acct-form-currency {
+		color: rgb(61, 74, 65);
+		font-size: 38rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 48rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 12rpx;
+	}
+
+	.acct-form-stack {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		margin-bottom: 30rpx;
+	}
+
+	.acct-sm-danger {
+		color: rgb(168, 47, 52);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.acct-panel-surf {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding: 20rpx 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+	}
+
+	.acct-digits {
+		width: 100%;
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 500;
+		font-family: LedgerNumbers;
+		/* #ifndef APP-ANDROID */
+		line-height: 38rpx;
+		/* #endif */
+		text-align: left;
+		flex-shrink: 1;
+		height: 44rpx;
+		min-width: 0;
+	}
+
+	.account-form-panel {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 24rpx;
+		background-color: rgba(242, 244, 246, 0.7);
+		border-radius: 16rpx;
+	}
+
+	.account-form-stack {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding-right: 24rpx;
+	}
+
+	.acct-form-credit {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 24rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 24rpx;
+		box-shadow: 0rpx 4rpx 16rpx 0rpx rgba(0, 0, 0, 0.03);
+		margin-bottom: 24rpx;
+	}
+
+	.acct-badge-pink {
+		width: 12rpx;
+		height: 30rpx;
+		background-color: rgb(202, 72, 74);
+		color: rgb(25, 28, 30);
+		border-radius: 19228rpx;
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+	.acct-badge-red {
+		padding: 4rpx 16rpx;
+		background-color: rgb(255, 218, 216);
+		color: rgb(65, 0, 6);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.acct-currency-a {
+		color: rgb(109, 122, 112);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+	.acct-stack-form {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 31.0987%;
+		margin-right: 3.352%;
+		margin-bottom: 24rpx;
+	}
+
+	.acct-form-panel {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 20rpx 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+	}
+
+	.acct-icon-lg-pale {
+		color: rgb(109, 122, 112);
+		font-size: 34rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.acct-color-heading,
+	.acct-form-color {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: flex-start;
+	}
+
+	.acct-color-heading {
+		justify-content: space-between;
+		margin-bottom: 12rpx;
+	}
+
+	.account-color-option {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 70rpx;
+		height: 70rpx;
+		margin-right: 24rpx;
+		align-items: center;
+		justify-content: center;
+		border-radius: 36rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+	}
+
+	.acct-form-panel-a {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-start;
+		padding: 20rpx 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+	}
+
+	.acct-icon-pale {
+		margin-top: 4rpx;
+		color: rgb(109, 122, 112);
+		font-size: 38rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+	.acct-notes {
+		width: 100%;
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		min-width: 0;
+	}
+
+	.acct-switch-def {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		position: relative;
+		width: 92rpx;
+		height: 46rpx;
+		padding: 4rpx;
+		background-color: rgb(225, 226, 228);
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.acct-form-default {
+		width: 38rpx;
+		height: 38rpx;
+		background-color: rgb(255, 255, 255);
+		color: rgb(25, 28, 30);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: center;
+		transform: translate(0rpx, 0rpx);
+		flex-shrink: 1;
+	}
+
+	.acct-toast-notify {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: fixed;
+		bottom: 46rpx;
+		left: 50%;
+		z-index: 50;
+		align-items: center;
+		padding: 16rpx 24rpx;
+		background-color: rgb(46, 49, 50);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 16rpx 20rpx -12rpx rgba(0, 0, 0, 0.1);
+		opacity: 0;
+		transform: translate(-188rpx, 0rpx);
+	}
+</style>

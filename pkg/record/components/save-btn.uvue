@@ -1,0 +1,28 @@
+<template>
+  <action-bar safe-area>
+    <action-btn :label="label" icon="" design-id="record-save" @press="submit" />
+    <action-btn v-if="aiEntry" label="AI识图记账" icon="" variant="secondary" spaced @press="openAiRecord" />
+  </action-bar>
+</template>
+
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import { openScreen } from '@/services/screen';
+
+defineProps({
+  label: { type: String, required: true },
+  aiEntry: { type: Boolean, default: false }
+});
+const emit = defineEmits(['submit']);
+
+function submit() {
+  uni.hideKeyboard();
+  emit('submit');
+}
+
+function openAiRecord() {
+  uni.hideKeyboard();
+  openScreen(37);
+}
+</script>

@@ -444,10 +444,13 @@ const resolve = (dir: string) => join(__dirname, dir);
 export default {
 	content: [
         resolve("./pages/**/*.{uvue,vue}"),
+        resolve("./pkg/**/*.{uvue,vue}"),
         resolve("./uni_modules/**/*.{uvue,vue}"),
         resolve("./.cool/**/*.{uvue,vue}")
     ],
 
+	// Native uvue supports only flex/none for display and a single transition property.
+	blocklist: /^app(?:-|$)/.test(process.env.UNI_PLATFORM ?? "") ? ["block", "list-item", "transition"] : [],
 	darkMode: "class",
 	theme: {
 		extend: {

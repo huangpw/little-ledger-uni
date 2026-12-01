@@ -1,0 +1,28 @@
+import { priorityWishIds, removeWish, setWishPriority, wishes, type Wish } from '@/services/ledger';
+
+export function showWishMenu(id: string, onRemoved: (() => void) | null = null) {
+  const wish = wishes.value.find((item: Wish): boolean => item.id == id);
+  if (wish == null) return;
+
+  const isPriority = priorityWishIds.value.includes(id);
+  uni.showActionSheet({
+    itemList: [isPriority ? '取消优先' : '设为优先', '移除心愿'],
+    success: result => {
+      if (result.tapIndex == 0) {
+        setWishPriority(id, !isPriority);
+        return;
+      }
+      if (result.tapIndex == 1) {
+        uni.showModal({
+          title: '移除心愿',
+          content: '移除「' + wish.name + '」及其储蓄进度？',
+          confirmText: '移除',
+          confirmColor: '#a82f34',
+          success: confirmation => {
+            if (confirmation.confirm && removeWish(id)) onRemoved?.();
+          }
+        });
+      }
+    }
+  });
+}

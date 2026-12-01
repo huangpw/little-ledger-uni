@@ -12,7 +12,9 @@ export type ClSwitchProps = {
 	className?: string;
 	pt?: ClSwitchPassThrough;
 	modelValue?: boolean;
+	activeColor?: string;
 	disabled?: boolean;
+	readonly?: boolean;
 	loading?: boolean;
 	height?: number;
 	width?: number;

@@ -1,0 +1,100 @@
+<template>
+  <page-shell>
+    <view class="screen">
+      <nav-bar title="微信账号授权" show-back />
+      <view class="page-content-pad">
+        <view class="wechat-intro">
+          <view class="wechat-icon-box">
+            <text class="wechat-icon" aria-hidden="true"></text>
+          </view>
+          <text class="wechat-title">绑定微信账号</text>
+          <text class="wechat-intro-copy">绑定后可使用微信登录拾账记。</text>
+        </view>
+
+        <view class="section-card">
+          <view class="wechat-status-row">
+            <text class="text-sub-strong">绑定状态</text>
+            <text class="wechat-status">未绑定</text>
+          </view>
+          <text class="wechat-notice">微信账号绑定服务暂未接入。</text>
+        </view>
+
+        <action-bar safe-area>
+          <action-btn label="微信授权" icon-src="/static/design/wechat-mark-white.png" disabled />
+          <action-btn label="返回" icon="" variant="secondary" spaced @press="leavePage" />
+        </action-bar>
+      </view>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { goBack } from '@/services/screen';
+
+function leavePage() {
+  goBack();
+}
+</script>
+
+<style>
+.wechat-intro {
+  align-items: center;
+  padding: 24rpx 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.wechat-icon-box {
+  width: 116rpx;
+  height: 116rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+  border-radius: 30rpx;
+  background-color: #d8e6df;
+}
+
+.wechat-icon {
+  color: #006a42;
+  font-family: LedgerSymbols;
+  font-size: 62rpx;
+  line-height: 70rpx;
+}
+
+.wechat-title {
+  color: #191c1e;
+  font-size: 32rpx;
+  line-height: 50rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.wechat-intro-copy,
+.wechat-notice {
+  color: #54615c;
+  font-size: 24rpx;
+  line-height: 36rpx;
+  margin-top: 12rpx;
+}
+
+.wechat-intro-copy { text-align: center; }
+
+.wechat-status-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wechat-status {
+  flex-shrink: 0;
+  padding: 6rpx 14rpx;
+  border-radius: 18rpx;
+  background-color: #edeff0;
+  color: #46574f;
+  font-size: 22rpx;
+  line-height: 32rpx;
+}
+</style>

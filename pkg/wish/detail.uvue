@@ -1,0 +1,1039 @@
+<!-- 心愿商品详情: reconstructed from design _31. Native components, no embedded HTML. -->
+<template>
+	<page-shell>
+		<view class="screen">
+			<nav-bar title="心愿商品详情" show-back :auto-back="false"
+				@back="tap(0)">
+				<template #right>
+					<nav-action icon="" label="分享心愿" @press="tap(1)" />
+					<nav-action icon="" label="编辑心愿" @press="tap(2)" />
+					<nav-action icon="" label="更多操作" @press="openWishActions" />
+					<!-- <nav-action icon="" accent label="拾账记" /> -->
+				</template>
+			</nav-bar>
+			<view class="page-body-pad-flex">
+				<view class="stack-full">
+					<view class="stack-flush-top">
+						<view class="card-soft-shadow">
+							<view class="wish-card-fog-mb">
+								<image class="ledger-cover-image" src="/static/design/asset-5dbec071211e.jpg"
+									mode="aspectFill"></image>
+								<view class="wish-decor"></view>
+								<view class="wish-overlay-a">
+									<view v-if="isPriorityWish" class="wish-wish-label">
+										<text class="wish-icon-sm-white"></text>
+										<text class="wish-priority-text">优先心愿</text>
+									</view>
+									<view class="wish-cap-gray-md">
+										<text class="wish-icon-sm-gray"></text>
+										<text class="wish-category-text">数码品质</text>
+									</view>
+								</view>
+								<view class="wish-overlay-b"><text class="wish-target-label">目标型号：X-T5 Kit</text>
+									<text class="wish-add-label">2026-10-15 添加 · 已坚持45天</text>
+								</view>
+							</view>
+							<view class="ledger-field-stack">
+								<view class="wish-row-space"><text class="wish-sub-strong-sm">富士 XT-5 微单相机 (16-80mm
+										套机)</text>
+									<text class="wish-wish-label-sm">心愿专款</text>
+								</view>
+								<text class="text-sm-neutral">专业复古街头人文摄影 · 4020万高像素五轴防抖机身</text>
+							</view>
+							<view class="wish-card-surf-pad">
+								<view class="wish-row-between">
+									<view class="ledger-stack"><text class="text-cap-gray-md">当前已存入金库</text>
+										<view class="ledger-row-offset"><text class="number-strong">¥</text>
+											<text
+												class="number-accent-bold">{{ formatMoney(cameraSaved).replace('.00', '') }}</text>
+											<text class="wish-prog-value">{{ cameraProgress.toFixed(0) + '%' }}</text>
+										</view>
+									</view>
+									<view class="stack-aligned"><text class="text-cap-gray-md">目标总额 ¥10,000</text>
+										<text class="wish-sm-danger-md">尚缺 ¥3,200</text>
+									</view>
+								</view>
+								<view class="wish-card-fog-xs">
+									<view class="wish-detail-card">
+										<view class="wish-decor-a"></view>
+									</view>
+								</view>
+								<view class="wish-detail-row"><text class="icon-base-sm"></text>
+									<text class="wish-sm-neutral"><text class="wish-sm-neutral"> 按当前记账结余及定投节奏，预计
+										</text><text class="wish-prog-label">45 天后达成</text><text
+											class="wish-sm-neutral"> (约 2027年1月15日) </text></text>
+								</view>
+							</view>
+						</view>
+						<view class="card-soft-shadow">
+							<view class="section-header">
+								<view class="inline-row"><text class="icon-lg-gap"></text>
+									<text class="text-sub-strong">心愿储蓄规划</text>
+								</view>
+								<text class="wish-cap-gray-md-a"> 专款隔离 <text class="icon-accent"></text> </text>
+							</view>
+							<view class="ledger-field-stack">
+								<view class="wish-panel-surface">
+									<view class="ledger-icon-row">
+										<view class="wish-icon-box-sage"><text class="icon-lg-muted"></text></view>
+										<view class="ledger-text-stack"><text class="text-body-md-clip">支付宝 ·
+												余额宝心愿专户</text>
+											<text class="text-cap-gray-md">年化收益约 1.85% · 专款专用已锁定</text>
+										</view>
+									</view>
+									<text class="wish-badge-neutral">计息中</text>
+								</view>
+								<view class="wish-panel">
+									<view class="ledger-icon-row">
+										<view class="wish-icon-box-mint"><text class="icon-lg-accent"></text></view>
+										<view class="ledger-text-stack"><text class="text-body-md-clip">每周一 10:00 自动划转
+												¥500</text>
+											<text class="text-cap-accent-md">下次划扣：下周一 (2026-12-01)</text>
+										</view>
+									</view>
+									<text class="wish-cap-accent-md">执行中</text>
+								</view>
+							</view>
+							<view class="wish-detail-panel"><text class="wish-icon-base"></text>
+								<text class="wish-sm-forest"> “每次少喝一杯咖啡、减少一次非必要外卖，就离我的街头人文摄影梦更近一步！” </text>
+							</view>
+						</view>
+						<view class="card-soft-flush">
+							<view class="section-header">
+								<view class="inline-row"><text class="text-sub-strong-lg">存入金库记录</text>
+									<text class="badge-cap-gray-md"> 共 7 笔流水 </text>
+								</view>
+								<view class="inline-row" @tap.stop="tap(4)"
+									:style="choiceStyle(&quot;s31-130&quot;, '时间倒序')"><text
+										class="wish-date-label">时间倒序</text>
+									<text class="wish-icon-body"></text>
+								</view>
+							</view>
+							<view class="wish-stack-space">
+								<view class="wish-detail-row-a">
+									<view class="wish-dot-accent"></view>
+									<view class="wish-card-surface">
+										<view class="heading-stack"><text class="wish-record-title">随手结余快存</text>
+											<text class="wish-num-accent">+¥200.00</text>
+										</view>
+										<view class="heading-stack"><text class="text-cap-gray-md">今天 14:30 · 招商银行储蓄卡
+												(8829)</text>
+											<text class="text-cap-accent-md">入账完成</text>
+										</view>
+										<view class="wish-panel-white"><text class="icon-sm-accent-xs"></text>
+											<text class="text-sm-gray-clip">今天午餐自己做饭省下的餐费</text>
+										</view>
+										<view class="wish-row-mt-tight">
+											<view class="wish-card-fog" @tap.stop="tap(5)">
+												<image class="ledger-cover-image"
+													src="/static/design/asset-bd7c9149ae5d.jpg" mode="aspectFill">
+												</image>
+												<view class="wish-overlay"><text class="icon-base-white"></text></view>
+												<text class="wish-xs-white">小票</text>
+											</view>
+											<view class="wish-stack-center"><text
+													class="wish-expense-label">买菜烹饪食材消费小票</text>
+												<text class="text-cap-neutral"><text class="icon-sm-accent"></text>盒马鲜生
+													· 省出 ¥200.00</text>
+											</view>
+										</view>
+									</view>
+								</view>
+								<view class="wish-row">
+									<view class="wish-detail-dot"></view>
+									<view class="wish-card-surface">
+										<view class="heading-stack"><text class="wish-record-title">每周定存自动划扣</text>
+											<text class="wish-num-accent">+¥500.00</text>
+										</view>
+										<view class="ledger-between"><text class="text-cap-gray-md">2026-11-20 (周一)
+												10:00 · 余额宝</text>
+											<text class="text-cap-gray-md">计划定存</text>
+										</view>
+									</view>
+								</view>
+								<view class="wish-row">
+									<view class="wish-detail-dot"></view>
+									<view class="wish-card-surface">
+										<view class="heading-stack"><text class="wish-record-title">每周定存自动划扣</text>
+											<text class="wish-num-accent">+¥500.00</text>
+										</view>
+										<view class="ledger-between"><text class="text-cap-gray-md">2026-11-13 (周一)
+												10:00 · 余额宝</text>
+											<text class="text-cap-gray-md">计划定存</text>
+										</view>
+									</view>
+								</view>
+								<view class="wish-row">
+									<view class="wish-dot-muted"></view>
+									<view class="wish-card-surface">
+										<view class="heading-stack"><text class="wish-record-title">闲置回血专存</text>
+											<text class="wish-num-accent">+¥600.00</text>
+										</view>
+										<view class="heading-stack"><text class="text-cap-gray-md">2026-11-05 18:22 ·
+												微信支付零钱</text>
+											<text class="text-cap-muted-md">回血加速</text>
+										</view>
+										<view class="wish-panel-white"><text class="wish-icon"></text>
+											<text class="text-sm-gray-clip">转转卖出旧镜头专款转入</text>
+										</view>
+										<view class="wish-row-mt-tight">
+											<view class="wish-card-fog">
+												<image class="ledger-cover-image"
+													src="/static/design/asset-18dc1a6cba86.jpg" mode="aspectFill">
+												</image>
+												<view class="wish-overlay"><text class="icon-base-white"></text></view>
+												<text class="wish-xs-white">订单</text>
+											</view>
+											<view class="wish-stack-center"><text class="wish-expense-label">二手镜头出清交易账单
+													(2张)</text>
+												<text class="text-cap-neutral"><text
+														class="wish-icon-sm-muted"></text>买家已签收回血成功</text>
+											</view>
+										</view>
+									</view>
+								</view>
+								<view class="wish-row">
+									<view class="wish-dot-faint"></view>
+									<view class="wish-card-surface">
+										<view class="heading-stack"><text class="wish-record-title">每周定存自动划扣</text>
+											<text class="wish-num-accent">+¥500.00</text>
+										</view>
+										<view class="ledger-between"><text class="text-cap-gray-md">2026-10-27 (周一)
+												10:00 · 余额宝</text>
+											<text class="text-cap-gray-md">计划定存</text>
+										</view>
+									</view>
+								</view>
+								<view class="wish-row">
+									<view class="wish-dot-faint"></view>
+									<view class="wish-card-surface">
+										<view class="heading-stack"><text class="wish-record-title">每周定存自动划扣</text>
+											<text class="wish-num-accent">+¥500.00</text>
+										</view>
+										<view class="ledger-between"><text class="text-cap-gray-md">2026-10-20 (周一)
+												10:00 · 余额宝</text>
+											<text class="text-cap-gray-md">计划定存</text>
+										</view>
+									</view>
+								</view>
+								<view class="wish-row">
+									<view class="wish-dot-green"></view>
+									<view class="wish-card-surface">
+										<view class="heading-stack"><text class="wish-record-title">初始心愿启动金</text>
+											<text class="wish-num-accent">+¥4,000.00</text>
+										</view>
+										<view class="heading-stack"><text class="text-cap-gray-md">2026-10-15 09:12 ·
+												招商银行 (8829)</text>
+											<text class="text-cap-accent">启程注资</text>
+										</view>
+										<view class="wish-panel-white"><text class="icon-sm-accent-xs"></text>
+											<text class="text-sm-gray-clip">开启微单相机梦想储蓄项目</text>
+										</view>
+										<view class="wish-row-mt-tight">
+											<view class="wish-card-fog">
+												<image class="ledger-cover-image"
+													src="/static/design/asset-b7a767bba844.jpg" mode="aspectFill">
+												</image>
+												<view class="wish-overlay"><text class="icon-base-white"></text></view>
+												<text class="wish-badge-white">回单</text>
+											</view>
+											<view class="wish-stack-center"><text
+													class="wish-expense-label">招商银行电子回单凭证</text>
+												<text class="wish-a-accent"><text
+														class="icon-sm-accent"></text>专属金库注资电子签章</text>
+											</view>
+										</view>
+									</view>
+								</view>
+							</view>
+							<view class="wish-row-center"><text class="icon-body-gray-xs"></text>
+								<text class="text-sm-neutral">已同步全部 7 笔金库流水 · 累计注资 ¥6,800.00</text>
+							</view>
+						</view>
+					</view>
+					<action-bar fixed row hint="资金归集于本地独立账户，专款专用，随时可退回或修改" hint-icon="">
+						<action-btn label="编辑心愿" icon="" variant="secondary" :weight="3" @press="tap(6)" />
+						<action-btn label="金库转出" icon="" variant="secondary" :weight="3" spaced @press="tap(7)" />
+						<action-btn label="存入心愿金库" icon="" :weight="4" spaced design-id="btn-quick-deposit" @press="tap(8)" />
+					</action-bar>
+				</view>
+			</view>
+		</view>
+	</page-shell>
+</template>
+<script setup lang="uts">
+	import ActionBar from '@/components/action-bar.uvue';
+	import ActionBtn from '@/components/action-btn.uvue';
+	import NavAction from '@/components/nav-action.uvue';
+	import NavBar from '@/components/nav-bar.uvue';
+	import PageShell from '@/components/page-shell.uvue';
+	import { ref, computed, onMounted } from 'vue';
+	import { useLedgerScreen } from '@/services/screen';
+	import { screenPaths } from '@/services/routes';
+	import { showWishMenu } from './wish-menu';
+	import BillList from '@/components/bill-list.uvue';
+	import AddList from '@/components/add-list.uvue';
+	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname, priorityWishIds } from '@/services/ledger';
+	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(31);
+
+	const wishId = 'camera';
+	const isPriorityWish = computed((): boolean => priorityWishIds.value.includes(wishId));
+
+	function returnToWishList() {
+		const pages = getCurrentPages();
+		const listPath = screenPaths[27];
+		const galleryPath = screenPaths[30];
+		if (pages.length > 1) {
+			const previous = '/' + (pages[pages.length - 2].route ?? '').replace(/^\//, '');
+			if (previous == listPath || previous == galleryPath) {
+				uni.navigateBack();
+				return;
+			}
+		}
+		uni.redirectTo({ url: listPath });
+	}
+
+	function openWishActions() {
+		showWishMenu(wishId, returnToWishList);
+	}
+
+	function formatMoney(value : number) : string { return money(value); }
+	onMounted(() => {
+		const raw = uni.getStorageSync('little-ledger.screen.31');
+		if (typeof raw == 'string' && raw.length > 0) {
+			try {
+				const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+
+
+			} catch (_) { }
+		}
+	});
+	const actions : string[] = ["back", "choice:s31-10:分享心愿", "go:29", "", "choice:s31-130:时间倒序", "receipt", "go:29", "go:32", "go:28"];
+	const labels : string[] = ["", "", "", "", "时间倒序", "小票", "编辑心愿", "金库转出", "存入心愿金库"];
+	function tap(index : number) {
+		const values = {};
+		dispatch(actions[index], labels[index], values);
+	}
+</script>
+
+
+<style>
+	.wish-card-fog-mb {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		width: 100%;
+		height: 338rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 24rpx;
+		overflow: hidden;
+		margin-bottom: 24rpx;
+	}
+
+	.wish-decor {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		top: 0rpx;
+		right: 0rpx;
+		bottom: 0rpx;
+		left: 0rpx;
+		background-image: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wish-overlay-a {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		top: 20rpx;
+		right: 20rpx;
+		left: 20rpx;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.wish-wish-label,
+	.wish-cap-gray-md {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 4rpx 16rpx;
+		border-radius: 19228rpx;
+		flex-shrink: 0;
+	}
+
+	.wish-wish-label {
+		background-color: rgb(0, 106, 66);
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+	}
+
+	.wish-cap-gray-md {
+		background-color: rgba(255, 255, 255, 0.9);
+	}
+
+	.wish-icon-sm-white,
+	.wish-icon-sm-gray {
+		font-family: LedgerSymbols;
+		font-weight: 400;
+		font-size: 24rpx;
+		line-height: 32rpx;
+		margin-right: 8rpx;
+	}
+
+	.wish-priority-text,
+	.wish-category-text {
+		font-family: sans-serif;
+		font-weight: 500;
+		font-size: 22rpx;
+		line-height: 30rpx;
+	}
+
+	.wish-icon-sm-white,
+	.wish-priority-text {
+		color: rgb(255, 255, 255);
+	}
+
+	.wish-icon-sm-gray,
+	.wish-category-text {
+		color: rgb(61, 74, 65);
+	}
+
+	.wish-overlay-b {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		right: 24rpx;
+		bottom: 16rpx;
+		left: 24rpx;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.wish-target-label {
+		color: rgb(255, 255, 255);
+		opacity: 0.9;
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-add-label {
+		padding: 4rpx 16rpx;
+		background-color: rgba(0, 0, 0, 0.3);
+		color: rgb(255, 255, 255);
+		border-radius: 19228rpx;
+		font-size: 22rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 30rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-row-space {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-start;
+		justify-content: space-between;
+		margin-bottom: 8rpx;
+	}
+
+	.wish-sub-strong-sm {
+		color: rgb(25, 28, 30);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 42rpx;
+		letter-spacing: -2rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+	.wish-wish-label-sm {
+		flex-shrink: 0;
+		padding: 4rpx 16rpx;
+		background-color: rgba(0, 134, 85, 0.1);
+		color: rgb(0, 106, 66);
+		border-radius: 8rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+	}
+
+	.wish-card-surf-pad {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.wish-row-between {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-end;
+		justify-content: space-between;
+		margin-bottom: 20rpx;
+	}
+
+	.wish-prog-value {
+		padding: 4rpx 12rpx;
+		margin-left: 8rpx;
+		background-color: rgba(0, 134, 85, 0.1);
+		color: rgb(0, 106, 66);
+		border-radius: 8rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-sm-danger-md {
+		margin-top: 8rpx;
+		color: rgb(168, 47, 52);
+		font-size: 26rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-card-fog-xs {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		width: 100%;
+		height: 24rpx;
+		padding: 4rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		overflow: hidden;
+		margin-bottom: 20rpx;
+	}
+
+	.wish-detail-card {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		width: 68%;
+		height: 100%;
+		background-image: linear-gradient(to right, rgb(98, 221, 158), rgb(0, 106, 66), rgb(0, 134, 85));
+		border-radius: 19228rpx;
+		overflow: hidden;
+	}
+
+	.wish-decor-a {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		top: 0rpx;
+		right: 0rpx;
+		bottom: 0rpx;
+		left: 0rpx;
+		width: 100%;
+		background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0));
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wish-detail-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding-top: 4rpx;
+	}
+
+	.wish-sm-neutral {
+		flex: 1 1 0%;
+		color: rgb(61, 74, 65);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+	}
+
+	.wish-prog-label {
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-cap-gray-md-a {
+		color: rgb(61, 74, 65);
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-panel-surface {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 20rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+		margin-bottom: 24rpx;
+		margin-top: 0rpx;
+	}
+
+	.wish-icon-box-sage {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 62rpx;
+		height: 62rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(216, 230, 223);
+		border-radius: 19228rpx;
+		margin-right: 20rpx;
+	}
+
+	.wish-badge-neutral {
+		flex-shrink: 0;
+		padding: 4rpx 16rpx;
+		background-color: rgb(231, 232, 234);
+		color: rgb(61, 74, 65);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+	}
+
+	.wish-panel {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 20rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+		margin-bottom: 0rpx;
+		margin-top: 0rpx;
+	}
+
+	.wish-icon-box-mint {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 62rpx;
+		height: 62rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(128, 250, 185);
+		border-radius: 19228rpx;
+		margin-right: 20rpx;
+	}
+
+	.wish-cap-accent-md {
+		flex-shrink: 0;
+		padding: 4rpx 16rpx;
+		background-color: rgba(0, 106, 66, 0.1);
+		color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+	}
+
+	.wish-detail-panel {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-start;
+		padding: 24rpx;
+		background-color: rgba(216, 230, 223, 0.3);
+		border-radius: 24rpx;
+	}
+
+	.wish-icon-base {
+		flex-shrink: 0;
+		margin-top: 4rpx;
+		color: rgb(84, 97, 92);
+		font-size: 30rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 30rpx;
+		text-align: left;
+		margin-right: 20rpx;
+	}
+
+	.wish-sm-forest {
+		color: rgb(61, 73, 69);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-date-label {
+		color: rgb(61, 74, 65);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-right: 4rpx;
+	}
+
+	.wish-icon-body {
+		color: rgb(61, 74, 65);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 26rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.wish-stack-space {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		padding-left: 26rpx;
+		margin-bottom: 24rpx;
+	}
+
+	.wish-detail-row-a {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		align-items: flex-start;
+	}
+
+	.wish-dot-accent {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		z-index: 10;
+		width: 26rpx;
+		height: 26rpx;
+		margin-top: 8rpx;
+		background-color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
+		margin-right: 24rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wish-card-surface {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex: 1 1 0%;
+		padding: 20rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.wish-num-accent {
+		color: rgb(0, 106, 66);
+		font-size: 30rpx;
+		font-weight: 700;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-panel-white {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding: 8rpx 16rpx;
+		margin-top: 8rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 8rpx;
+		margin-bottom: 8rpx;
+	}
+
+	.wish-row-mt-tight {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding-top: 4rpx;
+		margin-top: 8rpx;
+	}
+
+	.wish-card-fog {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		position: relative;
+		width: 108rpx;
+		height: 84rpx;
+		background-color: rgb(237, 238, 240);
+		border-width: 2rpx;
+		border-color: rgba(188, 202, 191, 0.3);
+		border-radius: 16rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+		overflow: hidden;
+		margin-right: 16rpx;
+	}
+
+	.wish-overlay {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		top: 0rpx;
+		right: 0rpx;
+		bottom: 0rpx;
+		left: 0rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgba(0, 0, 0, 0.2);
+	}
+
+	.wish-xs-white {
+		position: absolute;
+		right: 4rpx;
+		bottom: 4rpx;
+		padding-right: 8rpx;
+		padding-left: 8rpx;
+		background-color: rgba(0, 0, 0, 0.6);
+		color: rgb(255, 255, 255);
+		border-radius: 8rpx;
+		font-size: 22rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 28rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-stack-center {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		min-width: 0rpx;
+		justify-content: center;
+	}
+
+	.wish-expense-label {
+		color: rgb(25, 28, 30);
+		overflow: hidden;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.wish-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		align-items: flex-start;
+		margin-top: 26rpx;
+	}
+
+	.wish-detail-dot {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		z-index: 10;
+		width: 26rpx;
+		height: 26rpx;
+		margin-top: 8rpx;
+		background-color: rgba(0, 106, 66, 0.7);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
+		margin-right: 24rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wish-dot-muted {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		z-index: 10;
+		width: 26rpx;
+		height: 26rpx;
+		margin-top: 8rpx;
+		background-color: rgb(84, 97, 92);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
+		margin-right: 24rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wish-icon {
+		color: rgb(84, 97, 92);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 26rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.wish-icon-sm-muted {
+		color: rgb(84, 97, 92);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 24rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-dot-faint {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		z-index: 10;
+		width: 26rpx;
+		height: 26rpx;
+		margin-top: 8rpx;
+		background-color: rgb(188, 202, 191);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
+		margin-right: 24rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wish-dot-green {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		z-index: 10;
+		width: 26rpx;
+		height: 26rpx;
+		margin-top: 8rpx;
+		background-color: rgb(0, 134, 85);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
+		margin-right: 24rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wish-badge-white {
+		position: absolute;
+		right: 4rpx;
+		bottom: 4rpx;
+		padding-right: 8rpx;
+		padding-left: 8rpx;
+		background-color: rgb(0, 106, 66);
+		color: rgb(255, 255, 255);
+		border-radius: 8rpx;
+		font-size: 22rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 28rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-a-accent {
+		color: rgb(0, 106, 66);
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-row-center {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: center;
+		padding-top: 16rpx;
+		opacity: 0.75;
+	}
+
+	.wish-record-title {
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 500;
+		line-height: 36rpx;
+		flex-shrink: 1;
+	}
+</style>

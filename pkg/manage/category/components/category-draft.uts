@@ -1,0 +1,41 @@
+const storageKey = 'little-ledger.screen.3';
+
+function readDraft(key: string): UTSJSONObject | null {
+  const raw = uni.getStorageSync(key);
+  if (typeof raw != 'string' || raw.length == 0) return null;
+  try {
+    return JSON.parse(raw) as UTSJSONObject;
+  } catch (_) {
+    return null;
+  }
+}
+
+export function readCategoryChoice(draft: UTSJSONObject, group: string, fallback: string): string {
+  const choices = draft['choices'] as UTSJSONObject[] | null;
+  const choice = choices?.find((item: UTSJSONObject): boolean => item['group'] == group);
+  const value = choice?.['value'];
+  return typeof value == 'string' ? value : fallback;
+}
+
+function legacyKind(draft: UTSJSONObject | null): string {
+  return draft != null && readCategoryChoice(draft, 's3-17', '支出分类') == '收入分类' ? 'income' : 'expense';
+}
+
+export function savedCategoryKind(): string {
+  const saved = uni.getStorageSync(storageKey + '.active');
+  if (saved == 'income') return 'income';
+  if (saved == 'expense') return 'expense';
+  return legacyKind(readDraft(storageKey));
+}
+
+export function readCategoryDraft(kind: string): UTSJSONObject | null {
+  const draft = readDraft(storageKey + '.' + kind);
+  if (draft != null) return draft;
+  const legacy = readDraft(storageKey);
+  return legacyKind(legacy) == kind ? legacy : null;
+}
+
+export function categoryText(values: UTSJSONObject, key: string, fallback: string): string {
+  const value = values[key];
+  return typeof value == 'string' ? value : fallback;
+}

@@ -1,0 +1,1232 @@
+<template>
+  <page-shell :pull-refresh="pullRefresh">
+    <template #navbar>
+      <nav-bar title="心愿清单" show-back :auto-back="false" @back="tap(0)">
+        <template #right>
+          <nav-action icon="" label="添加心愿" accent @press="tap(1)" />
+        </template>
+      </nav-bar>
+    </template>
+    <view class="wish-overview">
+      <view class="ledger-stack-page">
+        <view class="wish-overview-main">
+          <view class="wish-search-bar">
+            <text class="wishes-icon-title"></text>
+            <input class="wish-search-input" v-model="searchQuery" placeholder="搜索心愿商品、品牌或分类" :maxlength="140" placeholder-class="placeholder" />
+            <view class="wish-search-ctr">
+              <view class="wish-ai-button" aria-label="AI识物添加" @tap.stop="tap(2)">
+                <text class="wish-ai-icon"></text>
+              </view>
+              <view class="wish-voice-button" @tap.stop="tap(3)" :style="choiceStyle(&quot;search-tool&quot;, '语音搜索')">
+                <text class="wishes-icon-gray"></text>
+              </view>
+            </view>
+          </view>
+          <scroll-view class="wish-cat-filters" direction="horizontal" :show-scrollbar="false">
+            <view class="h-row">
+              <view
+                v-for="(category, index) in categoryLabels"
+                :key="category"
+                :class="category == selectedCategory ? 'wish-cat-chip-selected' : 'wish-cat-chip'"
+                :style="{ marginRight: index < categoryLabels.length - 1 ? '16rpx' : '0rpx' }"
+                @tap.stop="selectCategory(category)"
+              >
+                <text :class="category == selectedCategory ? 'wish-cat-label-selected' : 'wish-cat-label'">{{ category }}</text>
+              </view>
+            </view>
+          </scroll-view>
+          <view class="row-between-a">
+            <view class="inline-row">
+              <text class="wishes-badge-coal"></text>
+              <text class="wishes-wish-label">{{ '共 ' + wishes.length + ' 项心愿' }}</text>
+            </view>
+            <view class="inline-row">
+              <view v-for="(option, index) in sortOptions" :key="option" class="wish-sort-entry">
+                <text v-if="index > 0" class="wish-sort-separator" aria-hidden="true">·</text>
+                <view class="wish-sort-option" @tap.stop="selectSort(option)" :aria-pressed="selectedSort == option">
+                  <text class="wish-sort-label" :style="sortTextStyle(option)">{{ option }}</text>
+                  <text v-if="selectedSort == option" class="wish-sort-arrow" aria-hidden="true"></text>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view class="wish-vault-card">
+            <view class="ledger-between">
+              <view class="ledger-stack">
+                <text class="wishes-num-bold">WISH SAVINGS DASHBOARD</text>
+                <text class="wish-vault-title">心愿梦想金库</text>
+              </view>
+              <view class="wishes-panel-mint">
+                <text class="wishes-icon-forest"></text>
+                <text class="wishes-num-strong">{{ activeWishCount + ' 进行中' }}</text>
+              </view>
+            </view>
+            <view class="wishes-deposit-row">
+              <view class="ledger-stack">
+                <text class="wishes-deposit">已存入总额</text>
+                <view class="ledger-row-offset">
+                  <text class="wishes-currency">¥</text>
+                  <text class="wishes-number-xl">{{ formatMoney(savedTotal).replace('.00', '') }}</text>
+                </view>
+              </view>
+              <view class="ledger-stack">
+                <text class="wishes-target-a">目标总规模</text>
+                <view class="wishes-row-end">
+                  <text class="wishes-currency-a">¥</text>
+                  <text class="wishes-number-lg">{{ formatMoney(targetTotal).replace('.00', '') }}</text>
+                </view>
+              </view>
+            </view>
+            <view class="wish-vault-prog">
+              <wish-progress :percent="vaultProgress" vault label="总达成度" />
+            </view>
+            <view v-if="wishIds.includes('camera')" class="wishes-balance-row">
+              <text class="wishes-icon"></text>
+              <text class="wishes-num-coal"><text class="wishes-num-coal">按当前结余储蓄节奏，预计 </text><text class="wishes-prog-value">45 天后</text><text class="wishes-num-coal"> 达成首个心愿「微单相机」</text></text>
+            </view>
+          </view>
+          <view v-if="wishes.length > 0" class="row-wrap-a">
+            <view v-for="(column, columnIndex) in wishColumns" :key="columnIndex" :class="columnIndex == 0 ? 'wish-card-column' : 'wish-card-end'">
+              <view
+                v-for="(card, index) in column"
+                :key="card.id"
+                :class="card.complete ? 'wish-done-card' : (card.compact ? 'wish-compact-card' : 'wish-card')"
+                :style="{ marginBottom: index < column.length - 1 ? '24rpx' : '0rpx' }"
+                @tap.stop="openCard(card)"
+              >
+                <view v-if="card.compact" class="wish-compact-header">
+                  <image v-if="card.cover.length > 0" class="wish-compact-cover" :src="card.cover" mode="aspectFill" />
+                  <view v-else class="wish-compact-icon"><text class="wish-compact-glyph"></text></view>
+                  <view class="wish-compact-copy">
+                    <text class="wish-compact-name">{{ card.name }}</text>
+                    <text v-if="card.priority" class="wish-compact-category">优先心愿</text>
+                    <text v-if="card.category.length > 0" class="wish-compact-category">{{ card.category }}</text>
+                    <text v-if="card.tags.length > 0" class="wish-compact-tags">{{ card.tags }}</text>
+                    <text v-if="card.note.length > 0" class="wish-compact-note">{{ card.note }}</text>
+                  </view>
+                  <view class="wish-compact-menu" aria-label="更多操作" @tap.stop="openWishMenu(card.id)">
+                    <text class="wishes-icon-coal"></text>
+                  </view>
+                </view>
+                <template v-else>
+                  <view class="wish-card-cover" :style="{ height: card.coverHeight }">
+                    <image class="ledger-cover-image" :src="card.cover" mode="aspectFill" />
+                    <view v-if="card.complete" class="wishes-overlay-ctr">
+                      <text class="wishes-icon-sm-xs"></text>
+                      <text class="wishes-num-left">已圆梦</text>
+                    </view>
+                    <view v-else-if="card.priority || card.coverTag.length > 0" :class="card.priority ? 'wish-priority-tag' : 'wish-category-tag'">
+                      <text class="wishes-wish-a">{{ card.priority ? '优先心愿' : card.coverTag }}</text>
+                    </view>
+                    <view class="wish-card-menu" aria-label="更多操作" @tap.stop="openWishMenu(card.id)">
+                      <text class="wishes-icon-coal"></text>
+                    </view>
+                    <view v-if="card.coverCaption.length > 0" class="wishes-overlay">
+                      <text class="wishes-icon-xs"></text>
+                      <text class="wishes-num">{{ card.coverCaption }}</text>
+                    </view>
+                  </view>
+                  <view class="wish-card-heading">
+                    <view v-if="card.complete" class="inline-row">
+                      <text class="wishes-badge"> <text class="wishes-icon-cap"></text>已存满 · 待拔草 </text>
+                    </view>
+                    <view v-else-if="card.category.length > 0" class="inline-row">
+                      <text class="wishes-icon-sm">{{ card.categoryIcon }}</text>
+                      <text class="wishes-num-gray">{{ card.category }}</text>
+                    </view>
+                    <text :class="card.complete ? 'wishes-number-body' : 'wishes-number-bold'">{{ card.name }}</text>
+                    <text v-if="card.complete && card.priority" class="wishes-priority-label">优先心愿</text>
+                    <text v-if="card.note.length > 0" class="wishes-progress-mt">{{ card.note }}</text>
+                  </view>
+                </template>
+                <view :class="card.action.length > 0 ? 'wish-card-heading' : 'wish-compact-progress'">
+                  <wish-progress :percent="card.progress" :label="card.progressLabel" :detail="card.progressDetail" :complete="card.complete" :muted="card.mutedProgress" />
+                </view>
+                <view :class="card.action.length > 0 ? 'wishes-row-space' : 'wish-compact-amount'">
+                  <text :class="card.actionStyle == 'secondary' ? 'wishes-number-base' : 'wishes-amt-value'">{{ card.saved }}</text>
+                  <text class="wish-card-target">{{ card.target }}</text>
+                </view>
+                <view
+                  v-if="card.action.length > 0"
+                  :class="card.complete ? 'wishes-wish-btn' : (card.actionStyle == 'primary' ? 'wishes-deposit-btn' : 'deposit-btn')"
+                  :style="card.complete ? choiceStyle('completed-wish', card.actionLabel) : {}"
+                  @tap.stop="runCardAction(card)"
+                >
+                  <text :class="card.complete ? 'wishes-icon-white' : (card.actionStyle == 'primary' ? 'wishes-icon-md-xs' : 'wishes-icon-md')">{{ card.actionIcon }}</text>
+                  <text :class="card.complete ? 'wishes-wish-b' : (card.actionStyle == 'primary' ? 'wishes-deposit-b' : 'wishes-deposit-a')">{{ card.actionLabel }}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+          <text v-if="wishes.length == 0" class="wishes-empty">暂无心愿</text>
+        </view>
+        <action-bar fixed hint="已有结余？随时充实梦想金库">
+          <action-btn label="快存 ¥100" icon="" :selected="quickDepositSelected" @press="tap(4)" />
+        </action-bar>
+      </view>
+    </view>
+  </page-shell>
+</template>
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import WishProgress from './wish-progress.uvue';
+import NavAction from '@/components/nav-action.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { computed, ref, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import { money, wishes, priorityWishIds, type Wish } from '@/services/ledger';
+import { showWishMenu } from '../wish-menu';
+import { toWishWaterfallCard, getWishProgressPercent, type WishWaterfallCard } from '../wish-card-data';
+defineOptions({ styleIsolation: 'app' });
+const props = defineProps({
+  screen: { type: Number, default: 27 },
+  pullRefresh: { type: Boolean, default: false }
+});
+const { dispatch, choices, choiceStyle } = useLedgerScreen(props.screen);
+const wishIds = computed((): string[] => wishes.value.map((wish: Wish): string => wish.id));
+const activeWishCount = computed((): number => wishes.value.filter((wish: Wish): boolean => wish.saved < wish.target).length);
+const savedTotal = computed((): number => wishes.value.reduce((total: number, wish: Wish): number => total + wish.saved, 0));
+const targetTotal = computed((): number => wishes.value.reduce((total: number, wish: Wish): number => total + wish.target, 0));
+const vaultProgress = computed((): number => targetTotal.value > 0 ? Math.min(100, savedTotal.value / targetTotal.value * 100) : 0);
+
+function openWishMenu(id: string) {
+  showWishMenu(id);
+}
+const categoryLabels: string[] = ['全部', '数码 3C', '品质生活', '户外旅行', '学习成长'];
+const selectedCategory = computed((): string => {
+  const selection = choices.value.find(choice => choice.group == 'category-filter');
+  return selection == null ? categoryLabels[0] : selection.value;
+});
+const sortOptions: string[] = ['按进度', '按目标金额', '最近添加'];
+const selectedSort = computed((): string => {
+  const selection = choices.value.find(choice => choice.group == 'sort');
+  return selection == null ? sortOptions[0] : selection.value;
+});
+
+function selectSort(option: string) {
+  dispatch('choice:sort:' + option, option, {});
+}
+
+function sortTextStyle(option: string): UTSJSONObject {
+  const selected = selectedSort.value == option;
+  return { fontWeight: selected ? '700' : '400', color: selected ? '#006a42' : '#73777f' };
+}
+
+const wishColumns = computed((): WishWaterfallCard[][] => {
+  const sorted = wishes.value.slice();
+  if (selectedSort.value == '按目标金额') {
+    sorted.sort((left: Wish, right: Wish): number => right.target - left.target);
+  } else if (selectedSort.value == '最近添加') {
+    // New wishes are appended to the ledger in creation order.
+    sorted.reverse();
+  } else {
+    sorted.sort((left: Wish, right: Wish): number => getWishProgressPercent(right) - getWishProgressPercent(left));
+  }
+
+  const left: WishWaterfallCard[] = [];
+  const right: WishWaterfallCard[] = [];
+  sorted.forEach((wish: Wish, index: number) => {
+    const card = toWishWaterfallCard(wish, priorityWishIds.value.includes(wish.id));
+    if (index % 2 == 0) left.push(card);
+    else right.push(card);
+  });
+  return [left, right];
+});
+
+function selectCategory(category: string) {
+  dispatch('choice:category-filter:' + category, category, {});
+}
+
+function formatMoney(value: number): string { return money(value); }
+
+const searchQuery = ref('');
+const quickDepositSelected = computed((): boolean =>
+  choices.value.some(choice => choice.group == 'quick-deposit' && choice.value == '快存 ¥100')
+);
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.' + props.screen);
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+ if (typeof values["field0"] == 'string') searchQuery.value = values["field0"] as string;
+
+ } catch (_) {}
+ }
+});
+function openCard(card: WishWaterfallCard) {
+  if (card.openAction.length > 0) dispatch(card.openAction, card.name, {});
+}
+
+function runCardAction(card: WishWaterfallCard) {
+  dispatch(card.action, card.actionLabel, { field0: searchQuery.value });
+}
+
+const actions: string[] = ["back","go:29","go:38","choice:search-tool:语音搜索","choice:quick-deposit:快存 ¥100"];
+const labels: string[] = ["","","","","快存 ¥100"];
+function tap(index: number) {
+  const values = { "field0": searchQuery.value };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+<style>
+.wish-overview {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  min-height: 1624rpx;
+  background-color: rgb(248, 249, 251);
+  width: 100%;
+}
+
+.wish-overview-main {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  padding: 24rpx;
+}
+
+.wish-search-bar {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  align-items: center;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.wishes-icon-title {
+  position: absolute;
+  left: 26rpx;
+  color: rgb(115, 119, 127);
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wish-search-input {
+  width: 100%;
+  height: 84rpx;
+  padding-right: 154rpx;
+  padding-left: 84rpx;
+  background-color: rgb(255, 255, 255);
+  color: rgb(25, 28, 29);
+  border-width: 2rpx;
+  border-color: rgba(0, 0, 0, 0.06);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  /* #ifndef APP-ANDROID */
+  line-height: 36rpx;
+  /* #endif */
+  text-align: left;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.wish-search-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  right: 24rpx;
+  align-items: center;
+}
+
+.wish-ai-button {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 54rpx;
+  height: 54rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  margin-right: 12rpx;
+}
+
+.wish-ai-icon {
+  color: #006a42;
+  font-family: LedgerSymbols;
+  font-size: 34rpx;
+  line-height: 38rpx;
+}
+
+.wishes-icon-gray {
+  color: rgb(115, 119, 127);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.wish-voice-button {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 54rpx;
+  height: 54rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+}
+
+.wish-cat-filters {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  height: 58rpx;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+  padding-bottom: 0rpx;
+}
+
+.wish-cat-chip, .wish-cat-chip-selected {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  height: 58rpx;
+  padding: 0rpx 26rpx;
+  border-radius: 19228rpx;
+  align-items: center;
+}
+
+.wish-cat-chip {
+  background-color: rgb(255, 255, 255);
+  border-width: 2rpx;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.wish-cat-chip-selected {
+  background-color: rgb(22, 163, 106);
+}
+
+.wish-cat-label, .wish-cat-label-selected {
+  font-size: 24rpx;
+  font-family: LedgerNumbers;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.wish-cat-label {
+  font-weight: 400;
+  color: rgb(67, 71, 78);
+}
+
+.wish-cat-label-selected {
+  font-weight: 700;
+  color: rgb(255, 255, 255);
+}
+
+.wishes-badge-coal {
+  width: 12rpx;
+  height: 16rpx;
+  background-color: rgb(22, 163, 106);
+  color: rgb(67, 71, 78);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: LedgerNumbers;
+  line-height: 30rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.wishes-wish-label {
+  color: rgb(67, 71, 78);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wish-sort-entry, .wish-sort-option {
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.wish-sort-arrow {
+  flex-shrink: 0;
+  width: 26rpx;
+  margin-left: 4rpx;
+  color: #006a42;
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.wish-sort-separator {
+  color: rgba(0, 0, 0, 0.1);
+  font-size: 24rpx;
+  font-family: LedgerNumbers;
+  line-height: 32rpx;
+  margin-left: 8rpx;
+  margin-right: 8rpx;
+}
+
+.wish-sort-label {
+  font-size: 24rpx;
+  font-family: LedgerNumbers;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.wish-vault-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 38rpx;
+  background-image: linear-gradient(to right bottom, rgb(255, 255, 255), rgb(255, 255, 255), rgba(232, 247, 240, 0.3));
+  border-width: 2rpx;
+  border-color: rgba(22, 163, 106, 0.15);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.wishes-num-bold {
+  color: rgb(115, 119, 127);
+  font-size: 22rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 30rpx;
+  letter-spacing: 2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wish-vault-title {
+  margin-top: 4rpx;
+  color: rgb(25, 28, 29);
+  font-size: 30rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-panel-mint {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  background-color: rgb(232, 247, 240);
+  border-radius: 19228rpx;
+}
+
+.wishes-icon-forest {
+  color: rgb(22, 163, 106);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 26rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.wishes-num-strong {
+  color: rgb(22, 163, 106);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-deposit-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.wishes-deposit {
+  color: rgb(115, 119, 127);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-currency {
+  color: rgb(22, 163, 106);
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.wishes-number-xl {
+  color: rgb(25, 28, 29);
+  font-size: 40rpx;
+  font-weight: 900;
+  font-family: LedgerNumbers;
+  line-height: 52rpx;
+  letter-spacing: -2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-target-a {
+  color: rgb(115, 119, 127);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: right;
+  flex-shrink: 1;
+}
+
+.wishes-row-end {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin-top: 4rpx;
+}
+
+.wishes-currency-a {
+  color: rgb(115, 119, 127);
+  font-size: 26rpx;
+  font-weight: 500;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: right;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.wishes-number-lg {
+  color: rgb(67, 71, 78);
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: right;
+  flex-shrink: 1;
+}
+
+.wish-vault-prog {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  margin-top: 24rpx;
+}
+
+.wishes-prog-value {
+  color: rgb(22, 163, 106);
+  font-size: 26rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-balance-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding-top: 16rpx;
+  margin-top: 24rpx;
+  border-top-width: 2rpx;
+  border-color: rgba(0, 0, 0, 0.04);
+}
+
+.wishes-icon {
+  color: rgb(22, 163, 106);
+  font-size: 30rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 30rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 16rpx;
+}
+
+.wishes-num-coal {
+  color: rgb(67, 71, 78);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wish-card-column {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  margin-right: 24rpx;
+  margin-left: 0rpx;
+  margin-bottom: 0rpx;
+  width: 0rpx;
+  min-width: 0rpx;
+  flex: 1;
+}
+
+.wish-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding: 24rpx;
+  background-color: rgb(255, 255, 255);
+  border-width: 2rpx;
+  border-color: rgba(0, 0, 0, 0.06);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-top: 0rpx;
+}
+
+.wish-card-cover {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  background-color: rgb(242, 244, 246);
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  height: 218rpx;
+}
+
+.wish-priority-tag {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  padding: 4rpx 16rpx;
+  background-color: rgb(22, 163, 106);
+  border-radius: 12rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.wishes-wish-a {
+  color: rgb(255, 255, 255);
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: LedgerNumbers;
+  line-height: 28rpx;
+  text-align: left;
+}
+
+.wishes-priority-label, .wishes-empty {
+  margin-top: 8rpx;
+  color: #006a42;
+  font-size: 24rpx;
+  line-height: 34rpx;
+}
+
+.wishes-empty {
+  color: #54635a;
+  text-align: center;
+}
+
+.wish-card-menu {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 54rpx;
+  height: 54rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.wishes-icon-coal {
+  color: rgb(67, 71, 78);
+  font-size: 30rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 30rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.wish-card-heading {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  margin-bottom: 24rpx;
+}
+
+.wishes-icon-sm {
+  color: rgb(115, 119, 127);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 26rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.wishes-num-gray {
+  color: rgb(115, 119, 127);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-number-bold {
+  margin-top: 4rpx;
+  color: rgb(25, 28, 29);
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-row-space, .wish-compact-amount {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.wishes-row-space {
+  margin-bottom: 24rpx;
+}
+
+.wish-compact-amount {
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.wish-card-target {
+  margin-left: 8rpx;
+  color: rgb(115, 119, 127);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: right;
+  flex-shrink: 1;
+}
+
+.wishes-amt-value {
+  color: rgb(22, 163, 106);
+  font-size: 30rpx;
+  font-weight: 800;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-deposit-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  background-color: rgb(232, 247, 240);
+  border-radius: 16rpx;
+}
+
+.wishes-icon-md-xs {
+  color: rgb(22, 163, 106);
+  font-size: 28rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 28rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.wishes-deposit-b {
+  color: rgb(22, 163, 106);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.wish-category-tag {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  padding: 4rpx 16rpx;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.wishes-progress-mt {
+  margin-top: 4rpx;
+  color: rgb(115, 119, 127);
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-number-base {
+  color: rgb(25, 28, 29);
+  font-size: 30rpx;
+  font-weight: 800;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 16rpx;
+}
+
+.wishes-icon-md {
+  color: rgb(25, 28, 29);
+  font-size: 28rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 28rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.wishes-deposit-a {
+  color: rgb(25, 28, 29);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.wish-card-end {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  margin-right: 0rpx;
+  margin-left: 0rpx;
+  margin-bottom: 0rpx;
+  width: 0rpx;
+  min-width: 0rpx;
+  flex: 1;
+}
+
+.wish-done-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding: 24rpx;
+  background-image: linear-gradient(to right bottom, rgb(255, 255, 255), rgb(255, 255, 255), rgba(232, 247, 240, 0.3));
+  border-width: 2rpx;
+  border-color: rgba(22, 163, 106, 0.2);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-top: 0rpx;
+}
+
+.wishes-overlay-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  background-color: rgb(22, 163, 106);
+  border-radius: 12rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(22, 163, 106, 0.3);
+}
+
+.wishes-icon-sm-xs {
+  color: rgb(255, 255, 255);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 24rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 4rpx;
+}
+
+.wishes-num-left {
+  color: rgb(255, 255, 255);
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: LedgerNumbers;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-badge {
+  padding: 4rpx 12rpx;
+  background-color: rgb(232, 247, 240);
+  color: rgb(22, 163, 106);
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: LedgerNumbers;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-icon-cap {
+  color: rgb(22, 163, 106);
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 22rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-number-body {
+  margin-top: 8rpx;
+  color: rgb(25, 28, 29);
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.wishes-wish-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  background-color: rgb(22, 163, 106);
+  border-radius: 16rpx;
+}
+
+.wishes-icon-white {
+  color: rgb(255, 255, 255);
+  font-size: 28rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 28rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.wishes-wish-b {
+  color: rgb(255, 255, 255);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.wishes-overlay {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  right: 16rpx;
+  bottom: 16rpx;
+  left: 16rpx;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 16rpx;
+}
+
+.wishes-icon-xs {
+  color: rgb(232, 247, 240);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 24rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.wishes-num {
+  color: rgb(255, 255, 255);
+  overflow: hidden;
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.wish-compact-card {
+  padding: 24rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+}
+
+.wish-compact-header {
+  flex-direction: row;
+  align-items: center;
+}
+
+.wish-compact-cover, .wish-compact-icon {
+  width: 76rpx;
+  height: 76rpx;
+  flex-shrink: 0;
+  margin-right: 12rpx;
+  border-radius: 18rpx;
+}
+
+.wish-compact-icon {
+  align-items: center;
+  justify-content: center;
+  background-color: #e8f7f0;
+}
+
+.wish-compact-glyph {
+  font-family: LedgerSymbols;
+  font-size: 40rpx;
+  color: #006a42;
+}
+
+.wish-compact-copy {
+  flex: 1;
+  min-width: 0rpx;
+}
+
+.wish-compact-name {
+  margin-bottom: 6rpx;
+  color: #191c1e;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.wish-compact-category, .wish-compact-tags, .wish-compact-note {
+  font-size: 24rpx;
+  line-height: 34rpx;
+}
+
+.wish-compact-category { color: #006a42; }
+.wish-compact-tags { color: #54635a; }
+.wish-compact-note { color: #6d7a70; }
+
+.wish-compact-menu {
+  flex-shrink: 0;
+  width: 54rpx;
+  height: 54rpx;
+  margin-left: 8rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32rpx;
+  background-color: #f2f4f6;
+}
+
+.wish-compact-progress {
+  margin-top: 24rpx;
+}
+</style>

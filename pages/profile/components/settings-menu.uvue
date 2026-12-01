@@ -1,0 +1,157 @@
+<template>
+  <view class="stack" @tap.stop="openMenu(4)">
+    <view class="user-row">
+      <text class="user-gray-strong">系统与偏好</text>
+    </view>
+    <view class="card-white">
+      <view class="user-payment-btn" @tap.stop="openMenu(12)">
+        <view class="user-icon-box-fog">
+          <text class="icon-title-neutral"></text>
+        </view>
+        <view class="user-stack-space">
+          <text class="text-md-md">主题设置</text>
+          <text class="text-sm-gray-clip">浅色清爽模式 (跟随系统)</text>
+        </view>
+        <text class="icon-title-faint"></text>
+      </view>
+      <view class="profile-row-silver"></view>
+      <view class="user-payment-btn" @tap.stop="openMenu(14)">
+        <view class="user-icon-box-fog">
+          <text class="icon-title-neutral"></text>
+        </view>
+        <view class="user-stack-space">
+          <text class="text-md-md">记账提醒</text>
+          <text class="text-sm-gray-clip">每日 21:30 定时提醒记账</text>
+        </view>
+        <text class="icon-title-faint"></text>
+      </view>
+      <view class="profile-row-silver"></view>
+      <view class="row-between-pad" @tap.stop>
+        <view class="profile-row-spaced">
+          <view class="user-icon-box-fog">
+            <text class="icon-title-neutral" aria-hidden="true">{{ amountHidden ? '' : '' }}</text>
+          </view>
+          <view class="ledger-text-stack">
+            <text class="text-md-md">资产隐私</text>
+            <text class="text-sm-gray-clip">{{ amountHidden ? '汇总金额及账户余额已隐藏' : '汇总金额及账户余额可见' }}</text>
+          </view>
+        </view>
+        <app-switch :model-value="amountHidden" readonly data-design-id="privacy-toggle" />
+      </view>
+      <view class="profile-row-silver"></view>
+      <view class="user-payment-btn" @tap.stop="openMenu(4)">
+        <view class="user-icon-box-fog">
+          <text class="icon-title-neutral"></text>
+        </view>
+        <view class="user-stack-space">
+          <text class="text-md-md">隐私服务</text>
+          <text class="text-sm-gray-clip">严格守护您的本地账务隐私安全</text>
+        </view>
+        <text class="icon-title-faint"></text>
+      </view>
+      <view class="profile-row-silver"></view>
+      <view class="user-payment-btn" @tap.stop="openMenu(7)">
+        <view class="user-icon-box-fog">
+          <text class="icon-title-neutral"></text>
+        </view>
+        <view class="user-stack-space">
+          <text class="text-md-md">关于我们</text>
+          <text class="text-sm-gray-clip">拾账记 v1.0.0</text>
+        </view>
+        <view class="about-meta">
+          <!-- <text class="text-cap-gray-md" style="margin-right: 12rpx">已是最新版</text> -->
+          <text class="icon-title-faint"></text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import AppSwitch from '@/components/app-switch.uvue';
+import { useAmountPrivacy } from '@/services/amount-privacy';
+import { openScreen } from '@/services/screen';
+
+const { amountHidden } = useAmountPrivacy();
+
+defineOptions({ styleIsolation: 'app' });
+
+function openMenu(screen: number) {
+  openScreen(screen);
+}
+</script>
+
+<style>
+.user-stack-space {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  min-width: 0rpx;
+  margin-right: 24rpx;
+}
+
+.user-gray-strong {
+  color: rgb(61, 74, 65);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  letter-spacing: 2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.user-payment-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.about-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.user-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+  padding-left: 0rpx;
+  padding-right: 0rpx;
+}
+
+.user-icon-box-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(237, 238, 240);
+  border-radius: 16rpx;
+  margin-right: 24rpx;
+}
+
+.profile-row-spaced {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  min-width: 0rpx;
+  align-items: center;
+  margin-right: 24rpx;
+}
+</style>

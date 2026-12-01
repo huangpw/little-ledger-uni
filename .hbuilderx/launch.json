@@ -9,6 +9,8 @@
             "type" : "uni-app:app-ios_simulator"
         },
         {
+            "customPlaygroundType" : "device",
+            "packageName" : "io.dcloud.uniappx",
             "playground" : "standard",
             "type" : "uni-app:app-android"
         }

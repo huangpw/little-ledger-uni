@@ -1,0 +1,327 @@
+<template>
+  <view>
+    <view class="cat-form-date-card">
+      <view class="section-header">
+        <category-heading icon=""><text class="cat-text-muted">记账列表呈现预览</text></category-heading>
+        <text class="badge-forest">实时更新</text>
+      </view>
+      <view class="cat-panel-surf">
+        <view class="inline-row">
+          <view class="cat-prev-avatar" data-design-id="preview-avatar">
+            <text class="cat-prev-icon" :style="{ color: selectedColor.value }" data-design-id="preview-icon" aria-hidden="true">{{ selectedIcon.glyph }}</text>
+          </view>
+          <view class="ledger-text-stack">
+            <text class="text-sub-clip" data-design-id="preview-title">{{ name.trim().length > 0 ? name.trim() : income ? '收入分类' : '支出分类' }}</text>
+            <text class="text-sm-muted-clip">{{ detail }}</text>
+          </view>
+        </view>
+        <text :class="income ? 'num-accent-strong' : 'num-danger-strong'" data-design-id="preview-amount">{{ income ? '+¥ 32.00' : '-¥ 32.00' }}</text>
+      </view>
+    </view>
+    <view class="card-rounded">
+      <view class="section-header">
+        <category-heading icon=""><text class="text-sub-fixed">图标颜色</text></category-heading>
+        <text class="text-sm-accent-md" data-design-id="selected-color-name">{{ selectedColor.name }}</text>
+      </view>
+      <scroll-view class="cat-form-carousel" direction="horizontal" :show-scrollbar="false">
+        <view class="cat-color-row">
+          <view
+            v-for="option in colors"
+            :key="option.value"
+            class="cat-color-option"
+            :style="{ backgroundColor: option.value }"
+            :aria-label="option.name"
+            :aria-pressed="selectedColor.value == option.value"
+            @tap.stop="emit('color-change', option.value)"
+          >
+            <text v-if="selectedColor.value == option.value" class="cat-icon-lg-white" aria-hidden="true"></text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+    <view class="card-rounded">
+      <view class="section-header">
+        <category-heading icon=""><text class="text-sub-fixed">选择图标</text></category-heading>
+        <text class="text-sm-muted">{{ icons.length }} 款图标</text>
+      </view>
+      <scroll-view class="cat-carousel-xs" direction="horizontal" :show-scrollbar="false">
+        <view class="h-row">
+          <view
+            v-for="group in iconGroups"
+            :key="group"
+            :class="iconGroup == group ? 'cat-pill-accent' : 'cat-form-pill'"
+            :aria-pressed="iconGroup == group"
+            @tap.stop="emit('group-change', group)"
+          >
+            <text :class="iconGroup == group ? 'text-sm-white-md' : 'text-sm-muted-md'">{{ group }}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="grid-top-inset" data-design-id="icon-grid">
+        <view
+          v-for="option in visibleIcons"
+          :key="option.id"
+          class="cat-icon-option"
+          :style="{
+            borderColor: selectedIcon.id == option.id ? selectedColor.value : 'transparent',
+            backgroundColor: selectedIcon.id == option.id ? '#d8e6df' : 'transparent'
+          }"
+          :aria-label="option.name"
+          :aria-pressed="selectedIcon.id == option.id"
+          @tap.stop="emit('icon-change', option.id)"
+        >
+          <text class="cat-icon-xl-ctr" :style="{ color: selectedIcon.id == option.id ? selectedColor.value : '#191c1e' }" aria-hidden="true">{{ option.glyph }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+import CategoryHeading from './category-heading.uvue';
+
+defineOptions({ styleIsolation: 'app' });
+
+const props = defineProps({
+  name: { type: String, required: true },
+  detail: { type: String, required: true },
+  income: { type: Boolean, default: false },
+  color: { type: String, required: true },
+  icon: { type: String, required: true },
+  iconGroup: { type: String, required: true }
+});
+const emit = defineEmits<{
+  (event: 'color-change', value: string): void
+  (event: 'icon-change', value: string): void
+  (event: 'group-change', value: string): void
+}>();
+
+type IconColor = { name: string; value: string };
+type IconOption = { id: string; name: string; group: string; glyph: string };
+
+const colors: IconColor[] = [
+  { name: '拂晓青绿', value: '#006a42' },
+  { name: '翡翠绿', value: '#008655' },
+  { name: '晴空蓝', value: '#2563eb' },
+  { name: '琥珀橙', value: '#d97706' },
+  { name: '珊瑚红', value: '#ca484a' },
+  { name: '暮紫', value: '#7c3aed' },
+  { name: '玫瑰粉', value: '#db2777' },
+  { name: '岩石灰', value: '#54615c' }
+];
+const expenseGroups = ['全部', '餐饮', '购物', '交通', '居家', '娱乐', '生活'];
+const expenseIcons: IconOption[] = [
+  { id: 'local_cafe', name: '咖啡', group: '餐饮', glyph: '' },
+  { id: 'restaurant', name: '餐厅', group: '餐饮', glyph: '' },
+  { id: 'fastfood', name: '快餐', group: '餐饮', glyph: '' },
+  { id: 'lunch_dining', name: '午餐', group: '餐饮', glyph: '' },
+  { id: 'sports_bar', name: '酒吧', group: '餐饮', glyph: '' },
+  { id: 'shopping_bag', name: '购物袋', group: '购物', glyph: '' },
+  { id: 'shopping_cart', name: '购物车', group: '购物', glyph: '' },
+  { id: 'checkroom', name: '衣物', group: '购物', glyph: '' },
+  { id: 'directions_car', name: '汽车', group: '交通', glyph: '' },
+  { id: 'subway', name: '地铁', group: '交通', glyph: '' },
+  { id: 'directions_bus', name: '公交', group: '交通', glyph: '' },
+  { id: 'local_gas_station', name: '加油', group: '交通', glyph: '' },
+  { id: 'flight', name: '飞机', group: '交通', glyph: '' },
+  { id: 'sports_esports', name: '游戏', group: '娱乐', glyph: '' },
+  { id: 'movie', name: '电影', group: '娱乐', glyph: '' },
+  { id: 'fitness_center', name: '健身', group: '生活', glyph: '' },
+  { id: 'menu_book', name: '阅读', group: '生活', glyph: '' },
+  { id: 'medical_services', name: '医疗', group: '生活', glyph: '' },
+  { id: 'pets', name: '宠物', group: '居家', glyph: '' },
+  { id: 'home', name: '住房', group: '居家', glyph: '' }
+];
+
+const incomeGroups = ['全部', '工作', '投资', '其他'];
+const incomeIcons: IconOption[] = [
+  { id: 'payments', name: '工资', group: '工作', glyph: '' },
+  { id: 'workspace_premium', name: '奖金', group: '工作', glyph: '' },
+  { id: 'work', name: '兼职', group: '工作', glyph: '' },
+  { id: 'trending_up', name: '理财', group: '投资', glyph: '' },
+  { id: 'savings', name: '储蓄', group: '投资', glyph: '' },
+  { id: 'redeem', name: '红包', group: '其他', glyph: '' },
+  { id: 'refund', name: '退款', group: '其他', glyph: '' },
+  { id: 'receipt_long', name: '报销', group: '其他', glyph: '' },
+  { id: 'more_horiz', name: '其他', group: '其他', glyph: '' }
+];
+
+const iconGroups = computed((): string[] => props.income ? incomeGroups : expenseGroups);
+const icons = computed((): IconOption[] => props.income ? incomeIcons : expenseIcons);
+const iconGroup = computed((): string =>
+  iconGroups.value.includes(props.iconGroup) ? props.iconGroup : '全部'
+);
+const selectedColor = computed((): IconColor =>
+  colors.find((option: IconColor): boolean => option.value == props.color) ?? colors[0]
+);
+const selectedIcon = computed((): IconOption =>
+  icons.value.find((option: IconOption): boolean => option.id == props.icon) ?? icons.value[0]
+);
+const visibleIcons = computed((): IconOption[] =>
+  iconGroup.value == '全部' ? icons.value : icons.value.filter((option: IconOption): boolean => option.group == iconGroup.value)
+);
+</script>
+
+<style>
+.cat-form-date-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  padding: 30rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 30rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.cat-text-muted {
+  color: rgb(84, 97, 92);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  letter-spacing: 2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cat-panel-surf {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 24rpx;
+}
+
+.cat-prev-avatar {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 84rpx;
+  height: 84rpx;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.cat-prev-icon {
+  font-size: 46rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 46rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cat-form-carousel {
+  flex-shrink: 0;
+  height: 100rpx;
+  margin-right: -8rpx;
+  margin-left: -8rpx;
+}
+
+.cat-color-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  align-items: center;
+  height: 100rpx;
+  padding: 0rpx 4rpx;
+  overflow: visible;
+}
+
+.cat-color-option {
+  flex-direction: row;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 38rpx;
+  margin-right: 24rpx;
+}
+
+.cat-icon-lg-white {
+  color: rgb(255, 255, 255);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.cat-carousel-xs {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding-right: 8rpx;
+  padding-bottom: 8rpx;
+  padding-left: 8rpx;
+  margin-right: -8rpx;
+  margin-left: -8rpx;
+  margin-bottom: 24rpx;
+  height: 84rpx;
+}
+
+.cat-pill-accent {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  margin-right: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cat-form-pill {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
+  background-color: #e7e8ea;
+  border-radius: 19228rpx;
+  margin-right: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cat-icon-option {
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 18%;
+  height: 96rpx;
+  align-items: center;
+  justify-content: center;
+  border-width: 2rpx;
+  border-style: solid;
+  border-radius: 24rpx;
+  margin-right: 2%;
+  margin-bottom: 24rpx;
+}
+
+.cat-icon-xl-ctr {
+  font-size: 46rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 46rpx;
+  text-align: center;
+}
+</style>

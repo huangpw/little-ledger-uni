@@ -1,0 +1,271 @@
+<template>
+  <page-shell>
+    <nav-bar title="消息中心" show-back />
+    <view class="message-content">
+      <view class="message-toolbar">
+        <view class="message-tabs">
+          <view :class="showUnreadOnly ? 'message-tab' : 'message-tab-active'" @tap="showUnreadOnly = false">
+            <text :class="showUnreadOnly ? 'message-tab-label' : 'message-tab-label-active'">全部</text>
+          </view>
+          <view :class="showUnreadOnly ? 'message-tab-active' : 'message-tab'" @tap="showUnreadOnly = true">
+            <text :class="showUnreadOnly ? 'message-tab-label-active' : 'message-tab-label'">{{ '未读 ' + unreadMessages.length }}</text>
+          </view>
+        </view>
+        <view v-if="unreadMessages.length > 0" class="message-read-all" @tap="markAllRead">
+          <text class="message-read-all-label">全部已读</text>
+        </view>
+      </view>
+
+      <view v-if="visibleMessages.length == 0" class="message-empty">
+        <view class="message-empty-icon">
+          <text class="message-empty-ctr"></text>
+        </view>
+        <text class="text-sub-strong">{{ showUnreadOnly ? '暂无未读消息' : '暂无消息' }}</text>
+      </view>
+      <view v-else>
+        <view v-for="message in visibleMessages" :key="message.id" class="message-card" @tap="markRead(message.id)">
+          <view class="message-icon" :style="{ backgroundColor: message.iconBackground }">
+            <text class="message-glyph" :style="{ color: message.iconColor }">{{ message.icon }}</text>
+          </view>
+          <view class="message-copy">
+            <view class="message-heading">
+              <view v-if="!readIds.includes(message.id)" class="message-unread-dot"></view>
+              <text class="message-title">{{ message.title }}</text>
+            </view>
+            <text class="message-body">{{ message.body }}</text>
+            <text class="message-time">{{ message.time }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import { computed, ref } from 'vue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+
+type MessageItem = {
+  id: string;
+  title: string;
+  body: string;
+  time: string;
+  icon: string;
+  iconColor: string;
+  iconBackground: string;
+};
+
+const messages: MessageItem[] = [
+  {
+    id: 'monthly-budget',
+    title: '新一月预算提醒',
+    body: '12 月开始了，可以根据本月的开销计划调整各分类的预算。',
+    time: '12月1日 09:00',
+    icon: '\ue850',
+    iconColor: '#006a42',
+    iconBackground: '#e4f1e9'
+  },
+  {
+    id: 'daily-reminder',
+    title: '记得补记今天的开销',
+    body: '花一分钟回顾今天的收支，把还没记下的账单补上吧。',
+    time: '11月30日 21:30',
+    icon: '\ue7f5',
+    iconColor: '#8b5100',
+    iconBackground: '#fff0da'
+  },
+  {
+    id: 'new-achievement',
+    title: '解锁「记账新手」成就',
+    body: '你完成了第一笔记账，获得了「记账新手」徽章。',
+    time: '11月29日 18:20',
+    icon: '\uea3f',
+    iconColor: '#73509a',
+    iconBackground: '#f1e9fa'
+  },
+  {
+    id: 'weekly-report',
+    title: '本周账单回顾',
+    body: '本周共记下 8 笔收支，可以在统计页查看各分类的支出占比。',
+    time: '11月29日 10:00',
+    icon: '\uef6e',
+    iconColor: '#285c91',
+    iconBackground: '#e7f0fb'
+  },
+  {
+    id: 'welcome',
+    title: '欢迎使用小小记账',
+    body: '从一笔日常收支开始，随时在账单里回顾每一笔花销。',
+    time: '11月26日 09:00',
+    icon: '\ue88e',
+    iconColor: '#54635a',
+    iconBackground: '#edf1ee'
+  }
+];
+
+const readStorageKey = 'little-ledger.message.read.v1';
+const readIds = ref<string[]>(['weekly-report', 'welcome']);
+const savedReadIds = uni.getStorageSync(readStorageKey);
+if (typeof savedReadIds == 'string' && savedReadIds.length > 0) {
+  readIds.value = savedReadIds.split(',');
+}
+
+const showUnreadOnly = ref(false);
+const unreadMessages = computed((): MessageItem[] =>
+  messages.filter((message: MessageItem): boolean => !readIds.value.includes(message.id))
+);
+const visibleMessages = computed((): MessageItem[] => showUnreadOnly.value ? unreadMessages.value : messages);
+
+function markRead(id: string) {
+  if (readIds.value.includes(id)) return;
+  readIds.value.push(id);
+  uni.setStorageSync(readStorageKey, readIds.value.join(','));
+}
+
+function markAllRead() {
+  readIds.value = messages.map((message: MessageItem): string => message.id);
+  uni.setStorageSync(readStorageKey, readIds.value.join(','));
+}
+</script>
+
+<style>
+.message-content {
+  padding: 24rpx;
+}
+
+.message-toolbar {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.message-tabs {
+  flex-direction: row;
+  padding: 4rpx;
+  border-radius: 20rpx;
+  background-color: #edf1ee;
+}
+
+.message-tab, .message-tab-active {
+  min-width: 104rpx;
+  min-height: 68rpx;
+  padding: 0 20rpx;
+  border-radius: 16rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-tab-active {
+  background-color: #ffffff;
+}
+
+.message-tab-label, .message-tab-label-active, .message-read-all-label {
+  font-size: 26rpx;
+  line-height: 36rpx;
+}
+
+.message-tab-label {
+  color: #54635a;
+}
+
+.message-tab-label-active, .message-read-all-label {
+  color: #006a42;
+  font-weight: 600;
+}
+
+.message-read-all {
+  min-height: 76rpx;
+  padding: 0 8rpx 0 16rpx;
+  justify-content: center;
+}
+
+.message-card {
+  flex-direction: row;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+}
+
+.message-icon {
+  width: 72rpx;
+  height: 72rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+}
+
+.message-glyph {
+  font-family: LedgerSymbols;
+  font-size: 38rpx;
+  line-height: 46rpx;
+}
+
+.message-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.message-heading {
+  flex-direction: row;
+  align-items: center;
+}
+
+.message-unread-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+  border-radius: 6rpx;
+  background-color: #006a42;
+}
+
+.message-title {
+  flex-shrink: 1;
+  color: #191c1e;
+  font-size: 30rpx;
+  line-height: 40rpx;
+  font-weight: 600;
+}
+
+.message-body {
+  margin-top: 8rpx;
+  color: #3d4a41;
+  font-size: 26rpx;
+  line-height: 38rpx;
+}
+
+.message-time {
+  margin-top: 12rpx;
+  color: #626f66;
+  font-size: 22rpx;
+  line-height: 32rpx;
+}
+
+.message-empty {
+  align-items: center;
+  padding: 112rpx 24rpx 48rpx;
+}
+
+.message-empty-icon {
+  width: 112rpx;
+  height: 112rpx;
+  margin-bottom: 24rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 56rpx;
+  background-color: #e4f1e9;
+}
+
+.message-empty-ctr {
+  color: #006a42;
+  font-family: LedgerSymbols;
+  font-size: 54rpx;
+  line-height: 62rpx;
+  text-align: center;
+}
+</style>

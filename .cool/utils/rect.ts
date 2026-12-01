@@ -48,6 +48,7 @@ export function getSafeAreaHeight(type: "top" | "bottom") {
 			h = 16;
 		}
 		// #endif
+		h /= 2;
 	}
 
 	return h;

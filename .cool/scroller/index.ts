@@ -13,21 +13,29 @@ class Scroller {
 
 	// 监听页面滚动
 	on(callback: (top: number) => void) {
+		this.subscribe(callback);
+	}
+
+	subscribe(callback: (top: number) => void): () => void {
 		const path = router.path();
 		const cbs = this.list.get(path) ?? [];
 		cbs.push(callback);
 		this.list.set(path, cbs);
+		return () => this.remove(callback, path);
 	}
 
 	// 取消监听页面滚动
 	off = (callback: (top: number) => void) => {
-		const path = router.path();
+		this.remove(callback, router.path());
+	};
+
+	private remove(callback: (top: number) => void, path: string) {
 		const cbs = this.list.get(path) ?? [];
 		this.list.set(
 			path,
 			cbs.filter((cb) => cb != callback)
 		);
-	};
+	}
 }
 
 export const scroller = new Scroller();

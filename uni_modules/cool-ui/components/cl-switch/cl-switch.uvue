@@ -20,10 +20,10 @@
 				},
 				pt.track?.className
 			]"
-			:style="{
-				height: rect.height,
-				width: rect.width
-			}"
+			:style="[
+				{ height: rect.height, width: rect.width },
+				isChecked && activeColor.length > 0 ? { backgroundColor: activeColor } : {}
+			]"
 		>
 			<view
 				class="cl-switch__thumb"
@@ -71,8 +71,18 @@ const props = defineProps({
 		type: Boolean,
 		default: false
 	},
+	// 选中时的轨道颜色
+	activeColor: {
+		type: String,
+		default: ""
+	},
 	// 是否禁用
 	disabled: {
+		type: Boolean,
+		default: false
+	},
+	// 只读时保留开关状态的颜色。
+	readonly: {
 		type: Boolean,
 		default: false
 	},
@@ -150,10 +160,10 @@ const rect = computed<Rect>(() => {
 
 /**
  * 点击事件处理函数
- * 在非禁用且非加载状态下切换开关状态
+ * 仅在可交互时切换开关状态
  */
 function onTap() {
-	if (!isDisabled.value && !props.loading) {
+	if (!isDisabled.value && !props.readonly && !props.loading) {
 		// 切换开关状态
 		const val = !value.value;
 		value.value = val;
@@ -177,10 +187,12 @@ watch(
 
 <style lang="scss" scoped>
 .cl-switch {
-	@apply flex flex-row items-center duration-200 opacity-100;
+	@apply flex flex-row items-center shrink-0 duration-200 opacity-100;
+	// iOS 原生布局会裁掉紧贴容器右缘的轨道圆角。
+	padding-right: 4rpx;
 
 	&__track {
-		@apply flex flex-row items-center relative rounded-full duration-200;
+		@apply flex flex-row items-center relative shrink-0 rounded-full duration-200;
 		@apply bg-surface-200;
 
 		&.is-dark {

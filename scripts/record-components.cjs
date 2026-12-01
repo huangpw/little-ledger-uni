@@ -2,7 +2,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { applyPageSpacing } = require('./spacing.cjs');
 const { useNativeRecordInput } = require('./native-record-input.cjs');
-const modes = { 17: 'income', 18: 'transfer', 21: 'expense' };
 
 function removeView(template, className) {
   const opening = new RegExp('<view\\b[^>]*class="' + className + '"[^>]*>').exec(template);
@@ -16,15 +15,14 @@ function removeView(template, className) {
   throw new Error('Unclosed record section: ' + className);
 }
 
-exports.writeRecordComponent = function(root, id, source) {
-  const mode = modes[id];
-  if (!mode) throw new Error('Unknown record mode: ' + id);
-  let template = source.match(/<template>([\s\S]*?)<\/template>/)[1].replace(/<\/?ledger-shell>/g, '').trim();
+exports.writeRecordComponent = function(root, id, mode, component, source) {
+  let template = source.match(/<template>([\s\S]*?)<\/template>/)[1].replace(/<\/?page-shell>/g, '').trim();
   template = removeView(template, 's' + id + '-2');
   template = removeView(template, 's' + id + (id === 21 ? '-16' : '-15'));
-  template = template.replace(/ :style="\{ paddingTop: \(56 \+ safeTop\) \+ 'px' \}"/g, '');
+  template = template.replace(/ :style="\{ paddingTop: \(108 \+ safeTopRpx\) \+ 'rpx' \}"/g, '');
   let script = source.match(/<script setup lang="uts">([\s\S]*?)<\/script>/)[1];
-  script = script.replace(/^import Ledger(?:Shell|Transactions|Additions).*;\n/gm, '');
+  script = script.replace(/^import \{ safeInsetRpx \}.*;\n|^const safeTopRpx .*;\n/gm, '');
+  script = script.replace(/^import (?:PageShell|BillList|AddList).*;\n/gm, '');
   script = script.replace(/^import \{ selectedTransaction.*;\n/gm, '').replace(/^function formatMoney.*\n/gm, '');
   script = script.replace("import { ref, computed, onMounted }", "import { ref, onMounted }");
   script = script.replace(/const \{[^\n]+\} = useLedgerScreen\(/, 'const { dispatch, amountDisplay, choiceStyle } = useLedgerScreen(');
@@ -43,10 +41,11 @@ exports.writeRecordComponent = function(root, id, source) {
     return rule;
   }).replace(/\n{3,}/g, '\n\n');
   // Style isolation 2.0 isolates components by default; these components reference
-  // global classes (ledger-symbol, ledger-horizontal, lt-*/lv-*), so opt into app scope.
+  // global classes (symbol and h-row), so opt into app scope.
   script = script.replace(/^(import[^\n]*\n)+/, m => m + 'defineOptions({ styleIsolation: \'app\' });\n');
   const output = '<!-- ' + mode + ': content of the shared record page. -->\n<template>\n' + template + '\n</template>\n<script setup lang="uts">\n' + script.trim() + '\n</script>\n<style>\n' + css.trim() + '\n</style>\n';
-  const target = path.join(root, 'components', 'ledger-record-' + mode + '.uvue');
-  fs.writeFileSync(target, applyPageSpacing(useNativeRecordInput(output, id).replace(/[ \t]+$/gm, ''), 'components/ledger-record-' + mode + '.uvue'));
+  const target = path.join(root, component);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, applyPageSpacing(useNativeRecordInput(output, id).replace(/[ \t]+$/gm, ''), component));
   return target;
 };

@@ -1,0 +1,149 @@
+<template>
+  <page-shell>
+    <view class="screen">
+      <nav-bar title="收支分类" show-back avatar="/static/design/asset-c443370500d6.jpg" />
+      <view class="page-content-pad">
+        <view class="stack-full">
+          <view class="row-between-xs">
+            <view class="cats-tabs">
+              <view
+                :class="categoryKind == 'expense' ? 'panel-accent' : 'cats-tab'"
+                :aria-pressed="categoryKind == 'expense'"
+                data-design-id="tab-expense"
+                @tap.stop="categoryKind = 'expense'"
+              >
+                <text :class="categoryKind == 'expense' ? 'cats-tab-label-active' : 'cats-tab-label'">支出分类</text>
+                <text :class="categoryKind == 'expense' ? 'cats-tab-count-active' : 'cats-tab-count'">16</text>
+              </view>
+              <view
+                :class="categoryKind == 'income' ? 'panel-accent' : 'cats-tab'"
+                :aria-pressed="categoryKind == 'income'"
+                data-design-id="tab-income"
+                @tap.stop="categoryKind = 'income'"
+              >
+                <text :class="categoryKind == 'income' ? 'cats-tab-label-active' : 'cats-tab-label'">收入分类</text>
+                <text :class="categoryKind == 'income' ? 'cats-tab-count-active' : 'cats-tab-count'">6</text>
+              </view>
+            </view>
+            <view
+              class="panel-white-pad"
+              :style="reorderSelected ? { backgroundColor: '#c6dcd1' } : {}"
+              :aria-pressed="reorderSelected"
+              role="button"
+              data-design-id="btn-reorder"
+              @tap.stop="reorderSelected = !reorderSelected"
+            >
+              <text class="icon-lg-accent-xs" data-design-id="reorder-icon"></text>
+              <text class="cats-reorder-label" data-design-id="reorder-label">排序/整理</text>
+            </view>
+          </view>
+          <expense-category-list v-if="categoryKind == 'expense'" @edit="openEditor" />
+          <income-category-list v-else />
+        </view>
+      </view>
+      <action-bar fixed hint="长按可拖拽调整分类排序，记账时将按此顺序排列" hint-icon="">
+        <action-btn label="新增分类" icon="" @press="openEditor" />
+      </action-bar>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { openScreen } from '@/services/screen';
+import ExpenseCategoryList from './components/expense-category-list.uvue';
+import IncomeCategoryList from './components/income-category-list.uvue';
+
+const categoryKind = ref('expense');
+const reorderSelected = ref(false);
+
+function openEditor() {
+  openScreen(3);
+}
+</script>
+
+<style>
+.cats-tabs {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 8rpx;
+  background-color: rgb(237, 238, 240);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 4rpx 8rpx 0rpx inset rgba(0, 0, 0, 0.05);
+  margin-right: 16rpx;
+}
+
+.cats-tab-label-active {
+  color: rgb(255, 255, 255);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.cats-tab-count-active {
+  padding: 4rpx 12rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: rgb(255, 255, 255);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.cats-tab {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 12rpx 30rpx;
+  border-radius: 19228rpx;
+}
+
+.cats-tab-label {
+  color: rgb(84, 97, 92);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.cats-tab-count {
+  padding: 4rpx 12rpx;
+  background-color: rgb(225, 226, 228);
+  color: rgb(84, 97, 92);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.cats-reorder-label {
+  color: rgb(0, 106, 66);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+</style>

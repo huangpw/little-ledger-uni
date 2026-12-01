@@ -1,0 +1,95 @@
+<template>
+  <z-paging-x
+    ref="paging"
+    list-is="scroll-view"
+    :auto="false"
+    :show-empty-view="false"
+    :load-more-enabled="false"
+    :refresher-threshold="refresherHeight"
+    :refresher-complete-delay="360"
+    @query="refresh"
+    @scroll="onScroll"
+  >
+    <template #top><slot name="navbar"></slot></template>
+    <template #refresher="{ refresherStatus }">
+      <view class="ledger-refresher" :style="{ height: refresherHeightStyle }">
+        <image
+          class="refresh-mascot"
+          src="/static/design/refresh-mascot.gif"
+          mode="aspectFit"
+        />
+        <text class="refresh-message">{{ statusText(refresherStatus as string) }}</text>
+      </view>
+    </template>
+    <view class="refresh-content"><slot></slot></view>
+  </z-paging-x>
+</template>
+
+<script setup lang="uts">
+import { onBeforeUnmount, ref } from 'vue';
+import { scroller } from '@/.cool/scroller';
+import { refreshLedger } from '@/services/ledger';
+import PagingState from '@/uni_modules/z-paging-x/components/z-paging-x/enums/index.uts';
+
+const paging = ref<ZPagingXComponentPublicInstance | null>(null);
+const refresherHeight = Math.max(1, uni.rpx2px(208));
+const refresherHeightStyle = refresherHeight.toString() + 'px';
+// 本地读取很快，给刷新中的动图留出至少一轮播放时间。
+const refreshDuration = 720;
+let refreshTimer: number | null = null;
+
+function statusText(status: string): string {
+  if (status == PagingState.Refresher.ReleaseToRefresh) return '拉疼我啦，松手刷新~~';
+  if (status == PagingState.Refresher.Loading) return '正在努力刷新中...';
+  if (status == PagingState.Refresher.Complete) return '刷新成功啦~';
+  return '哎呀，用点力继续下拉！';
+}
+
+function onScroll(event: ScrollEvent) {
+  scroller.emit(event.detail.scrollTop);
+}
+
+onBeforeUnmount(() => {
+  const timer = refreshTimer;
+  if (timer != null) clearTimeout(timer);
+});
+
+function refresh() {
+  if (refreshTimer != null) return;
+  const success = refreshLedger();
+  refreshTimer = setTimeout(() => {
+    refreshTimer = null;
+    if (success) paging.value?.complete(null);
+    else {
+      paging.value?.completeByError();
+      uni.showToast({ title: '本地账本暂时无法读取', icon: 'none' });
+    }
+  }, refreshDuration);
+}
+</script>
+
+<style>
+.refresh-content {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.ledger-refresher {
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.refresh-mascot {
+  width: 88rpx;
+  height: 88rpx;
+}
+
+.refresh-message {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  color: #666666;
+}
+</style>

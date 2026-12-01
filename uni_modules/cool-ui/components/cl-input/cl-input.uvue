@@ -242,7 +242,7 @@ const pt = computed(() => parsePt<PassThrough>(props.pt));
 const { ptClassName, toScale } = useSize(() => pt.value.inner?.className ?? "");
 
 // 字号
-const fontSize = computed(() => toScale(14) + "px");
+const fontSize = computed(() => toScale(12) + "px");
 
 // 输入框样式
 const inputStyle = computed(() => {

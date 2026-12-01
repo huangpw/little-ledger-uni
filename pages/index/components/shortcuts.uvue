@@ -1,0 +1,122 @@
+<template>
+  <view class="shortcut-row">
+    <view class="shortcut-card" @tap.stop="openRecord">
+      <view class="home-shortcut-icon"><text class="icon-ctr-title"></text></view>
+      <text class="home-record-label">记一笔</text>
+    </view>
+    <view class="shortcut-card" @tap.stop="openBills">
+      <view class="home-shortcut-box"><text class="icon-neutral"></text></view>
+      <text class="home-record-label">查看账单</text>
+    </view>
+    <view class="shortcut-card" @tap.stop="openStats">
+      <view class="home-shortcut-box"><text class="icon-neutral"></text></view>
+      <text class="home-record-label">消费统计</text>
+    </view>
+    <view class="home-shortcut-last" @tap.stop="openBudget">
+      <view class="home-shortcut-box"><text class="icon-neutral"></text></view>
+      <text class="home-record-label">预算管理</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { openScreen } from '@/services/screen';
+
+defineOptions({ styleIsolation: 'app' });
+
+function openRecord() {
+  openScreen(21);
+}
+
+function openBills() {
+  openScreen(8);
+}
+
+function openStats() {
+  openScreen(10);
+}
+
+function openBudget() {
+  openScreen(5);
+}
+</script>
+
+<style>
+.shortcut-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 20rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 18rpx;
+  margin-left: 0rpx;
+  margin-bottom: 0rpx;
+  width: 0rpx;
+  min-width: 0rpx;
+  flex: 1;
+}
+
+.home-shortcut-icon {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 84rpx;
+  height: 84rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(128, 250, 185, 0.4);
+  border-radius: 19228rpx;
+  margin-bottom: 12rpx;
+}
+
+.home-record-label {
+  width: 100%;
+  color: rgb(25, 28, 30);
+  overflow: hidden;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: center;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-shortcut-box {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 84rpx;
+  height: 84rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(237, 238, 240);
+  border-radius: 19228rpx;
+  margin-bottom: 12rpx;
+}
+
+.home-shortcut-last {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 20rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 0rpx;
+  margin-left: 0rpx;
+  margin-bottom: 0rpx;
+  width: 0rpx;
+  min-width: 0rpx;
+  flex: 1;
+}
+</style>

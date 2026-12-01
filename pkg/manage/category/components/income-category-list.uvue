@@ -1,0 +1,73 @@
+<template>
+  <view class="ledger-stack">
+    <view class="section-flush">
+      <view class="cats-list-hint"><text class="icon-base-sm"></text>
+        <text class="cats-list-hint-text">按分类汇总本月收入笔数与金额</text>
+      </view>
+    </view>
+    <view class="stack-xs" data-design-id="income-container">
+      <view class="stack">
+        <view class="row-between-a">
+          <view class="inline-row"><text class="badge-body-gap-sm"></text>
+            <text class="text-body-gap-sm">常规收入</text>
+            <text class="text-sm-muted">(4个)</text>
+          </view>
+          <text class="cats-num-sm-accent">月计 +¥23,450.00</text>
+        </view>
+        <view class="cats-card-white">
+          <view class="categories-panel">
+            <view class="ledger-icon-row">
+              <view class="cats-icon-box-mint"><text class="icon-lg-title"></text></view>
+              <view class="ledger-text-stack">
+                <view class="inline-row"><text class="cats-md-clip-sm">工资薪酬</text>
+                  <text class="cats-badge-forest">核心主业</text>
+                </view>
+                <text class="text-sm-muted-clip">本月 1 笔 · +¥18,000.00</text>
+              </view>
+            </view>
+            <view class="end-row"><text class="icon-title-subtle"></text></view>
+          </view>
+          <view class="cats-row-fog"></view>
+          <view class="categories-panel">
+            <view class="ledger-icon-row">
+              <view class="cats-icon-box-lt-b"><text class="cats-icon-a"></text></view>
+              <view class="ledger-text-stack">
+                <view class="inline-row"><text class="text-md-md-clip">兼职劳务</text></view>
+                <text class="text-sm-muted-clip">本月 2 笔 · +¥3,200.00</text>
+              </view>
+            </view>
+            <view class="end-row"><text class="icon-title-subtle"></text></view>
+          </view>
+          <view class="cats-row-fog"></view>
+          <view class="categories-panel">
+            <view class="ledger-icon-row">
+              <view class="cats-icon-amber-a"><text class="cats-icon-a-amber"></text></view>
+              <view class="ledger-text-stack">
+                <view class="inline-row"><text class="text-md-md-clip">理财分红</text></view>
+                <text class="text-sm-muted-clip">本月 4 笔 · +¥1,450.00</text>
+              </view>
+            </view>
+            <view class="end-row"><text class="icon-title-subtle"></text></view>
+          </view>
+          <view class="cats-row-fog"></view>
+          <view class="cats-txns-btn">
+            <view class="ledger-icon-row">
+              <view class="cats-icon-pink-a"><text class="cats-icon-b-pink"></text></view>
+              <view class="ledger-text-stack">
+                <view class="inline-row"><text class="text-md-md-clip">人情红包</text></view>
+                <text class="text-sm-muted-clip">本月 2 笔 · +¥800.00</text>
+              </view>
+            </view>
+            <view class="end-row"><text class="icon-title-subtle"></text></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+defineOptions({ styleIsolation: 'app' });
+</script>
+
+<style src="./category-list.css"></style>

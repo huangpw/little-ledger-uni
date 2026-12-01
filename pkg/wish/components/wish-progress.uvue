@@ -1,0 +1,113 @@
+<template>
+  <view class="wish-progress">
+    <view v-if="label.length > 0" class="wish-progress-heading">
+      <view class="wish-progress-summary">
+        <text :class="vault ? 'wish-progress-vault-label' : 'wish-progress-label'">{{ label }}</text>
+        <text v-if="!vault" class="wish-progress-value" :style="{ color: muted ? '#54615c' : '#006a42' }">{{ percent.toFixed(0) + '%' }}</text>
+      </view>
+      <text v-if="vault" class="wish-progress-vault-value">{{ percent.toFixed(0) + '%' }}</text>
+      <text v-else-if="detail.length > 0" class="wish-progress-detail">{{ detail }}</text>
+    </view>
+    <view class="wish-progress-track" :style="{
+      height: vault ? '20rpx' : '16rpx',
+      marginTop: vault ? '12rpx' : '8rpx',
+      backgroundColor: complete ? 'rgba(22, 163, 106, 0.15)' : 'rgba(0, 0, 0, 0.04)'
+    }">
+      <view class="wish-progress-fill" :style="{
+        width: percent + '%',
+        backgroundColor: muted ? 'rgba(0, 0, 0, 0.2)' : '#16a36a'
+      }" />
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+defineProps({
+  percent: { type: Number, required: true },
+  label: { type: String, default: '' },
+  detail: { type: String, default: '' },
+  vault: { type: Boolean, default: false },
+  complete: { type: Boolean, default: false },
+  muted: { type: Boolean, default: false }
+});
+</script>
+
+<style>
+.wish-progress {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.wish-progress-heading {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wish-progress-summary {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 8rpx;
+}
+
+.wish-progress-label,
+.wish-progress-detail,
+.wish-progress-vault-label {
+  color: #54615c;
+  font-size: 22rpx;
+  line-height: 32rpx;
+  font-weight: 400;
+}
+
+.wish-progress-detail {
+  flex-shrink: 0;
+}
+
+.wish-progress-vault-label {
+  font-size: 24rpx;
+}
+
+.wish-progress-value,
+.wish-progress-vault-value {
+  color: #006a42;
+  font-family: LedgerNumbers;
+  font-size: 26rpx;
+  line-height: 34rpx;
+  font-weight: 700;
+}
+
+.wish-progress-value {
+  margin-left: 4rpx;
+}
+
+.wish-progress-vault-value {
+  font-size: 30rpx;
+  line-height: 40rpx;
+}
+
+.wish-progress-track {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  border-radius: 19228rpx;
+  overflow: hidden;
+}
+
+.wish-progress-fill {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  height: 100%;
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+</style>

@@ -1,19 +1,51 @@
-const fs=require('fs'),path=require('path');
-const {chromium}=require('./runtime.cjs').dependency('playwright');
-(async()=>{
- const browser=await chromium.launch({headless:true,executablePath:require('./runtime.cjs').browserPath()});
- const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://localhost:5173/#/pages/index/index');await page.waitForTimeout(1800);
- console.log((await page.locator('body').innerText()).slice(0,2000));console.log('ERRORS',errors);
- await page.screenshot({path:'/tmp/ledger-home.png',fullPage:true});
- fs.mkdirSync('docs/design/verification',{recursive:true});
- const all=JSON.parse(fs.readFileSync('pages.json')).pages,report=[];
- for (const p of all){
-  const before=errors.length;await page.goto('http://localhost:5173/#/'+p.path);await page.waitForTimeout(400);
-  const text=await page.locator('body').innerText();const item={path:p.path,textLength:text.length,errors:errors.slice(before)};
-  report.push(item);console.log(JSON.stringify(item));
- }
- fs.writeFileSync('docs/design/verification/render-report.json',JSON.stringify(report,null,2));
- await browser.close();
-})();
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { browserPath, dependency } = require('./runtime.cjs');
+const { pages, subPackages = [] } = require('../pages.json');
+const { chromium } = dependency('playwright');
+
+async function verifyPages() {
+  const all = [
+    ...pages.map(page => page.path),
+    ...subPackages.flatMap(({ root, pages }) => pages.map(page => root + '/' + page.path))
+  ];
+  const base = process.env.LEDGER_BASE_URL || 'http://localhost:5173';
+  const reportDir = process.env.LEDGER_REPORT_DIR || 'docs/design/verification';
+  const browser = await chromium.launch({ headless: true, executablePath: browserPath() });
+  const report = [];
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    let errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    for (const route of all) {
+      errors = [];
+      const url = base + '/#/' + route;
+      try {
+        // Navigate from a blank page to exercise direct entry to each route.
+        await page.goto('about:blank');
+        await page.goto(url);
+        const shell = page.locator('uni-page[data-page="' + route + '"] .page-shell');
+        await shell.waitFor({ timeout: 5000 });
+        assert.equal(page.url(), url);
+        const textLength = (await shell.innerText()).trim().length;
+        assert(textLength > 0);
+        report.push({ path: route, textLength, errors: [...errors] });
+      } catch (error) {
+        report.push({ path: route, textLength: 0, errors: [...errors, error.message] });
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+  fs.mkdirSync(reportDir, { recursive: true });
+  fs.writeFileSync(path.join(reportDir, 'render-report.json'), JSON.stringify(report, null, 2) + '\n');
+  const failures = report.filter(item => item.errors.length > 0);
+  console.log(JSON.stringify({ routes: report.length, failures }));
+  if (failures.length) process.exitCode = 1;
+}
+
+verifyPages().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

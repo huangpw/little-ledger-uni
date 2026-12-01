@@ -1,0 +1,31 @@
+import { computed, ref, type ComputedRef } from 'vue';
+
+type AmountPrivacy = {
+  amountHidden: ComputedRef<boolean>;
+  setAmountHidden: (value: boolean) => void;
+};
+
+const storageKey = 'little-ledger.amount-hidden';
+const hidden = ref(false);
+const amountHidden = computed((): boolean => hidden.value);
+let loaded = false;
+
+const setAmountHidden = (value: boolean): void => {
+  hidden.value = value;
+  try {
+    uni.setStorageSync(storageKey, value ? 'true' : 'false');
+  } catch (_) {
+    uni.showToast({ title: '金额隐藏设置暂时无法保存', icon: 'none' });
+  }
+};
+
+export function useAmountPrivacy(): AmountPrivacy {
+  if (!loaded) {
+    loaded = true;
+    try {
+      hidden.value = uni.getStorageSync(storageKey) == 'true';
+    } catch (_) {}
+  }
+
+  return { amountHidden, setAmountHidden };
+}

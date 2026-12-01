@@ -1,0 +1,377 @@
+<template>
+  <page-shell>
+    <nav-bar title="AI识物添加" show-back />
+    <view class="product-content">
+      <view class="product-card">
+        <view class="product-heading">
+          <text class="product-ai-icon" aria-hidden="true"></text>
+          <text class="product-title">商品图片</text>
+        </view>
+        <view v-if="imagePath.length == 0" class="product-upload" aria-label="拍照或选择商品图片" @tap="chooseImage">
+          <text class="product-upload-icon" aria-hidden="true"></text>
+          <text class="product-link">拍照或选择图片</text>
+          <text class="product-hint">商品实拍或购物截图都可以</text>
+        </view>
+        <view v-else>
+          <image class="product-preview" :src="imagePath" mode="aspectFit" @tap="previewImage" />
+          <view class="product-image-actions">
+            <view class="product-image-action" @tap="chooseImage"><text class="product-link">更换图片</text></view>
+            <view class="product-image-action" @tap="clearImage"><text class="product-link">移除图片</text></view>
+          </view>
+        </view>
+        <view v-if="canRecognize && imagePath.length > 0" :class="recognizing ? 'product-recognize-disabled' : 'product-recognize'" @tap="recognize">
+          <text class="product-link">{{ recognizing ? '正在识别…' : '识别商品' }}</text>
+        </view>
+        <text v-if="status.length > 0" class="product-status">{{ status }}</text>
+      </view>
+
+      <view class="product-card">
+        <text class="product-title">心愿信息</text>
+        <view class="product-field">
+          <text class="product-label">心愿名称</text>
+          <input v-model="name" class="product-input" :disabled="recognizing" :maxlength="36"
+            placeholder="填写商品名称" placeholder-class="placeholder" data-field="product-name" />
+        </view>
+        <view class="product-field">
+          <text class="product-label">目标金额</text>
+          <view class="product-price">
+            <text class="product-currency">¥</text>
+            <input v-model="price" class="product-price-input" type="digit" :disabled="recognizing" :maxlength="13"
+              placeholder="0.00" placeholder-class="placeholder" data-field="product-price" />
+          </view>
+        </view>
+        <view class="product-field">
+          <text class="product-label">心愿分类</text>
+          <view class="product-select" aria-label="选择心愿分类" :aria-expanded="openDropdown == 'category'" @tap="toggleDropdown('category')">
+            <text :class="category.length > 0 ? 'product-select-value' : 'product-select-placeholder'">{{ category.length > 0 ? category : '请选择分类' }}</text>
+            <text class="product-select-arrow" aria-hidden="true"></text>
+          </view>
+          <view v-if="openDropdown == 'category'" class="product-options">
+            <view v-for="option in categoryOptions" :key="option"
+              :class="category == option ? 'product-option-selected' : 'product-option'" @tap="selectCategory(option)">
+              <text class="product-option-label">{{ option }}</text>
+              <text v-if="category == option" class="product-option-check" aria-hidden="true"></text>
+            </view>
+            <view v-if="category.length > 0" class="product-options-done" @tap="selectCategory('')"><text class="product-link">清除分类</text></view>
+          </view>
+        </view>
+        <view class="product-field">
+          <text class="product-label">心愿标签</text>
+          <view class="product-select" aria-label="选择心愿标签" :aria-expanded="openDropdown == 'tags'" @tap="toggleDropdown('tags')">
+            <text :class="tags.length > 0 ? 'product-select-value' : 'product-select-placeholder'">{{ tags.length > 0 ? tags.join('、') : '请选择标签（可多选）' }}</text>
+            <text class="product-select-arrow" aria-hidden="true"></text>
+          </view>
+          <view v-if="openDropdown == 'tags'" class="product-options">
+            <view v-for="option in tagOptions" :key="option"
+              :class="tags.includes(option) ? 'product-option-selected' : 'product-option'" @tap="toggleTag(option)">
+              <text class="product-option-label">{{ option }}</text>
+              <text v-if="tags.includes(option)" class="product-option-check" aria-hidden="true"></text>
+            </view>
+            <view class="product-options-done" @tap="openDropdown = ''"><text class="product-link">完成</text></view>
+          </view>
+        </view>
+        <view class="product-field">
+          <text class="product-label">备注（选填）</text>
+          <textarea v-model="note" class="product-note" :disabled="recognizing" :maxlength="140"
+            placeholder="例如品牌、型号或规格" placeholder-class="placeholder" data-field="product-note" />
+        </view>
+      </view>
+      <action-bar safe-area>
+        <action-btn label="添加到心愿清单" icon="" :disabled="recognizing || saving" @press="save" />
+      </action-bar>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import { ref } from 'vue';
+import { onUnload } from '@dcloudio/uni-app';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { addWish, loadLedger, type WishDetails } from '@/services/ledger';
+import { screenPaths } from '@/services/routes';
+import { productRecognitionUrl, uploadRecognitionImage } from '@/services/image-recognition';
+
+loadLedger();
+const imagePath = ref('');
+const name = ref('');
+const price = ref('');
+const categoryOptions: string[] = ['数码3C', '品质生活', '居家改善', '户外旅行', '知识资产', '桌面好物'];
+const tagOptions: string[] = ['日常实用', '想要很久了', '等降价', '生日礼物', '旅行计划', '自我奖励'];
+const category = ref('');
+const tags = ref<string[]>([]);
+const openDropdown = ref('');
+const note = ref('');
+const canRecognize = productRecognitionUrl.length > 0;
+const status = ref(canRecognize ? '' : 'AI 识别服务待配置，可手动填写心愿信息。');
+const recognizing = ref(false);
+const saving = ref(false);
+let activeUpload: UploadTask | null = null;
+
+onUnload(() => {
+  activeUpload?.abort();
+});
+
+function notify(title: string) {
+  uni.showToast({ title, icon: 'none' });
+}
+
+function toggleDropdown(field: string) {
+  uni.hideKeyboard();
+  openDropdown.value = openDropdown.value == field ? '' : field;
+}
+
+function selectCategory(option: string) {
+  category.value = option;
+  openDropdown.value = '';
+}
+
+function toggleTag(option: string) {
+  if (tags.value.includes(option)) tags.value = tags.value.filter((tag: string): boolean => tag != option);
+  else tags.value.push(option);
+}
+
+function chooseImage() {
+  if (recognizing.value) return;
+  uni.chooseImage({
+    count: 1,
+    sourceType: ['album', 'camera'],
+    sizeType: ['compressed'],
+    success: result => {
+      if (result.tempFilePaths.length == 0) return;
+      imagePath.value = result.tempFilePaths[0];
+      if (canRecognize) status.value = '';
+    },
+    fail: error => {
+      if (!error.errMsg.includes('cancel')) notify('无法打开图片，请重试');
+    }
+  });
+}
+
+function clearImage() {
+  if (recognizing.value) return;
+  imagePath.value = '';
+  if (canRecognize) status.value = '';
+}
+
+function previewImage() {
+  if (imagePath.value.length > 0) uni.previewImage({ urls: [imagePath.value] });
+}
+
+function validPrice(value: string): boolean {
+  const parsed = parseFloat(value);
+  return value.length <= 13 && /^(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(value) && isFinite(parsed) && parsed > 0;
+}
+
+function fillResult(result: UTSJSONObject) {
+  const recognizedName = result['name'];
+  const recognizedPrice = result['price'];
+  const recognizedNote = result['note'];
+  const nameText = typeof recognizedName == 'string' ? recognizedName.trim() : '';
+  const priceText = typeof recognizedPrice == 'string' || typeof recognizedPrice == 'number' ? recognizedPrice.toString().trim() : '';
+  const hasPrice = validPrice(priceText);
+
+  if (nameText.length > 0) name.value = nameText.slice(0, 36);
+  if (hasPrice) price.value = priceText;
+  if (typeof recognizedNote == 'string' && recognizedNote.trim().length > 0) {
+    note.value = recognizedNote.trim().slice(0, 140);
+  }
+
+  status.value = nameText.length > 0 && hasPrice ? '请核对商品名称和目标金额后保存。' : '识别信息不完整，请手动补充商品名称和目标金额。';
+}
+
+function recognize() {
+  if (!canRecognize || recognizing.value || imagePath.value.length == 0) return;
+  uni.hideKeyboard();
+  openDropdown.value = '';
+  recognizing.value = true;
+  status.value = '';
+  activeUpload = uploadRecognitionImage(
+    productRecognitionUrl,
+    imagePath.value,
+    fillResult,
+    () => { status.value = '识别失败，可重试或手动填写。'; },
+    () => { recognizing.value = false; activeUpload = null; }
+  );
+}
+
+function save() {
+  if (saving.value || recognizing.value) return;
+  const nameText = name.value.trim();
+  const priceText = price.value.trim();
+  if (nameText.length == 0) {
+    notify('请填写心愿名称');
+    return;
+  }
+  if (!validPrice(priceText)) {
+    notify('请输入大于 0 的目标金额，最多两位小数');
+    return;
+  }
+  saving.value = true;
+  uni.hideKeyboard();
+  try {
+    const details: WishDetails = { category: category.value, tags: tags.value };
+    addWish(nameText, parseFloat(priceText), 0, note.value.trim(), details);
+  } catch (_) {
+    saving.value = false;
+    notify('保存失败，请重试');
+    return;
+  }
+  const pages = getCurrentPages();
+  const listPath = screenPaths[27];
+  const galleryPath = screenPaths[30];
+  for (let index = pages.length - 2; index >= 0; index--) {
+    const route = '/' + (pages[index].route ?? '').replace(/^\//, '');
+    if (route == listPath || route == galleryPath) {
+      uni.navigateBack({
+        delta: pages.length - 1 - index,
+        fail: () => { uni.redirectTo({ url: listPath }); }
+      });
+      return;
+    }
+  }
+  uni.redirectTo({ url: listPath });
+}
+</script>
+
+<style>
+.product-content { padding: 24rpx; }
+
+.product-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+}
+
+.product-heading, .product-image-actions, .product-price {
+  flex-direction: row;
+  align-items: center;
+}
+
+.product-heading { margin-bottom: 24rpx; }
+
+.product-ai-icon, .product-upload-icon { font-family: LedgerSymbols; }
+
+.product-ai-icon {
+  margin-right: 12rpx;
+  color: #006a42;
+  font-size: 38rpx;
+  line-height: 44rpx;
+}
+
+.product-title { color: #191c1e; font-size: 30rpx; line-height: 42rpx; font-weight: 600; }
+
+.product-upload {
+  min-height: 252rpx;
+  padding: 24rpx;
+  align-items: center;
+  justify-content: center;
+  border-width: 2rpx;
+  border-style: dashed;
+  border-color: #9fbdab;
+  border-radius: 18rpx;
+  background-color: #f2f8f4;
+}
+
+.product-upload-icon {
+  color: #006a42;
+  font-size: 52rpx;
+  line-height: 60rpx;
+  margin-bottom: 12rpx;
+}
+
+.product-link { color: #006a42; font-size: 26rpx; line-height: 36rpx; font-weight: 600; }
+
+.product-hint, .product-status { color: #54635a; font-size: 24rpx; line-height: 34rpx; }
+.product-hint { margin-top: 8rpx; text-align: center; }
+.product-status { margin-top: 16rpx; }
+
+.product-preview { width: 100%; height: 320rpx; border-radius: 18rpx; background-color: #f2f4f6; }
+.product-image-actions { justify-content: space-between; margin-top: 8rpx; }
+.product-image-action { min-height: 68rpx; padding: 0rpx 12rpx; justify-content: center; }
+
+.product-recognize, .product-recognize-disabled {
+  min-height: 76rpx;
+  margin-top: 12rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: #e4f1e9;
+  border-radius: 16rpx;
+}
+
+.product-field { margin-top: 24rpx; }
+.product-label { margin-bottom: 8rpx; color: #3d4a41; font-size: 26rpx; line-height: 36rpx; font-weight: 500; }
+
+.product-input, .product-note, .product-price, .product-select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 76rpx;
+  padding: 18rpx 20rpx;
+  background-color: #f2f4f6;
+  border-radius: 16rpx;
+}
+
+.product-input, .product-note { color: #191c1e; font-size: 26rpx; }
+.product-note { line-height: 36rpx; }
+.product-price-input, .product-currency { color: #191c1e; font-size: 28rpx; }
+.product-currency { line-height: 38rpx; }
+/* #ifndef APP-ANDROID */
+.product-input { line-height: 36rpx; }
+.product-price-input { line-height: 38rpx; }
+/* #endif */
+.product-price-input, .product-currency { font-family: LedgerNumbers; }
+.product-price-input { flex: 1; width: 0rpx; min-width: 0rpx; height: 40rpx; }
+.product-currency { margin-right: 12rpx; }
+
+.product-select, .product-option, .product-option-selected {
+  flex-direction: row;
+  align-items: center;
+}
+
+.product-select-value, .product-select-placeholder, .product-option-label {
+  flex: 1;
+  min-width: 0rpx;
+  color: #191c1e;
+  font-size: 26rpx;
+  line-height: 36rpx;
+}
+
+.product-select-placeholder { color: #6d7a70; }
+
+.product-select-value, .product-select-placeholder {
+  lines: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-select-arrow, .product-option-check {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  font-family: LedgerSymbols;
+  color: #006a42;
+  font-size: 30rpx;
+  line-height: 38rpx;
+}
+
+.product-options {
+  margin-top: 8rpx;
+  padding: 8rpx;
+  background-color: #f2f4f6;
+  border-radius: 16rpx;
+}
+
+.product-option, .product-option-selected {
+  min-height: 76rpx;
+  padding: 12rpx;
+  border-radius: 12rpx;
+}
+
+.product-option-selected { background-color: #e4f1e9; }
+.product-options-done { min-height: 76rpx; align-items: center; justify-content: center; }
+
+.product-recognize-disabled { opacity: 0.6; }
+</style>

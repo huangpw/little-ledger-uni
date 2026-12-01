@@ -1,0 +1,30 @@
+<template>
+  <view :class="note ? 'record-note-row' : 'record-date-row'" @tap.stop="emit('select')">
+    <view class="ledger-icon-row">
+      <view class="icon-box-fog-space">
+        <text :class="note ? 'icon-lg-muted' : 'icon-lg-accent'">{{ note ? '' : '' }}</text>
+      </view>
+      <view class="ledger-text-stack">
+        <text class="text-cap-md">{{ label }}</text>
+        <text :class="note ? 'text-soft-muted' : 'text-sm-strong'">{{ value }}</text>
+      </view>
+    </view>
+    <text class="icon-lg-muted">{{ note ? '' : '' }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+defineOptions({ styleIsolation: 'app' });
+defineProps({
+  label: { type: String, required: true },
+  value: { type: String, required: true },
+  note: { type: Boolean, default: false }
+});
+const emit = defineEmits(['select']);
+</script>
+
+<style>
+.record-date-row { display: flex; flex-direction: row; box-sizing: border-box; flex-shrink: 1; align-items: center; justify-content: space-between; padding: 24rpx; background-color: rgb(255, 255, 255); border-radius: 30rpx; box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(0, 0, 0, 0.02); width: 48.5%; margin-right: 2.2346%; margin-bottom: 16rpx; }
+
+.record-note-row { display: flex; flex-direction: row; box-sizing: border-box; flex-shrink: 1; align-items: center; justify-content: space-between; padding: 24rpx; background-color: rgb(255, 255, 255); border-radius: 30rpx; box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(0, 0, 0, 0.02); width: 48.5%; margin-bottom: 16rpx; }
+</style>

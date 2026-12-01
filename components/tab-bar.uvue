@@ -1,0 +1,143 @@
+<template>
+  <view class="tabbar" :style="{ bottom: (bottomOffset / 2) + 'rpx', transform: hidden ? hiddenTransform : 'translateY(0rpx)' }">
+    <view class="tab-items">
+      <view
+        v-for="item in items"
+        :key="item.key"
+        class="tab-item"
+        hover-class="tab-pressed"
+        :hover-stay-time="80"
+        @tap="navigate(item)"
+      >
+        <view :class="active == item.key ? 'tab-selected' : 'tab-shell'">
+          <view :class="item.key == 'record' ? 'tab-action' : 'tab-icon-box'">
+            <text :class="item.key == 'record' ? 'tab-plus' : active == item.key ? 'tab-icon-active' : 'tab-icon'">{{ item.icon }}</text>
+          </view>
+          <text :class="active == item.key ? 'tab-label-active' : 'tab-label'">{{ item.label }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { safeInsetRpx } from '@/services/layout';
+import { openScreen } from '@/services/screen';
+
+type TabItem = { key: string; label: string; icon: string; screen: number };
+
+const props = defineProps({
+  active: { type: String, default: 'home' },
+  hidden: { type: Boolean, default: false }
+});
+const items: TabItem[] = [
+  { key: 'home', label: '首页', icon: '\ue9b2', screen: 1 },
+  { key: 'ledger', label: '账单', icon: '\uef6e', screen: 8 },
+  { key: 'record', label: '记一笔', icon: '\ue145', screen: 21 },
+  { key: 'statistics', label: '统计', icon: '\uf0da', screen: 10 },
+  { key: 'profile', label: '我的', icon: '\uf0d3', screen: 20 }
+];
+
+const windowInfo = uni.getWindowInfo();
+const windowWidth = windowInfo.windowWidth > 0 ? windowInfo.windowWidth : windowInfo.screenWidth;
+let bottomOffset = safeInsetRpx(windowInfo.safeAreaInsets.bottom, windowWidth) + 12;
+// #ifdef APP-ANDROID
+// Some edge-to-edge devices report a zero inset while showing the gesture handle.
+bottomOffset = Math.max(bottomOffset, 40);
+// #endif
+const hiddenTransform = 'translateY(' + (bottomOffset + 156) + 'rpx)';
+
+function navigate(item: TabItem) {
+  if (!props.hidden && props.active != item.key) openScreen(item.screen);
+}
+</script>
+
+
+<style>
+.tabbar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  z-index: 1001;
+  max-width: 700rpx;
+  margin-left: auto;
+  margin-right: auto;
+  border: 2rpx solid rgba(255, 255, 255, 0.78);
+  border-radius: 56rpx;
+  background-color: rgba(252, 253, 252, 0.76);
+  box-shadow: 0rpx 10rpx 36rpx rgba(23, 47, 35, 0.14);
+  transition-property: transform;
+  transition-duration: 220ms;
+  transition-timing-function: ease-out;
+  /* #ifdef WEB || MP-WEIXIN */
+  background-color: rgba(252, 253, 252, 0.46);
+  -webkit-backdrop-filter: blur(32rpx);
+  backdrop-filter: blur(32rpx);
+  /* #endif */
+}
+
+.tab-items {
+  flex-direction: row;
+  align-items: center;
+  height: 104rpx;
+  padding: 6rpx 10rpx;
+}
+
+.tab-item {
+  flex: 1;
+  height: 92rpx;
+  padding: 0 2rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-shell, .tab-selected {
+  width: 100%;
+  height: 88rpx;
+  border-radius: 44rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-icon-box, .tab-action {
+  width: 48rpx;
+  height: 48rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-action {
+  border-radius: 24rpx;
+  background-color: #006a42;
+}
+
+.tab-icon, .tab-icon-active, .tab-plus {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
+  font-family: LedgerSymbols;
+  font-size: 40rpx;
+  font-weight: 400;
+  line-height: 40rpx;
+  text-align: center;
+  color: #596760;
+}
+
+.tab-label, .tab-label-active {
+  font-size: 22rpx;
+  line-height: 28rpx;
+  font-weight: 500;
+  color: #596760;
+  margin-top: 2rpx;
+}
+
+.tab-icon-active { color: #006a42; }
+
+.tab-plus { color: #ffffff; font-size: 34rpx; }
+
+.tab-label-active { color: #006a42; font-weight: 600; }
+
+.tab-selected { background-color: rgba(169, 210, 187, 0.88); }
+
+.tab-pressed { opacity: 0.8; transform: scale(0.96); }
+</style>

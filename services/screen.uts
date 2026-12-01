@@ -1,14 +1,15 @@
 import { ref, computed, type Ref, type ComputedRef } from 'vue';
 import { useUi } from '@/uni_modules/cool-ui';
+import { useAmountPrivacy } from './amount-privacy';
 import { screenPaths } from './routes';
-import { loadLedger, saveLedger, addTransaction, budget, nickname, accounts, wishes, transactions, selectedTransaction, money, resetLedger, deleteTransaction, type Wish, type Account } from './ledger';
+import { loadLedger, saveLedger, addTransaction, addWish, budget, nickname, accounts, wishes, transactions, money, resetLedger, type Account, type WishDetails } from './ledger';
 
 type Choice = { group: string; value: string };
 type ScreenController = {
   dispatch: (action: string, label: string, values: UTSJSONObject) => void;
   choiceStyle: (group: string, value: string) => UTSJSONObject;
   budgetDisplay: ComputedRef<string>;
-  balanceVisible: Ref<boolean>;
+  balanceVisible: ComputedRef<boolean>;
   passwordVisible: Ref<boolean>;
   amount: Ref<string>;
   amountDisplay: ComputedRef<string>;
@@ -42,10 +43,11 @@ export function useLedgerScreen(screen: number): ScreenController {
   // #ifdef APP
   const windowInfo = uni.getWindowInfo();
   safeTop = windowInfo.statusBarHeight;
-  safeBottom = windowInfo.safeAreaInsets.bottom;
+  safeBottom = windowInfo.safeAreaInsets.bottom / 2;
   // #endif
   const ui = useUi();
-  const balanceVisible = ref(true);
+  const { amountHidden, setAmountHidden } = useAmountPrivacy();
+  const balanceVisible = computed((): boolean => !amountHidden.value);
   const passwordVisible = ref(false);
   const loginMode = ref('pwd');
   const budgetOpen = ref(false);
@@ -134,12 +136,18 @@ export function useLedgerScreen(screen: number): ScreenController {
       setTimeout(() => openScreen(31), 400); return;
     }
     if (type == 'wish') {
-      const name = all.length > 1 ? all[1] : all[0];
-      const numbers = all.map((v: string): number => parseFloat(v)).filter((v: number): boolean => isFinite(v));
-      if (name == null || name.trim().length == 0 || numbers.length == 0 || numbers[0] <= 0) { warn('请填写心愿名称和目标金额'); return; }
-      const newWish: Wish = { id: 'wish-' + Date.now().toString(), name, target: numbers[0], saved: numbers.length > 1 ? numbers[1] : 0, note: all[all.length - 1] };
-      wishes.value.push(newWish);
-      saveLedger(); notify('心愿已创建'); setTimeout(() => openScreen(27), 400); return;
+      const rawName = values['wish-name'];
+      const rawTarget = values['target-amount'];
+      const rawSaved = values['initial-fund'];
+      const note = values['wish-manifesto'];
+      const cover = values['wish-cover'];
+      const name = typeof rawName == 'string' ? rawName.trim() : '';
+      const target = typeof rawTarget == 'string' ? parseFloat(rawTarget) : NaN;
+      const saved = typeof rawSaved == 'string' ? parseFloat(rawSaved) : 0;
+      if (name.length == 0 || !isFinite(target) || target <= 0) { warn('请填写心愿名称和目标金额'); return; }
+      const details: WishDetails = { cover: typeof cover == 'string' ? cover : '' };
+      addWish(name, target, isFinite(saved) ? saved : 0, typeof note == 'string' ? note : '', details);
+      notify('心愿已创建'); setTimeout(() => openScreen(27), 400); return;
     }
     if (type == 'category' && (all.length == 0 || all[0].trim().length == 0)) { warn('请输入分类名称'); return; }
     if (type == 'email') { if (all.length == 0 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(all[0])) { warn('请输入有效邮箱地址'); return; } }
@@ -147,17 +155,31 @@ export function useLedgerScreen(screen: number): ScreenController {
       const accountName = all.length > 1 ? all[1] : '';
       if (accountName.trim().length == 0) { warn('请输入账户名称'); return; }
       const balance = parseFloat(all[0]);
-      const newAccount: Account = { id: 'account-' + Date.now().toString(), name: accountName, balance: isFinite(balance) ? balance : 0, type: chosen('type', '储蓄卡') };
+      const themeColor = values['account-color'];
+      const newAccount: Account = {
+        id: 'account-' + Date.now().toString(),
+        name: accountName,
+        balance: isFinite(balance) ? balance : 0,
+        type: chosen('type', '储蓄卡'),
+        themeColor: typeof themeColor == 'string' ? themeColor : '#006a42'
+      };
       accounts.value.push(newAccount);
     }
     const data: UTSJSONObject = { values, choices: choices.value };
-    uni.setStorageSync('little-ledger.screen.' + screen.toString(), JSON.stringify(data));
+    const screenKey = 'little-ledger.screen.' + screen.toString();
+    const categoryKind = values['category-kind'];
+    if (type == 'category' && (categoryKind == 'expense' || categoryKind == 'income')) {
+      uni.setStorageSync(screenKey + '.' + (categoryKind as string), JSON.stringify(data));
+      uni.setStorageSync(screenKey + '.active', categoryKind);
+    } else {
+      uni.setStorageSync(screenKey, JSON.stringify(data));
+    }
     saveLedger(); notify('设置已保存到本机');
   }
   const dispatch = (action: string, label: string, values: UTSJSONObject): void => {
     if (action.startsWith('go:')) { openScreen(parseInt(action.slice(3))); return; }
     if (action == 'back') { goBack(); return; }
-    if (action == 'visibility') { balanceVisible.value = !balanceVisible.value; return; }
+    if (action == 'visibility') { setAmountHidden(!amountHidden.value); return; }
     if (action == 'password') { passwordVisible.value = !passwordVisible.value; return; }
     if (action == 'recognize') { warn('请手动填写心愿名称和目标金额；商品识别服务尚未接入'); return; }
     if (action == 'code') { warn('验证码服务尚未接入，请先使用本地记账功能'); return; }
@@ -181,11 +203,10 @@ export function useLedgerScreen(screen: number): ScreenController {
     if (action == 'date' || action == 'month') {
       uni.showActionSheet({ itemList: action == 'date' ? ['今天', '昨天', '自定义日期'] : ['2026年11月', '2026年10月', '2026年9月'], success: (res) => { choose('date', res.tapIndex == 0 ? '2026-11-29' : '2026-11-28'); notify('时间范围已更新'); } }); return;
     }
-    if (action == 'delete') {
-      confirm(screen == 4 ? '清除全部本地数据？' : '删除这条记录？', '删除后不可恢复，请确认已做好备份。', () => {
-        if (screen == 4) resetLedger();
-        else if (screen == 2) { deleteTransaction(selectedTransaction.value.id); }
-        notify('已删除'); if (screen == 2) openScreen(8);
+    if (action == 'delete' && screen == 4) {
+      confirm('清除本地账本？', '账单、账户和心愿等账本数据将被清除，无法恢复。', () => {
+        resetLedger();
+        notify('已删除');
       }); return;
     }
     if (action == 'logout') { confirm('退出当前账号？', '本机账本将保留，仍可继续离线记账。', () => openScreen(33)); return; }

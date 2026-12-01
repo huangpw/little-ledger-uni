@@ -1,0 +1,137 @@
+<template>
+  <view class="stack-space" @tap.stop="openMenu(5)">
+    <view class="row-between-a">
+      <text class="user-gray-strong">账本管理</text>
+    </view>
+    <view class="card-white">
+      <view class="user-payment-btn" @tap.stop="openMenu(11)">
+        <view class="user-icon-space">
+          <text class="icon-title-accent"></text>
+        </view>
+        <view class="user-stack-space">
+          <text class="text-md-md">我的账户</text>
+          <text class="text-sm-gray-clip">4个账户 (微信、支付宝、招行、现金)</text>
+        </view>
+        <text class="icon-title-faint"></text>
+      </view>
+      <view class="profile-row-silver"></view>
+      <view class="user-payment-btn" @tap.stop="openMenu(13)">
+        <view class="user-icon-space">
+          <text class="icon-title-accent"></text>
+        </view>
+        <view class="user-stack-space">
+          <text class="text-md-md">收支分类</text>
+          <text class="text-sm-gray-clip">自定义分类与图标管理</text>
+        </view>
+        <text class="icon-title-faint"></text>
+      </view>
+      <view class="profile-row-silver"></view>
+      <view class="user-payment-btn" @tap.stop="openMenu(5)">
+        <view class="user-icon-space">
+          <text class="icon-title-accent"></text>
+        </view>
+        <view class="user-stack-space">
+          <view class="ledger-between">
+            <text class="text-md-md-gap-sm">预算管理</text>
+            <text class="text-neutral">已用 60%</text>
+          </view>
+          <text class="text-sm-gray-clip">本月总预算 ¥8,000</text>
+          <view class="card-fog">
+            <view class="profile-dot-accent"></view>
+          </view>
+        </view>
+        <text class="icon-title-faint"></text>
+      </view>
+      <view class="profile-row-silver"></view>
+      <view class="user-payment-btn" @tap.stop="openMenu(6)">
+        <view class="user-icon-space">
+          <text class="icon-title-accent"></text>
+        </view>
+        <view class="user-stack-space">
+          <text class="text-md-md">数据导出</text>
+          <text class="text-sm-gray-clip">支持 Excel / CSV 格式导出</text>
+        </view>
+        <text class="icon-title-faint"></text>
+      </view>
+      <view class="profile-row-silver"></view>
+      <view class="user-payment-btn" @tap.stop="openMenu(37)">
+        <view class="user-icon-space">
+          <text class="icon-title-accent"></text>
+        </view>
+        <view class="user-stack-space">
+          <text class="text-md-md">AI识图记账</text>
+          <text class="text-sm-gray-clip">使用小票或账单截图记一笔</text>
+        </view>
+        <text class="icon-title-faint"></text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { openScreen } from '@/services/screen';
+
+defineOptions({ styleIsolation: 'app' });
+
+function openMenu(screen: number) {
+  openScreen(screen);
+}
+</script>
+
+<style>
+.user-stack-space {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  min-width: 0rpx;
+  margin-right: 24rpx;
+}
+
+.user-gray-strong {
+  color: rgb(61, 74, 65);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  letter-spacing: 2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.user-payment-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.user-icon-space {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(216, 230, 223, 0.6);
+  border-radius: 16rpx;
+  margin-right: 24rpx;
+}
+
+.profile-dot-accent {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 60%;
+  height: 100%;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+</style>

@@ -1,0 +1,60 @@
+<template>
+  <view class="navbar-action" :aria-label="label" @tap="emit('press')">
+    <image v-if="src.length > 0" class="nav-action-image" :src="src" mode="aspectFill"></image>
+    <view v-else-if="icon.length > 0" class="nav-action-icon-wrap" :style="{ backgroundColor: accent ? '#006a42' : backgroundColor }">
+      <text :class="accent ? 'nav-action-icon-light' : 'nav-action-icon'">{{ icon }}</text>
+    </view>
+    <text v-else class="nav-action-text">{{ label }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+defineProps({
+  icon: { type: String, default: '' },
+  src: { type: String, default: '' },
+  label: { type: String, default: '' },
+  backgroundColor: { type: String, default: 'transparent' },
+  accent: { type: Boolean, default: false }
+});
+const emit = defineEmits(['press']);
+</script>
+
+<style>
+.navbar-action {
+  width: 76rpx;
+  height: 72rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 38rpx;
+}
+
+.nav-action-image, .nav-action-icon-wrap {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 28rpx;
+}
+
+.nav-action-icon-wrap {
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-action-icon, .nav-action-icon-light {
+  font-family: LedgerSymbols;
+  font-size: 38rpx;
+  line-height: 46rpx;
+  text-align: center;
+}
+
+.nav-action-icon { color: #3d4a41; }
+.nav-action-icon-light { color: #ffffff; }
+
+.nav-action-text {
+  color: #006a42;
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 38rpx;
+  text-align: center;
+}
+</style>

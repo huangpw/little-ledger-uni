@@ -1,0 +1,36 @@
+<template>
+  <cl-page :back-top="false" :scrollable="!pullRefresh">
+    <view class="page-shell" :style="shellStyle">
+      <ledger-refresh v-if="pullRefresh">
+        <template #navbar><slot name="navbar"></slot></template>
+        <slot></slot>
+      </ledger-refresh>
+      <template v-else>
+        <slot name="navbar"></slot>
+        <slot></slot>
+      </template>
+    </view>
+  </cl-page>
+</template>
+<script setup lang="uts">
+import { computed } from 'vue';
+import LedgerRefresh from './ledger-refresh.uvue';
+
+const props = defineProps({
+  pullRefresh: { type: Boolean, default: false }
+});
+const shellStyle = computed((): UTSJSONObject => props.pullRefresh
+  ? { position: 'fixed', top: '0', right: '0', bottom: '0', left: '0', minHeight: '0' }
+  : {});
+</script>
+
+
+<style>
+.page-shell {
+  width: 100%;
+  min-height: 1624rpx;
+  background-color: #f8f9fb;
+  max-width: 750rpx;
+  margin: 0 auto;
+}
+</style>

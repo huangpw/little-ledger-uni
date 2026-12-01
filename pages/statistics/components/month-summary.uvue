@@ -1,0 +1,177 @@
+<template>
+  <view class="card-clip-pad">
+    <view class="stats-decor"></view>
+    <view class="row-between-bottom"><text class="text-sm-muted">当月收支总况</text>
+      <text class="stats-bal-label"> <text class="stats-badge-forest"></text> 结余健康 </text>
+    </view>
+    <view class="grid-top-inset">
+      <view class="stats-sm"><text class="text-inline-pale"> <text
+            class="stats-badge-pale"></text> 总支出 </text>
+        <view class="stats-row"><text class="num-danger-strong">¥</text>
+          <text class="stats-num-strong">4,819</text>
+          <text class="text-sm-muted">.50</text>
+        </view>
+      </view>
+      <view class="stats-sm"><text class="text-inline-pale"> <text class="stats-badge"></text> 总收入
+        </text>
+        <view class="stats-row"><text class="num-accent-strong">¥</text>
+          <text class="stats-num-strong">8,500</text>
+          <text class="text-sm-muted">.00</text>
+        </view>
+      </view>
+      <view class="stats-stack-sm-a"><text class="text-sm-subtle">结余留存率</text>
+        <view class="row-mt-tight"><text class="stats-number-title">43.3</text>
+          <text class="stats-accent">%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+defineOptions({ styleIsolation: 'app' });
+</script>
+
+<style>
+.stats-decor {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  right: -46rpx;
+  bottom: -46rpx;
+  width: 184rpx;
+  height: 184rpx;
+  background-color: rgba(128, 250, 185, 0.3);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stats-bal-label {
+  padding: 4rpx 16rpx;
+  background-color: rgb(216, 230, 223);
+  color: rgb(61, 73, 69);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.stats-badge-forest {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: rgb(0, 106, 66);
+  color: rgb(61, 73, 69);
+  border-radius: 19228rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 26rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.stats-sm {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  min-width: 0rpx;
+  width: 31.6973%;
+  margin-right: 2.454%;
+  margin-bottom: 16rpx;
+}
+
+.stats-badge-pale {
+  width: 16rpx;
+  height: 16rpx;
+  background-color: rgb(168, 47, 52);
+  color: rgb(109, 122, 112);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.stats-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-end;
+  margin-top: 8rpx;
+  overflow: hidden;
+}
+
+.stats-num-strong {
+  margin-left: 4rpx;
+  color: rgb(25, 28, 30);
+  overflow: hidden;
+  font-size: 40rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 52rpx;
+  letter-spacing: -2rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-badge {
+  width: 16rpx;
+  height: 16rpx;
+  background-color: rgb(0, 106, 66);
+  color: rgb(109, 122, 112);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.stats-stack-sm-a {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  min-width: 0rpx;
+  width: 31.6973%;
+  margin-bottom: 16rpx;
+}
+
+.stats-number-title {
+  color: rgb(0, 106, 66);
+  overflow: hidden;
+  font-size: 40rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 52rpx;
+  letter-spacing: -2rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-accent {
+  margin-left: 4rpx;
+  color: rgb(0, 106, 66);
+  font-size: 26rpx;
+  font-weight: 700;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+</style>

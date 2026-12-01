@@ -1,0 +1,110 @@
+<template>
+  <view class="user-bal-card" aria-label="查看账单明细" hover-class="summary-pressed" @tap="openBills">
+    <view class="user-stack-ctr">
+      <text class="text-cap-gray-md-a">累计记账</text>
+      <view class="row-mt-tight">
+        <text class="user-num-base">128</text>
+        <text class="text-sm-gray-ctr">天</text>
+      </view>
+    </view>
+    <view class="user-stack-white">
+      <text class="text-cap-gray-md-a">累计记录</text>
+      <view class="row-mt-tight">
+        <text class="user-num-base">362</text>
+        <text class="text-sm-gray-ctr">笔</text>
+      </view>
+    </view>
+    <view class="user-bal-section">
+      <text class="text-cap-gray-md-a">年度结余</text>
+      <view class="row-mt-tight">
+        <text class="num-accent">{{ amountHidden ? '••••' : '¥4.25万' }}</text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { useAmountPrivacy } from '@/services/amount-privacy';
+import { openScreen } from '@/services/screen';
+
+defineOptions({ styleIsolation: 'app' });
+const { amountHidden } = useAmountPrivacy();
+
+function openBills() {
+  openScreen(8);
+}
+</script>
+
+<style>
+.user-bal-card {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 24rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.summary-pressed {
+  opacity: 0.85;
+}
+
+.user-stack-ctr {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+  width: 32.5349%;
+  margin-right: 1.1976%;
+  margin-bottom: 8rpx;
+}
+
+.user-num-base {
+  color: rgb(25, 28, 30);
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 4rpx;
+}
+
+.user-stack-white {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+  background-color: rgb(255, 255, 255);
+  width: 32.5349%;
+  margin-right: 1.1976%;
+  margin-bottom: 8rpx;
+}
+
+.user-bal-section {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+  width: 32.5349%;
+  margin-bottom: 8rpx;
+}
+</style>

@@ -1,0 +1,91 @@
+<template>
+  <view class="section-header-ctr">
+    <view class="panel-white-pad">
+      <view class="stats-icon" @tap.stop="selectDirection('上个月')" :style="choiceStyle('s10-16', '上个月')">
+        <text class="icon-lg-gray-ctr"></text>
+      </view>
+      <view class="stats-date-btn" @tap.stop="selectMonth">
+        <text class="text-sub-strong">2026年11月</text>
+      </view>
+      <view class="stats-icon" @tap.stop="selectDirection('下个月')" :style="choiceStyle('s10-16', '下个月')">
+        <text class="icon-lg-gray-ctr"></text>
+      </view>
+    </view>
+    <view class="stats-date-card">
+      <view class="pill-pad" @tap.stop="selectPeriod('周')" :style="choiceStyle('s10-28', '周')">
+        <text class="text-neutral-cap">周</text></view>
+      <view class="stats-pill-accent" @tap.stop="selectPeriod('月')"
+        :style="choiceStyle('s10-28', '月')"><text class="text-cap-white-md">月</text>
+      </view>
+      <view class="pill-pad" @tap.stop="selectPeriod('年')" :style="choiceStyle('s10-28', '年')">
+        <text class="text-neutral-cap">年</text></view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { useLedgerScreen } from '@/services/screen';
+
+const { dispatch, choiceStyle } = useLedgerScreen(10);
+
+function selectMonth() {
+  dispatch('month', '2026年11月', {});
+}
+
+function selectDirection(label: string) {
+  dispatch('choice:s10-16:' + label, '', {});
+}
+
+function selectPeriod(label: string) {
+  dispatch('choice:s10-28:' + label, label, {});
+}
+
+defineOptions({ styleIsolation: 'app' });
+</script>
+
+<style>
+.stats-icon {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 54rpx;
+  height: 54rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 19228rpx;
+}
+
+.stats-date-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 0rpx 16rpx;
+}
+
+.stats-date-card {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  background-color: rgb(231, 232, 234);
+  border-radius: 19228rpx;
+  padding: 0rpx;
+}
+
+.stats-pill-accent {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 8rpx 26rpx;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  align-items: center;
+}
+</style>

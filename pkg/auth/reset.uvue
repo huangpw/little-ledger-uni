@@ -1,0 +1,450 @@
+<!-- 找回密码: reconstructed from design _35. Native components, no embedded HTML. -->
+<template>
+<page-shell>
+<view class="screen"><nav-bar title="找回密码" show-back :auto-back="false" @back="tap(0)"></nav-bar>
+<view class="page-contained"><view class="stack-pad-xs"><view class="stack-space-tight"><view class="reset-panel"><text class="reset-icon-accent"></text>
+<text class="reset-icon"></text></view>
+<view class="ledger-stack"><text class="reset-pwd-title">重置登录密码</text>
+<text class="reset-sm-gray-ctr"> 验证身份后即可重设新密码，资金账户数据将受到端到端安全沙盒保护 </text></view></view>
+<view class="reset-phone-card"><view class="reset-tab-phone" @tap.stop="tap(1)" :style="choiceStyle(&quot;s35-23&quot;, '手机号找回')" data-design-id="tab-phone"><text class="icon"></text>
+<text class="reset-phone-label">手机号找回</text></view>
+<view class="panel-flex" @tap.stop="tap(2)" :style="choiceStyle(&quot;s35-23&quot;, '绑定邮箱找回')" data-design-id="tab-email"><text class="icon-lg-muted-sm"></text>
+<text class="text-body-muted-md">绑定邮箱找回</text></view></view>
+<view class="stack-space" data-design-id="reset-form"><view class="stack-space" data-design-id="phone-field-group"><view class="reset-panel-white"><view class="password-reset-row"><text class="num-base-strong-xs">+86</text>
+<text class="reset-icon-base"></text></view>
+<view class="reset-row-silver"></view>
+<input class="reset-input-phone" v-model="field0" placeholder="请输入注册手机号" :maxlength="11" type="number" placeholder-class="placeholder" data-field="input-phone" data-design-id="input-phone" />
+<view class="ledger-row-wrap" @tap.stop="tap(3)" v-if="false" data-design-id="phone-clear"><text class="reset-phone-clear"></text></view></view></view>
+<view class="ledger-field-stack" v-if="false" data-design-id="email-field-group"><view class="reset-panel-white"><text class="reset-icon-faint"></text>
+<input class="input-primary-body" v-model="field1" placeholder="请输入绑定的备用邮箱" :maxlength="140" placeholder-class="placeholder" data-field="input-email" data-design-id="input-email" />
+<view class="ledger-row-wrap" @tap.stop="tap(4)" v-if="false" data-design-id="email-clear"><text class="reset-phone-clear"></text></view></view></view>
+<view class="reset-verify-code"><text class="reset-icon-faint"></text>
+<input class="reset-input-code" v-model="field2" placeholder="6位数字验证码" :maxlength="6" type="digit" placeholder-class="placeholder" data-field="input-code" data-design-id="input-code" />
+<view class="reset-code-btn" @tap.stop="tap(5)" data-design-id="code-btn"><text class="text-white" data-design-id="code-btn-text">获取验证码</text></view></view>
+<view class="stack-space"><view class="reset-verify-code"><text class="reset-icon-faint"></text>
+<input class="reset-input-code" v-model="field3" placeholder="设置新密码 (8-20位字符)" :maxlength="20" :password="!passwordVisible" placeholder-class="placeholder" data-field="new-password" data-design-id="new-password" />
+<view class="ledger-row-wrap" @tap.stop="tap(6)"><text class="reset-pwd-toggle" data-design-id="pwd-toggle-icon-1"></text></view></view>
+<view class="reset-row-between"><view class="reset-row-flex"><view class="password-reset-bar" data-design-id="bar-1"></view>
+<view class="password-reset-bar" data-design-id="bar-2"></view>
+<view class="reset-bar-silver" data-design-id="bar-3"></view></view>
+<view class="inline-row"><text class="text-pale" data-design-id="strength-label">未输入</text>
+<text class="reset-hint-label">· 建议字母+数字</text></view></view></view>
+<view class="reset-verify-code"><text class="reset-icon-faint"></text>
+<input class="reset-input-code" v-model="field4" placeholder="再次确认新密码" :maxlength="20" :password="!passwordVisible" placeholder-class="placeholder" data-field="confirm-password" data-design-id="confirm-password" />
+<text class="reset-pwd-match" data-design-id="pwd-match-indicator"></text>
+<view class="ledger-row-wrap" @tap.stop="tap(7)"><text class="reset-pwd-toggle" data-design-id="pwd-toggle-icon-2"></text></view></view>
+<view class="stack-no-top-space" @tap.stop="tap(11)"><action-bar>
+	<action-btn label="确认重置并登录" end-icon="" @press="tap(8)" />
+</action-bar>
+<view class="reset-login-row" @tap.stop="tap(10)"><view class="reset-password-btn" @tap.stop="tap(9)"><text class="reset-pwd-label">想起密码？去登录</text>
+<text class="icon-ctr-base"></text></view></view></view></view>
+<view class="reset-stack-ctr"></view>
+<view class="reset-toast" data-design-id="toast"><text class="icon-lg-mint-sm" data-design-id="toast-icon"></text>
+<text class="text-sm-off-white" data-design-id="toast-text">验证码已发送</text></view></view></view></view>
+</page-shell>
+</template>
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { ref, computed, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import BillList from '@/components/bill-list.uvue';
+import AddList from '@/components/add-list.uvue';
+import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(35);
+
+function formatMoney(value: number): string { return money(value); }
+const field0 = ref("");
+const field1 = ref("");
+const field2 = ref("");
+const field3 = ref("");
+const field4 = ref("");
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.35');
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+ if (typeof values["input-phone"] == 'string') field0.value = values["input-phone"] as string;
+if (typeof values["input-email"] == 'string') field1.value = values["input-email"] as string;
+if (typeof values["input-code"] == 'string') field2.value = values["input-code"] as string;
+if (typeof values["new-password"] == 'string') field3.value = values["new-password"] as string;
+if (typeof values["confirm-password"] == 'string') field4.value = values["confirm-password"] as string;
+
+ } catch (_) {}
+ }
+});
+const actions: string[] = ["back","choice:s35-23:手机号找回","choice:s35-23:绑定邮箱找回","clear","clear","code","password","password","reset","back","go:33","go:33"];
+const labels: string[] = ["","手机号找回","绑定邮箱找回","","","获取验证码","","","确认重置并登录","想起密码？去登录","想起密码？去登录","确认重置并登录 想起密码？去登录"];
+function tap(index: number) {
+  const values = { "input-phone": field0.value, "input-email": field1.value, "input-code": field2.value, "new-password": field3.value, "confirm-password": field4.value };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+<style>
+.reset-login-row { align-items: center; margin-top: 24rpx; }
+.reset-panel {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 108rpx;
+  height: 108rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(216, 230, 223, 0.6);
+  border-radius: 30rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 16rpx;
+}
+
+.reset-icon-accent {
+  color: rgb(0, 106, 66);
+  font-size: 58rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 58rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.reset-icon {
+  position: absolute;
+  right: 12rpx;
+  bottom: 12rpx;
+  color: rgb(0, 106, 66);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 26rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.reset-pwd-title {
+  color: rgb(25, 28, 30);
+  font-size: 40rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 52rpx;
+  letter-spacing: -2rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-bottom: 8rpx;
+}
+
+.reset-sm-gray-ctr {
+  max-width: 576rpx;
+  color: rgb(61, 74, 65);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.reset-phone-card {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 8rpx;
+  background-color: rgb(237, 238, 240);
+  border-radius: 24rpx;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.reset-tab-phone {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 16rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 8rpx;
+}
+
+.reset-phone-label {
+  color: rgb(0, 106, 66);
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 38rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.reset-panel-white {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  height: 100rpx;
+  align-items: center;
+  padding-right: 26rpx;
+  padding-left: 26rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.password-reset-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding-right: 20rpx;
+}
+
+.reset-icon-base {
+  color: rgb(188, 202, 191);
+  font-size: 30rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 30rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.reset-row-silver {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 2rpx;
+  height: 30rpx;
+  margin-right: 8rpx;
+  margin-left: 8rpx;
+  background-color: rgb(231, 232, 234);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.reset-input-phone {
+  width: 100%;
+  padding-right: 16rpx;
+  padding-left: 16rpx;
+  color: rgb(25, 28, 30);
+  font-size: 28rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  /* #ifndef APP-ANDROID */
+  line-height: 38rpx;
+  /* #endif */
+  text-align: left;
+  flex-shrink: 1;
+  height: 44rpx;
+  min-width: 0;
+}
+
+.reset-phone-clear {
+  color: rgb(188, 202, 191);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.reset-icon-faint {
+  margin-right: 16rpx;
+  color: rgb(188, 202, 191);
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.reset-verify-code {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  height: 100rpx;
+  align-items: center;
+  padding-right: 26rpx;
+  padding-left: 26rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.reset-input-code {
+  min-width: 0;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
+  color: rgb(25, 28, 30);
+  font-size: 28rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  /* #ifndef APP-ANDROID */
+  line-height: 38rpx;
+  /* #endif */
+  text-align: left;
+  margin-right: 16rpx;
+  height: 44rpx;
+  flex: 1;
+}
+
+.reset-code-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  padding-right: 26rpx;
+  padding-left: 26rpx;
+  background-color: rgb(0, 134, 85);
+  border-radius: 16rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.reset-pwd-toggle {
+  color: rgb(188, 202, 191);
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.reset-row-between {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0rpx;
+  margin-bottom: 0rpx;
+  padding-left: 0rpx;
+  padding-right: 0rpx;
+  padding-top: 0rpx;
+}
+
+.reset-row-flex {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  max-width: 308rpx;
+  align-items: center;
+}
+
+.password-reset-bar {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  height: 8rpx;
+  background-color: rgb(231, 232, 234);
+  border-radius: 19228rpx;
+  margin-right: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.reset-bar-silver {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  height: 8rpx;
+  background-color: rgb(231, 232, 234);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.reset-hint-label {
+  color: rgb(188, 202, 191);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.reset-pwd-match {
+  color: rgb(0, 106, 66);
+  opacity: 0;
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 16rpx;
+}
+
+.reset-password-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 8rpx 24rpx;
+}
+
+.reset-pwd-label {
+  color: rgb(0, 106, 66);
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 38rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.reset-stack-ctr {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0rpx;
+  margin-bottom: 0rpx;
+}
+
+.reset-toast {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: fixed;
+  bottom: 92rpx;
+  left: 50%;
+  z-index: 50;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background-color: rgb(46, 49, 50);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 16rpx 20rpx -12rpx rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translate(-138rpx, 0rpx);
+}
+</style>

@@ -1,0 +1,589 @@
+<!-- 成就徽章: reconstructed from design _15. Native components, no embedded HTML. -->
+<template>
+<page-shell>
+<view class="screen" @tap.stop="tap(13)"><nav-bar title="成就徽章" show-back :auto-back="false" @back="tap(0)" avatar="/static/design/asset-c443370500d6.jpg" />
+<view class="page-content-pad" @tap.stop="tap(12)"><view class="stack-full" @tap.stop="tap(11)"><view class="achievements-stack"><view class="card-clip-pad"><view class="badges-decor"></view>
+<view class="stack-front"><view class="section-header"><view class="inline-row"><text class="icon-title-gap-xs"></text>
+<text class="text-sub-strong">生活更有掌控感！</text></view>
+<view class="badges-pill-sage"><text class="text-cap-forest-md">3 / 6 枚已解锁</text></view></view>
+<view class="badges-panel"><view class="badges-stack-space"><text class="num-accent-strong">50% 解锁达成</text>
+<text class="badges-muted">连续记账 128 天，击败了 92% 的记账达人</text></view>
+<view class="badges-row-center"><image class="badges-img-sq" src="/static/design/vector-78cef2ddbe27.png" mode="scaleToFill"></image>
+<text class="badges-sm-accent">3枚</text></view></view>
+<view class="badges-panel-pad"><text class="badges-icon"></text>
+<text class="badges-forest">下一里程碑：再坚持记账 2 天即可解锁「自律先锋」</text></view></view></view>
+<scroll-view class="badges-badge-ctr" direction="horizontal" :show-scrollbar="false"><view class="h-row"><view class="badges-tab-all" @tap.stop="tap(1)" :style="choiceStyle(&quot;badges&quot;, '全部徽章 (6)')" data-design-id="tab-all"><text class="text-sm-white-ctr">全部徽章 (6)</text></view>
+<view class="badges-tab-ctr" @tap.stop="tap(2)" :style="choiceStyle(&quot;badges&quot;, '已点亮 (3)')" data-design-id="tab-unlocked"><text class="badges-sm-forest">已点亮 (3)</text></view>
+<view class="badges-tab-in-prog" @tap.stop="tap(3)" :style="choiceStyle(&quot;badges&quot;, '探索中 (3)')" data-design-id="tab-in-progress"><text class="badges-sm-forest">探索中 (3)</text></view></view></scroll-view>
+<view class="stack-space" data-design-id="badges-container"><view class="section-card"><view class="row-top-aligned"><view class="achievements-panel"><text class="badges-icon-accent"></text>
+<view class="badges-overlay-ctr"><text class="icon-xs-white"></text></view></view>
+<view class="photo-heading"><view class="ledger-between"><text class="text-strong">「初启账途」</text>
+<text class="badges-accent">已点亮</text></view>
+<text class="text-sm-mt">完成第 1 笔日常账目记录</text>
+<view class="badges-row-between"><text class="text-cap-gray-md">达成时间 · 2025.06.18</text>
+<text class="text-cap-accent-md">序章已启</text></view></view></view></view>
+<view class="section-card"><view class="row-top-aligned"><view class="achievements-panel"><text class="badges-icon-accent"></text>
+<view class="badges-overlay-ctr"><text class="icon-xs-white"></text></view></view>
+<view class="photo-heading"><view class="ledger-between"><text class="text-strong">「百笔记载」</text>
+<text class="badges-accent">已点亮</text></view>
+<text class="text-sm-mt">累计记录超过 100 笔账目</text>
+<view class="badges-row-between"><text class="text-cap-gray-md">达成时间 · 2025.09.04</text>
+<text class="text-cap-accent-md">当前 362 笔</text></view></view></view></view>
+<view class="section-card" @tap.stop="tap(7)"><view class="row-top-aligned" @tap.stop="tap(6)"><view class="achievements-panel"><text class="badges-icon-accent"></text>
+<view class="badges-overlay-ctr"><text class="icon-xs-white"></text></view></view>
+<view class="photo-heading"><view class="ledger-between" @tap.stop="tap(5)"><text class="text-strong" @tap.stop="tap(4)">「百日自律」</text>
+<text class="badges-accent">已点亮</text></view>
+<text class="text-sm-mt">连续记账达 100 天</text>
+<view class="badges-row-between"><text class="text-cap-gray-md">达成时间 · 2026.10.12</text>
+<text class="text-cap-accent-md">已连续 128 天</text></view></view></view></view>
+<view class="section-card"><view class="row-top-aligned"><view class="badges-panel-fog"><text class="badges-icon-muted"></text>
+<view class="badges-overlay"><text class="icon-xs-white"></text></view></view>
+<view class="photo-heading"><view class="ledger-between"><text class="text-strong">「自律先锋」</text>
+<text class="badges-num-accent">还差 2 天</text></view>
+<text class="text-sm-mt">连续记账达到 130 天</text>
+<view class="badges-card-silver"><view class="badges-dot-accent"></view></view>
+<view class="badges-row-mt"><text class="text-cap-gray-md">进度 128 / 130 天</text>
+<text class="text-cap-accent-md">98%</text></view></view></view></view>
+<view class="section-card"><view class="row-top-aligned"><view class="badges-panel-fog"><text class="badges-icon-muted"></text>
+<view class="badges-overlay"><text class="icon-xs-white"></text></view></view>
+<view class="photo-heading"><view class="ledger-between"><text class="text-strong">「预算掌控官」</text>
+<text class="badges-num-muted">还差 1 个月</text></view>
+<text class="text-sm-mt">连续 3 个月支出控制在总预算以内</text>
+<view class="badges-card-silver"><view class="badges-dot-a"></view></view>
+<view class="badges-row-mt"><text class="text-cap-gray-md">进度 2 / 3 个月</text>
+<text class="text-cap-muted-md">66%</text></view></view></view></view>
+<view class="card"><view class="row-top-aligned"><view class="badges-panel-fog"><text class="badges-icon-muted"></text>
+<view class="badges-overlay"><text class="icon-xs-white"></text></view></view>
+<view class="photo-heading"><view class="ledger-between"><text class="text-strong">「资产清流」</text>
+<text class="badges-num-muted">还差 1 个账户</text></view>
+<text class="text-sm-mt">录入并同步超过 5 个独立资金账户</text>
+<view class="badges-card-silver"><view class="badges-dot-b"></view></view>
+<view class="badges-row-mt"><text class="text-cap-gray-md">进度 4 / 5 个账户</text>
+<text class="text-cap-muted-md">80%</text></view></view></view></view></view>
+<view class="ledger-card-white"><view class="section-header"><view class="inline-row"><text class="icon-title-gap-xs"></text>
+<text class="text-sub-strong">徽章专属权益</text></view>
+<text class="text-sm-muted">随成就递增</text></view>
+<view class="ledger-stack"><view class="badges-panel-surf"><view class="ledger-icon-row"><view class="badges-icon-box"><text class="icon-title-accent"></text></view>
+<view class="ledger-text-stack"><text class="text-md-md-clip">Zen 专属荣誉头像挂件</text>
+<text class="text-sm-accent">已解锁 · 当前可佩戴</text></view></view>
+<view class="badges-pill-accent" @tap.stop="tap(8)"><text class="text-sm-white-ctr">去佩戴</text></view></view>
+<view class="badges-panel-surf"><view class="ledger-icon-row"><view class="badges-icon-box"><text class="icon-title-accent"></text></view>
+<view class="ledger-text-stack"><text class="text-md-md-clip">定制深浅色暗夜微光主题</text>
+<text class="text-sm-accent">已解锁 · 已应用</text></view></view>
+<view class="badges-usage-btn" @tap.stop="tap(9)" :style="choiceStyle(&quot;s15-204&quot;, '使用中')"><text class="text">使用中</text></view></view>
+<view class="badges-panel-mt"><view class="ledger-icon-row"><view class="badges-icon-fog"><text class="icon-title-muted"></text></view>
+<view class="ledger-text-stack"><text class="text-md-md-clip">账单报告专属水印印记</text>
+<text class="text-sm-muted">达成 5 枚徽章解锁 (还差 2 枚)</text></view></view>
+<text class="icon-title-fixed"></text></view></view></view>
+<view class="stack"><action-bar safe-area hint="已将每一次收支转化为清晰笃定的生活秩序">
+	<action-btn label="分享我的成就海报" icon="" :selected="shareSelected" @press="tap(10)" />
+</action-bar></view></view></view></view></view>
+</page-shell>
+</template>
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { ref, computed, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import BillList from '@/components/bill-list.uvue';
+import AddList from '@/components/add-list.uvue';
+import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(15);
+const shareSelected = computed((): boolean =>
+  choices.value.some(choice => choice.group == 's15-228' && choice.value == '分享我的成就海报')
+);
+
+function formatMoney(value: number): string { return money(value); }
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.15');
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+
+
+ } catch (_) {}
+ }
+});
+const actions: string[] = ["back","choice:badges:全部徽章 (6)","choice:badges:已点亮 (3)","choice:badges:探索中 (3)","go:16","go:16","go:16","go:16","go:25","choice:s15-204:使用中","choice:s15-228:分享我的成就海报","go:16","go:16","go:16"];
+const labels: string[] = ["","全部徽章 (6)","已点亮 (3)","探索中 (3)","「百日自律」","「百日自律」 已点亮","「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天","「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天","去佩戴","使用中","分享我的成就海报","生活更有掌控感！ 3 / 6 枚已解锁 50% 解锁达成 连续记账 128 天，击败了 92% 的记账达人 3枚 下一里程碑：再坚持记账 2 天即可解锁「自律先锋」 全部徽章 (6) 已点亮 (3) 探索中 (3) 「初启账途」 已点亮 完成第 1 笔日常账目记录 达成时间 · 2025.06.18 序章已启 「百笔记载」 已点亮 累计记录超过 100 笔账目 达成时间 · 2025.09.04 当前 362 笔 「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天 「自律先锋」 还差 2 天 连续记账达到 130 天 进度 128 / 130 天 98% 「预算掌控官」 还差 1 个月 连续 3 个月支出控制在总预算以内 进度 2 / 3 个月 66% 「资产清流」 还差 1 个账户 录入并同步超过 5 个独立资金账户 进度 4 / 5 个账户 80% 徽章专属权益 随成就递增 Zen 专属荣誉头像挂件 已解锁 · 当前可佩戴 去佩戴 定制深浅色暗夜微光主题 已解锁 · 已应用 使用中 账单报告专属水印印记 达成 5 枚徽章解锁 (还差 2 枚) 分享我的成就海报 已将每一次收支转化为清晰笃定的生活秩序","生活更有掌控感！ 3 / 6 枚已解锁 50% 解锁达成 连续记账 128 天，击败了 92% 的记账达人 3枚 下一里程碑：再坚持记账 2 天即可解锁「自律先锋」 全部徽章 (6) 已点亮 (3) 探索中 (3) 「初启账途」 已点亮 完成第 1 笔日常账目记录 达成时间 · 2025.06.18 序章已启 「百笔记载」 已点亮 累计记录超过 100 笔账目 达成时间 · 2025.09.04 当前 362 笔 「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天 「自律先锋」 还差 2 天 连续记账达到 130 天 进度 128 / 130 天 98% 「预算掌控官」 还差 1 个月 连续 3 个月支出控制在总预算以内 进度 2 / 3 个月 66% 「资产清流」 还差 1 个账户 录入并同步超过 5 个独立资金账户 进度 4 / 5 个账户 80% 徽章专属权益 随成就递增 Zen 专属荣誉头像挂件 已解锁 · 当前可佩戴 去佩戴 定制深浅色暗夜微光主题 已解锁 · 已应用 使用中 账单报告专属水印印记 达成 5 枚徽章解锁 (还差 2 枚) 分享我的成就海报 已将每一次收支转化为清晰笃定的生活秩序","成就徽章 生活更有掌控感！ 3 / 6 枚已解锁 50% 解锁达成 连续记账 128 天，击败了 92% 的记账达人 3枚 下一里程碑：再坚持记账 2 天即可解锁「自律先锋」 全部徽章 (6) 已点亮 (3) 探索中 (3) 「初启账途」 已点亮 完成第 1 笔日常账目记录 达成时间 · 2025.06.18 序章已启 「百笔记载」 已点亮 累计记录超过 100 笔账目 达成时间 · 2025.09.04 当前 362 笔 「百日自律」 已点亮 连续记账达 100 天 达成时间 · 2026.10.12 已连续 128 天 「自律先锋」 还差 2 天 连续记账达到 130 天 进度 128 / 130 天 98% 「预算掌控官」 还差 1 个月 连续 3 个月支出控制在总预算以内 进度 2 / 3 个月 66% 「资产清流」 还差 1 个账户 录入并同步超过 5 个独立资金账户 进度 4 / 5 个账户 80% 徽章专属权益 随成就递增 Zen 专属荣誉头像挂件 已解锁 · 当前可佩戴 去佩戴 定制深浅色暗夜微光主题 已解锁 · 已应用 使用中 账单报告专属水印印记 达成 5 枚徽章解锁 (还差 2 枚) 分享我的成就海报 已将每一次收支转化为清晰笃定的生活秩序"];
+function tap(index: number) {
+  const values = {  };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+<style>
+.achievements-stack {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-left: 0rpx;
+  padding-right: 0rpx;
+  padding-top: 0rpx;
+}
+
+.badges-decor {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: -62rpx;
+  right: -62rpx;
+  width: 276rpx;
+  height: 276rpx;
+  background-color: rgba(128, 250, 185, 0.25);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badges-pill-sage {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  background-color: rgb(216, 230, 223);
+  border-radius: 19228rpx;
+}
+
+.badges-panel {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.badges-stack-space {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  min-width: 0rpx;
+  margin-right: 24rpx;
+}
+
+.badges-muted {
+  margin-top: 4rpx;
+  color: rgb(84, 97, 92);
+  overflow: hidden;
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badges-row-center {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  width: 92rpx;
+  height: 92rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+.badges-img-sq {
+  display: flex;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 92rpx;
+  height: 92rpx;
+  transform: translate(0rpx, 0rpx) rotate(-90deg);
+}
+
+.badges-sm-accent {
+  position: absolute;
+  color: rgb(0, 106, 66);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.badges-panel-pad {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 8rpx 24rpx;
+  background-color: rgba(128, 250, 185, 0.2);
+  border-radius: 16rpx;
+}
+
+.badges-icon {
+  flex-shrink: 0;
+  color: rgb(0, 106, 66);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: left;
+  margin-right: 8rpx;
+}
+
+.badges-forest {
+  color: rgb(0, 82, 50);
+  overflow: hidden;
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badges-badge-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  height: 84rpx;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.badges-tab-all {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 12rpx 24rpx;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 16rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badges-tab-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 12rpx 24rpx;
+  background-color: rgb(237, 238, 240);
+  border-radius: 19228rpx;
+  margin-right: 16rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badges-sm-forest {
+  color: rgb(90, 103, 98);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: center;
+}
+
+.badges-tab-in-prog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 12rpx 24rpx;
+  background-color: rgb(237, 238, 240);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.achievements-panel {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  width: 92rpx;
+  height: 92rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(128, 250, 185, 0.3);
+  border-radius: 24rpx;
+  margin-right: 24rpx;
+}
+
+.badges-icon-accent {
+  color: rgb(0, 106, 66);
+  font-size: 54rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 54rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.badges-overlay-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  right: -8rpx;
+  bottom: -8rpx;
+  width: 30rpx;
+  height: 30rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+}
+
+.badges-accent {
+  padding-right: 8rpx;
+  padding-left: 8rpx;
+  background-color: rgba(128, 250, 185, 0.3);
+  color: rgb(0, 106, 66);
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.badges-row-between {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8rpx;
+  margin-top: 16rpx;
+}
+
+.badges-panel-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  width: 92rpx;
+  height: 92rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(237, 238, 240);
+  border-radius: 24rpx;
+  margin-right: 24rpx;
+}
+
+.badges-icon-muted {
+  color: rgb(84, 97, 92);
+  font-size: 54rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 54rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.badges-overlay {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  right: -8rpx;
+  bottom: -8rpx;
+  width: 30rpx;
+  height: 30rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(84, 97, 92);
+  border-radius: 19228rpx;
+}
+
+.badges-num-accent {
+  color: rgb(0, 106, 66);
+  font-size: 28rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.badges-card-silver {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  height: 16rpx;
+  margin-top: 16rpx;
+  background-color: rgb(231, 232, 234);
+  border-radius: 19228rpx;
+  overflow: hidden;
+}
+
+.badges-dot-accent {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 98%;
+  height: 100%;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badges-row-mt {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8rpx;
+}
+
+.badges-num-muted {
+  color: rgb(84, 97, 92);
+  font-size: 28rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.badges-dot-a {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 66%;
+  height: 100%;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badges-dot-b {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 80%;
+  height: 100%;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badges-panel-surf {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  margin-top: 0rpx;
+}
+
+.badges-icon-box {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(128, 250, 185, 0.3);
+  border-radius: 19228rpx;
+  margin-right: 24rpx;
+}
+
+.badges-pill-accent {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badges-usage-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
+  background-color: rgb(231, 232, 234);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badges-panel-mt {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 16rpx;
+  opacity: 0.7;
+  margin-bottom: 0rpx;
+  margin-top: 0rpx;
+}
+
+.badges-icon-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(237, 238, 240);
+  border-radius: 19228rpx;
+  margin-right: 24rpx;
+}
+</style>

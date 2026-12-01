@@ -100,7 +100,8 @@
   },
   {
     "design": "_2",
-    "path": "pages/ledger/detail",
+    "path": "pages/ledger/index?detail=preview",
+    "component": "pages/ledger/components/bill-drawer.uvue",
     "title": "账单详情",
     "controls": 9,
     "fields": 0,
@@ -154,7 +155,7 @@
   },
   {
     "design": "_3",
-    "path": "pages/category/edit",
+    "path": "pkg/manage/category/edit",
     "title": "新增收支分类",
     "controls": 47,
     "fields": 2,
@@ -398,7 +399,7 @@
   },
   {
     "design": "_4",
-    "path": "pages/settings/privacy",
+    "path": "pkg/settings/privacy",
     "title": "隐私服务",
     "controls": 8,
     "fields": 0,
@@ -440,14 +441,14 @@
       },
       {
         "element": "s4-13",
-        "label": "本地优先 · 绝不上云 纯离线沙盒存储，数据100%归属用户 0 云端追踪 无第三方SDK AES 加密 硬件沙盒防护 随时导出 支持一键粉碎 系统权限规范 仅在必要功能触发 相机与相册 拍摄小票与选取消费凭证，不扫描私人相册 按需调取 生物识别 (Face ID / 指纹) 应用锁原生鉴权，应用不接触任何生物原数据 安全隔离 网络访问 仅用于自主配置 WebDAV 远端备份与汇率查询 可完全关闭 通知提醒 仅用于记账打卡与预算超支提醒，杜绝运营广告 0 营销 服务条款核心摘要 合规准则 1 定位： 记账工具，所有统计仅供个人理财复盘参考，不构成投资建议。 2 所有权： 记账流水与资产账目 100% 归用户独有，无后台转让或商业利用。 3 备份： 离线数据无云端服务器兜底，建议定期在设置中导出本地备份文件。 数据与安全操作 开源许可与合规协议清单 系统权限授权状态管理 粉碎并清除全部本地数据 清空本地数据库与图片缓存，不可恢复 严格恪守《个人信息保护法》 · privacy@zenledger.app 生效版本 v2.4.0 · Zen Ledger 随手记账团队 已阅读并知悉",
+        "label": "本地优先 · 绝不上云 纯离线沙盒存储，数据100%归属用户 0 云端追踪 无第三方SDK AES 加密 硬件沙盒防护 随时导出 支持一键粉碎 系统权限规范 仅在必要功能触发 相机与相册 拍摄小票与选取消费凭证，不扫描私人相册 按需调取 生物识别 (Face ID / 指纹) 应用锁原生鉴权，应用不接触任何生物原数据 安全隔离 网络访问 仅用于自主配置 WebDAV 远端备份与汇率查询 可完全关闭 通知提醒 仅用于记账打卡与预算超支提醒，杜绝运营广告 0 营销 服务条款核心摘要 合规准则 1 定位： 记账工具，所有统计仅供个人理财复盘参考，不构成投资建议。 2 所有权： 记账流水与资产账目 100% 归用户独有，无后台转让或商业利用。 3 备份： 离线数据无云端服务器兜底，建议定期在设置中导出本地备份文件。 数据与安全操作 开源许可与合规协议清单 系统权限授权状态管理 粉碎并清除全部本地数据 清空本地数据库与图片缓存，不可恢复 严格恪守《个人信息保护法》 · privacy@zenledger.app 生效版本 v1.0.0 · Zen Ledger 拾账记团队 已阅读并知悉",
         "action": "go:4"
       }
     ]
   },
   {
     "design": "_5",
-    "path": "pages/budget/index",
+    "path": "pkg/manage/budget/index",
     "title": "预算管理",
     "controls": 13,
     "fields": 1,
@@ -521,7 +522,7 @@
   },
   {
     "design": "_6",
-    "path": "pages/settings/export",
+    "path": "pkg/settings/export",
     "title": "数据导出",
     "controls": 24,
     "fields": 0,
@@ -650,7 +651,7 @@
   },
   {
     "design": "_7",
-    "path": "pages/settings/about",
+    "path": "pkg/settings/about",
     "title": "关于我们",
     "controls": 9,
     "fields": 0,
@@ -662,17 +663,17 @@
       },
       {
         "element": "s7-58",
-        "label": "检查新版本 v2.4.0 已是最新版本 · 点击检测 更新日志",
+        "label": "检查新版本 v1.0.0 已是最新版本 · 点击检测 更新日志",
         "action": "update"
       },
       {
         "element": "s7-57",
-        "label": "检查新版本 v2.4.0 已是最新版本 · 点击检测 更新日志",
+        "label": "检查新版本 v1.0.0 已是最新版本 · 点击检测 更新日志",
         "action": "update"
       },
       {
         "element": "s7-56",
-        "label": "检查新版本 v2.4.0 已是最新版本 · 点击检测 更新日志",
+        "label": "检查新版本 v1.0.0 已是最新版本 · 点击检测 更新日志",
         "action": "update"
       },
       {
@@ -853,7 +854,7 @@
   },
   {
     "design": "_9",
-    "path": "pages/profile/email",
+    "path": "pkg/profile/email",
     "title": "绑定备用邮箱",
     "controls": 12,
     "fields": 2,
@@ -996,7 +997,7 @@
   },
   {
     "design": "_11",
-    "path": "pages/account/index",
+    "path": "pkg/manage/account/index",
     "title": "我的账户",
     "controls": 26,
     "fields": 2,
@@ -1135,7 +1136,7 @@
   },
   {
     "design": "_12",
-    "path": "pages/settings/theme",
+    "path": "pkg/settings/theme",
     "title": "主题设置",
     "controls": 17,
     "fields": 0,
@@ -1229,7 +1230,7 @@
   },
   {
     "design": "_13",
-    "path": "pages/category/index",
+    "path": "pkg/manage/category/index",
     "title": "收支分类",
     "controls": 10,
     "fields": 0,
@@ -1288,7 +1289,7 @@
   },
   {
     "design": "_14",
-    "path": "pages/settings/reminder",
+    "path": "pkg/settings/reminder",
     "title": "记账提醒",
     "controls": 30,
     "fields": 0,
@@ -1440,14 +1441,14 @@
       },
       {
         "element": "s14-14",
-        "label": "随手记账 · 刚刚 测试通知 🌿 今天有值得记录的美好生活吗？点击快速记一笔。 每日记账提醒 培养轻松记账的微习惯 提醒时间 21:30 在每晚放松时刻，用 1 分钟回顾今日花销 早间 09:00 午休 13:00 晚间 21:30 睡前 23:00 重复周期 每天重复 仅工作日 仅周末 每天 一 二 三 四 五 六 日 智能防漏记策略 智能防漏记检测 若当日已记账则不打扰；若无记录才温和推送 大额未记账感知 检测到大额账单短信或快捷支付凭据时提醒补记 周末轻量模式 周六日自动顺延至 22:00，享受悠闲假期 声音与触感 清脆水滴 清泉石上 林间微风 仅震动 轻柔触感震动反馈 锁屏通知卡片效果预览 随手记账 21:30 🌿 今天有值得记录的美好生活吗？ 轻触开启，用 10 秒记下今日的咖啡与微风。 免打扰与休假 跟随夜间睡眠专注模式 系统进入睡眠或勿扰状态时自动保持静音 休假免打扰模式 自定义假期区间，完全暂停日常提醒 未设置 发送一条测试通知 保存提醒设置",
+        "label": "拾账记 · 刚刚 测试通知 🌿 今天有值得记录的美好生活吗？点击快速记一笔。 每日记账提醒 培养轻松记账的微习惯 提醒时间 21:30 在每晚放松时刻，用 1 分钟回顾今日花销 早间 09:00 午休 13:00 晚间 21:30 睡前 23:00 重复周期 每天重复 仅工作日 仅周末 每天 一 二 三 四 五 六 日 智能防漏记策略 智能防漏记检测 若当日已记账则不打扰；若无记录才温和推送 大额未记账感知 检测到大额账单短信或快捷支付凭据时提醒补记 周末轻量模式 周六日自动顺延至 22:00，享受悠闲假期 声音与触感 清脆水滴 清泉石上 林间微风 仅震动 轻柔触感震动反馈 锁屏通知卡片效果预览 拾账记 21:30 🌿 今天有值得记录的美好生活吗？ 轻触开启，用 10 秒记下今日的咖啡与微风。 免打扰与休假 跟随夜间睡眠专注模式 系统进入睡眠或勿扰状态时自动保持静音 休假免打扰模式 自定义假期区间，完全暂停日常提醒 未设置 发送一条测试通知 保存提醒设置",
         "action": "test-reminder"
       }
     ]
   },
   {
     "design": "_15",
-    "path": "pages/achievement/index",
+    "path": "pkg/achievement/index",
     "title": "成就徽章",
     "controls": 14,
     "fields": 0,
@@ -1526,7 +1527,7 @@
   },
   {
     "design": "_16",
-    "path": "pages/achievement/unlocked",
+    "path": "pkg/achievement/unlocked",
     "title": "解锁成就",
     "controls": 3,
     "fields": 0,
@@ -1550,7 +1551,7 @@
   },
   {
     "design": "_17",
-    "path": "pages/record/index?type=income",
+    "path": "pkg/record/index?type=income",
     "title": "收入记账",
     "controls": 35,
     "fields": 0,
@@ -1731,11 +1732,11 @@
         "action": "save:record"
       }
     ],
-    "component": "components/ledger-record-income.uvue"
+    "component": "pkg/record/components/income-form.uvue"
   },
   {
     "design": "_18",
-    "path": "pages/record/index?type=transfer",
+    "path": "pkg/record/index?type=transfer",
     "title": "账户转账",
     "controls": 26,
     "fields": 0,
@@ -1871,11 +1872,11 @@
         "action": "save:record"
       }
     ],
-    "component": "components/ledger-record-transfer.uvue"
+    "component": "pkg/record/components/transfer-form.uvue"
   },
   {
     "design": "_19",
-    "path": "pages/account/edit",
+    "path": "pkg/manage/account/edit",
     "title": "新增账户",
     "controls": 28,
     "fields": 5,
@@ -2106,12 +2107,12 @@
       },
       {
         "element": "s20-239",
-        "label": "关于我们 已是最新版 随手记账 v2.4.0",
+        "label": "关于我们 已是最新版 拾账记 v1.0.0",
         "action": "go:7"
       },
       {
         "element": "s20-185",
-        "label": "系统与偏好 主题设置 浅色清爽模式 (跟随系统) 记账提醒 每日 21:30 定时提醒记账 资产隐私 开启面容 / 指纹解锁保护 隐私服务 严格守护您的本地账务隐私安全 关于我们 已是最新版 随手记账 v2.4.0",
+        "label": "系统与偏好 主题设置 浅色清爽模式 (跟随系统) 记账提醒 每日 21:30 定时提醒记账 资产隐私 开启面容 / 指纹解锁保护 隐私服务 严格守护您的本地账务隐私安全 关于我们 已是最新版 拾账记 v1.0.0",
         "action": "go:4"
       },
       {
@@ -2143,7 +2144,7 @@
   },
   {
     "design": "_21",
-    "path": "pages/record/index?type=expense",
+    "path": "pkg/record/index?type=expense",
     "title": "支出记账",
     "controls": 45,
     "fields": 2,
@@ -2374,11 +2375,11 @@
         "action": "save:record"
       }
     ],
-    "component": "components/ledger-record-expense.uvue"
+    "component": "pkg/record/components/expense-form.uvue"
   },
   {
     "design": "_22",
-    "path": "pages/profile/edit",
+    "path": "pkg/profile/edit",
     "title": "个人资料",
     "controls": 18,
     "fields": 0,
@@ -2477,7 +2478,7 @@
   },
   {
     "design": "_25",
-    "path": "pages/achievement/poster",
+    "path": "pkg/achievement/poster",
     "title": "成就海报",
     "controls": 16,
     "fields": 0,
@@ -2566,7 +2567,7 @@
   },
   {
     "design": "_26",
-    "path": "pages/ledger/search",
+    "path": "pkg/ledger/search",
     "title": "搜索账单",
     "controls": 24,
     "fields": 1,
@@ -2695,7 +2696,7 @@
   },
   {
     "design": "_27",
-    "path": "pages/wish/list",
+    "path": "pkg/wish/list",
     "title": "心愿清单",
     "controls": 25,
     "fields": 1,
@@ -2829,7 +2830,7 @@
   },
   {
     "design": "_28",
-    "path": "pages/wish/deposit",
+    "path": "pkg/wish/deposit",
     "title": "存入心愿金库",
     "controls": 21,
     "fields": 2,
@@ -2943,7 +2944,7 @@
   },
   {
     "design": "_29",
-    "path": "pages/wish/edit",
+    "path": "pkg/wish/edit",
     "title": "添加心愿商品",
     "controls": 25,
     "fields": 5,
@@ -3077,7 +3078,7 @@
   },
   {
     "design": "_30",
-    "path": "pages/wish/gallery",
+    "path": "pkg/wish/gallery",
     "title": "心愿卡片",
     "controls": 25,
     "fields": 1,
@@ -3211,7 +3212,7 @@
   },
   {
     "design": "_31",
-    "path": "pages/wish/detail",
+    "path": "pkg/wish/detail",
     "title": "心愿商品详情",
     "controls": 9,
     "fields": 0,
@@ -3265,7 +3266,7 @@
   },
   {
     "design": "_32",
-    "path": "pages/wish/withdraw",
+    "path": "pkg/wish/withdraw",
     "title": "金库转出",
     "controls": 15,
     "fields": 2,
@@ -3349,7 +3350,7 @@
   },
   {
     "design": "_33",
-    "path": "pages/auth/login",
+    "path": "pkg/auth/login",
     "title": "登录",
     "controls": 17,
     "fields": 3,
@@ -3443,7 +3444,7 @@
   },
   {
     "design": "_34",
-    "path": "pages/auth/register",
+    "path": "pkg/auth/register",
     "title": "注册用户",
     "controls": 14,
     "fields": 5,
@@ -3490,7 +3491,7 @@
       },
       {
         "element": "s34-107",
-        "label": "《随手记账用户协议》",
+        "label": "《拾账记用户协议》",
         "action": "go:4"
       },
       {
@@ -3500,7 +3501,7 @@
       },
       {
         "element": "s34-100",
-        "label": "我已认真阅读并同意 《随手记账用户协议》 与 《隐私保护指引》 ， 已了解本地沙盒加密机制。",
+        "label": "我已认真阅读并同意 《拾账记用户协议》 与 《隐私保护指引》 ， 已了解本地沙盒加密机制。",
         "action": "go:4"
       },
       {
@@ -3522,7 +3523,7 @@
   },
   {
     "design": "_35",
-    "path": "pages/auth/reset",
+    "path": "pkg/auth/reset",
     "title": "找回密码",
     "controls": 12,
     "fields": 5,

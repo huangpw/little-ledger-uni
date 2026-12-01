@@ -1,0 +1,142 @@
+<template>
+  <view class="record-cat-card">
+    <view class="record-cat-header">
+      <slot name="title"></slot>
+      <slot name="hint"></slot>
+    </view>
+    <view class="record-cat-grid" :data-design-id="income ? 'grid-income' : 'grid-expense'">
+      <view v-for="(row, rowIndex) in rows" :key="rowIndex" :class="rowIndex == 0 ? 'record-cat-space' : 'record-cat-row'">
+        <view
+          v-for="(category, index) in row"
+          :key="category.label"
+          :class="index == columns - 1 ? 'record-cat-last' : 'record-cat-item'"
+          @tap.stop="emit('select', category.label)"
+        >
+          <view :class="selected == category.label ? 'record-icon-cat' : 'record-cat-icon'">
+            <text class="record-cat-symbol" :style="{ color: selected == category.label ? '#006a42' : '#54615c' }">{{ category.icon }}</text>
+          </view>
+          <text :class="selected == category.label ? 'record-cat-ctr' : 'record-cat-label'">{{ category.label }}</text>
+        </view>
+        <view
+          v-for="spacer in columns - row.length"
+          :key="spacer"
+          :class="spacer == columns - row.length ? 'record-cat-last' : 'record-cat-item'"
+        ></view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+
+type Category = { label: string; icon: string };
+const props = defineProps({
+  income: { type: Boolean, default: false },
+  selected: { type: String, required: true }
+});
+const emit = defineEmits<{
+  (event: 'select', label: string): void
+}>();
+
+const expenseCategories: Category[] = [
+  { label: '餐饮', icon: '' },
+  { label: '交通', icon: '' },
+  { label: '购物', icon: '' },
+  { label: '娱乐', icon: '' },
+  { label: '住房', icon: '' },
+  { label: '医疗', icon: '' },
+  { label: '通讯', icon: '' },
+  { label: '学习', icon: '' },
+  { label: '人情', icon: '' },
+  { label: '其他', icon: '' }
+];
+const incomeCategories: Category[] = [
+  { label: '工资', icon: '' },
+  { label: '奖金', icon: '' },
+  { label: '兼职', icon: '' },
+  { label: '理财', icon: '' },
+  { label: '红包', icon: '' },
+  { label: '退款', icon: '' },
+  { label: '报销', icon: '' },
+  { label: '其他', icon: '' }
+];
+const columns = 5;
+const rows = computed((): Category[][] => {
+  const categories = props.income ? incomeCategories : expenseCategories;
+  return [categories.slice(0, columns), categories.slice(columns)];
+});
+</script>
+
+<style>
+.record-cat-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.record-cat-header {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.record-cat-grid { flex-direction: column; }
+
+.record-cat-row,
+.record-cat-space { flex-direction: row; }
+
+.record-cat-space { margin-bottom: 24rpx; }
+
+.record-cat-item,
+.record-cat-last {
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+
+.record-cat-item { margin-right: 24rpx; }
+
+.record-cat-icon,
+.record-icon-cat {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 92rpx;
+  height: 92rpx;
+  margin-bottom: 8rpx;
+  border-radius: 19228rpx;
+  background-color: #edeef0;
+}
+
+.record-icon-cat {
+  background-color: #d8e6df;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.record-cat-symbol {
+  font-family: LedgerSymbols;
+  font-size: 46rpx;
+  font-weight: 400;
+  line-height: 46rpx;
+  text-align: center;
+}
+
+.record-cat-label,
+.record-cat-ctr {
+  color: #54615c;
+  font-family: sans-serif;
+  font-size: 24rpx;
+  font-weight: 500;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.record-cat-ctr {
+  color: #006a42;
+  font-weight: 600;
+}
+</style>

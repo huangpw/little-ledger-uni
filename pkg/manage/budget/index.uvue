@@ -1,0 +1,1223 @@
+<!-- 预算管理: reconstructed from design _5. Native components, no embedded HTML. -->
+<template>
+	<page-shell>
+		<view class="screen">
+			<nav-bar title="预算管理" :show-logo="true" show-back :auto-back="false" @back="tap(0)"
+				avatar="/static/design/asset-c443370500d6.jpg" />
+			<view class="page-content-pad">
+				<view class="stack-full">
+					<view class="row-between-xs">
+						<view class="budget-month-ctr" @tap.stop="tap(1)" data-design-id="monthPickerTrigger"><text
+								class="icon-lg-xs"></text>
+							<text class="budget-date-label">2026年11月</text>
+							<text class="icon-base-subtle"></text>
+						</view>
+						<view class="inline-row"><text class="budget-date"> <text class="budget-badge"></text> 剩余 2 天 ·
+								周期正常 </text>
+							<view class="budget-icon-box" role="button" aria-label="预算规则说明" @tap.stop="tap(2)">
+								<text class="icon-lg-center" aria-hidden="true"></text>
+							</view>
+						</view>
+					</view>
+					<view class="stack-xs">
+						<view class="budget-card">
+							<view class="budget-row-between">
+								<view class="ledger-stack">
+									<view class="inline-row"><text class="budget-tracked">本月总预算</text>
+										<view class="inline-row" @tap.stop="tap(3)"><text
+												class="budget-icon-gray"></text></view>
+									</view>
+									<view class="row-mt-tight"><text class="budget-currency">¥</text>
+										<text class="num-hero-bold"
+											data-design-id="displayMasterBudget">{{ budgetDisplay }}</text>
+									</view>
+								</view>
+								<view class="budget-accent">
+									<text class="budget-status-icon" aria-hidden="true"></text>
+									<text class="budget-status-label">健康</text>
+								</view>
+							</view>
+							<view class="budget-stack">
+								<view class="row-between-space"><text class="text-sm-muted">已用 60.2%</text>
+									<text class="text-sm-muted">剩余 39.8%</text>
+								</view>
+								<view class="budget-card-fog-xs">
+									<view class="budget-prog-fill"></view>
+								</view>
+							</view>
+							<view class="budget-row-wrap">
+								<view class="budget-stack-space"><text class="text-cap-ctr">已用预算</text>
+									<text class="budget-sub-strong">¥4,819.50</text>
+								</view>
+								<view class="budget-stack-sm-xs"><text class="text-cap-ctr">剩余可用</text>
+									<text class="budget-sub-accent">¥3,180.50</text>
+								</view>
+								<view class="budget-sm"><text class="text-cap-ctr">建议日均额度</text>
+									<text class="budget-sub-strong">¥1,590.25</text>
+								</view>
+							</view>
+						</view>
+					</view>
+					<view class="stack-xs">
+						<view class="budget-out-card">
+							<view class="budget-icon-space"><text class="icon-title-accent"></text></view>
+							<view class="photo-heading">
+								<view class="ledger-between"><text class="text-md-strong">结余智能预测</text>
+									<text class="text-cap-accent-md">良好</text>
+								</view>
+								<text class="budget-sm-neutral"><text class="budget-sm-neutral"> 按当前节奏，预计月末支出约
+									</text><text class="budget-sm-md">¥5,120</text><text class="budget-sm-neutral">，有望存下
+									</text><text class="budget-sm-accent">¥2,880.00</text><text
+										class="budget-sm-neutral">。保持状态，本月将达成储蓄目标！ </text></text>
+							</view>
+						</view>
+					</view>
+					<view class="stack-space-mt">
+						<view class="row-between-xs">
+							<view class="inline-row"><text class="text-sub-strong-sm">各分类预算</text>
+								<text class="budget-cat-label">6 个分类</text>
+							</view>
+							<view class="inline-row">
+								<view class="budget-pill" @tap.stop="tap(4)"><text class="text-accent">批量调整</text>
+								</view>
+							</view>
+						</view>
+						<view class="stack" data-design-id="categoryList">
+							<view class="card-soft-shadow">
+								<view class="ledger-between">
+									<view class="inline-row">
+										<view class="budget-icon"><text class="budget-icon-amber"></text></view>
+										<view class="ledger-stack">
+											<view class="inline-row"><text class="text-md-md-gap-sm">餐饮美食</text>
+												<text class="budget-badge-amber">轻度偏快</text>
+											</view>
+											<text class="text-sm-muted">剩余 ¥513.20 (可用2天)</text>
+										</view>
+									</view>
+									<view class="ledger-stack">
+										<view class="ledger-wrapped-row"><text class="budget-num-md-bold">76.7%</text>
+										</view>
+										<view class="ledger-wrapped-row"><text class="budget-muted">¥1,686.8 /
+												¥2,200</text></view>
+									</view>
+								</view>
+								<view class="budget-card-fog">
+									<view class="budget-dot"></view>
+								</view>
+							</view>
+							<view class="card-soft-shadow">
+								<view class="ledger-between">
+									<view class="inline-row">
+										<view class="budget-icon-pink"><text class="budget-icon-danger"></text></view>
+										<view class="ledger-stack">
+											<view class="inline-row"><text class="text-md-md-gap-sm">日用购物</text>
+												<text class="budget-badge-left">已超80%</text>
+											</view>
+											<text class="text-sm-muted">剩余 ¥295.12 (请减速)</text>
+										</view>
+									</view>
+									<view class="ledger-stack">
+										<view class="ledger-wrapped-row"><text class="budget-number-bold">80.3%</text>
+										</view>
+										<view class="ledger-wrapped-row"><text class="budget-muted">¥1,204.8 /
+												¥1,500</text></view>
+									</view>
+								</view>
+								<view class="budget-card-fog">
+									<view class="budget-dot-a"></view>
+								</view>
+							</view>
+							<view class="card-soft-shadow">
+								<view class="ledger-between">
+									<view class="inline-row">
+										<view class="icon-box-sage"><text class="icon-lg-title"></text></view>
+										<view class="ledger-stack">
+											<view class="inline-row"><text class="text-md-md-gap-sm">市内交通</text>
+												<text class="budget-cap-accent">正常健康</text>
+											</view>
+											<text class="text-sm-muted">剩余 ¥277.07</text>
+										</view>
+									</view>
+									<view class="ledger-stack">
+										<view class="ledger-wrapped-row"><text class="budget-num-md-bold">72.3%</text>
+										</view>
+										<view class="ledger-wrapped-row"><text class="budget-muted">¥722.9 /
+												¥1,000</text></view>
+									</view>
+								</view>
+								<view class="budget-card-fog">
+									<view class="budget-dot-ctr"></view>
+								</view>
+							</view>
+							<view class="card-soft-shadow">
+								<view class="ledger-between">
+									<view class="inline-row">
+										<view class="icon-box"><text class="budget-icon-muted"></text></view>
+										<view class="ledger-stack">
+											<view class="inline-row"><text class="text-md-md-gap-sm">住房物业</text>
+												<text class="budget-badge-muted">充裕平稳</text>
+											</view>
+											<text class="text-sm-muted">剩余 ¥621.66</text>
+										</view>
+									</view>
+									<view class="ledger-stack">
+										<view class="ledger-wrapped-row"><text class="budget-num-md-bold">48.2%</text>
+										</view>
+										<view class="ledger-wrapped-row"><text class="budget-muted">¥578.3 /
+												¥1,200</text></view>
+									</view>
+								</view>
+								<view class="budget-card-fog">
+									<view class="budget-dot-accent"></view>
+								</view>
+							</view>
+							<view class="card-soft-shadow">
+								<view class="ledger-between">
+									<view class="inline-row">
+										<view class="icon-box"><text class="budget-icon-muted"></text></view>
+										<view class="ledger-stack">
+											<view class="inline-row"><text class="text-md-md-gap-sm">休闲娱乐</text>
+												<text class="budget-badge-muted">充裕</text>
+											</view>
+											<text class="text-sm-muted">剩余 ¥414.44</text>
+										</view>
+									</view>
+									<view class="ledger-stack">
+										<view class="ledger-wrapped-row"><text class="budget-num-md-bold">48.2%</text>
+										</view>
+										<view class="ledger-wrapped-row"><text class="budget-muted">¥385.5 / ¥800</text>
+										</view>
+									</view>
+								</view>
+								<view class="budget-card-fog">
+									<view class="budget-dot-accent"></view>
+								</view>
+							</view>
+							<view class="card-soft-flush">
+								<view class="ledger-between">
+									<view class="inline-row">
+										<view class="icon-box"><text class="budget-icon-muted"></text></view>
+										<view class="ledger-stack">
+											<view class="inline-row"><text class="text-md-md-gap-sm">医疗通讯</text>
+												<text class="budget-badge-muted">充裕</text>
+											</view>
+											<text class="text-sm-muted">剩余 ¥359.01</text>
+										</view>
+									</view>
+									<view class="ledger-stack">
+										<view class="ledger-wrapped-row"><text class="budget-num-md-bold">40.1%</text>
+										</view>
+										<view class="ledger-wrapped-row"><text class="budget-muted">¥240.9 / ¥600</text>
+										</view>
+									</view>
+								</view>
+								<view class="budget-card-fog">
+									<view class="budget-dot-b"></view>
+								</view>
+							</view>
+						</view>
+					</view>
+					<view class="stack-space-mt">
+						<view class="budget-card-white">
+							<view class="inline-row">
+								<text class="budget-rules-icon" aria-hidden="true"></text>
+								<text class="budget-label-b">智能预算规则与提醒</text>
+							</view>
+							<view class="budget-row-a">
+								<view class="stack-right-inset">
+									<view class="ledger-wrapped-row"><text class="budget-label">预算超支预警 (80%)</text>
+									</view>
+									<text class="text-sm-neutral">当某分类支出超过设定阈值时推送高优提醒</text>
+								</view>
+								<app-switch v-model="toggle0" data-design-id="toggleAlert" />
+							</view>
+							<view class="budget-row-fog"></view>
+							<view class="budget-row-a">
+								<view class="stack-right-inset">
+									<view class="ledger-wrapped-row"><text class="budget-label">未用完预算结转至下月</text></view>
+									<text class="text-sm-neutral">结余将自动扩充次月的弹性心愿资金池</text>
+								</view>
+								<app-switch v-model="toggle1" data-design-id="toggleRollover" />
+							</view>
+						</view>
+					</view>
+					<action-bar row safe-area>
+						<action-btn label="调整总预算" icon="" :weight="1" @press="tap(5)" />
+						<action-btn label="新增分类" icon="" variant="secondary" :weight="1" spaced @press="tap(6)" />
+					</action-bar>
+				</view>
+			</view>
+		</view>
+	</page-shell>
+	<view v-if="rulesOpen" class="budget-rules-overlay">
+		<view class="budget-rules-dismiss" @tap="closeBudgetRules" @touchmove.stop.prevent />
+		<view class="budget-rules-row">
+			<view class="budget-rules-side" @tap="closeBudgetRules" @touchmove.stop.prevent />
+			<view class="budget-rules-panel" role="dialog" aria-modal="true" aria-label="预算规则说明">
+				<view class="budget-rules-header">
+					<text class="text-sub-strong">预算规则说明</text>
+					<view class="icon-box-fog" role="button" aria-label="关闭预算规则说明" @tap="closeBudgetRules">
+						<text class="budget-rules-close" aria-hidden="true"></text>
+					</view>
+				</view>
+				<view class="budget-rule">
+					<text class="budget-label">月度总预算</text>
+					<text class="text-sm-neutral">按月规划整体支出。已用预算表示当月已计入预算的支出，剩余可用额度为总预算减去已用预算。</text>
+				</view>
+				<view class="budget-rule">
+					<text class="budget-label">分类预算</text>
+					<text class="text-sm-neutral">可为餐饮、交通等支出分类分别设置月度限额，并在各分类预算卡片中查看使用进度和剩余额度。</text>
+				</view>
+				<view class="budget-rule">
+					<text class="budget-label">预算预警</text>
+					<text class="text-sm-neutral">分类预算的预警阈值为该分类限额的 80%。可在「智能预算规则与提醒」中设置预警开关。</text>
+				</view>
+				<view class="budget-rule">
+					<text class="budget-label">月末结转</text>
+					<text class="text-sm-neutral">可选择是否将当月未使用的预算额度计入下月预算。</text>
+				</view>
+			</view>
+			<view class="budget-rules-side" @tap="closeBudgetRules" @touchmove.stop.prevent />
+		</view>
+		<view class="budget-rules-dismiss" @tap="closeBudgetRules" @touchmove.stop.prevent />
+	</view>
+	<view class="budget-modal" v-if="budgetOpen" data-design-id="budgetModal">
+		<view class="budget-modal-mask" @tap="closeBudgetEditor" @touchmove.stop.prevent />
+		<view class="budget-card-extra">
+			<view class="budget-dot-silver"></view>
+			<view class="row-between-lg"><text class="text-sub-strong">调整11月总预算</text>
+				<view class="icon-box-fog" role="button" aria-label="关闭预算调整" @tap="closeBudgetEditor"><text class="icon-lg-center"></text>
+				</view>
+			</view>
+			<text class="budget-sm-muted">调整总额后，各子分类的参考可用额度将自动平滑换算。</text>
+			<view class="budget-panel"><text class="budget-currency-a">¥</text>
+				<input class="budget-input-left" v-model="field0" placeholder="" :maxlength="140"
+					type="digit" placeholder-class="placeholder" data-field="inputBudgetVal"
+					data-design-id="inputBudgetVal" />
+			</view>
+			<view class="budget-row">
+				<view class="budget-pill-space" @tap.stop="tap(8)"><text
+						class="budget-cap-md-ctr">¥6,000</text></view>
+				<view class="budget-pill-sage" @tap.stop="tap(9)"><text
+						class="budget-cap-strong">¥8,000</text></view>
+				<view class="budget-pill-fog" @tap.stop="tap(10)"><text
+						class="budget-cap-md-ctr">¥10,000</text></view>
+				<view class="budget-pill-space" @tap.stop="tap(11)"><text
+						class="budget-cap-md-ctr">¥12,000</text></view>
+			</view>
+			<action-bar>
+				<action-btn label="确认更新预算" @press="tap(12)" />
+			</action-bar>
+		</view>
+	</view>
+</template>
+<script setup lang="uts">
+	import ActionBar from '@/components/action-bar.uvue';
+	import ActionBtn from '@/components/action-btn.uvue';
+	import AppSwitch from '@/components/app-switch.uvue';
+	import NavBar from '@/components/nav-bar.uvue';
+	import PageShell from '@/components/page-shell.uvue';
+	import { ref, computed, onMounted } from 'vue';
+	import { useLedgerScreen } from '@/services/screen';
+	import BillList from '@/components/bill-list.uvue';
+	import AddList from '@/components/add-list.uvue';
+	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(5);
+
+	function formatMoney(value : number) : string { return money(value); }
+	const field0 = ref("8000.00");
+	const toggle0 = ref(true);
+	const toggle1 = ref(false);
+	const rulesOpen = ref(false);
+
+	function closeBudgetRules() {
+		rulesOpen.value = false;
+	}
+
+	function closeBudgetEditor() {
+		budgetOpen.value = false;
+	}
+	onMounted(() => {
+		const raw = uni.getStorageSync('little-ledger.screen.5');
+		if (typeof raw == 'string' && raw.length > 0) {
+			try {
+				const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+				if (typeof values["inputBudgetVal"] == 'string') field0.value = values["inputBudgetVal"] as string;
+				if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
+				if (typeof values["toggle1"] == 'string') toggle1.value = values["toggle1"] == 'true';
+			} catch (_) { }
+		}
+	});
+	const actions : string[] = ["back", "month", "rules", "budget", "budget", "budget", "go:3", "", "value:budget:6000.00", "value:budget:8000.00", "value:budget:10000.00", "value:budget:12000.00", "save:budget"];
+	const labels : string[] = ["", "2026年11月", "", "", "批量调整", "调整总预算", "新增分类", "", "¥6,000", "¥8,000", "¥10,000", "¥12,000", "确认更新预算"];
+	function tap(index : number) {
+		const action = actions[index];
+		if (action == 'rules') {
+			rulesOpen.value = true;
+			return;
+		}
+		const values = { "inputBudgetVal": field0.value, "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString() };
+		dispatch(action, labels[index], values);
+	}
+</script>
+
+
+<style>
+	.budget-month-ctr {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding: 12rpx 24rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 4rpx 16rpx 0rpx rgba(0, 0, 0, 0.03);
+	}
+
+	.budget-date-label {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.budget-date {
+		padding: 8rpx 20rpx;
+		background-color: rgba(216, 230, 223, 0.6);
+		color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.budget-badge {
+		width: 2rpx;
+		height: 12rpx;
+		background-color: rgb(0, 106, 66);
+		color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		font-size: 22rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 26rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-icon-box {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 62rpx;
+		height: 62rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(255, 255, 255);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 4rpx 16rpx 0rpx rgba(0, 0, 0, 0.03);
+	}
+
+	.budget-card {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		padding: 38rpx;
+		background-color: rgb(255, 255, 255);
+		border-width: 2rpx;
+		border-color: rgba(188, 202, 191, 0.3);
+		border-radius: 24rpx;
+		box-shadow: 0rpx 4rpx 16rpx 0rpx rgba(0, 0, 0, 0.03);
+		overflow: hidden;
+		margin-bottom: 24rpx;
+	}
+
+	.budget-row-between {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		z-index: 10;
+		align-items: flex-start;
+		justify-content: space-between;
+	}
+
+	.budget-tracked {
+		color: rgb(61, 74, 65);
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		letter-spacing: 2rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 12rpx;
+	}
+
+	.budget-icon-gray {
+		color: rgb(61, 74, 65);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 28rpx;
+		letter-spacing: 2rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.budget-currency {
+		color: rgb(25, 28, 30);
+		opacity: 0.9;
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		letter-spacing: -2rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.budget-accent {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		flex-shrink: 0;
+		padding: 8rpx 20rpx;
+		background-color: rgba(216, 230, 223, 0.6);
+		border-radius: 19228rpx;
+	}
+
+	.budget-status-icon, .budget-status-label {
+		color: rgb(0, 106, 66);
+		line-height: 32rpx;
+	}
+
+	.budget-status-icon {
+		font-family: LedgerSymbols;
+		font-size: 26rpx;
+		margin-right: 8rpx;
+	}
+
+	.budget-status-label {
+		font-size: 24rpx;
+		font-weight: 500;
+	}
+
+	.budget-stack {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		z-index: 10;
+		margin-top: 38rpx;
+	}
+
+	.budget-card-fog-xs {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		height: 20rpx;
+		padding: 4rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		overflow: hidden;
+	}
+
+	.budget-row-wrap {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		z-index: 10;
+		padding-top: 30rpx;
+		margin-top: 38rpx;
+		border-top-width: 2rpx;
+		border-color: rgb(237, 238, 240);
+		flex-wrap: wrap;
+		align-items: stretch;
+	}
+
+	.budget-stack-space {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		width: 31.6456%;
+		margin-right: 2.5316%;
+		margin-bottom: 16rpx;
+	}
+
+	.budget-sub-strong {
+		margin-top: 8rpx;
+		color: rgb(25, 28, 30);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 42rpx;
+		letter-spacing: -2rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.budget-stack-sm-xs {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding-right: 8rpx;
+		padding-left: 8rpx;
+		border-right-width: 2rpx;
+		border-left-width: 2rpx;
+		border-color: rgb(237, 238, 240);
+		width: 31.6456%;
+		margin-right: 2.5316%;
+		margin-bottom: 16rpx;
+	}
+
+	.budget-sub-accent {
+		margin-top: 8rpx;
+		color: rgb(0, 106, 66);
+		font-size: 30rpx;
+		font-weight: 700;
+		font-family: sans-serif;
+		line-height: 42rpx;
+		letter-spacing: -2rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.budget-sm {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		width: 31.6456%;
+		margin-bottom: 16rpx;
+	}
+
+	.budget-out-card {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-start;
+		padding: 24rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 24rpx;
+		box-shadow: 0rpx 4rpx 16rpx 0rpx rgba(0, 0, 0, 0.03);
+		margin-bottom: 24rpx;
+	}
+
+	.budget-icon-space {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 70rpx;
+		height: 70rpx;
+		align-items: center;
+		justify-content: center;
+		margin-top: 4rpx;
+		background-color: rgba(216, 230, 223, 0.8);
+		border-radius: 19228rpx;
+		margin-right: 24rpx;
+	}
+
+	.budget-sm-neutral {
+		margin-top: 8rpx;
+		color: rgb(61, 74, 65);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-sm-md {
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-sm-accent {
+		color: rgb(0, 106, 66);
+		font-size: 26rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-cat-label {
+		padding: 4rpx 16rpx;
+		background-color: rgb(231, 232, 234);
+		color: rgb(84, 97, 92);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-pill {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 8rpx 16rpx;
+		border-radius: 8rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-icon {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 76rpx;
+		height: 76rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(255, 251, 235);
+		border-radius: 19228rpx;
+		margin-right: 24rpx;
+	}
+
+	.budget-icon-amber {
+		color: rgb(217, 119, 6);
+		font-size: 42rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-badge-amber {
+		padding: 4rpx 16rpx;
+		background-color: rgb(255, 251, 235);
+		color: rgb(180, 83, 9);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-num-md-bold {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 700;
+		font-family: LedgerNumbers;
+		line-height: 38rpx;
+		text-align: right;
+	}
+
+	.budget-muted {
+		color: rgb(84, 97, 92);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: right;
+	}
+
+	.budget-card-fog {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		height: 16rpx;
+		margin-top: 24rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		overflow: hidden;
+	}
+
+	.budget-dot {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 76.7%;
+		height: 100%;
+		background-image: linear-gradient(to right, rgb(251, 191, 36), rgb(245, 158, 11));
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-icon-pink {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 76rpx;
+		height: 76rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(255, 218, 216);
+		border-radius: 19228rpx;
+		margin-right: 24rpx;
+	}
+
+	.budget-icon-danger {
+		color: rgb(168, 47, 52);
+		font-size: 42rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-badge-left {
+		padding: 4rpx 16rpx;
+		background-color: rgb(255, 218, 216);
+		color: rgb(168, 47, 52);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-number-bold {
+		color: rgb(168, 47, 52);
+		font-size: 28rpx;
+		font-weight: 700;
+		font-family: LedgerNumbers;
+		line-height: 38rpx;
+		text-align: right;
+	}
+
+	.budget-dot-a {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 80.3%;
+		height: 100%;
+		background-image: linear-gradient(to right, rgb(202, 72, 74), rgb(168, 47, 52));
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-cap-accent {
+		padding: 4rpx 16rpx;
+		background-color: rgba(216, 230, 223, 0.6);
+		color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-dot-ctr {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 72.3%;
+		height: 100%;
+		background-color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-icon-muted {
+		color: rgb(84, 97, 92);
+		font-size: 42rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-badge-muted {
+		padding: 4rpx 16rpx;
+		background-color: rgb(237, 238, 240);
+		color: rgb(84, 97, 92);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-dot-accent {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 48.2%;
+		height: 100%;
+		background-color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-dot-b {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 40.1%;
+		height: 100%;
+		background-color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-card-white {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 24rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 24rpx;
+		box-shadow: 0rpx 4rpx 16rpx 0rpx rgba(0, 0, 0, 0.03);
+	}
+
+	.budget-rules-icon {
+		color: #006a42;
+		font-family: LedgerSymbols;
+		font-size: 38rpx;
+		line-height: 46rpx;
+		flex-shrink: 0;
+		margin-right: 16rpx;
+	}
+
+	.budget-label-b {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-row-a {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 8rpx;
+		padding-bottom: 8rpx;
+		margin-top: 30rpx;
+	}
+
+	.budget-label {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+	}
+
+	.budget-row-fog {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		height: 2rpx;
+		margin-top: 30rpx;
+		background-color: rgb(237, 238, 240);
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-rules-overlay, .budget-modal {
+		position: fixed;
+		top: 0rpx;
+		right: 0rpx;
+		bottom: 0rpx;
+		left: 0rpx;
+		z-index: 1002;
+	}
+
+	.budget-rules-overlay {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.budget-rules-row {
+		width: 100%;
+		flex-direction: row;
+		align-items: stretch;
+	}
+
+	.budget-rules-dismiss, .budget-rules-side {
+		background-color: rgba(0, 0, 0, 0.4);
+	}
+
+	.budget-rules-dismiss {
+		width: 100%;
+		flex: 1;
+	}
+
+	.budget-rules-side {
+		width: 6%;
+		flex-shrink: 0;
+		align-self: stretch;
+	}
+
+	.budget-modal-mask {
+		position: absolute;
+		top: 0rpx;
+		left: 0rpx;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.4);
+	}
+
+	.budget-rules-panel {
+		position: relative;
+		z-index: 1;
+		box-sizing: border-box;
+		width: 88%;
+		padding: 28rpx;
+		border-radius: 24rpx;
+		background-color: #ffffff;
+		box-shadow: 0rpx 12rpx 48rpx rgba(0, 0, 0, 0.16);
+	}
+
+	.budget-rules-header {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.budget-rules-close {
+		color: #3d4a41;
+		font-family: LedgerSymbols;
+		font-size: 34rpx;
+		line-height: 44rpx;
+		text-align: center;
+	}
+
+	.budget-rule {
+		margin-top: 18rpx;
+		padding-top: 18rpx;
+		border-top: 2rpx solid #edf0ed;
+	}
+
+	.budget-modal {
+		flex-direction: column;
+		align-items: flex-end;
+		justify-content: center;
+	}
+
+	.budget-card-extra {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		max-width: 924rpx;
+		padding: 46rpx;
+		background-color: rgb(255, 255, 255);
+		border-top-left-radius: 30rpx;
+		border-top-right-radius: 30rpx;
+		box-shadow: 0rpx 48rpx 96rpx -24rpx rgba(0, 0, 0, 0.25);
+		transform: none;
+	}
+
+	.budget-dot-silver {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 76rpx;
+		height: 8rpx;
+		margin-right: auto;
+		margin-bottom: 30rpx;
+		margin-left: auto;
+		background-color: rgb(231, 232, 234);
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-sm-muted {
+		margin-bottom: 30rpx;
+		color: rgb(84, 97, 92);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.budget-panel {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding: 24rpx;
+		margin-bottom: 46rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.budget-currency-a {
+		color: rgb(0, 106, 66);
+		font-size: 30rpx;
+		font-weight: 700;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+	.budget-input-left {
+		width: 100%;
+		color: rgb(25, 28, 30);
+		font-size: 40rpx;
+		font-weight: 700;
+		font-family: LedgerNumbers;
+		/* #ifndef APP-ANDROID */
+		line-height: 52rpx;
+		letter-spacing: -2rpx;
+		/* #endif */
+		text-align: left;
+		flex-shrink: 1;
+		/* #ifdef APP-ANDROID */
+		height: 52rpx;
+		/* #endif */
+		/* #ifndef APP-ANDROID */
+		height: 44rpx;
+		/* #endif */
+		min-width: 0;
+	}
+
+	.budget-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		margin-bottom: 46rpx;
+		flex-wrap: wrap;
+		align-items: stretch;
+	}
+
+	.budget-pill-space {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding-top: 12rpx;
+		padding-bottom: 12rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 16rpx;
+		width: 31.8436%;
+		margin-right: 2.2346%;
+		margin-bottom: 16rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-cap-md-ctr {
+		color: rgb(25, 28, 30);
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+	}
+
+	.budget-pill-sage {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding-top: 12rpx;
+		padding-bottom: 12rpx;
+		background-color: rgb(216, 230, 223);
+		border-radius: 16rpx;
+		width: 31.8436%;
+		margin-right: 2.2346%;
+		margin-bottom: 16rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.budget-cap-strong {
+		color: rgb(0, 106, 66);
+		font-size: 24rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+	}
+
+	.budget-pill-fog {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding-top: 12rpx;
+		padding-bottom: 12rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 16rpx;
+		width: 31.8436%;
+		margin-bottom: 16rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+</style>

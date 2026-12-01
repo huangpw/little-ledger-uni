@@ -1,0 +1,19 @@
+import { ref } from 'vue';
+
+export type Wallpaper = { theme: string; title: string; src: string };
+
+export const featuredWallpapers: Wallpaper[] = [
+  { theme: '数码', title: '复古相机', src: '/static/design/asset-3d35f9c5a7fa.jpg' },
+  { theme: '品质', title: '复古音箱', src: '/static/design/asset-b4ddba2daa94.jpg' },
+  { theme: '旅行', title: '户外露营', src: '/static/design/asset-e848a3059e8c.jpg' },
+  { theme: '学习', title: '阅读角落', src: '/static/design/asset-515f054f73a4.jpg' }
+];
+
+export const wallpapers = featuredWallpapers.concat([
+  { theme: '数码', title: '微单相机', src: '/static/design/asset-33ff2146dc69.jpg' },
+  { theme: '品质', title: '无线耳机', src: '/static/design/asset-cf07d6f14fe0.jpg' },
+  { theme: '旅行', title: '川西自驾', src: '/static/design/asset-62a21dc0ab8b.jpg' },
+  { theme: '学习', title: '彩墨阅读器', src: '/static/design/asset-e57fb064849f.jpg' }
+] as Wallpaper[]);
+
+export const wallpaperSelection = ref('');

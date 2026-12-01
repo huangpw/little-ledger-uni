@@ -1,0 +1,267 @@
+<template>
+  <view class="card-clip-pad" @tap.stop="openAchievements">
+    <view class="row-top-aligned" @tap.stop="openProfile">
+      <view class="profile-stack">
+        <view class="profile-card-mint">
+          <image class="rounded-image-full" src="/static/design/asset-c443370500d6.jpg" mode="aspectFill"></image>
+        </view>
+        <view class="profile-overlay">
+          <text class="user-xs-white-md">百日</text>
+        </view>
+      </view>
+      <view class="user-stack-space">
+        <view class="ledger-wrapped-row">
+          <text class="text-strong">{{ nickname }}</text>
+          <view class="user-badge-forest">
+            <text class="icon-sm-accent" aria-hidden="true"></text>
+            <text class="user-badge-text">已连续记账 128 天</text>
+          </view>
+        </view>
+        <view class="ledger-icon-row">
+          <view class="profile-panel">
+            <text class="icon-sm-accent-xs"></text>
+            <text class="user-cap-accent-md">佩戴中 ·「百日自律」勋章</text>
+          </view>
+        </view>
+        <text class="user-sm-gray-clip">ID: 88291034 · 已记录 362 笔账目</text>
+        <view class="ledger-icon-row">
+          <view class="user-panel-surf">
+            <text class="user-icon-accent"></text>
+            <text class="text-cap-gray-md">日常生活账本</text>
+          </view>
+        </view>
+      </view>
+      <view class="profile-row">
+        <text class="profile-icon-faint"></text>
+      </view>
+    </view>
+    <view class="profile-badge-card">
+      <view class="ledger-icon-row">
+        <text class="profile-lg-gap-sm">🌱</text>
+        <text class="text-sm-gray-clip">&quot;坚持记账第 18 周，生活更有掌控感！&quot;</text>
+      </view>
+      <view class="badge-action">
+        <text class="user-badge-label">成就徽章 3/6</text>
+        <text class="icon-body-accent" aria-hidden="true"></text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { loadLedger, nickname } from '@/services/ledger';
+import { openScreen } from '@/services/screen';
+
+loadLedger();
+
+function openProfile() {
+  openScreen(22);
+}
+
+function openAchievements() {
+  openScreen(15);
+}
+
+defineOptions({ styleIsolation: 'app' });
+</script>
+
+<style>
+.profile-stack {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  /* 让徽标叠在头像边缘，同时留在头像容器内。 */
+  padding-right: 12rpx;
+  padding-bottom: 12rpx;
+  margin-right: 12rpx;
+}
+
+.profile-card-mint {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 116rpx;
+  height: 116rpx;
+  background-color: rgb(128, 250, 185);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  padding: 4rpx;
+}
+
+.profile-overlay {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  right: 4rpx;
+  bottom: 4rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  padding: 4rpx 8rpx;
+}
+
+.user-xs-white-md {
+  color: rgb(255, 255, 255);
+  font-size: 20rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.user-stack-space {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  min-width: 0rpx;
+  margin-right: 24rpx;
+}
+
+.user-badge-forest {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 4rpx 12rpx;
+  background-color: rgb(216, 230, 223);
+  border-radius: 19228rpx;
+}
+
+.user-badge-text {
+  margin-left: 4rpx;
+  color: rgb(18, 30, 26);
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+}
+
+.profile-panel {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  background-color: rgba(216, 230, 223, 0.6);
+  border-radius: 19228rpx;
+  margin-top: 8rpx;
+}
+
+.user-cap-accent-md {
+  color: rgb(0, 106, 66);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.user-sm-gray-clip {
+  color: rgb(61, 74, 65);
+  overflow: hidden;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 8rpx;
+}
+
+.user-panel-surf {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 19228rpx;
+  margin-top: 12rpx;
+}
+
+.user-icon-accent {
+  color: rgb(0, 106, 66);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 26rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.profile-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: center;
+}
+
+.profile-icon-faint {
+  color: rgb(188, 202, 191);
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.profile-badge-card {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  margin-top: 30rpx;
+  background-color: rgba(242, 244, 246, 0.7);
+  border-radius: 16rpx;
+}
+
+.profile-lg-gap-sm {
+  color: rgb(25, 28, 30);
+  font-size: 30rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.badge-action {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.user-badge-label {
+  color: rgb(0, 106, 66);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  margin-right: 8rpx;
+}
+</style>

@@ -1,0 +1,520 @@
+.cats-list-hint {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background-color: rgba(216, 230, 223, 0.5);
+  border-radius: 24rpx;
+}
+
+.cats-list-hint-text {
+  color: rgb(90, 103, 98);
+  overflow: hidden;
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cats-card-white {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 12rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 30rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-top: 0rpx;
+  margin-bottom: 0rpx;
+}
+
+.categories-panel {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  margin-bottom: 8rpx;
+}
+
+.cats-icon-amber {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(254, 243, 199);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon {
+  color: rgb(180, 83, 9);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-md-clip-sm {
+  color: rgb(25, 28, 30);
+  overflow: hidden;
+  font-size: 28rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 16rpx;
+}
+
+.cats-badge-forest {
+  padding-right: 12rpx;
+  padding-left: 12rpx;
+  background-color: rgb(128, 250, 185);
+  color: rgb(0, 82, 50);
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-icon-pale {
+  color: rgb(109, 122, 112);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 26rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 16rpx;
+}
+
+.cats-row-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  height: 2rpx;
+  margin-right: 24rpx;
+  margin-left: 24rpx;
+  background-color: rgb(237, 238, 240);
+  margin-bottom: 8rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cats-icon-space {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(255, 228, 230);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-pink {
+  color: rgb(225, 29, 72);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-badge {
+  padding-right: 12rpx;
+  padding-left: 12rpx;
+  background-color: rgb(237, 238, 240);
+  color: rgb(84, 97, 92);
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-icon-mint {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(204, 251, 241);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-forest {
+  color: rgb(15, 118, 110);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-txns-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  border-radius: 24rpx;
+}
+
+.cats-icon-lt {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(226, 232, 240);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-navy {
+  color: rgb(51, 65, 85);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-txns-label {
+  padding-right: 12rpx;
+  padding-left: 12rpx;
+  background-color: rgb(216, 230, 223);
+  color: rgb(90, 103, 98);
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-badge-body-sm {
+  width: 12rpx;
+  height: 26rpx;
+  background-color: rgb(0, 134, 85);
+  color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.cats-icon-box-lt {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(243, 232, 255);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-lt-blue {
+  color: rgb(126, 34, 206);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-icon-box-lt-a {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(207, 250, 254);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-a-navy {
+  color: rgb(21, 94, 117);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-icon-box {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(255, 251, 235);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-brown {
+  color: rgb(146, 64, 14);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-icon-box-pink {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(252, 231, 243);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-a-pink {
+  color: rgb(190, 24, 93);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-badge-subtle {
+  width: 12rpx;
+  height: 26rpx;
+  background-color: rgb(109, 122, 112);
+  color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.cats-icon-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(241, 245, 249);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-b-navy {
+  color: rgb(71, 85, 105);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-icon-box-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(245, 245, 245);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-coal {
+  color: rgb(115, 115, 115);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-num-sm-accent {
+  color: rgb(0, 106, 66);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-icon-box-mint {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(209, 250, 229);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-box-lt-b {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(219, 234, 254);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-a {
+  color: rgb(29, 78, 216);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-icon-amber-a {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(255, 237, 213);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-a-amber {
+  color: rgb(194, 65, 12);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.cats-icon-pink-a {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(254, 226, 226);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+}
+
+.cats-icon-b-pink {
+  color: rgb(220, 38, 38);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}

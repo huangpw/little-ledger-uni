@@ -1,0 +1,569 @@
+<template>
+  <page-shell>
+    <view class="screen">
+      <nav-bar title="记账提醒" show-back avatar="/static/design/asset-c443370500d6.jpg" />
+      <view class="page-content-pad">
+        <view class="card-rounded">
+          <view class="row-between-bottom">
+            <view class="remind-main-title">
+              <view class="remind-icon-sage"><text class="icon-xl-accent"></text></view>
+              <view class="remind-copy">
+                <text class="text-sub-strong">每日记账提醒</text>
+                <text class="remind-description">培养轻松记账的微习惯</text>
+              </view>
+            </view>
+            <app-switch v-model="masterEnabled" data-design-id="master-switch" />
+          </view>
+
+          <view class="remind-time-panel">
+            <text class="remind-caption">提醒时间</text>
+            <view class="remind-time-control" role="button" aria-label="调整提醒时间"
+              data-design-id="edit-time-trigger" @tap="openTimePicker">
+              <text class="remind-now-time" data-design-id="current-time-display">{{ reminderTime }}</text>
+              <view class="remind-time-edit"><text class="icon-lg-pale-ctr"></text></view>
+            </view>
+            <text class="remind-time-note">用 1 分钟回顾今日花销</text>
+            <view v-for="(row, index) in timeRows" :key="index" class="remind-choice-row">
+              <view v-for="preset in row" :key="preset.value" class="remind-choice-cell">
+                <view :class="reminderTime == preset.value ? 'remind-time-selected' : 'remind-time-choice'"
+                  role="button" :aria-pressed="reminderTime == preset.value" @tap="selectTime(preset.value)">
+                  <text :class="reminderTime == preset.value ? 'remind-time-selected-text' : 'remind-option-text'">
+                    {{ preset.label + ' ' + preset.value }}
+                  </text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="card-rounded">
+          <view class="row-between-space">
+            <view class="inline-row">
+              <text class="icon-title-gap-xs"></text>
+              <text class="text-sub-strong">重复周期</text>
+            </view>
+            <text class="remind-badge">{{ repeatSummary }}</text>
+          </view>
+          <view class="remind-segments">
+            <view v-for="preset in repeatPresets" :key="preset.value"
+              :class="repeatDays == preset.value ? 'remind-segment-selected' : 'remind-segment'"
+              role="button" :aria-pressed="repeatDays == preset.value" @tap="repeatDays = preset.value">
+              <text :class="repeatDays == preset.value ? 'remind-option-selected-text' : 'remind-option-text'">{{ preset.label }}</text>
+            </view>
+          </view>
+          <view class="remind-week">
+            <view v-for="(day, index) in weekdays" :key="day"
+              :class="daySelected(index) ? 'remind-day-selected' : 'remind-day'"
+              role="button" :aria-label="'星期' + day" :aria-pressed="daySelected(index)" @tap="toggleDay(index)">
+              <text :class="daySelected(index) ? 'remind-time-selected-text' : 'remind-option-text'">{{ day }}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="card-rounded">
+          <view class="row-section-gap">
+            <text class="icon-title-gap-xs"></text>
+            <text class="text-sub-strong">智能防漏记策略</text>
+          </view>
+          <view class="remind-setting-row">
+            <view class="remind-copy">
+              <text class="remind-setting-title">智能防漏记检测</text>
+              <text class="remind-description">若当日已记账则不打扰；若无记录才温和推送</text>
+            </view>
+            <app-switch v-model="smartDetection" />
+          </view>
+          <!-- TODO: 大额未记账感知暂缓。接入 Android 支付通知授权、iOS 主动导入凭证，以及账本核对和本地通知后再启用。
+          <view class="remind-divider"></view>
+          <view class="remind-setting-row">
+            <view class="remind-copy">
+              <text class="remind-setting-title">大额未记账感知</text>
+              <text class="remind-description">检测到大额账单短信或快捷支付凭据时提醒补记</text>
+            </view>
+            <app-switch v-model="largeExpenseDetection" />
+          </view>
+          -->
+          <view class="remind-divider"></view>
+          <view class="remind-setting-row">
+            <view class="remind-copy">
+              <text class="remind-setting-title">周末轻量模式</text>
+              <text class="remind-description">周六日自动顺延至 22:00，享受悠闲假期</text>
+            </view>
+            <app-switch v-model="weekendMode" />
+          </view>
+        </view>
+
+        <view class="card-rounded">
+          <view class="row-section-gap">
+            <text class="icon-title-gap-xs"></text>
+            <text class="text-sub-strong">声音与触感</text>
+          </view>
+          <view v-for="(row, index) in soundRows" :key="index" class="remind-choice-row">
+            <view v-for="sound in row" :key="sound.label" class="remind-choice-cell">
+              <view :class="reminderSound == sound.label ? 'remind-sound-selected' : 'remind-sound'"
+                role="button" :aria-pressed="reminderSound == sound.label" @tap="reminderSound = sound.label">
+                <text class="remind-sound-icon">{{ sound.icon }}</text>
+                <text :class="reminderSound == sound.label ? 'remind-option-selected-text' : 'remind-option-text'">{{ sound.label }}</text>
+                <text v-if="reminderSound == sound.label" class="remind-sound-check"></text>
+              </view>
+            </view>
+          </view>
+          <view class="remind-divider"></view>
+          <view class="remind-setting-row">
+            <view class="remind-copy"><text class="remind-setting-title">轻柔触感震动反馈</text></view>
+            <app-switch v-model="hapticFeedback" />
+          </view>
+
+          <view class="remind-preview">
+            <view class="heading-stack">
+              <text class="remind-caption">锁屏通知卡片效果预览</text>
+              <text class="icon-base-subtle"></text>
+            </view>
+            <view class="remind-preview-message">
+              <view class="heading-stack">
+                <view class="inline-row">
+                  <view class="remind-preview-icon"><text class="icon-xs-white"></text></view>
+                  <text class="remind-setting-title">拾账记</text>
+                </view>
+                <text class="remind-preview-time" data-design-id="preview-notify-time">{{ reminderTime }}</text>
+              </view>
+              <text class="remind-setting-title">🌿 今天有值得记录的美好生活吗？</text>
+              <text class="remind-description">轻触开启，用 10 秒记下今日的咖啡与微风。</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="card-rounded">
+          <view class="row-section-gap">
+            <text class="icon-title-gap-xs"></text>
+            <text class="text-sub-strong">免打扰与休假</text>
+          </view>
+          <view class="remind-setting-row">
+            <view class="remind-copy">
+              <text class="remind-setting-title">跟随夜间睡眠专注模式</text>
+              <text class="remind-description">系统进入睡眠或勿扰状态时自动保持静音</text>
+            </view>
+            <app-switch v-model="followFocus" />
+          </view>
+          <view class="remind-divider"></view>
+          <view class="remind-setting-row">
+            <view class="remind-copy">
+              <text class="remind-setting-title">休假免打扰模式</text>
+              <text class="remind-description">自定义假期区间，完全暂停日常提醒</text>
+            </view>
+            <view class="remind-vacation" :style="choiceStyle('s14-217', '未设置')" role="button" @tap="selectVacation">
+              <text class="remind-option-selected-text">未设置</text>
+              <text class="icon-ctr-base"></text>
+            </view>
+          </view>
+        </view>
+
+        <action-bar safe-area>
+          <action-btn label="发送一条测试通知" icon="" variant="secondary" design-id="btn-test-notify" @press="testReminder" />
+          <action-btn label="保存提醒设置" icon="" spaced design-id="btn-save-settings" @press="saveReminder" />
+        </action-bar>
+      </view>
+    </view>
+    <cl-select-time ref="timePicker" :model-value="reminderTime" type="minute"
+      title="提醒时间" :show-trigger="false" @change="selectTime" />
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import { computed, onMounted, ref } from 'vue';
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import AppSwitch from '@/components/app-switch.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { useLedgerScreen } from '@/services/screen';
+
+type ReminderPreset = { label: string; value: string };
+type ReminderSound = { label: string; icon: string };
+
+const { dispatch, choiceStyle } = useLedgerScreen(14);
+const timeRows: ReminderPreset[][] = [
+  [{ label: '早间', value: '09:00' }, { label: '午休', value: '13:00' }],
+  [{ label: '晚间', value: '21:30' }, { label: '睡前', value: '23:00' }]
+];
+const repeatPresets: ReminderPreset[] = [
+  { label: '仅工作日', value: '12345' },
+  { label: '仅周末', value: '67' },
+  { label: '每天', value: '1234567' }
+];
+const soundRows: ReminderSound[][] = [
+  [{ label: '清脆水滴', icon: '' }, { label: '清泉石上', icon: '' }],
+  [{ label: '林间微风', icon: '' }, { label: '仅震动', icon: '' }]
+];
+const weekdays = ['一', '二', '三', '四', '五', '六', '日'];
+const timePicker = ref<ClSelectTimeComponentPublicInstance | null>(null);
+const reminderTime = ref('21:30');
+const reminderSound = ref('清脆水滴');
+const repeatDays = ref('1234567');
+const masterEnabled = ref(true);
+const smartDetection = ref(true);
+// const largeExpenseDetection = ref(false);
+const weekendMode = ref(true);
+const hapticFeedback = ref(true);
+const followFocus = ref(true);
+
+const repeatSummary = computed((): string => {
+  if (repeatDays.value == '1234567') return '每天重复';
+  if (repeatDays.value == '12345') return '工作日';
+  if (repeatDays.value == '67') return '周末';
+  return repeatDays.value.length == 0 ? '不重复' : '自定义';
+});
+
+function openTimePicker() {
+  timePicker.value?.open(null);
+}
+
+function selectTime(value: string) {
+  const time = value.slice(0, 5);
+  if (/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(time)) reminderTime.value = time;
+}
+
+function daySelected(index: number): boolean {
+  return repeatDays.value.includes((index + 1).toString());
+}
+
+function toggleDay(index: number) {
+  let updated = '';
+  for (let i = 0; i < weekdays.length; i++) {
+    if (daySelected(i) != (i == index)) updated += (i + 1).toString();
+  }
+  repeatDays.value = updated;
+}
+
+function selectVacation() {
+  dispatch('choice:s14-217:未设置', '未设置', {});
+}
+
+function testReminder() {
+  dispatch('test-reminder', '发送一条测试通知', {});
+}
+
+function saveReminder() {
+  dispatch('save:reminder', '保存提醒设置', {
+    toggle0: masterEnabled.value.toString(),
+    toggle1: smartDetection.value.toString(),
+    // toggle2: largeExpenseDetection.value.toString(),
+    toggle3: weekendMode.value.toString(),
+    toggle4: hapticFeedback.value.toString(),
+    toggle5: followFocus.value.toString(),
+    reminderTime: reminderTime.value,
+    repeatDays: repeatDays.value,
+    reminderSound: reminderSound.value
+  });
+}
+
+onMounted(() => {
+  const raw = uni.getStorageSync('little-ledger.screen.14');
+  if (typeof raw != 'string' || raw.length == 0) return;
+
+  try {
+    const saved = JSON.parse(raw) as UTSJSONObject;
+    const previousChoices = saved['choices'] as UTSJSONObject[] | null;
+    previousChoices?.forEach(item => {
+      const group = item['group'];
+      const value = item['value'];
+      if (typeof value != 'string') return;
+      if (group == 's14-54') selectTime(value.slice(-5));
+      if (group == 's14-72') {
+        const preset = repeatPresets.find((item: ReminderPreset): boolean => item.label == value);
+        if (preset != null) repeatDays.value = preset.value;
+      }
+      if (group == 's14-135') reminderSound.value = value;
+      if (group == 's14-217') selectVacation();
+    });
+
+    const values = saved['values'] as UTSJSONObject | null;
+    if (values == null) return;
+    if (typeof values['toggle0'] == 'string') masterEnabled.value = values['toggle0'] == 'true';
+    if (typeof values['toggle1'] == 'string') smartDetection.value = values['toggle1'] == 'true';
+    // if (typeof values['toggle2'] == 'string') largeExpenseDetection.value = values['toggle2'] == 'true';
+    if (typeof values['toggle3'] == 'string') weekendMode.value = values['toggle3'] == 'true';
+    if (typeof values['toggle4'] == 'string') hapticFeedback.value = values['toggle4'] == 'true';
+    if (typeof values['toggle5'] == 'string') followFocus.value = values['toggle5'] == 'true';
+    const time = values['reminderTime'];
+    const days = values['repeatDays'];
+    const sound = values['reminderSound'];
+    if (typeof time == 'string') selectTime(time);
+    if (typeof days == 'string' && /^1?2?3?4?5?6?7?$/.test(days)) repeatDays.value = days;
+    if (typeof sound == 'string') reminderSound.value = sound;
+  } catch (_) {}
+});
+</script>
+
+<style>
+.remind-main-title,
+.remind-time-control,
+.remind-time-edit,
+.remind-choice-row,
+.remind-segments,
+.remind-week,
+.remind-setting-row,
+.remind-sound,
+.remind-sound-selected,
+.remind-preview-icon,
+.remind-vacation {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.remind-main-title,
+.remind-copy {
+  flex: 1;
+  min-width: 0rpx;
+  margin-right: 16rpx;
+}
+
+.remind-main-title .remind-copy {
+  margin-right: 0rpx;
+}
+
+.remind-icon-sage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  margin-right: 20rpx;
+  border-radius: 22rpx;
+  background-color: #d8e6df;
+}
+
+.remind-time-panel,
+.remind-preview {
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background-color: #f2f4f6;
+}
+
+.remind-time-panel {
+  align-items: center;
+}
+
+.remind-caption,
+.remind-description,
+.remind-time-note,
+.remind-preview-time {
+  color: #54615c;
+  font-size: 24rpx;
+  line-height: 34rpx;
+}
+
+.remind-caption {
+  font-weight: 600;
+}
+
+.remind-time-control {
+  justify-content: center;
+  margin-top: 4rpx;
+}
+
+.remind-now-time {
+  color: #006a42;
+  font-family: LedgerNumbers;
+  font-size: 60rpx;
+  line-height: 72rpx;
+  font-weight: 700;
+}
+
+.remind-time-edit {
+  justify-content: center;
+  width: 54rpx;
+  height: 54rpx;
+  margin-left: 12rpx;
+  border-radius: 28rpx;
+  background-color: #ffffff;
+}
+
+.remind-time-note {
+  margin-bottom: 12rpx;
+  text-align: center;
+}
+
+.remind-choice-row {
+  align-self: stretch;
+  margin: 0rpx -6rpx;
+  align-items: stretch;
+}
+
+.remind-choice-cell {
+  flex: 1;
+  min-width: 0rpx;
+  padding: 12rpx 6rpx 0rpx;
+}
+
+.remind-time-choice,
+.remind-time-selected,
+.remind-segment,
+.remind-segment-selected,
+.remind-day,
+.remind-day-selected {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-height: 62rpx;
+  border-radius: 16rpx;
+}
+
+.remind-time-choice {
+  background-color: #ffffff;
+}
+
+.remind-time-selected,
+.remind-day-selected {
+  background-color: #006a42;
+}
+
+.remind-option-text,
+.remind-option-selected-text,
+.remind-time-selected-text {
+  color: #3d4a41;
+  font-size: 26rpx;
+  line-height: 34rpx;
+  text-align: center;
+}
+
+.remind-option-selected-text,
+.remind-time-selected-text {
+  font-weight: 600;
+}
+
+.remind-option-selected-text {
+  color: #006a42;
+}
+
+.remind-time-selected-text {
+  color: #ffffff;
+}
+
+.remind-badge {
+  flex-shrink: 0;
+  padding: 4rpx 16rpx;
+  border-radius: 28rpx;
+  background-color: #d8e6df;
+  color: #006a42;
+  font-size: 22rpx;
+  line-height: 32rpx;
+}
+
+.remind-segments {
+  padding: 8rpx;
+  border-radius: 22rpx;
+  background-color: #f2f4f6;
+}
+
+.remind-segment,
+.remind-segment-selected {
+  flex: 1;
+  min-width: 0rpx;
+}
+
+.remind-week {
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding: 0rpx 6rpx;
+}
+
+.remind-day,
+.remind-day-selected {
+  flex-shrink: 0;
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 32rpx;
+}
+
+.remind-day,
+.remind-sound {
+  background-color: #f2f4f6;
+}
+
+.remind-setting-row {
+  justify-content: space-between;
+  min-height: 56rpx;
+}
+
+.remind-setting-title {
+  color: #191c1e;
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 38rpx;
+}
+
+.remind-description {
+  margin-top: 4rpx;
+}
+
+.remind-divider {
+  flex-shrink: 0;
+  height: 2rpx;
+  margin: 20rpx 0rpx;
+  border-top: 2rpx solid #edf0ee;
+}
+
+.remind-sound,
+.remind-sound-selected {
+  min-height: 72rpx;
+  padding: 0rpx 14rpx;
+  border-radius: 18rpx;
+}
+
+.remind-segment-selected,
+.remind-sound-selected {
+  background-color: #d8e6df;
+}
+
+.remind-sound-icon,
+.remind-sound-check {
+  flex-shrink: 0;
+  color: #006a42;
+  font-family: LedgerSymbols;
+  font-size: 30rpx;
+  line-height: 36rpx;
+}
+
+.remind-sound-icon {
+  margin-right: 8rpx;
+}
+
+.remind-sound-check {
+  flex-grow: 1;
+  margin-left: 8rpx;
+  text-align: right;
+}
+
+.remind-preview {
+  margin-top: 24rpx;
+}
+
+.remind-preview-message {
+  padding: 20rpx;
+  border-radius: 20rpx;
+  background-color: #ffffff;
+}
+
+.remind-preview-icon {
+  justify-content: center;
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+  border-radius: 16rpx;
+  background-color: #006a42;
+}
+
+.remind-preview-time {
+  font-family: LedgerNumbers;
+}
+
+.remind-vacation {
+  flex-shrink: 0;
+  padding: 10rpx 14rpx;
+  border-radius: 24rpx;
+  background-color: #f2f4f6;
+}
+</style>

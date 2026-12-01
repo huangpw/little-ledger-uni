@@ -1,0 +1,72 @@
+<template>
+  <view class="period-toolbar">
+    <view class="panel-surface-pad" @tap.stop="emit('month')" data-design-id="monthDropdownBtn"><text
+        class="icon-lg-accent-xs"></text>
+      <text class="text-sub-strong-xs">2026年11月</text>
+      <text class="icon-lg-gray-ctr"></text>
+    </view>
+    <view class="inline-row">
+      <view class="inline-icon-box" @tap.stop="emit('export')"><text class="icon-lg-gray-ctr-a"></text></view>
+      <view class="inline-icon-surf" aria-label="预算管理" @tap.stop="emit('budget')">
+        <text class="icon-lg-gray-ctr-a"></text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+const emit = defineEmits(['month', 'export', 'budget']);
+
+defineOptions({ styleIsolation: 'app' });
+</script>
+
+<style>
+.period-toolbar {
+  margin-bottom: 24rpx;
+}
+
+.period-toolbar {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inline-icon-box {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(242, 244, 246);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 8rpx;
+}
+
+.icon-lg-gray-ctr-a {
+  color: rgb(61, 74, 65);
+  font-size: 36rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 36rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.inline-icon-surf {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(242, 244, 246);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+</style>

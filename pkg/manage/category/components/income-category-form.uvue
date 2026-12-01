@@ -1,0 +1,97 @@
+<template>
+  <view>
+    <view class="card-rounded">
+      <view>
+        <category-heading icon=""><text class="text-sub-fixed">收入分类名称</text></category-heading>
+        <input v-model="name" class="cat-input" placeholder="如：工资、项目奖金" :maxlength="6" data-design-id="cat-name-input" />
+      </view>
+      <view class="cat-field">
+        <category-heading icon=""><text class="text-sub-fixed">收入来源</text></category-heading>
+        <view class="cat-field-options">
+          <view
+            v-for="source in incomeSources"
+            :key="source"
+            :class="incomeSource == source ? 'cat-field-selected' : 'cat-field-option'"
+            :aria-pressed="incomeSource == source"
+            @tap="incomeSource = source"
+          >
+            <text :class="incomeSource == source ? 'text-sm-accent-md' : 'text-sm-muted-md'">{{ source }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="card-rounded">
+      <category-heading icon=""><text class="text-sub-strong">收入属性</text></category-heading>
+      <view class="cat-setting-row">
+        <view class="cat-setting-text">
+          <category-heading icon=""><text class="text-md-md">标记为固定收入</text></category-heading>
+          <text class="text-sm-muted">用于区分工资、租金等周期性收入。</text>
+        </view>
+        <app-switch v-model="recurring" data-design-id="income-recurring" />
+      </view>
+      <view class="cat-setting-row">
+        <category-heading class="cat-setting-text" icon=""><text class="text-md-md">计入月度总收入</text></category-heading>
+        <app-switch v-model="includeInIncome" data-design-id="income-include-total" />
+      </view>
+    </view>
+    <category-appearance
+      income
+      :name="name"
+      :detail="incomeSource"
+      :color="color"
+      :icon="icon"
+      :icon-group="iconGroup"
+      @color-change="setColor"
+      @icon-change="setIcon"
+      @group-change="setIconGroup"
+    />
+    <action-bar safe-area>
+      <action-btn label="保存收入分类" icon="" @press="saveCategory" />
+    </action-bar>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import AppSwitch from '@/components/app-switch.uvue';
+import { useLedgerScreen } from '@/services/screen';
+import CategoryAppearance from './category-appearance.uvue';
+import CategoryHeading from './category-heading.uvue';
+import { categoryText, readCategoryChoice, readCategoryDraft } from './category-draft';
+
+defineOptions({ styleIsolation: 'app' });
+
+const { dispatch } = useLedgerScreen(3);
+const draft = readCategoryDraft('income') ?? ({} as UTSJSONObject);
+const values = (draft['values'] as UTSJSONObject | null) ?? ({} as UTSJSONObject);
+const incomeSources = ['工资薪酬', '兼职劳务', '投资收益', '礼金红包', '报销退款', '其他收入'];
+const name = ref(categoryText(values, 'cat-name-input', ''));
+const incomeSource = ref(categoryText(values, 'income-source', incomeSources[0]));
+const recurring = ref(categoryText(values, 'toggle-recurring', 'false') == 'true');
+const includeInIncome = ref(categoryText(values, 'toggle-income-total', 'true') == 'true');
+const color = ref(readCategoryChoice(draft, 'color', '#006a42'));
+const isIncomeDraft = values['category-kind'] == 'income';
+const icon = ref(isIncomeDraft ? readCategoryChoice(draft, 'icon', 'payments') : 'payments');
+const iconGroup = ref(isIncomeDraft ? readCategoryChoice(draft, 's3-131', '全部') : '全部');
+
+function setColor(value: string) { color.value = value; }
+function setIcon(value: string) { icon.value = value; }
+function setIconGroup(value: string) { iconGroup.value = value; }
+
+function saveCategory() {
+  dispatch('choice:color:' + color.value, color.value, {});
+  dispatch('choice:icon:' + icon.value, icon.value, {});
+  dispatch('choice:s3-131:' + iconGroup.value, iconGroup.value, {});
+  dispatch('save:category', '保存收入分类', {
+    'cat-name-input': name.value.trim(),
+    'category-kind': 'income',
+    'income-source': incomeSource.value,
+    'toggle-recurring': recurring.value.toString(),
+    'toggle-income-total': includeInIncome.value.toString()
+  });
+}
+</script>
+
+<style src="./category-fields.css"></style>

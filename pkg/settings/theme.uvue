@@ -1,0 +1,673 @@
+<template>
+  <page-shell>
+    <view class="screen">
+      <nav-bar title="主题设置" :show-logo="true" show-back :auto-back="false" @back="goBack"
+        avatar="/static/design/asset-c443370500d6.jpg" />
+
+      <view class="page-content-pad">
+        <view class="theme-section">
+          <text class="text-sub-strong">外观模式</text>
+          <view class="theme-modes" data-design-id="appearance-modes" role="radiogroup" aria-label="外观模式">
+            <view v-for="mode in modes" :key="mode.value" class="theme-mode"
+              :style="optionStyle(appearance == mode.value)" role="radio" :aria-checked="appearance == mode.value"
+              @tap.stop="selectChoice('appearance-modes', mode.value)">
+              <view class="theme-mode-preview" :style="{ backgroundColor: mode.surface, borderColor: mode.border }">
+                <view class="theme-preview-header" :style="{ backgroundColor: mode.bar }"></view>
+                <view class="theme-preview-sheet" :style="{ backgroundColor: mode.card }">
+                  <view class="theme-preview-line" :style="{ backgroundColor: mode.bar }"></view>
+                  <view class="theme-preview-line-short" :style="{ backgroundColor: mode.highlight }"></view>
+                </view>
+                <view class="theme-preview-footer" :style="{ backgroundColor: mode.highlight }"></view>
+              </view>
+              <view class="theme-mode-label">
+                <text class="theme-mode-name">{{ mode.label }}</text>
+                <text v-if="appearance == mode.value" class="theme-check" aria-hidden="true"></text>
+              </view>
+            </view>
+          </view>
+          <view class="theme-auto-row">
+            <view class="theme-setting-copy">
+              <text class="theme-setting-title">自动切换外观</text>
+              <text class="theme-description">随手机系统的浅色和深色设置切换</text>
+            </view>
+            <app-switch v-model="autoAppearance" :active-color="accent.ink" />
+          </view>
+        </view>
+
+        <view class="theme-section">
+          <view class="theme-heading">
+            <text class="text-sub-strong">品牌强调色</text>
+            <view class="theme-accent-name">
+              <view class="theme-color-dot" :style="{ backgroundColor: accent.color }" data-design-id="accent-indicator-dot"></view>
+              <text class="theme-description" data-design-id="accent-name-label">{{ accent.name }}</text>
+            </view>
+          </view>
+          <view class="theme-palette" data-design-id="color-palette-group" role="radiogroup" aria-label="品牌强调色">
+            <view v-for="color in palette" :key="color.value" class="theme-swatch"
+              :style="{ borderColor: accent.value == color.value ? color.ink : 'transparent' }"
+              role="radio" :aria-label="color.name" :aria-checked="accent.value == color.value"
+              @tap.stop="selectChoice('color-palette-group', color.value)">
+              <view class="theme-swatch-fill" :style="{ backgroundColor: color.color }">
+                <text v-if="accent.value == color.value" class="theme-swatch-check" aria-hidden="true"></text>
+              </view>
+            </view>
+          </view>
+          <view class="theme-accent-preview">
+            <text class="theme-setting-title">效果预览</text>
+            <view class="theme-preview-row">
+              <view class="theme-demo-button" :style="{ backgroundColor: accent.ink }"
+                data-design-id="preview-btn" role="button" @tap.stop="openRecord">
+                <text class="theme-demo-plus" aria-hidden="true"></text>
+                <text class="theme-demo-label">记一笔</text>
+              </view>
+              <view class="theme-demo-balance">
+                <text class="theme-preview-badge" :style="{ color: accent.ink }" data-design-id="preview-badge">结余健康</text>
+                <view class="theme-demo-bars" aria-hidden="true">
+                  <view v-for="height in previewBars" :key="height" class="theme-demo-bar"
+                    :style="{ height: height + 'rpx', backgroundColor: accent.color }"></view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="theme-section">
+          <text class="text-sub-strong">收支颜色</text>
+          <view class="theme-conventions" data-design-id="accounting-convention-group" role="radiogroup" aria-label="收支颜色">
+            <view v-for="option in conventions" :key="option.value" class="theme-convention"
+              :style="optionStyle(convention == option.value)" role="radio" :aria-checked="convention == option.value"
+              @tap.stop="selectChoice('accounting-convention-group', option.value)">
+              <view class="theme-heading">
+                <view class="theme-setting-copy">
+                  <text class="theme-setting-title">{{ option.label }}</text>
+                  <text class="theme-description">{{ option.description }}</text>
+                </view>
+                <view class="theme-radio" :style="radioStyle(convention == option.value)">
+                  <text v-if="convention == option.value" class="theme-radio-check" aria-hidden="true"></text>
+                </view>
+              </view>
+              <view class="theme-examples">
+                <view class="theme-example">
+                  <text class="theme-description">工资入账</text>
+                  <text class="theme-amount" :style="{ color: option.income }">+¥5,200.00</text>
+                </view>
+                <view class="theme-example">
+                  <text class="theme-description">餐饮支出</text>
+                  <text class="theme-amount" :style="{ color: option.expense }">−¥128.50</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="theme-section">
+          <text class="text-sub-strong">界面细节</text>
+          <view class="theme-detail-row" role="button" aria-label="选择金额字体" @tap.stop="selectFont">
+            <text class="theme-setting-title">金额字体</text>
+            <view class="theme-current-font">
+              <text class="theme-font-label">{{ amountFont }}</text>
+              <text class="theme-chevron" aria-hidden="true"></text>
+            </view>
+          </view>
+          <view class="theme-corner-row">
+            <text class="theme-setting-title">卡片与输入框圆角</text>
+            <view class="theme-segments" role="radiogroup" aria-label="圆角风格">
+              <view v-for="option in corners" :key="option" class="theme-segment"
+                :style="{ backgroundColor: corner == option ? '#d8e6df' : 'transparent' }"
+                role="radio" :aria-checked="corner == option" @tap.stop="selectChoice('s12-263', option)">
+                <text class="theme-segment-label" :style="{ color: corner == option ? '#006a42' : '#54615c' }">{{ option }}</text>
+              </view>
+            </view>
+          </view>
+          <view class="theme-toggle-row">
+            <view class="theme-setting-copy">
+              <text class="theme-setting-title">磨砂与阴影</text>
+              <text class="theme-description">导航磨砂效果与卡片阴影</text>
+            </view>
+            <app-switch v-model="softShadows" :active-color="accent.ink" />
+          </view>
+          <view class="theme-last-row">
+            <view class="theme-setting-copy">
+              <text class="theme-setting-title">紧凑账单布局</text>
+              <text class="theme-description">一屏显示更多账单</text>
+            </view>
+            <app-switch v-model="compactLedger" :active-color="accent.ink" />
+          </view>
+        </view>
+
+        <action-bar safe-area>
+          <action-btn label="应用并保存主题设置" icon="" design-id="apply-btn" @press="saveTheme" />
+          <action-btn label="恢复默认设置" variant="secondary" spaced @press="resetTheme" />
+        </action-bar>
+      </view>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import { computed, onMounted, ref } from 'vue';
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import AppSwitch from '@/components/app-switch.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { useLedgerScreen } from '@/services/screen';
+
+type AppearanceMode = {
+  value: string;
+  label: string;
+  surface: string;
+  border: string;
+  card: string;
+  bar: string;
+  highlight: string;
+};
+
+type AccentColor = {
+  value: string;
+  name: string;
+  color: string;
+  ink: string;
+};
+
+type Convention = {
+  value: string;
+  label: string;
+  description: string;
+  income: string;
+  expense: string;
+};
+
+const modes: AppearanceMode[] = [
+  { value: '清爽浅色 明亮透彻', label: '浅色', surface: '#f1f6f2', border: '#e4ece6', card: '#ffffff', bar: '#a6c8b7', highlight: '#006a42' },
+  { value: '深色暗黑 夜间护眼', label: '深色', surface: '#202b28', border: '#202b28', card: '#35443f', bar: '#6c8479', highlight: '#80fab9' },
+  { value: '跟随系统 昼夜平滑', label: '跟随系统', surface: '#e7efec', border: '#e1e9e5', card: '#35443f', bar: '#88a59a', highlight: '#4d8772' }
+];
+const palette: AccentColor[] = [
+  { value: 'emerald', name: '翡翠青绿', color: '#059669', ink: '#006a42' },
+  { value: 'blue', name: '晴空蓝', color: '#2563eb', ink: '#1d4ed8' },
+  { value: 'amber', name: '琥珀橙', color: '#d97706', ink: '#a34c06' },
+  { value: 'violet', name: '罗兰紫', color: '#7c3aed', ink: '#6d28d9' },
+  { value: 'rose', name: '玫瑰红', color: '#e11d48', ink: '#be123c' },
+  { value: 'teal', name: '湖水青', color: '#0d9488', ink: '#0f766e' }
+];
+const conventions: Convention[] = [
+  {
+    value: '国际通用惯例 默认推荐 绿色代表资产流入(入账)，红色代表资金扣除(支出) 本月工资入账 +¥5,200.00 餐饮日常支出 -¥128.50',
+    label: '国际通用惯例',
+    description: '绿色表示收入，红色表示支出',
+    income: '#006a42',
+    expense: '#a82f34'
+  },
+  {
+    value: '传统股市习惯 (红涨绿跌) 红色代表盈余与入账，绿色代表扣减与消费支出 本月工资入账 +¥5,200.00 餐饮日常支出 -¥128.50',
+    label: '传统股市习惯',
+    description: '红色表示收入，绿色表示支出',
+    income: '#a82f34',
+    expense: '#006a42'
+  }
+];
+const fonts = ['Plus Jakarta（推荐）', 'DIN Financial Condensed', 'San Francisco Pro', 'Monospace 等宽金融'];
+const corners = ['极简圆润', '硬朗干练'];
+const previewBars = [14, 26, 20, 34, 42];
+const { dispatch, choices } = useLedgerScreen(12);
+const autoAppearance = ref(true);
+const softShadows = ref(true);
+const compactLedger = ref(false);
+
+function selectedChoice(group: string, fallback: string): string {
+  const selected = choices.value.find(item => item.group == group);
+  return selected == null ? fallback : selected.value;
+}
+
+const appearance = computed((): string => selectedChoice('appearance-modes', modes[0].value));
+const accent = computed((): AccentColor => {
+  const selection = selectedChoice('color-palette-group', palette[0].value);
+  return palette.find(item => item.value == selection) ?? palette[0];
+});
+const convention = computed((): string => selectedChoice('accounting-convention-group', conventions[0].value));
+const amountFont = computed((): string => selectedChoice('amount-font', fonts[0]));
+const corner = computed((): string => selectedChoice('s12-263', corners[0]));
+
+function selectChoice(group: string, value: string) {
+  dispatch('choice:' + group + ':' + value, value, {});
+}
+
+function optionStyle(selected: boolean): UTSJSONObject {
+  return {
+    backgroundColor: selected ? '#f1f8f4' : '#ffffff',
+    borderColor: selected ? '#006a42' : '#e1e7e3'
+  };
+}
+
+function radioStyle(selected: boolean): UTSJSONObject {
+  return {
+    backgroundColor: selected ? '#006a42' : '#ffffff',
+    borderColor: selected ? '#006a42' : '#9eaea5'
+  };
+}
+
+function selectFont() {
+  uni.showActionSheet({
+    itemList: fonts,
+    success: result => selectChoice('amount-font', fonts[result.tapIndex])
+  });
+}
+
+function openRecord() {
+  dispatch('go:21', '记一笔', {});
+}
+
+function goBack() {
+  dispatch('back', '', {});
+}
+
+function resetTheme() {
+  choices.value = [];
+  autoAppearance.value = true;
+  softShadows.value = true;
+  compactLedger.value = false;
+}
+
+function saveTheme() {
+  dispatch('save:settings', '应用并保存主题设置', {
+    toggle0: autoAppearance.value.toString(),
+    toggle1: softShadows.value.toString(),
+    toggle2: compactLedger.value.toString()
+  });
+}
+
+onMounted(() => {
+  const raw = uni.getStorageSync('little-ledger.screen.12');
+  if (typeof raw != 'string' || raw.length == 0) return;
+
+  try {
+    const saved = JSON.parse(raw) as UTSJSONObject;
+    const values = saved['values'] as UTSJSONObject | null;
+    if (values != null) {
+      if (typeof values['toggle0'] == 'string') autoAppearance.value = values['toggle0'] == 'true';
+      if (typeof values['toggle1'] == 'string') softShadows.value = values['toggle1'] == 'true';
+      if (typeof values['toggle2'] == 'string') compactLedger.value = values['toggle2'] == 'true';
+    }
+    const savedChoices = saved['choices'] as UTSJSONObject[] | null;
+    savedChoices?.forEach(item => {
+      const group = item['group'];
+      const value = item['value'];
+      if (typeof group == 'string' && typeof value == 'string') selectChoice(group, value);
+    });
+  } catch (_) {}
+});
+</script>
+
+<style>
+.theme-section {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  border-width: 2rpx;
+  border-style: solid;
+  border-color: #e9eeeb;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+}
+
+.theme-modes,
+.theme-heading,
+.theme-toggle-row,
+.theme-auto-row,
+.theme-last-row,
+.theme-mode-label,
+.theme-accent-name,
+.theme-palette,
+.theme-swatch,
+.theme-swatch-fill,
+.theme-preview-row,
+.theme-demo-button,
+.theme-demo-balance,
+.theme-demo-bars,
+.theme-examples,
+.theme-radio,
+.theme-detail-row,
+.theme-current-font,
+.theme-segments,
+.theme-segment {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.theme-heading,
+.theme-toggle-row,
+.theme-auto-row,
+.theme-last-row,
+.theme-detail-row,
+.theme-corner-row {
+  justify-content: space-between;
+}
+
+.theme-modes {
+  margin: 20rpx -6rpx;
+  align-items: stretch;
+}
+
+.theme-mode,
+.theme-demo-button,
+.theme-demo-balance,
+.theme-example {
+  flex: 1;
+  min-width: 0rpx;
+}
+
+.theme-mode,
+.theme-convention,
+.theme-swatch,
+.theme-radio,
+.theme-mode-preview {
+  border-width: 2rpx;
+  border-style: solid;
+}
+
+.theme-mode {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: 0rpx 6rpx;
+  padding: 10rpx;
+  border-radius: 18rpx;
+}
+
+.theme-mode-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: 104rpx;
+  padding: 10rpx;
+  border-radius: 12rpx;
+}
+
+.theme-preview-header,
+.theme-preview-line,
+.theme-preview-line-short,
+.theme-preview-footer {
+  height: 6rpx;
+  border-radius: 4rpx;
+}
+
+.theme-preview-header { width: 46%; }
+
+.theme-preview-sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 40rpx;
+  margin-top: 8rpx;
+  margin-bottom: 8rpx;
+  padding: 0rpx 8rpx;
+  border-radius: 6rpx;
+}
+
+.theme-preview-line { width: 72%; }
+.theme-preview-line-short { width: 42%; margin-top: 6rpx; }
+.theme-preview-footer { width: 58%; }
+
+.theme-mode-label {
+  min-height: 46rpx;
+  margin-top: 6rpx;
+  justify-content: center;
+}
+
+.theme-mode-name {
+  flex-shrink: 1;
+  color: #243630;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 600;
+}
+
+.theme-check,
+.theme-swatch-check,
+.theme-demo-plus,
+.theme-radio-check,
+.theme-chevron {
+  flex-shrink: 0;
+  font-family: LedgerSymbols;
+  text-align: center;
+}
+
+.theme-check {
+  margin-left: 4rpx;
+  color: #006a42;
+  font-size: 22rpx;
+  line-height: 30rpx;
+}
+
+.theme-toggle-row,
+.theme-auto-row,
+.theme-last-row,
+.theme-corner-row {
+  padding: 20rpx 0rpx;
+  border-top-width: 2rpx;
+  border-top-style: solid;
+  border-top-color: #edf0ee;
+}
+
+.theme-auto-row,
+.theme-last-row { padding-bottom: 0rpx; }
+
+.theme-setting-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0rpx;
+  margin-right: 16rpx;
+}
+
+.theme-setting-title {
+  color: #243630;
+  font-size: 28rpx;
+  line-height: 38rpx;
+  font-weight: 600;
+}
+
+.theme-description {
+  color: #54615c;
+  font-size: 24rpx;
+  line-height: 34rpx;
+}
+
+.theme-accent-name { margin-left: 12rpx; }
+
+.theme-color-dot {
+  width: 14rpx;
+  height: 14rpx;
+  flex-shrink: 0;
+  margin-right: 8rpx;
+  border-radius: 50%;
+}
+
+.theme-palette {
+  justify-content: space-between;
+  margin-top: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.theme-swatch {
+  justify-content: center;
+  width: 74rpx;
+  height: 74rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.theme-swatch-fill {
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+}
+
+.theme-swatch-check,
+.theme-demo-plus {
+  color: #ffffff;
+  font-size: 28rpx;
+  line-height: 36rpx;
+}
+
+.theme-accent-preview {
+  display: flex;
+  flex-direction: column;
+  padding: 16rpx;
+  border-radius: 18rpx;
+  background-color: #f4f6f5;
+}
+
+.theme-preview-row,
+.theme-examples {
+  margin: 12rpx -6rpx 0rpx;
+}
+
+.theme-demo-button,
+.theme-demo-balance {
+  min-height: 72rpx;
+  margin: 0rpx 6rpx;
+  border-radius: 12rpx;
+  padding: 10rpx;
+}
+
+.theme-demo-button { justify-content: center; }
+
+.theme-demo-label {
+  margin-left: 4rpx;
+  color: #ffffff;
+  font-size: 26rpx;
+  line-height: 36rpx;
+  font-weight: 600;
+}
+
+.theme-demo-balance {
+  justify-content: space-between;
+  background-color: #ffffff;
+}
+
+.theme-preview-badge {
+  flex-shrink: 1;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 600;
+}
+
+.theme-demo-bars {
+  flex-shrink: 0;
+  align-items: flex-end;
+  margin-left: 4rpx;
+}
+
+.theme-demo-bar {
+  width: 8rpx;
+  margin-left: 4rpx;
+  border-radius: 4rpx;
+}
+
+.theme-conventions {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4rpx;
+  padding-bottom: 4rpx;
+}
+
+.theme-convention {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin-top: 12rpx;
+  padding: 16rpx;
+  border-radius: 18rpx;
+}
+
+.theme-radio {
+  justify-content: center;
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.theme-radio-check {
+  color: #ffffff;
+  font-size: 22rpx;
+  line-height: 30rpx;
+}
+
+.theme-example {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: 0rpx 6rpx;
+  padding: 10rpx 12rpx;
+  border-radius: 12rpx;
+  background-color: #f4f6f5;
+}
+
+.theme-amount {
+  font-size: 28rpx;
+  line-height: 38rpx;
+  font-weight: 700;
+}
+
+.theme-detail-row {
+  min-height: 76rpx;
+  padding-top: 12rpx;
+}
+
+.theme-current-font {
+  flex-shrink: 1;
+  margin-left: 16rpx;
+  min-width: 0rpx;
+}
+
+.theme-font-label {
+  flex-shrink: 1;
+  color: #54615c;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  text-align: right;
+}
+
+.theme-chevron {
+  margin-left: 4rpx;
+  color: #54615c;
+  font-size: 28rpx;
+  line-height: 36rpx;
+}
+
+.theme-corner-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.theme-segments {
+  margin-top: 12rpx;
+  padding: 4rpx;
+  border-radius: 16rpx;
+  background-color: #f4f6f5;
+}
+
+.theme-segment {
+  flex: 1;
+  min-height: 58rpx;
+  padding: 8rpx;
+  justify-content: center;
+  border-radius: 12rpx;
+}
+
+.theme-segment-label {
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 600;
+}
+
+</style>

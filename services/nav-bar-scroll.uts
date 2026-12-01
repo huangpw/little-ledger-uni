@@ -1,0 +1,19 @@
+import { computed, onMounted, onUnmounted, ref, type ComputedRef } from 'vue';
+import { scroller } from '@/.cool/scroller';
+
+export function useNavBarBackground(): ComputedRef<string> {
+  const opacity = ref(0);
+  const fadeDistance = Math.max(1, uni.rpx2px(160));
+  let unsubscribe: (() => void) | null = null;
+
+  onMounted(() => {
+    unsubscribe = scroller.subscribe((scrollTop: number) => {
+      opacity.value = Math.min(1, Math.max(0, scrollTop / fadeDistance));
+    });
+  });
+  onUnmounted(() => {
+    unsubscribe?.();
+  });
+
+  return computed((): string => 'rgba(255,255,255,' + opacity.value.toString() + ')');
+}

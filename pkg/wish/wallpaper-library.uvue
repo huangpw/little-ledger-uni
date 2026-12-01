@@ -1,0 +1,148 @@
+<template>
+  <page-shell>
+    <nav-bar title="壁纸灵感库" show-back />
+    <view class="wallpaper-content">
+      <view class="wallpaper-filters">
+        <view v-for="theme in themes" :key="theme"
+          :class="selectedTheme == theme ? 'wallpaper-filter-active' : 'wallpaper-filter'"
+          @tap="selectTheme(theme)">
+          <text :class="selectedTheme == theme ? 'wallpaper-filter-text-active' : 'wallpaper-filter-text'">{{ theme }}</text>
+        </view>
+      </view>
+      <view v-for="(row, index) in wallpaperRows" :key="index" class="wallpaper-row">
+        <view v-for="(item, column) in row" :key="item.src" class="wallpaper-card"
+          :style="{ marginRight: column == 0 && row.length > 1 ? '24rpx' : '0rpx' }">
+          <view class="wallpaper-preview" :aria-label="'预览' + item.title" @tap="previewWallpaper(item.src)">
+            <image class="wallpaper-image" :src="item.src" mode="aspectFill" />
+          </view>
+          <view class="wallpaper-info">
+            <text class="wallpaper-title">{{ item.title }}</text>
+            <text class="wallpaper-theme">{{ item.theme }}</text>
+            <view v-if="canPick" class="wallpaper-use" :aria-label="'将' + item.title + '用作封面'" @tap="useWallpaper(item.src)">
+              <text class="wallpaper-use-label">用作封面</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import { computed, ref } from 'vue';
+import { onLoad } from '@dcloudio/uni-app';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { featuredWallpapers, wallpapers, wallpaperSelection, type Wallpaper } from './wallpapers';
+
+const themes = ['全部'].concat(featuredWallpapers.map((item: Wallpaper): string => item.theme));
+const selectedTheme = ref('全部');
+const canPick = ref(false);
+let returning = false;
+
+onLoad(options => {
+  if (options == null) return;
+  const theme = options['theme'] ?? '';
+  if (themes.includes(theme)) selectedTheme.value = theme;
+  canPick.value = options['pick'] == '1' && getCurrentPages().length > 1;
+});
+
+const wallpaperRows = computed((): Wallpaper[][] => {
+  const filtered = selectedTheme.value == '全部' ? wallpapers : wallpapers.filter((item: Wallpaper): boolean => item.theme == selectedTheme.value);
+  const rows: Wallpaper[][] = [];
+  for (let index = 0; index < filtered.length; index += 2) {
+    rows.push(filtered.slice(index, index + 2));
+  }
+  return rows;
+});
+
+function selectTheme(theme: string) {
+  selectedTheme.value = theme;
+}
+
+function previewWallpaper(src: string) {
+  uni.previewImage({ urls: [src] });
+}
+
+function useWallpaper(src: string) {
+  if (!canPick.value || returning) return;
+  returning = true;
+  wallpaperSelection.value = src;
+  uni.navigateBack({
+    fail: () => {
+      wallpaperSelection.value = '';
+      returning = false;
+      uni.showToast({ title: '无法返回添加心愿页，请重试', icon: 'none' });
+    }
+  });
+}
+</script>
+
+<style>
+.wallpaper-content {
+  padding: 24rpx;
+}
+
+.wallpaper-filters {
+  flex-direction: row;
+  padding: 6rpx;
+  margin-bottom: 24rpx;
+  border-radius: 20rpx;
+  background-color: #edf1ee;
+}
+
+.wallpaper-filter, .wallpaper-filter-active {
+  flex: 1;
+  width: 0rpx;
+  min-height: 72rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+}
+
+.wallpaper-filter-active { background-color: #006a42; }
+
+.wallpaper-filter-text, .wallpaper-filter-text-active {
+  font-size: 24rpx;
+  line-height: 34rpx;
+}
+
+.wallpaper-filter-text { color: #3d4a41; font-weight: 400; }
+.wallpaper-filter-text-active { color: #ffffff; font-weight: 600; }
+
+.wallpaper-row {
+  flex-direction: row;
+  margin-bottom: 24rpx;
+}
+
+.wallpaper-card {
+  flex: 1;
+  width: 0rpx;
+  min-width: 0rpx;
+  overflow: hidden;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+}
+
+.wallpaper-preview {
+  height: 262rpx;
+  background-color: #e4e9e5;
+}
+
+.wallpaper-image { width: 100%; height: 100%; }
+
+.wallpaper-info { padding: 20rpx; }
+.wallpaper-title { color: #191c1e; font-size: 28rpx; line-height: 38rpx; font-weight: 600; }
+.wallpaper-theme { margin-top: 4rpx; color: #54635a; font-size: 22rpx; line-height: 32rpx; }
+
+.wallpaper-use {
+  min-height: 72rpx;
+  margin-top: 16rpx;
+  justify-content: center;
+  align-items: center;
+  border-radius: 14rpx;
+  background-color: #e4f1e9;
+}
+
+.wallpaper-use-label { color: #006a42; font-size: 26rpx; line-height: 36rpx; font-weight: 600; }
+</style>

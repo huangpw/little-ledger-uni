@@ -1,0 +1,8 @@
+export function safeInsetRpx(inset: number, windowWidth: number): number {
+  // On App, windowWidth can be zero before the first page layout.
+  let referenceWidth = windowWidth > 0 ? windowWidth : uni.rpx2px(750);
+  // #ifdef WEB
+  referenceWidth = Math.min(windowWidth, 480);
+  // #endif
+  return referenceWidth > 0 ? Math.ceil(inset * 375 / referenceWidth) * 2 : 0;
+}

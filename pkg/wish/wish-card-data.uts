@@ -1,0 +1,132 @@
+import { money, type Wish } from '@/services/ledger';
+
+type WishCardConfig = {
+  id: string;
+  cover: string;
+  coverHeight?: string;
+  coverTag?: string;
+  coverCaption?: string;
+  category?: string;
+  categoryIcon?: string;
+  note?: string;
+  progressLabel: string;
+  remainingPrefix?: string;
+  mutedProgress?: boolean;
+  actionStyle: string;
+  actionLabel: string;
+  actionIcon: string;
+  action: string;
+  openAction?: string;
+};
+
+const cardConfigs: WishCardConfig[] = [
+  {
+    id: 'camera', cover: '/static/design/asset-33ff2146dc69.jpg',
+    category: '数码品质', categoryIcon: '', progressLabel: '已存', remainingPrefix: '差',
+    actionStyle: 'primary', actionLabel: '存入金库', actionIcon: '', action: 'go:28', openAction: 'go:31'
+  },
+  {
+    id: 'desk', cover: '/static/design/asset-c9c5918d316d.jpg', coverHeight: '290rpx', coverTag: '居家改善',
+    category: '工作环境', categoryIcon: '', note: '已坚持定投 2 周，预计 1 个月达成',
+    progressLabel: '进度', remainingPrefix: '还差',
+    actionStyle: 'secondary', actionLabel: '快速存入', actionIcon: '', action: 'go:28'
+  },
+  {
+    id: 'kindle', cover: '/static/design/asset-e57fb064849f.jpg', coverTag: '学习进修',
+    category: '知识资产', categoryIcon: '', progressLabel: '进度', remainingPrefix: '剩',
+    actionStyle: 'secondary', actionLabel: '存入', actionIcon: '', action: 'go:28'
+  },
+  {
+    id: 'airpods', cover: '/static/design/asset-cf07d6f14fe0.jpg', progressLabel: '达成',
+    actionStyle: 'complete', actionLabel: '去清空心愿', actionIcon: '', action: 'choice:completed-wish:去清空心愿'
+  },
+  {
+    id: 'travel', cover: '/static/design/asset-62a21dc0ab8b.jpg', coverHeight: '388rpx', coverTag: '体验生活',
+    coverCaption: '计划: 国庆川西环线', category: '旅行梦想', categoryIcon: '', note: '每月定存 ¥1,000 稳定推进中',
+    progressLabel: '达成', remainingPrefix: '还差',
+    actionStyle: 'primary', actionLabel: '存入金库', actionIcon: '', action: 'go:28'
+  },
+  {
+    id: 'keyboard', cover: '/static/design/asset-534fc0ab29b0.jpg', coverTag: '桌面好物',
+    category: '数码配件', categoryIcon: '', progressLabel: '进度', remainingPrefix: '差', mutedProgress: true,
+    actionStyle: 'secondary', actionLabel: '存一笔', actionIcon: '', action: 'go:28'
+  }
+];
+
+export type WishWaterfallCard = {
+  id: string;
+  name: string;
+  cover: string;
+  coverHeight: string;
+  coverTag: string;
+  coverCaption: string;
+  category: string;
+  categoryIcon: string;
+  tags: string;
+  note: string;
+  priority: boolean;
+  compact: boolean;
+  complete: boolean;
+  progress: number;
+  progressLabel: string;
+  progressDetail: string;
+  mutedProgress: boolean;
+  saved: string;
+  target: string;
+  actionStyle: string;
+  actionLabel: string;
+  actionIcon: string;
+  action: string;
+  openAction: string;
+};
+
+const exampleProgress = 15;
+
+export function getWishProgressPercent(wish: Wish): number {
+  return wish.target > 0 ? Math.max(0, Math.min(100, wish.saved / wish.target * 100)) : 0;
+}
+
+function formatCardAmount(value: number, compact: boolean): string {
+  return '¥' + (compact ? value.toFixed(2) : money(value).replace('.00', ''));
+}
+
+export function toWishWaterfallCard(wish: Wish, priority: boolean): WishWaterfallCard {
+  const config = cardConfigs.find((item: WishCardConfig): boolean => item.id == wish.id);
+  const compact = config == null;
+  const complete = config?.actionStyle == 'complete';
+  const progress = getWishProgressPercent(wish);
+  const remaining = wish.target - wish.saved;
+  const saved = formatCardAmount(wish.saved, compact);
+  let progressDetail = '';
+  if (complete) progressDetail = '已存满 ' + saved;
+  else if (config != null) progressDetail = remaining > 0
+    ? (config.remainingPrefix ?? '差') + ' ' + formatCardAmount(remaining, compact)
+    : '已存满';
+
+  return {
+    id: wish.id,
+    name: wish.name,
+    cover: config?.cover ?? wish.cover ?? '',
+    coverHeight: config?.coverHeight ?? '218rpx',
+    coverTag: config?.coverTag ?? '',
+    coverCaption: config?.coverCaption ?? '',
+    category: config?.category ?? wish.category ?? '',
+    categoryIcon: config?.categoryIcon ?? '',
+    tags: (wish.tags ?? []).join('、'),
+    note: compact ? wish.note : (config?.note ?? ''),
+    priority,
+    compact,
+    complete,
+    progress: progress == 0 ? exampleProgress : Math.max(1, progress),
+    progressLabel: progress == 0 ? '示例进度' : (config?.progressLabel ?? '进度'),
+    progressDetail,
+    mutedProgress: config?.mutedProgress ?? false,
+    saved,
+    target: '/ ' + formatCardAmount(wish.target, compact),
+    actionStyle: config?.actionStyle ?? '',
+    actionLabel: config?.actionLabel ?? '',
+    actionIcon: config?.actionIcon ?? '',
+    action: config?.action ?? '',
+    openAction: config?.openAction ?? ''
+  };
+}

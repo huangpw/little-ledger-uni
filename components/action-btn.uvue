@@ -1,0 +1,94 @@
+<template>
+  <view
+    :class="disabled ? 'action-disabled' : 'action-btn'"
+    :style="buttonStyle"
+    :hover-class="disabled ? 'none' : 'action-pressed'"
+    :data-design-id="designId"
+    :aria-disabled="disabled"
+    role="button"
+    @tap.stop="press"
+  >
+    <image v-if="iconSrc.length > 0" class="action-icon-image" :src="iconSrc" mode="aspectFit" aria-hidden="true" />
+    <text v-else-if="icon.length > 0" class="action-glyph" :style="{ color: ink }" aria-hidden="true">{{ icon }}</text>
+    <text class="action-label" :style="{ color: ink }" :data-design-id="labelId">{{ label }}</text>
+    <text v-if="endIcon.length > 0" class="action-end-glyph" :style="{ color: ink }" aria-hidden="true">{{ endIcon }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+
+const props = defineProps({
+  label: { type: String, required: true },
+  icon: { type: String, default: '' },
+  iconSrc: { type: String, default: '' },
+  endIcon: { type: String, default: '' },
+  variant: { type: String, default: 'primary' },
+  disabled: { type: Boolean, default: false },
+  selected: { type: Boolean, default: false },
+  weight: { type: Number, default: 0 },
+  spaced: { type: Boolean, default: false },
+  designId: { type: String, default: '' },
+  labelId: { type: String, default: '' }
+});
+const emit = defineEmits(['press']);
+
+const ink = computed((): string => {
+  if (props.variant == 'danger') return '#a82f34';
+  return props.variant == 'secondary' ? '#006a42' : '#ffffff';
+});
+const buttonStyle = computed((): UTSJSONObject => {
+  let background = '#006a42';
+  if (props.variant == 'secondary') background = '#e4f1e9';
+  if (props.variant == 'danger') background = '#f9e9e9';
+  if (props.variant == 'danger-solid') background = '#a82f34';
+  if (props.selected) background = props.variant == 'secondary' ? '#d8e6df' : '#004c30';
+  const sideBySide = props.weight > 0;
+  return {
+    backgroundColor: background,
+    width: sideBySide ? '0rpx' : '100%',
+    flexGrow: props.weight,
+    marginLeft: sideBySide && props.spaced ? '16rpx' : '0rpx',
+    marginTop: !sideBySide && props.spaced ? '24rpx' : '0rpx'
+  };
+});
+
+function press() {
+  if (!props.disabled) emit('press');
+}
+</script>
+
+<style>
+.action-btn, .action-disabled {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: 80rpx;
+  border-radius: 24rpx;
+  padding: 0rpx 16rpx;
+}
+
+.action-label {
+  font-size: 28rpx;
+  line-height: 38rpx;
+  font-weight: 600;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.action-glyph, .action-end-glyph {
+  font-family: LedgerSymbols;
+  font-size: 30rpx;
+  line-height: 38rpx;
+  flex-shrink: 0;
+}
+
+.action-glyph { margin-right: 8rpx; }
+.action-icon-image { width: 30rpx; height: 30rpx; margin-right: 8rpx; flex-shrink: 0; }
+.action-end-glyph { margin-left: 8rpx; }
+.action-disabled { opacity: 0.6; }
+.action-pressed { opacity: 0.8; }
+</style>

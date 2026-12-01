@@ -1,0 +1,1186 @@
+<!-- 添加心愿商品: reconstructed from design _29. Native components, no embedded HTML. -->
+<template>
+	<page-shell>
+		<view class="screen">
+			<view class="ledger-stack-page">
+				<nav-bar title="添加心愿商品" :show-logo="true" show-back :auto-back="false" @back="tap(0)">
+					<template #right>
+						<nav-action icon="" label="AI识物添加" accent @press="openAiWish" />
+					</template>
+				</nav-bar>
+				<view class="wish-form-content">
+					<view class="stack-full">
+						<view class="card-padded-soft">
+							<view class="ledger-between">
+								<view class="inline-row" @tap.stop="tap(1)"
+									:style="choiceStyle(&quot;s29-17&quot;, '商品封面与识别')"><text
+										class="icon-title-gap"></text>
+									<text class="wish-text-base">商品封面与识别</text>
+								</view>
+								<text class="wish-text-muted">支持链接一键解析</text>
+							</view>
+							<view class="wish-form-panel-mt"><text class="wish-form-title"></text>
+								<input class="wish-form-url" v-model="field0" placeholder="粘贴商品链接"
+									:maxlength="140" placeholder-class="placeholder" data-field="wish-url-input"
+									data-design-id="wish-url-input" />
+								<view class="wish-parse-link" @tap.stop="tap(2)" data-design-id="parse-link-btn"><text
+										class="wish-form-parse"></text>
+									<text class="wish-text-white-a">智能识别</text>
+								</view>
+							</view>
+							<view class="wish-cover-row">
+								<view class="wish-form-preview" data-design-id="cover-preview-card">
+									<image v-if="coverPath.length > 0" class="wish-form-cover" :src="coverPath"
+										mode="aspectFill" data-design-id="cover-image" @tap="previewCover" />
+									<view v-else class="wish-form-upload" data-design-id="upload-placeholder-content">
+										<view class="wish-form-icon"><text class="icon-ctr-title"></text></view>
+										<text class="wish-label-sm">上传心愿封面</text>
+										<text class="wish-form-hint">建议使用 1:1 或 4:3 比例</text>
+									</view>
+								</view>
+								<view class="wish-gallery">
+									<view class="wish-gallery-link" @tap.stop="openWallpaperLibrary('')">
+										<text class="wish-form-text">壁纸灵感库</text>
+										<text class="wish-gallery-arrow" aria-hidden="true"></text>
+									</view>
+									<view v-for="(row, rowIndex) in wallpaperRows" :key="rowIndex" class="wish-gallery-row">
+										<view v-for="(item, index) in row" :key="item.src"
+											:class="index == 0 ? 'wish-form-card' : 'wish-card-mb-sm'"
+											:aria-label="item.theme + '壁纸'" @tap.stop="openWallpaperLibrary(item.theme)">
+											<image class="ledger-cover-image" :src="item.src" mode="aspectFill" />
+											<view class="wish-form-overlay"><text class="wish-text-white">{{ item.theme }}</text></view>
+										</view>
+									</view>
+								</view>
+							</view>
+						</view>
+						<view class="card-padded-shadow">
+							<view class="ledger-stack">
+								<view class="ledger-between">
+									<view class="inline-row" @tap.stop="tap(3)"
+										:style="choiceStyle(&quot;s29-67&quot;, '心愿名称 *')"><text
+											class="wish-form-label">心愿名称</text>
+										<text class="wish-text-bold">*</text>
+									</view>
+									<text class="wish-text-muted" data-design-id="char-counter">12/36</text>
+								</view>
+								<view class="wish-form-sm"><input class="wish-form-wish" v-model="field1"
+										placeholder="例如：富士微单相机 / 索尼降噪耳机" :maxlength="36" placeholder-class="placeholder"
+										data-field="wish-name" data-design-id="wish-name" /></view>
+							</view>
+							<view class="ledger-form-field">
+								<view class="ledger-wrapped-row" @tap.stop="tap(4)"
+									:style="choiceStyle(&quot;s29-77&quot;, '心愿所属分类')"><text
+										class="wish-cat-label">心愿所属分类</text></view>
+								<view class="wish-cat-group" data-design-id="category-group">
+									<view class="wish-choice-row">
+										<view class="wish-form-panel" @tap.stop="tap(5)"
+											:style="choiceStyle(&quot;category-group&quot;, '数码3C')"><text
+												class="icon"></text>
+											<text class="wish-form-accent">数码3C</text>
+										</view>
+										<view class="wish-panel-surf" @tap.stop="tap(6)"
+											:style="choiceStyle(&quot;category-group&quot;, '品质生活')"><text
+												class="wish-icon-gray"></text>
+											<text class="wish-text-gray">品质生活</text>
+										</view>
+										<view class="wish-form-panel-mb" @tap.stop="tap(7)"
+											:style="choiceStyle(&quot;category-group&quot;, '居家改善')"><text
+												class="wish-icon-gray"></text>
+											<text class="wish-text-gray">居家改善</text>
+										</view>
+									</view>
+									<view class="wish-choice-row-next">
+										<view class="wish-panel-surf" @tap.stop="tap(8)"
+											:style="choiceStyle(&quot;category-group&quot;, '户外旅行')"><text
+												class="wish-icon-gray"></text>
+											<text class="wish-text-gray">户外旅行</text>
+										</view>
+										<view class="wish-panel-surf" @tap.stop="tap(9)"
+											:style="choiceStyle(&quot;category-group&quot;, '知识资产')"><text
+												class="wish-icon-gray"></text>
+											<text class="wish-text-gray">知识资产</text>
+										</view>
+										<view class="wish-form-panel-mb" @tap.stop="tap(10)"
+											:style="choiceStyle(&quot;category-group&quot;, '桌面好物')"><text
+												class="wish-icon-gray"></text>
+											<text class="wish-text-gray">桌面好物</text>
+										</view>
+									</view>
+								</view>
+							</view>
+							<view class="ledger-form-field">
+								<view class="ledger-wrapped-row" @tap.stop="tap(11)"
+									:style="choiceStyle(&quot;s29-111&quot;, '优先级别')"><text
+										class="wish-cat-label">优先级别</text></view>
+								<view class="wish-priority-row" data-design-id="priority-group">
+									<view class="wish-deposit-btn" @tap.stop="tap(12)"
+										:style="choiceStyle(&quot;priority-group&quot;, '高优先级 优先存入结余')"><text
+											class="icon-accent-title"></text>
+										<text class="wish-form-md">高优先级</text>
+										<text class="wish-form-deposit">优先存入结余</text>
+									</view>
+									<view class="wish-form-wish-btn" @tap.stop="tap(13)"
+										:style="choiceStyle(&quot;priority-group&quot;, '日常心愿 稳定匀速定投')"><text
+											class="wish-icon-muted"></text>
+										<text class="wish-form-mb">日常心愿</text>
+										<text class="wish-form-stats">稳定匀速定投</text>
+									</view>
+									<view class="wish-form-btn" @tap.stop="tap(14)"
+										:style="choiceStyle(&quot;priority-group&quot;, '长远梦想 随缘零钱积累')"><text
+											class="wish-icon-muted"></text>
+										<text class="wish-form-mb">长远梦想</text>
+										<text class="wish-form-stats">随缘零钱积累</text>
+									</view>
+								</view>
+							</view>
+						</view>
+						<view class="card-padded-shadow">
+							<view class="ledger-stack">
+								<view class="ledger-between">
+									<view class="inline-row" @tap.stop="tap(15)"
+										:style="choiceStyle(&quot;s29-138&quot;, '目标总金额 *')"><text
+											class="wish-form-label">目标总金额</text>
+										<text class="wish-text-bold">*</text>
+									</view>
+									<text class="wish-text-muted">支持小数精确记账</text>
+								</view>
+								<view class="wish-form-mt"><text class="wish-form-currency">¥</text>
+									<input class="wish-form-target" v-model="field2" placeholder="0.00" :maxlength="140"
+										type="digit" placeholder-class="placeholder" data-field="target-amount"
+										data-design-id="target-amount" />
+								</view>
+							</view>
+							<view class="ledger-form-field">
+								<view class="ledger-between">
+									<view class="ledger-wrapped-row" @tap.stop="tap(16)"
+										:style="choiceStyle(&quot;s29-151&quot;, '初始启动资金（选填）')"><text
+											class="wish-cat-label">初始启动资金（选填）</text></view>
+									<text class="wish-text-muted">已有预备资金可立即扣减</text>
+								</view>
+								<view class="wish-form-panel-a"><text class="wish-form-a">¥</text>
+									<input class="wish-form-initial" v-model="field3" placeholder="0.00"
+										:maxlength="140" type="digit" placeholder-class="placeholder"
+										data-field="initial-fund" data-design-id="initial-fund" />
+								</view>
+							</view>
+						</view>
+						<view class="card-padded-shadow">
+							<view class="ledger-between">
+								<view class="inline-row">
+									<view class="wish-form-icon-box"><text class="icon-base-accent"></text></view>
+									<text class="wish-text-strong">智能储蓄达标测算</text>
+								</view>
+								<text class="wish-form-balance">AI结余预测</text>
+							</view>
+							<view class="wish-form-pad">
+								<view class="wish-form-tab" @tap.stop="tap(17)"
+									:style="choiceStyle(&quot;s29-170&quot;, '按月结余定存')" data-design-id="tab-monthly">
+									<text class="wish-bal-a">按月结余定存</text></view>
+								<view class="wish-tab-target" @tap.stop="tap(18)"
+									:style="choiceStyle(&quot;s29-170&quot;, '设定目标日期')"
+									data-design-id="tab-target-date"><text class="wish-form-date">设定目标日期</text></view>
+							</view>
+							<view class="wish-form-surface">
+								<view class="ledger-between"><text class="wish-text-muted">待储蓄差额</text>
+									<text class="wish-form-amount" data-design-id="gap-amount">¥8,300.00</text>
+								</view>
+								<view class="wish-row-ctr"><text class="wish-text-muted">推荐每月结余存入</text>
+									<text class="wish-num-strong">¥1,650.00</text>
+								</view>
+								<view class="wish-form-stack">
+									<view class="progress-heading"><text class="wish-text-muted">已启动: 15.3%</text>
+										<text class="wish-text-accent">预计耗时: 6 个月</text>
+									</view>
+									<view class="wish-form-card-fog">
+										<view class="wish-form-dot"></view>
+									</view>
+								</view>
+							</view>
+							<view class="wish-panel-pad">
+								<view class="wish-form-box"><text class="icon-body-accent"></text></view>
+								<text class="wish-form-smart" data-design-id="smart-quote"><text
+										class="wish-form-smart">按您近三个月每月平均结余估算，预计将在 </text><text
+										class="wish-form-base">6 个月后</text><text class="wish-form-smart"> 轻松达成，每天仅需节省约
+									</text><text class="wish-form-base">¥54</text><text
+										class="wish-form-smart">（约少点一次下午茶外卖）✨</text></text>
+							</view>
+						</view>
+						<view class="card-padded-shadow">
+							<view class="ledger-between">
+								<view class="stack-right-inset"><text class="wish-form-expense">消费结余自动转入心愿金库</text>
+									<text class="wish-text-muted">每周日清晨将当周预算结余自动划转</text>
+								</view>
+								<app-switch v-model="toggle0" />
+							</view>
+							<view class="wish-form-divider"></view>
+							<view class="wish-row-lg">
+								<view class="stack-right-inset"><text class="wish-form-expense">在首页看板置顶展示心愿卡片</text>
+									<text class="wish-text-muted">时刻激励储蓄动力，实时查看圆梦进度</text>
+								</view>
+								<app-switch v-model="toggle1" />
+							</view>
+							<view class="wish-form-divider"></view>
+							<view class="wish-form-stack-lg">
+								<view class="ledger-between">
+									<view class="ledger-wrapped-row" @tap.stop="tap(19)"
+										:style="choiceStyle(&quot;s29-230&quot;, '心愿达成宣言 / 备忘录')"><text
+											class="wish-form-label-a">心愿达成宣言 / 备忘录</text></view>
+									<text class="wish-text-muted">仅自己可见</text>
+								</view>
+								<view class="wish-form-panel-sm"><text class="wish-form-muted"></text>
+									<textarea class="wish-form-left" v-model="field4"
+										placeholder="给自己的一句话，例如：新的一年记录更多生活的美好与浪漫瞬间" :maxlength="140"
+										placeholder-class="placeholder" data-field="wish-manifesto"
+										data-design-id="wish-manifesto"></textarea>
+								</view>
+							</view>
+						</view>
+						<action-bar safe-area hint="心愿金库资金独立统计，不计入日常可用流动支出" hint-icon="">
+							<action-btn label="创建心愿并开启储蓄" icon="" design-id="submit-wish-btn" @press="tap(20)" />
+						</action-bar>
+					</view>
+				</view>
+			</view>
+		</view>
+	</page-shell>
+</template>
+<script setup lang="uts">
+	import ActionBar from '@/components/action-bar.uvue';
+	import ActionBtn from '@/components/action-btn.uvue';
+	import AppSwitch from '@/components/app-switch.uvue';
+	import NavAction from '@/components/nav-action.uvue';
+	import NavBar from '@/components/nav-bar.uvue';
+	import PageShell from '@/components/page-shell.uvue';
+	import { ref, computed, onMounted } from 'vue';
+	import { onShow } from '@dcloudio/uni-app';
+	import { openScreen, useLedgerScreen } from '@/services/screen';
+	import { screenPaths } from '@/services/routes';
+	import { featuredWallpapers, wallpaperSelection, type Wallpaper } from './wallpapers';
+	import BillList from '@/components/bill-list.uvue';
+	import AddList from '@/components/add-list.uvue';
+	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(29);
+
+	function formatMoney(value : number) : string { return money(value); }
+
+	function openAiWish() {
+		openScreen(38);
+	}
+	const wallpaperRows: Wallpaper[][] = [featuredWallpapers.slice(0, 2), featuredWallpapers.slice(2, 4)];
+	const coverPath = ref('');
+	let choosingWallpaper = false;
+
+	onShow(() => {
+		if (!choosingWallpaper) return;
+		choosingWallpaper = false;
+		if (wallpaperSelection.value.length > 0) coverPath.value = wallpaperSelection.value;
+		wallpaperSelection.value = '';
+	});
+
+	function openWallpaperLibrary(theme: string) {
+		if (choosingWallpaper) return;
+		choosingWallpaper = true;
+		wallpaperSelection.value = '';
+		uni.navigateTo({
+			url: screenPaths[39] + '?pick=1&theme=' + encodeURIComponent(theme),
+			fail: () => {
+				choosingWallpaper = false;
+				uni.showToast({ title: '无法打开壁纸灵感库', icon: 'none' });
+			}
+		});
+	}
+
+	function previewCover() {
+		uni.previewImage({ urls: [coverPath.value] });
+	}
+
+	const field0 = ref("");
+	const field1 = ref("富士微单相机 X100V");
+	const field2 = ref("9800.00");
+	const field3 = ref("1500.00");
+	const field4 = ref("带着相机走过春天的每一场花开，记录认真生活的点点滴滴。");
+	const toggle0 = ref(true);
+	const toggle1 = ref(true);
+	onMounted(() => {
+		const raw = uni.getStorageSync('little-ledger.screen.29');
+		if (typeof raw == 'string' && raw.length > 0) {
+			try {
+				const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+				if (typeof values["wish-url-input"] == 'string') field0.value = values["wish-url-input"] as string;
+				if (typeof values["wish-name"] == 'string') field1.value = values["wish-name"] as string;
+				if (typeof values["target-amount"] == 'string') field2.value = values["target-amount"] as string;
+				if (typeof values["initial-fund"] == 'string') field3.value = values["initial-fund"] as string;
+				if (typeof values["wish-manifesto"] == 'string') field4.value = values["wish-manifesto"] as string;
+				if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
+				if (typeof values["toggle1"] == 'string') toggle1.value = values["toggle1"] == 'true';
+			} catch (_) { }
+		}
+	});
+	const actions : string[] = ["back", "choice:s29-17:商品封面与识别", "recognize", "choice:s29-67:心愿名称 *", "choice:s29-77:心愿所属分类", "choice:category-group:数码3C", "choice:category-group:品质生活", "choice:category-group:居家改善", "choice:category-group:户外旅行", "choice:category-group:知识资产", "choice:category-group:桌面好物", "choice:s29-111:优先级别", "choice:priority-group:高优先级 优先存入结余", "choice:priority-group:日常心愿 稳定匀速定投", "choice:priority-group:长远梦想 随缘零钱积累", "choice:s29-138:目标总金额 *", "choice:s29-151:初始启动资金（选填）", "choice:s29-170:按月结余定存", "choice:s29-170:设定目标日期", "choice:s29-230:心愿达成宣言 / 备忘录", "save:wish"];
+	const labels : string[] = ["", "商品封面与识别", "智能识别", "心愿名称 *", "心愿所属分类", "数码3C", "品质生活", "居家改善", "户外旅行", "知识资产", "桌面好物", "优先级别", "高优先级 优先存入结余", "日常心愿 稳定匀速定投", "长远梦想 随缘零钱积累", "目标总金额 *", "初始启动资金（选填）", "按月结余定存", "设定目标日期", "心愿达成宣言 / 备忘录", "创建心愿并开启储蓄"];
+	function tap(index : number) {
+		const values = { "wish-url-input": field0.value, "wish-name": field1.value, "target-amount": field2.value, "initial-fund": field3.value, "wish-manifesto": field4.value, "wish-cover": coverPath.value, "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString() };
+		dispatch(actions[index], labels[index], values);
+	}
+</script>
+
+
+<style>
+	.wish-form-content {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex: 1 1 0%;
+		padding: 24rpx 24rpx 62rpx;
+	}
+
+	.wish-text-base {
+		color: rgb(25, 28, 30);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-text-muted {
+		color: rgb(84, 97, 92);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-form-panel-mt {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding: 16rpx;
+		margin-top: 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.wish-form-title {
+		flex-shrink: 0;
+		margin-left: 8rpx;
+		color: rgb(84, 97, 92);
+		font-size: 38rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 38rpx;
+		text-align: left;
+		margin-right: 16rpx;
+	}
+
+	.wish-form-url {
+		width: 0rpx;
+		min-width: 0rpx;
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		/* #ifndef APP-ANDROID */
+		line-height: 36rpx;
+		/* #endif */
+		text-align: left;
+		margin-right: 16rpx;
+		height: 44rpx;
+		flex: 1;
+	}
+
+	.wish-parse-link {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		align-items: center;
+		padding: 12rpx 26rpx;
+		background-color: rgb(0, 106, 66);
+		border-radius: 16rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+	}
+
+	.wish-form-parse {
+		color: rgb(255, 255, 255);
+		font-size: 30rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 30rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.wish-text-white-a {
+		color: rgb(255, 255, 255);
+		font-size: 26rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.wish-cover-row {
+		display: flex;
+		flex-direction: row;
+		width: 100%;
+		margin-top: 24rpx;
+		align-items: stretch;
+	}
+
+	.wish-form-preview {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex: 2;
+		width: 0rpx;
+		min-width: 0rpx;
+		position: relative;
+		min-height: 270rpx;
+		align-items: center;
+		justify-content: center;
+		padding: 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+		overflow: hidden;
+		margin-right: 16rpx;
+	}
+
+	.wish-form-cover {
+		display: flex;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		top: 0rpx;
+		right: 0rpx;
+		bottom: 0rpx;
+		left: 0rpx;
+		width: 100%;
+		height: 100%;
+	}
+
+	.wish-form-upload {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		z-index: 10;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.wish-form-icon {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 76rpx;
+		height: 76rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(216, 230, 223);
+		border-radius: 19228rpx;
+	}
+
+	.wish-label-sm {
+		margin-top: 12rpx;
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.wish-form-hint {
+		margin-top: 8rpx;
+		color: rgb(84, 97, 92);
+		font-size: 22rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.wish-gallery {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex: 1;
+		width: 0rpx;
+		min-width: 0rpx;
+	}
+
+	.wish-gallery-link {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.wish-gallery-arrow {
+		margin-left: 4rpx;
+		color: #006a42;
+		font-family: LedgerSymbols;
+		font-size: 26rpx;
+		line-height: 34rpx;
+	}
+
+	.wish-form-text {
+		color: rgb(84, 97, 92);
+		font-size: 26rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-gallery-row {
+		display: flex;
+		flex-direction: row;
+		width: 100%;
+		margin-top: 12rpx;
+	}
+
+	.wish-form-card, .wish-card-mb-sm {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex: 1;
+		width: 0rpx;
+		min-width: 0rpx;
+		height: 106rpx;
+		position: relative;
+		border-radius: 16rpx;
+		overflow: hidden;
+	}
+
+	.wish-form-card {
+		margin-right: 12rpx;
+	}
+
+	.wish-form-overlay {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		top: 0rpx;
+		right: 0rpx;
+		bottom: 0rpx;
+		left: 0rpx;
+		align-items: center;
+		justify-content: center;
+		padding: 4rpx;
+		background-color: rgba(25, 28, 30, 0.4);
+	}
+
+	.wish-text-white {
+		color: rgb(255, 255, 255);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: center;
+	}
+
+	.wish-form-label {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.wish-text-bold {
+		color: rgb(186, 26, 26);
+		font-size: 28rpx;
+		font-weight: 700;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-form-sm {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding: 20rpx 24rpx;
+		margin-top: 12rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.wish-form-wish {
+		width: 100%;
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		/* #ifndef APP-ANDROID */
+		line-height: 36rpx;
+		/* #endif */
+		text-align: left;
+		flex-shrink: 1;
+		height: 44rpx;
+		min-width: 0;
+	}
+
+	.wish-cat-label {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+	}
+
+	.wish-cat-group {
+		display: flex;
+		flex-direction: column;
+		margin-top: 12rpx;
+	}
+
+	.wish-choice-row, .wish-choice-row-next, .wish-priority-row {
+		display: flex;
+		flex-direction: row;
+		width: 100%;
+		align-items: stretch;
+	}
+
+	.wish-choice-row-next {
+		margin-top: 16rpx;
+	}
+
+	.wish-priority-row {
+		margin-top: 12rpx;
+	}
+
+	.wish-form-panel, .wish-panel-surf, .wish-form-panel-mb {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex: 1;
+		width: 0rpx;
+		min-width: 0rpx;
+		min-height: 68rpx;
+		align-items: center;
+		justify-content: center;
+		padding: 12rpx 8rpx;
+		border-radius: 24rpx;
+		background-color: rgb(242, 244, 246);
+	}
+
+	.wish-form-panel, .wish-panel-surf {
+		margin-right: 24rpx;
+	}
+
+	.wish-form-panel {
+		background-color: rgb(216, 230, 223);
+	}
+
+	.wish-form-accent {
+		color: rgb(0, 106, 66);
+		font-size: 26rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.wish-icon-gray {
+		color: rgb(61, 74, 65);
+		font-size: 30rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 32rpx;
+		text-align: center;
+		flex-shrink: 0;
+		margin-right: 8rpx;
+	}
+
+	.wish-text-gray {
+		color: rgb(61, 74, 65);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.wish-deposit-btn, .wish-form-wish-btn, .wish-form-btn {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex: 1;
+		width: 0rpx;
+		min-width: 0rpx;
+		align-items: center;
+		justify-content: center;
+		padding: 16rpx 12rpx;
+		border-radius: 24rpx;
+		background-color: rgb(242, 244, 246);
+	}
+
+	.wish-deposit-btn, .wish-form-wish-btn {
+		margin-right: 24rpx;
+	}
+
+	.wish-deposit-btn {
+		background-color: rgb(216, 230, 223);
+	}
+
+	.wish-form-md {
+		color: rgb(0, 106, 66);
+		font-size: 26rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-bottom: 8rpx;
+	}
+
+	.wish-form-deposit {
+		color: rgb(0, 106, 66);
+		font-size: 22rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.wish-icon-muted {
+		color: rgb(84, 97, 92);
+		font-size: 38rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 38rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-bottom: 8rpx;
+	}
+
+	.wish-form-mb {
+		color: rgb(61, 74, 65);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-bottom: 8rpx;
+	}
+
+	.wish-form-stats {
+		color: rgb(84, 97, 92);
+		font-size: 22rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.wish-form-mt {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-end;
+		padding: 24rpx 30rpx;
+		margin-top: 12rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.wish-form-currency {
+		color: rgb(25, 28, 30);
+		font-size: 30rpx;
+		font-weight: 700;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+	.wish-form-target {
+		flex: 1;
+		width: 0rpx;
+		color: rgb(25, 28, 30);
+		font-size: 30rpx;
+		font-weight: 700;
+		font-family: LedgerNumbers;
+		/* #ifndef APP-ANDROID */
+		line-height: 42rpx;
+		letter-spacing: -2rpx;
+		/* #endif */
+		text-align: left;
+		height: 44rpx;
+		min-width: 0rpx;
+	}
+
+	.wish-form-panel-a {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-end;
+		padding: 20rpx 30rpx;
+		margin-top: 12rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.wish-form-a {
+		color: rgb(84, 97, 92);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+	.wish-form-initial {
+		flex: 1;
+		width: 0rpx;
+		color: rgb(25, 28, 30);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		/* #ifndef APP-ANDROID */
+		line-height: 42rpx;
+		/* #endif */
+		text-align: left;
+		height: 44rpx;
+		min-width: 0rpx;
+	}
+
+	.wish-form-icon-box {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 46rpx;
+		height: 46rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(216, 230, 223);
+		border-radius: 19228rpx;
+		margin-right: 12rpx;
+	}
+
+	.wish-text-strong {
+		color: rgb(25, 28, 30);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-form-balance {
+		padding: 4rpx 20rpx;
+		background-color: rgb(216, 230, 223);
+		color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-form-pad {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 8rpx;
+		margin-top: 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+		align-items: stretch;
+	}
+
+	.wish-form-tab, .wish-tab-target {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex: 1;
+		width: 0rpx;
+		min-width: 0rpx;
+		align-items: center;
+		justify-content: center;
+		padding: 12rpx 8rpx;
+		border-radius: 16rpx;
+	}
+
+	.wish-form-tab {
+		margin-right: 12rpx;
+		background-color: rgb(0, 106, 66);
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+	}
+
+	.wish-bal-a {
+		color: rgb(255, 255, 255);
+		font-size: 26rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: center;
+	}
+
+	.wish-form-date {
+		color: rgb(84, 97, 92);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: center;
+	}
+
+	.wish-form-surface {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 26rpx;
+		margin-top: 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.wish-form-amount {
+		color: rgb(168, 47, 52);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-row-ctr {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 20rpx;
+	}
+
+	.wish-num-strong {
+		color: rgb(0, 106, 66);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-form-stack {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding-top: 8rpx;
+		margin-top: 20rpx;
+	}
+
+	.wish-text-accent {
+		color: rgb(0, 106, 66);
+		font-size: 30rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-form-card-fog {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		height: 16rpx;
+		margin-top: 12rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		overflow: hidden;
+	}
+
+	.wish-form-dot {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 15.3%;
+		height: 16rpx;
+		background-color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wish-panel-pad {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-start;
+		padding: 24rpx;
+		margin-top: 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.wish-form-box {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 38rpx;
+		height: 38rpx;
+		align-items: center;
+		justify-content: center;
+		margin-top: 4rpx;
+		background-color: rgb(216, 230, 223);
+		border-radius: 19228rpx;
+		margin-right: 16rpx;
+	}
+
+	.wish-form-smart {
+		color: rgb(61, 74, 65);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-form-base {
+		color: rgb(0, 106, 66);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-form-expense {
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.wish-form-divider {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		height: 2rpx;
+		margin-top: 30rpx;
+		background-color: rgb(242, 244, 246);
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.wish-row-lg {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 30rpx;
+	}
+
+	.wish-form-stack-lg {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding-top: 4rpx;
+		margin-top: 30rpx;
+	}
+
+	.wish-form-label-a {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+	}
+
+	.wish-form-panel-sm {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-start;
+		padding: 24rpx;
+		margin-top: 12rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
+
+	.wish-form-muted {
+		margin-top: 4rpx;
+		color: rgb(84, 97, 92);
+		font-size: 38rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 16rpx;
+	}
+
+	.wish-form-left {
+		flex: 1;
+		width: 0rpx;
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: left;
+		min-width: 0rpx;
+		height: 144rpx;
+	}
+</style>

@@ -1,0 +1,87 @@
+<template>
+  <view class="recent-row" role="button" @tap="emit('open')">
+    <view class="ledger-icon-row">
+      <view :class="iconBoxClass"><text :class="iconClass">{{ icon }}</text></view>
+      <view class="ledger-text-stack">
+        <text class="text-md-md-clip">{{ title }}</text>
+        <text class="text-sm-gray-clip">{{ details }}</text>
+      </view>
+    </view>
+    <view class="home-recent-amount">
+      <text :class="income ? 'num-accent-strong' : 'num-danger-strong'">{{ amount }}</text>
+      <text v-if="note.length > 0" :class="income ? 'home-recent-amt' : 'home-recent-text'">{{ note }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+defineOptions({ styleIsolation: 'app' });
+const emit = defineEmits(['open']);
+
+defineProps({
+  title: { type: String, required: true },
+  details: { type: String, required: true },
+  icon: { type: String, required: true },
+  iconBoxClass: { type: String, required: true },
+  iconClass: { type: String, required: true },
+  amount: { type: String, required: true },
+  note: { type: String, required: true },
+  income: { type: Boolean, default: false }
+});
+</script>
+
+<style>
+.recent-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  border-radius: 16rpx;
+}
+
+.home-icon-space {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 218, 216, 0.4);
+  border-radius: 19228rpx;
+  margin-right: 24rpx;
+}
+
+.home-recent-amount {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: flex-end;
+  padding-left: 16rpx;
+}
+
+.home-recent-text {
+  color: rgb(61, 74, 65);
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.home-recent-amt {
+  color: rgb(0, 106, 66);
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+</style>

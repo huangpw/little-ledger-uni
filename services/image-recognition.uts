@@ -1,0 +1,31 @@
+// HTTPS endpoint for product recognition. Accepts multipart "file" and returns name, price, and note.
+export const productRecognitionUrl = '';
+
+export function uploadRecognitionImage(
+  url: string,
+  imagePath: string,
+  onResult: (data: UTSJSONObject) => void,
+  onError: () => void,
+  onComplete: () => void
+): UploadTask {
+  return uni.uploadFile({
+    url,
+    filePath: imagePath,
+    name: 'file',
+    timeout: 20000,
+    success: response => {
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        onError();
+        return;
+      }
+      let result: UTSJSONObject | null = null;
+      try {
+        result = JSON.parseObject(response.data);
+      } catch (_) {}
+      if (result == null) onError();
+      else onResult(result);
+    },
+    fail: () => onError(),
+    complete: () => onComplete()
+  });
+}

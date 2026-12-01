@@ -1,0 +1,24 @@
+export type ExpenseGroup = {
+  id: string;
+  title: string;
+  aliases: string[];
+  icon: string;
+  color: string;
+  tint: string;
+};
+
+export const expenseGroups: ExpenseGroup[] = [
+  { id: 'food', title: '餐饮美食', aliases: ['餐饮', '早餐', '午餐', '晚餐', '咖啡', '咖啡下午茶', '下午茶', '外卖'], icon: '', color: '#006a42', tint: '#e4f1e9' },
+  { id: 'shopping', title: '日用购物', aliases: ['购物', '日用百货', '超市购物', '数码科技'], icon: '', color: '#285c91', tint: '#e7f0fb' },
+  { id: 'transport', title: '市内交通', aliases: ['交通', '地铁', '公交', '打车'], icon: '', color: '#8b5100', tint: '#fff0da' },
+  { id: 'housing', title: '住房物业', aliases: ['住房', '房租', '物业', '水电费'], icon: '', color: '#73509a', tint: '#f1e9fa' },
+  { id: 'entertainment', title: '休闲娱乐', aliases: ['娱乐', '电影', '游戏'], icon: '', color: '#a84072', tint: '#f9eaf2' },
+  { id: 'other', title: '其他零星', aliases: [], icon: '', color: '#54635a', tint: '#edf1ee' }
+];
+
+export function expenseGroupId(category: string): string {
+  // A stored category may be a short label, a full title, or a parent/child path.
+  const parent = category.split(/[\/／>＞›]/)[0].trim();
+  const group = expenseGroups.find((item: ExpenseGroup): boolean => item.title == parent || item.aliases.includes(parent));
+  return group == null ? 'other' : group.id;
+}

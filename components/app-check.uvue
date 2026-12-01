@@ -1,0 +1,32 @@
+<template>
+  <view :class="modelValue ? 'check-on' : 'check-box'" @tap="toggle">
+    <text class="check-mark">{{ modelValue ? '' : '' }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+const props = defineProps({ modelValue: { type: Boolean, default: false } });
+const emit = defineEmits<{
+  (event: 'update:modelValue', value: boolean): void
+}>();
+
+function toggle() {
+  emit('update:modelValue', !props.modelValue);
+}
+</script>
+
+<style>
+.check-box,
+.check-on {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 6rpx;
+  border: 2rpx solid #bccabf;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-on { background-color: #006a42; border-color: #006a42; }
+
+.check-mark { font-family: LedgerSymbols; font-weight: 400; font-size: 28rpx; color: #ffffff; }
+</style>

@@ -1,0 +1,140 @@
+<template>
+  <view class="nav-host">
+    <view v-if="fixed && placeholder" class="nav-space" :style="{ height: totalHeight + 'rpx' }"></view>
+    <view :class="fixed ? 'nav-fixed' : 'nav'" :style="{ paddingTop: topInset + 'rpx', backgroundColor }">
+      <view class="nav-row" :style="{ height: contentHeight + 'rpx' }">
+        <slot name="left">
+          <view v-if="showBack" class="ledger-navbar-back" :style="{ height: contentHeight + 'rpx' }" @tap="onBack">
+            <text class="ledger-navbar-icon">{{ backIcon }}</text>
+          </view>
+          <image v-if="showLogo" class="ledger-navbar-logo" src="/static/design/app-logo.png" mode="aspectFit"></image>
+        </slot>
+        <view class="nav-copy">
+          <slot><text class="navbar-title">{{ title }}</text></slot>
+        </view>
+        <view class="navbar-right">
+          <slot name="right">
+            <nav-action v-if="showSearch" icon="" label="搜索" :style="{ paddingLeft: showSettings ? '24rpx' : '0rpx' }" @press="emit('search')" />
+            <nav-action v-if="showSettings" icon="" label="设置" background-color="#edeef0" @press="emit('settings')" />
+            <nav-action v-if="avatar.length > 0" :src="avatar" label="头像" @press="onAvatar" />
+          </slot>
+        </view>
+        <!-- #ifdef MP-WEIXIN -->
+        <view class="nav-capsule" :style="{ width: capsuleLayout.inset + 'rpx' }"></view>
+        <!-- #endif -->
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+// #ifdef MP-WEIXIN
+import { onMounted, onUnmounted, ref } from 'vue';
+// #endif
+import NavAction from '@/components/nav-action.uvue';
+import { safeInsetRpx } from '@/services/layout';
+import { useNavBarBackground } from '@/services/nav-bar-scroll';
+import { screenPaths } from '@/services/routes';
+import { goBack, openScreen } from '@/services/screen';
+
+const props = defineProps({
+  title: { type: String, default: '' },
+  height: { type: Number, default: 72 },
+  fixed: { type: Boolean, default: true },
+  placeholder: { type: Boolean, default: true },
+  safeAreaTop: { type: Boolean, default: true },
+  showBack: { type: Boolean, default: false },
+  autoBack: { type: Boolean, default: true },
+  backIcon: { type: String, default: '\ue5c4' },
+  showLogo: { type: Boolean, default: true },
+  showSearch: { type: Boolean, default: false },
+  showSettings: { type: Boolean, default: false },
+  avatar: { type: String, default: '' }
+});
+const emit = defineEmits(['back', 'search', 'settings', 'avatar']);
+const backgroundColor = useNavBarBackground();
+const windowInfo = uni.getWindowInfo();
+const windowWidth = windowInfo.windowWidth > 0 ? windowInfo.windowWidth : windowInfo.screenWidth;
+const topInset = computed((): number => props.safeAreaTop ? safeInsetRpx(windowInfo.statusBarHeight, windowWidth) : 0);
+
+// #ifdef MP-WEIXIN
+function measureCapsuleLayout(width: number) {
+  const rect = uni.getMenuButtonBoundingClientRect();
+  if (rect != null && rect.width > 0 && rect.left > 0 && rect.right <= width) {
+    return {
+      inset: safeInsetRpx(width - rect.left, width),
+      bottom: safeInsetRpx(rect.bottom, width)
+    };
+  }
+  // 微信未返回有效坐标时，预留胶囊及其右侧边距。
+  return { inset: safeInsetRpx(104, width), bottom: 0 };
+}
+
+const capsuleLayout = ref(measureCapsuleLayout(windowWidth));
+
+function updateCapsuleLayout() {
+  capsuleLayout.value = measureCapsuleLayout(uni.getWindowInfo().windowWidth);
+}
+
+onMounted(() => {
+  updateCapsuleLayout();
+  uni.onWindowResize(updateCapsuleLayout);
+});
+onUnmounted(() => {
+  uni.offWindowResize(updateCapsuleLayout);
+});
+// #endif
+
+const contentHeight = computed((): number => {
+  const height = Math.max(0, Math.round(props.height / 2) * 2);
+  // #ifdef MP-WEIXIN
+  if (props.safeAreaTop) return Math.max(height, capsuleLayout.value.bottom - topInset.value);
+  // #endif
+  return height;
+});
+const totalHeight = computed((): number => contentHeight.value + topInset.value);
+
+function onBack() {
+  emit('back');
+  if (props.autoBack) goBack();
+}
+
+function onAvatar() {
+  const pages = getCurrentPages();
+  const currentRoute = pages.length > 0 ? pages[pages.length - 1].route ?? '' : '';
+  if ('/' + currentRoute.replace(/^\//, '') == screenPaths[22]) return;
+  emit('avatar');
+  openScreen(22);
+}
+</script>
+
+
+<style>
+.nav-host { width: 100%; flex-shrink: 0; }
+
+.nav-space { width: 100%; flex-shrink: 0; }
+
+.nav, .nav-fixed { width: 100%; background-color: transparent; }
+
+.nav-fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
+
+.nav-row { flex-direction: row; align-items: center; padding: 0 24rpx; }
+
+.ledger-navbar-back { width: 76rpx; align-items: center; justify-content: center; flex-shrink: 0; margin-left: -16rpx; }
+
+.ledger-navbar-icon { font-family: LedgerSymbols; font-size: 46rpx; line-height: 54rpx; color: #3d4a41; }
+
+.ledger-navbar-logo { width: 54rpx; height: 54rpx; margin-right: 16rpx; flex-shrink: 0; }
+
+.nav-copy { flex: 1; min-width: 0; justify-content: center; }
+
+.navbar-title { font-size: 30rpx; line-height: 42rpx; font-weight: 600; color: #191c1e; lines: 1; text-overflow: ellipsis; }
+
+.navbar-right { flex-direction: row; align-items: center; flex-shrink: 0; }
+
+/* #ifdef MP-WEIXIN */
+.navbar-title { display: block; overflow: hidden; white-space: nowrap; }
+.nav-capsule { flex-shrink: 0; }
+/* #endif */
+</style>

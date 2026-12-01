@@ -10,9 +10,19 @@ export type Transaction = {
   note: string;
   date: string;
 };
-export type Account = { id: string; name: string; balance: number; type: string };
-export type Wish = { id: string; name: string; target: number; saved: number; note: string };
-type LedgerSnapshot = { transactions: Transaction[]; accounts: Account[]; wishes: Wish[]; budget: number; nickname: string; openingExpense: number };
+export type Account = { id: string; name: string; balance: number; type: string; themeColor?: string };
+export type Wish = {
+  id: string;
+  name: string;
+  target: number;
+  saved: number;
+  note: string;
+  category?: string;
+  tags?: string[];
+  cover?: string;
+};
+export type WishDetails = { category?: string; tags?: string[]; cover?: string };
+type LedgerSnapshot = { transactions: Transaction[]; accounts: Account[]; wishes: Wish[]; priorityWishIds: string[] | null; budget: number; nickname: string; openingExpense: number };
 
 const storageKey = 'little-ledger.data.v1';
 export const transactions = ref<Transaction[]>([
@@ -40,6 +50,7 @@ export const wishes = ref<Wish[]>([
   { id: 'travel', name: '川西自驾基金', target: 8000, saved: 5600, note: '' },
   { id: 'keyboard', name: '客制化机械键盘', target: 1200, saved: 360, note: '' }
 ]);
+export const priorityWishIds = ref<string[]>(['camera']);
 export const budget = ref(8000);
 const openingExpense = ref(4283);
 export const nickname = ref('柒小七');
@@ -50,22 +61,32 @@ export const loaded = ref(false);
 export function loadLedger() {
   if (loaded.value) return;
   loaded.value = true;
-  const raw = uni.getStorageSync(storageKey);
-  if (typeof raw != 'string' || raw.length == 0) return;
+  if (!refreshLedger()) uni.showToast({ title: '本地账本暂时无法读取', icon: 'none' });
+}
+
+export function refreshLedger(): boolean {
   try {
+    const raw = uni.getStorageSync(storageKey);
+    if (raw == null || raw == '') return true;
+    if (typeof raw != 'string') return false;
     const data = JSON.parse(raw) as LedgerSnapshot;
+    if (data == null || !Array.isArray(data.transactions) || !Array.isArray(data.accounts) ||
+      !Array.isArray(data.wishes) || typeof data.budget != 'number' || typeof data.nickname != 'string') return false;
+    const priorities = data.priorityWishIds ?? (data.wishes.some((wish: Wish): boolean => wish.id == 'camera') ? ['camera'] : []);
     transactions.value = data.transactions;
     accounts.value = data.accounts;
     wishes.value = data.wishes;
+    priorityWishIds.value = priorities;
     budget.value = data.budget;
     nickname.value = data.nickname;
     openingExpense.value = typeof data.openingExpense == 'number' ? data.openingExpense : 4283;
+    return true;
   } catch (_) {
-    uni.showToast({ title: '本地数据暂时无法读取，已显示示例账本', icon: 'none' });
+    return false;
   }
 }
 export function saveLedger() {
-  const snapshot: LedgerSnapshot = { transactions: transactions.value, accounts: accounts.value, wishes: wishes.value, budget: budget.value, nickname: nickname.value, openingExpense: openingExpense.value };
+  const snapshot: LedgerSnapshot = { transactions: transactions.value, accounts: accounts.value, wishes: wishes.value, priorityWishIds: priorityWishIds.value, budget: budget.value, nickname: nickname.value, openingExpense: openingExpense.value };
   uni.setStorageSync(storageKey, JSON.stringify(snapshot));
   revision.value += 1;
 }
@@ -80,10 +101,25 @@ export function addTransaction(kind: string, amount: number, category: string, a
   selectedTransaction.value = tx;
   saveLedger();
 }
+export function addWish(name: string, target: number, saved: number, note: string, details: WishDetails = {}) {
+  const wish: Wish = {
+    id: 'wish-' + Date.now().toString(), name, target, saved, note,
+    category: details.category ?? '', tags: (details.tags ?? []).slice(), cover: details.cover ?? ''
+  };
+  wishes.value.push(wish);
+  try {
+    saveLedger();
+  } catch (error) {
+    wishes.value.pop();
+    throw error;
+  }
+}
+
 export function money(value: number): string { return value.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 export function resetLedger() {
   transactions.value = [];
   wishes.value = [];
+  priorityWishIds.value = [];
   accounts.value = [];
   budget.value = 8000;
   openingExpense.value = 0;
@@ -116,4 +152,21 @@ export function deleteTransaction(id: string) {
   });
   transactions.value = transactions.value.filter((item) => item.id != id);
   saveLedger();
+}
+
+export function setWishPriority(id: string, priority: boolean): boolean {
+  if (!wishes.value.some((wish: Wish): boolean => wish.id == id) || priorityWishIds.value.includes(id) == priority) return false;
+  if (priority) priorityWishIds.value.push(id);
+  else priorityWishIds.value = priorityWishIds.value.filter((wishId: string): boolean => wishId != id);
+  saveLedger();
+  return true;
+}
+
+export function removeWish(id: string): boolean {
+  const remaining = wishes.value.filter((wish: Wish): boolean => wish.id != id);
+  if (remaining.length == wishes.value.length) return false;
+  wishes.value = remaining;
+  priorityWishIds.value = priorityWishIds.value.filter((wishId: string): boolean => wishId != id);
+  saveLedger();
+  return true;
 }

@@ -1,0 +1,189 @@
+<template>
+  <view class="stack-space" @tap.stop="openDeposit">
+    <view class="row-between-a">
+      <text class="user-gray-strong">心愿管理</text>
+    </view>
+    <view class="card" @tap.stop="openWishes">
+      <view class="ledger-between">
+        <view class="inline-row">
+          <view class="profile-icon-box">
+            <text class="icon-title-accent"></text>
+          </view>
+          <view class="ledger-stack">
+            <view class="inline-row">
+              <text class="profile-wish-label">心愿清单</text>
+              <text class="user-accent">3个进行中</text>
+            </view>
+            <text class="text-sm-neutral">心愿储蓄池 · 总达成度 68%</text>
+          </view>
+        </view>
+        <text class="icon-title-faint"></text>
+      </view>
+      <view v-if="hasCameraWish" class="profile-card">
+        <view class="ledger-between">
+          <view class="ledger-icon-row">
+            <text class="icon-lg-accent-sm"></text>
+            <text class="profile-sm-md-clip">微单相机基金</text>
+          </view>
+          <view class="profile-row-fixed">
+            <text class="user-num-bold">¥6,800</text>
+            <text class="text-sm-neutral">/ ¥10,000</text>
+          </view>
+        </view>
+        <view class="profile-card-fog">
+          <view class="wish-progress-a"></view>
+        </view>
+        <view class="user-row-between">
+          <text class="text-cap-neutral"><text class="icon-accent"></text>本月已存入 ¥1,200</text>
+          <text class="user-cap-accent-md">预计 2 个月达成</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+import { openScreen } from '@/services/screen';
+import { wishes, type Wish } from '@/services/ledger';
+
+defineOptions({ styleIsolation: 'app' });
+
+const hasCameraWish = computed((): boolean => wishes.value.some((wish: Wish): boolean => wish.id == 'camera'));
+
+function openDeposit() {
+  openScreen(28);
+}
+
+function openWishes() {
+  openScreen(27);
+}
+</script>
+
+<style>
+.user-cap-accent-md {
+  color: rgb(0, 106, 66);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.user-gray-strong {
+  color: rgb(61, 74, 65);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  letter-spacing: 2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.profile-icon-box {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(216, 230, 223, 0.6);
+  border-radius: 16rpx;
+  margin-right: 16rpx;
+}
+
+.profile-wish-label {
+  color: rgb(25, 28, 30);
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.user-accent {
+  padding: 4rpx 16rpx;
+  background-color: rgba(216, 230, 223, 0.7);
+  color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 24rpx 16rpx 16rpx;
+  margin-top: 24rpx;
+  background-color: rgba(242, 244, 246, 0.7);
+  border-radius: 16rpx;
+}
+
+.profile-sm-md-clip {
+  color: rgb(25, 28, 30);
+  overflow: hidden;
+  font-size: 26rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-row-fixed {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+
+.user-num-bold {
+  color: rgb(0, 106, 66);
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 4rpx;
+}
+
+.profile-card-fog {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  height: 16rpx;
+  margin-top: 16rpx;
+  background-color: rgb(237, 238, 240);
+  border-radius: 19228rpx;
+  overflow: hidden;
+}
+
+.user-row-between {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4rpx;
+  margin-top: 16rpx;
+}
+</style>

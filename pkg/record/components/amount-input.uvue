@@ -1,0 +1,48 @@
+<template>
+  <input
+    class="amount-input"
+    :style="{ color: expense ? '#191c1e' : '#006a42' }"
+    :value="modelValue"
+    type="digit"
+    :maxlength="13"
+    placeholder="0.00"
+    confirm-type="done"
+    :adjust-position="true"
+    :cursor-spacing="cursorSpacing"
+    @input="onInput"
+    @confirm="dismissKeyboard"
+  />
+</template>
+
+<script setup lang="uts">
+defineProps({
+  modelValue: { type: String, default: '' },
+  expense: { type: Boolean, default: false }
+});
+const emit = defineEmits<{
+  (event: 'update:modelValue', value: string): void
+}>();
+
+const cursorSpacing = uni.rpx2px(46);
+
+function onInput(event: UniInputEvent) {
+  emit('update:modelValue', event.detail.value);
+}
+
+function dismissKeyboard() {
+  uni.hideKeyboard();
+}
+</script>
+
+<style>
+.amount-input {
+  flex: 1;
+  min-width: 0;
+  height: 100rpx;
+  font-family: LedgerNumbers;
+  font-size: 52rpx;
+  font-weight: 700;
+  margin-left: 8rpx;
+}
+
+</style>

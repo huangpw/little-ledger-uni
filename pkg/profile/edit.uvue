@@ -1,0 +1,648 @@
+<!-- 个人资料: reconstructed from design _22. Native components, no embedded HTML. -->
+<template>
+	<page-shell>
+		<view class="screen"><nav-bar title="个人资料" :show-logo="true" show-back :auto-back="false" @back="tap(0)" />
+			<view class="page-content-pad">
+				<view class="stack-full">
+					<view class="profile-form-stack">
+						<view class="card-padded-center">
+							<view class="profile-card-decoration"></view>
+							<view class="profile-form-a">
+								<view class="profile-form-card">
+									<image class="rounded-image-full" src="/static/design/asset-00de4942ac53.jpg"
+										mode="aspectFill"></image>
+								</view>
+								<view class="user-form-overlay" @tap.stop="tap(1)"
+									:style="choiceStyle(&quot;s22-18&quot;, '更换头像')"><text
+										class="user-icon-white"></text></view>
+							</view>
+							<view class="profile-form-row"><text class="text-sub-strong-sm">{{ nickname }}</text>
+								<view class="user-row-ctr" @tap.stop="tap(2)"
+									:style="choiceStyle(&quot;s22-24&quot;, '修改昵称')"><text
+										class="user-icon-muted"></text></view>
+							</view>
+							<view class="user-form-ctr">
+								<view class="user-badge-muted">
+									<text class="icon-sm-accent-xs" aria-hidden="true"></text>
+									<text class="text-muted-cap">连续记账 128 天</text>
+								</view>
+							</view>
+							<view class="user-form-surf">
+								<view class="ledger-icon-row"><text class="profile-form-sm">UID:</text>
+									<text class="profile-form-uid" data-design-id="uid-value">88291034</text>
+									<view class="user-copy-btn" @tap.stop="tap(3)" data-design-id="copy-btn"><text
+											class="profile-form-copy"></text>
+										<text class="text-cap-ctr" data-design-id="copy-text">复制</text>
+									</view>
+								</view>
+								<text class="text-sm-muted-clip">2025年6月 加入</text>
+							</view>
+						</view>
+						<view class="stack-space" @tap.stop="tap(8)">
+							<view class="card-white">
+								<view class="user-form-row"><text class="user-form-security">账号与安全</text>
+									<text class="text-accent-inline"> <text class="profile-form-badge"></text> 安全防护中
+									</text>
+								</view>
+								<view class="user-phone-btn" @tap.stop="tap(4)">
+									<view class="inline-row">
+										<view class="profile-form-fog"><text class="icon-lg-muted"></text></view>
+										<view class="ledger-stack">
+											<view class="ledger-wrapped-row"><text
+													class="profile-form-phone">手机号码</text></view>
+											<view class="ledger-wrapped-row"><text
+													class="text-sm-fixed">用于云端同步与登录验证</text></view>
+										</view>
+									</view>
+									<view class="inline-row"><text class="user-form-num">138 **** 8829</text>
+										<text class="icon-lg-muted"></text>
+									</view>
+								</view>
+								<view class="profile-form-wrap"></view>
+								<view class="user-phone-btn" @tap.stop="tap(5)">
+									<view class="inline-row">
+										<view class="profile-form-box"><text class="icon-lg-accent"></text></view>
+										<view class="ledger-stack">
+											<view class="ledger-wrapped-row"><text
+													class="profile-form-phone">微信账号</text></view>
+											<view class="ledger-wrapped-row"><text class="text-sm-fixed">便捷授权登录</text>
+											</view>
+										</view>
+									</view>
+									<view class="inline-row"><text class="user-text-muted">未绑定</text>
+										<text class="icon-lg-muted"></text>
+									</view>
+								</view>
+								<view class="profile-form-wrap"></view>
+								<view class="user-phone-btn" @tap.stop="tap(6)">
+									<view class="inline-row">
+										<view class="profile-form-fog"><text class="icon-lg-muted"></text></view>
+										<view class="ledger-stack">
+											<view class="ledger-wrapped-row"><text
+													class="profile-form-phone">电子邮箱</text></view>
+											<view class="ledger-wrapped-row"><text
+													class="text-sm-fixed">用于找回密码与重要账单月报推送</text></view>
+										</view>
+									</view>
+									<view class="inline-row"><text class="user-text-muted">未绑定</text>
+										<text class="icon-lg-muted"></text>
+									</view>
+								</view>
+								<view class="profile-form-wrap"></view>
+								<view class="user-phone-btn" @tap.stop="tap(7)">
+									<view class="inline-row">
+										<view class="profile-form-fog"><text class="icon-lg-muted"></text></view>
+										<view class="ledger-stack">
+											<view class="ledger-wrapped-row"><text
+													class="profile-form-phone">修改登录密码</text></view>
+											<view class="ledger-wrapped-row"><text
+													class="text-sm-fixed">保护本地沙盒与云备份安全</text></view>
+										</view>
+									</view>
+									<view class="inline-row"><text class="icon-lg-muted"></text></view>
+								</view>
+								<view class="profile-form-wrap"></view>
+								<view class="user-phone-btn" @tap.stop>
+									<view class="inline-row">
+										<view class="profile-form-fog"><text class="icon-lg-muted" aria-hidden="true">{{ amountHidden ? '' : '' }}</text></view>
+										<view class="ledger-stack">
+											<view class="ledger-wrapped-row"><text
+													class="profile-form-phone">隐藏账户金额</text></view>
+											<view class="ledger-wrapped-row"><text class="text-sm-fixed">隐藏汇总金额及账户余额</text></view>
+										</view>
+									</view>
+									<app-switch :model-value="amountHidden" data-design-id="amount-privacy-toggle"
+										@update:modelValue="setAmountHidden" />
+								</view>
+							</view>
+						</view>
+						<view class="stack-space">
+							<view class="card-white">
+								<view class="user-form-row"><text class="user-form-security">资料与偏好</text></view>
+								<view class="user-phone-btn" @tap.stop="tap(9)"
+									:style="choiceStyle(&quot;s22-142&quot;, '显示昵称 记账用户')"><text
+										class="body-text">显示昵称</text>
+									<view class="inline-row"><text class="profile-form-text">记账用户</text>
+										<text class="icon-lg-muted"></text>
+									</view>
+								</view>
+								<view class="profile-form-wrap"></view>
+								<view class="user-phone-btn" @tap.stop="tap(10)"
+									:style="choiceStyle(&quot;s22-142&quot;, '性别 保密')"><text class="body-text">性别</text>
+									<view class="inline-row"><text class="user-text-muted">保密</text>
+										<text class="icon-lg-muted"></text>
+									</view>
+								</view>
+								<view class="profile-form-wrap"></view>
+								<view class="user-phone-btn" @tap.stop="tap(11)"
+									:style="choiceStyle(&quot;s22-142&quot;, '生日 未设置')"><text
+										class="body-text">生日</text>
+									<view class="inline-row"><text class="user-text-muted">未设置</text>
+										<text class="icon-lg-muted"></text>
+									</view>
+								</view>
+								<view class="profile-form-wrap"></view>
+								<view class="user-phone-btn" @tap.stop="tap(12)"
+									:style="choiceStyle(&quot;s22-142&quot;, '主记账货币 基准 CNY (¥)')">
+									<view class="inline-row"><text class="text-body-gap-sm">主记账货币</text>
+										<text class="profile-form-cap">基准</text>
+									</view>
+									<view class="inline-row"><text class="user-form-num">CNY (¥)</text>
+										<text class="icon-lg-muted"></text>
+									</view>
+								</view>
+							</view>
+						</view>
+						<view class="stack-no-top-space"><action-bar>
+								<action-btn label="退出当前账号" icon="" variant="danger" @press="accountDialogAction = 'logout'" />
+							</action-bar>
+							<view class="user-stack-xs">
+								<view class="profile-delete-account" role="button" @tap.stop="accountDialogAction = 'delete-account'">
+									<text class="text-muted">注销此账号</text>
+								</view>
+								<text class="user-text-sm">注销后本地与云端备份账单将进入 30 天保护保留期</text>
+							</view>
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</page-shell>
+	<view v-if="accountDialogAction != ''" class="user-form-action" data-design-id="action-modal" @touchmove.stop.prevent>
+		<view class="profile-form-modal" data-design-id="modal-box"
+			role="dialog" aria-modal="true" aria-labelledby="profile-account-dialog-title"
+			aria-describedby="profile-account-dialog-description">
+			<view class="user-icon-box">
+				<text class="profile-form-icon" data-design-id="modal-icon" aria-hidden="true">{{ isAccountDeletion ? '' : '' }}</text>
+			</view>
+			<text id="profile-account-dialog-title" class="profile-form-title" data-design-id="modal-title">{{ isAccountDeletion ? '确认注销此账号？' : '退出当前账号？' }}</text>
+			<text id="profile-account-dialog-description" class="profile-form-desc" data-design-id="modal-desc">{{ isAccountDeletion ? '注销后，本地账单和云端备份将进入 30 天保护保留期。' : '本机账本将保留，仍可继续离线记账。' }}</text>
+			<view class="profile-modal-actions">
+				<action-bar row>
+					<action-btn label="取消" variant="secondary" :weight="1" @press="accountDialogAction = ''" />
+					<action-btn :label="isAccountDeletion ? '确认注销' : '确认退出'" variant="danger-solid" :weight="1" spaced
+						design-id="modal-confirm-btn" @press="confirmAccountAction" />
+				</action-bar>
+			</view>
+		</view>
+	</view>
+</template>
+<script setup lang="uts">
+	import ActionBar from '@/components/action-bar.uvue';
+	import ActionBtn from '@/components/action-btn.uvue';
+	import AppSwitch from '@/components/app-switch.uvue';
+	import NavBar from '@/components/nav-bar.uvue';
+	import PageShell from '@/components/page-shell.uvue';
+	import { computed, ref } from 'vue';
+	import { useAmountPrivacy } from '@/services/amount-privacy';
+	import { openScreen, useLedgerScreen } from '@/services/screen';
+	import BillList from '@/components/bill-list.uvue';
+	import AddList from '@/components/add-list.uvue';
+	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(22);
+	const { amountHidden, setAmountHidden } = useAmountPrivacy();
+	const accountDialogAction = ref('');
+	const isAccountDeletion = computed((): boolean => accountDialogAction.value == 'delete-account');
+
+	function confirmAccountAction() {
+		const action = accountDialogAction.value;
+		accountDialogAction.value = '';
+		if (action == 'logout') {
+			openScreen(33);
+		} else if (action == 'delete-account') {
+			uni.showToast({ title: '账号注销服务暂未接入', icon: 'none' });
+		}
+	}
+
+	function formatMoney(value : number) : string { return money(value); }
+	const actions : string[] = ["back", "choice:s22-18:更换头像", "choice:s22-24:修改昵称", "copy", "go:43", "go:42", "go:9", "go:44", "go:9", "choice:s22-142:显示昵称 记账用户", "choice:s22-142:性别 保密", "choice:s22-142:生日 未设置", "choice:s22-142:主记账货币 基准 CNY (¥)"];
+	const labels : string[] = ["", "", "", "复制", "手机号码 用于云端同步与登录验证 138 **** 8829", "微信账号授权", "电子邮箱 用于找回密码与重要账单月报推送 未绑定", "修改登录密码 保护本地沙盒与云备份安全", "账号与安全 安全防护中 手机号码 用于云端同步与登录验证 138 **** 8829 微信账号 便捷授权登录 已绑定 电子邮箱 用于找回密码与重要账单月报推送 未绑定 修改登录密码 保护本地沙盒与云备份安全 金额隐藏 隐藏汇总金额及账户余额", "显示昵称 记账用户", "性别 保密", "生日 未设置", "主记账货币 基准 CNY (¥)"];
+	function tap(index : number) {
+		dispatch(actions[index], labels[index], {});
+	}
+</script>
+
+
+<style>
+	.profile-modal-actions {
+		width: 100%;
+		margin-top: 32rpx;
+	}
+
+	.profile-card-decoration {
+		position: absolute;
+		top: 0rpx;
+		right: 0rpx;
+		width: 154rpx;
+		height: 154rpx;
+		background-color: rgba(0, 106, 66, 0.1);
+		border-top-left-radius: 12rpx;
+		border-top-right-radius: 24rpx;
+		border-bottom-right-radius: 12rpx;
+		border-bottom-left-radius: 108rpx;
+	}
+
+	.profile-form-stack {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		max-width: 924rpx;
+		padding-left: 0rpx;
+		padding-right: 0rpx;
+		padding-top: 0rpx;
+	}
+
+	.profile-form-a {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		margin-top: 8rpx;
+	}
+
+	.profile-form-card {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 154rpx;
+		height: 154rpx;
+		padding: 8rpx;
+		background-image: linear-gradient(to right top, rgb(0, 106, 66), rgb(128, 250, 185));
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+	}
+
+	.user-form-overlay {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		right: 0rpx;
+		bottom: 0rpx;
+		width: 54rpx;
+		height: 54rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 4rpx 8rpx -4rpx rgba(0, 0, 0, 0.1);
+	}
+
+	.user-icon-white {
+		color: rgb(255, 255, 255);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 28rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.profile-form-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		margin-top: 24rpx;
+	}
+
+	.user-row-ctr {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 46rpx;
+		height: 46rpx;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.user-icon-muted {
+		color: rgb(84, 97, 92);
+		font-size: 30rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 30rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.user-form-ctr {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		margin-top: 8rpx;
+	}
+
+	.user-badge-muted {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 8rpx 20rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		flex-shrink: 1;
+	}
+
+	.user-form-surf {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		align-items: center;
+		justify-content: space-between;
+		padding: 24rpx 24rpx 16rpx;
+		margin-top: 30rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+	}
+
+	.profile-form-sm {
+		color: rgb(84, 97, 92);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 12rpx;
+	}
+
+	.profile-form-uid {
+		color: rgb(25, 28, 30);
+		font-size: 30rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 42rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 12rpx;
+	}
+
+	.user-copy-btn {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding: 4rpx 12rpx;
+		margin-left: 8rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 8rpx;
+	}
+
+	.profile-form-copy {
+		color: rgb(84, 97, 92);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 24rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-right: 4rpx;
+	}
+
+	.user-form-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 24rpx 30rpx 0rpx;
+	}
+
+	.user-form-security {
+		color: rgb(84, 97, 92);
+		font-size: 28rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.profile-form-badge {
+		width: 12rpx;
+		height: 12rpx;
+		background-color: rgb(0, 106, 66);
+		color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		font-size: 22rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 26rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.user-phone-btn {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 100%;
+		align-items: center;
+		justify-content: space-between;
+		padding: 26rpx 30rpx;
+	}
+
+	.profile-form-fog {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 62rpx;
+		height: 62rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(237, 238, 240);
+		border-radius: 16rpx;
+		margin-right: 24rpx;
+	}
+
+	.profile-form-phone {
+		color: rgb(25, 28, 30);
+		font-size: 2rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+	}
+
+	.user-form-num {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: LedgerNumbers;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.profile-form-wrap {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		height: 2rpx;
+		margin-right: 30rpx;
+		margin-left: 30rpx;
+		background-color: rgba(231, 232, 234, 0.6);
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.profile-form-box {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 62rpx;
+		height: 62rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(216, 230, 223);
+		border-radius: 16rpx;
+		margin-right: 24rpx;
+	}
+
+	.user-text-muted {
+		color: rgb(84, 97, 92);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.profile-form-text {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.profile-form-cap {
+		padding: 4rpx 10rpx;
+		background-color: rgb(237, 238, 240);
+		color: rgb(84, 97, 92);
+		border-radius: 8rpx;
+		font-size: 20rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 28rpx;
+		text-align: left;
+		flex-shrink: 0;
+	}
+
+	.user-stack-xs {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding-left: 0rpx;
+		padding-right: 0rpx;
+		margin-top: 8rpx;
+	}
+
+	.profile-delete-account {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		min-height: 88rpx;
+	}
+
+	.user-text-sm {
+		color: rgba(84, 97, 92, 0.8);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.user-form-action {
+		position: fixed;
+		top: 0rpx;
+		right: 0rpx;
+		bottom: 0rpx;
+		left: 0rpx;
+		z-index: 1100;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		background-color: rgba(20, 30, 25, 0.48);
+	}
+
+	.profile-form-modal {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		box-sizing: border-box;
+		width: 88%;
+		max-width: 620rpx;
+		padding: 36rpx;
+		background-color: #ffffff;
+		border-radius: 36rpx;
+		box-shadow: 0rpx 20rpx 60rpx rgba(20, 30, 25, 0.20);
+	}
+
+	.user-icon-box {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		width: 92rpx;
+		height: 92rpx;
+		margin-bottom: 24rpx;
+		background-color: #f9e9e9;
+		border-radius: 28rpx;
+	}
+
+	.profile-form-icon {
+		color: #a82f34;
+		font-family: LedgerSymbols;
+		font-size: 46rpx;
+		line-height: 46rpx;
+	}
+
+	.profile-form-title {
+		color: #191c1e;
+		font-size: 36rpx;
+		font-weight: 700;
+		line-height: 48rpx;
+		text-align: center;
+	}
+
+	.profile-form-desc {
+		margin-top: 12rpx;
+		color: #54615c;
+		font-size: 26rpx;
+		line-height: 38rpx;
+		text-align: center;
+	}
+</style>

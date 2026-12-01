@@ -1,0 +1,225 @@
+<template>
+  <page-shell>
+    <view class="screen">
+      <nav-bar title="隐私服务" show-back>
+        <template #right>
+          <view class="policy-agree" role="button" aria-label="已阅同意" @tap="acknowledge">
+            <text class="policy-agree-icon" aria-hidden="true"></text>
+            <text class="policy-agree-label">已阅同意</text>
+          </view>
+        </template>
+      </nav-bar>
+      <view class="page-content-pad">
+        <view class="policy-tabs" role="tablist">
+          <view
+            v-for="tab in tabs"
+            :key="tab.id"
+            :class="activeTab == tab.id ? 'policy-tab-selected' : 'policy-tab'"
+            role="tab"
+            :aria-selected="activeTab == tab.id"
+            @tap="selectTab(tab.id)"
+          >
+            <text :class="activeTab == tab.id ? 'policy-label-selected' : 'policy-label'">{{ tab.label }}</text>
+          </view>
+        </view>
+
+        <view class="policy-document" role="tabpanel" :aria-label="documentTitle">
+          <text class="policy-title">{{ documentTitle }}</text>
+          <view v-for="section in sections" :key="section.title" class="policy-section">
+            <text class="policy-heading">{{ section.title }}</text>
+            <text v-for="paragraph in section.paragraphs" :key="paragraph" class="policy-paragraph">{{ paragraph }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import { onLoad } from '@dcloudio/uni-app';
+import { computed, ref } from 'vue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { goBack } from '@/services/screen';
+
+type PolicyTab = { id: string; label: string };
+type PolicySection = { title: string; paragraphs: string[] };
+
+const tabs: PolicyTab[] = [
+  { id: 'terms', label: '服务条款' },
+  { id: 'privacy', label: '隐私政策' }
+];
+
+const terms: PolicySection[] = [
+  {
+    title: '一、适用范围',
+    paragraphs: ['本条款适用于你使用拾账记 App 和微信小程序提供的记账功能。你可以使用账单、账户、预算、统计和心愿功能，管理个人收支。']
+  },
+  {
+    title: '二、账本、转账与统计',
+    paragraphs: ['账本中的账户余额、转账和心愿存取用于记录账目，不会发起实际支付、银行转账或资金划转。统计结果根据记录生成，供个人回顾使用，不构成投资或理财建议。']
+  },
+  {
+    title: '三、记录与备份',
+    paragraphs: [
+      '请核对金额、日期、分类及账户等信息。识图结果可能有误，应在确认后再保存为账单或心愿。',
+      '账本保存在当前设备的应用数据中。更换设备、卸载应用或清理存储前，请在「数据导出」中保存所需账单明细。CSV 账单明细不包含整套应用设置。'
+    ]
+  },
+  {
+    title: '四、使用要求',
+    paragraphs: ['请依法使用本服务。仅记录、上传或分享你有权处理的信息和图片。导出文件或复制账单明细后，请妥善保管，并自行确认分享对象。']
+  },
+  {
+    title: '五、联系与条款更新',
+    paragraphs: ['功能变化时，本页会更新相应条款。对服务有疑问，可通过「关于我们 → 意见与问题反馈」联系拾账记团队。']
+  }
+];
+
+const privacy: PolicySection[] = [
+  {
+    title: '一、处理哪些信息',
+    paragraphs: [
+      '你录入的金额、日期、分类、账户、备注、预算和心愿等信息用于展示账本、统计收支和管理预算。昵称、页面设置和记账提醒展示状态用于在当前设备保留你的使用偏好。',
+      '这些账本数据默认保存在当前设备的应用存储中。日常手工记账不需要上传账本。'
+    ]
+  },
+  {
+    title: '二、相机、相册与图片识别',
+    paragraphs: [
+      '当你主动拍照或选取图片时，应用会调用相机或系统相册，读取你拍摄或选定的图片。你可以拒绝授权，并继续使用手工录入。',
+      '当前识图服务未配置，支持手动填写。如果后续启用在线识别，识别功能会将你选定的图片发送至配置的识别服务。届时应在本页补充服务提供方、用途及保存规则。'
+    ]
+  },
+  {
+    title: '三、导出与分享',
+    paragraphs: [
+      '使用「数据导出」时，应用会按你的操作生成 CSV 账单明细。在 App 和小程序中，明细会复制到系统剪贴板，由你决定粘贴到哪里。',
+      '请留意备注、账户名称和截图里可能包含的个人信息。导出文件、剪贴板或分享副本由你自行管理。'
+    ]
+  },
+  {
+    title: '四、保存期限、修改和删除',
+    paragraphs: [
+      '本地账本会保留在应用存储中，直到你删除相应记录或清除应用数据。可在账单页查看和管理记录，也可通过设备或微信提供的存储管理功能清理应用数据。',
+      '清理前请先保存需要保留的明细。已经另存或分享的文件需在对应位置处理。'
+    ]
+  },
+  {
+    title: '五、联系方式',
+    paragraphs: ['如需咨询数据处理方式或提出隐私请求，请通过「关于我们 → 意见与问题反馈」联系拾账记团队。']
+  }
+];
+
+const activeTab = ref('terms');
+const documentTitle = computed((): string => activeTab.value == 'privacy' ? '拾账记隐私政策' : '拾账记服务条款');
+const sections = computed((): PolicySection[] => activeTab.value == 'privacy' ? privacy : terms);
+
+function selectTab(id: string) {
+  activeTab.value = id;
+}
+
+function acknowledge() {
+  goBack();
+}
+
+onLoad(options => {
+  if (options?.['tab'] == 'privacy') selectTab('privacy');
+});
+</script>
+
+<style>
+.policy-agree {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 56rpx;
+  padding: 0rpx 16rpx;
+  border-radius: 28rpx;
+  background-color: #d8e6df;
+}
+
+.policy-agree-icon {
+  flex-shrink: 0;
+  margin-right: 6rpx;
+  color: #006a42;
+  font-family: LedgerSymbols;
+  font-size: 28rpx;
+  line-height: 34rpx;
+}
+
+.policy-agree-label {
+  color: #006a42;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 600;
+}
+
+.policy-tabs {
+  display: flex;
+  flex-direction: row;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  border-radius: 24rpx;
+  background-color: #edeff0;
+}
+
+.policy-tab,
+.policy-tab-selected {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 72rpx;
+  border-radius: 18rpx;
+}
+
+.policy-tab-selected {
+  background-color: #006c3e;
+}
+
+.policy-label,
+.policy-label-selected {
+  color: #54615c;
+  font-size: 28rpx;
+  line-height: 38rpx;
+}
+
+.policy-label-selected {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.policy-document {
+  padding: 30rpx;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+}
+
+.policy-title {
+  color: #191c1e;
+  font-size: 38rpx;
+  line-height: 50rpx;
+  font-weight: 700;
+}
+
+.policy-section {
+  margin-top: 28rpx;
+}
+
+.policy-heading {
+  color: #191c1e;
+  font-size: 30rpx;
+  line-height: 42rpx;
+  font-weight: 600;
+}
+
+.policy-paragraph {
+  margin-top: 8rpx;
+  color: #3d4a41;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+</style>

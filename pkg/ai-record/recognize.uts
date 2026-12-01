@@ -1,0 +1,14 @@
+import { uploadRecognitionImage } from '@/services/image-recognition';
+
+// HTTPS endpoint for receipt recognition. The service accepts multipart field "file"
+// and returns JSON with optional amount, kind, category, account, date and note fields.
+export const receiptRecognitionUrl = '';
+
+export function uploadReceipt(
+  imagePath: string,
+  onResult: (data: UTSJSONObject) => void,
+  onError: () => void,
+  onComplete: () => void
+): UploadTask {
+  return uploadRecognitionImage(receiptRecognitionUrl, imagePath, onResult, onError, onComplete);
+}

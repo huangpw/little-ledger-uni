@@ -1,0 +1,85 @@
+import { readonly, ref } from 'vue';
+
+const storageKey = 'little-ledger.daily-record-reminder.shown';
+const reminderDelay = 60000;
+const ready = ref(false);
+export const dailyRecordReminderReady = readonly(ready);
+
+let currentDay = '';
+let dayEnd = 0;
+let shownDay = '';
+let foregroundSince: number | null = null;
+let elapsedToday = 0;
+let timer: number | null = null;
+
+function updateDay(now: number) {
+  const date = new Date(now);
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const day = date.getDate();
+  const key = year.toString() + '-' + (month + 1).toString().padStart(2, '0') + '-' + day.toString().padStart(2, '0');
+  if (key == currentDay) return;
+
+  if (currentDay.length == 0) {
+    try {
+      const saved = uni.getStorageSync(storageKey);
+      if (typeof saved == 'string') shownDay = saved;
+    } catch (_) {}
+  }
+  currentDay = key;
+  dayEnd = new Date(year, month, day + 1).getTime();
+  elapsedToday = 0;
+  const started = foregroundSince;
+  if (started != null) foregroundSince = Math.max(started, new Date(year, month, day).getTime());
+}
+
+function foregroundTime(now: number): number {
+  const started = foregroundSince;
+  return elapsedToday + (started == null ? 0 : Math.max(0, now - started));
+}
+
+function clearTimer() {
+  const pending = timer;
+  if (pending != null) clearTimeout(pending);
+  timer = null;
+}
+
+function checkReminder() {
+  clearTimer();
+  if (foregroundSince == null) return;
+  const now = Date.now();
+  updateDay(now);
+  const remaining = reminderDelay - foregroundTime(now);
+  ready.value = shownDay != currentDay && remaining <= 0;
+  let delay = dayEnd - now;
+  if (shownDay != currentDay && remaining > 0) delay = Math.min(delay, remaining);
+  timer = setTimeout(() => checkReminder(), Math.max(1, Math.ceil(delay)));
+}
+
+export function resumeDailyRecordReminder() {
+  if (foregroundSince == null) foregroundSince = Date.now();
+  checkReminder();
+}
+
+export function pauseDailyRecordReminder() {
+  if (foregroundSince == null) return;
+  const now = Date.now();
+  updateDay(now);
+  elapsedToday = foregroundTime(now);
+  foregroundSince = null;
+  clearTimer();
+  ready.value = false;
+}
+
+export function claimDailyRecordReminder(): boolean {
+  if (foregroundSince == null) return false;
+  const now = Date.now();
+  updateDay(now);
+  if (shownDay == currentDay || foregroundTime(now) < reminderDelay) return false;
+  shownDay = currentDay;
+  ready.value = false;
+  try {
+    uni.setStorageSync(storageKey, shownDay);
+  } catch (_) {}
+  return true;
+}

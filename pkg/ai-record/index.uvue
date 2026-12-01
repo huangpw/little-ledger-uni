@@ -1,0 +1,309 @@
+<template>
+  <page-shell>
+    <nav-bar title="AI识图记账" show-back />
+    <view class="ai-content">
+      <view class="ai-card">
+        <view class="ai-heading">
+          <text class="ai-icon"></text>
+          <text class="ai-title">小票或账单截图</text>
+        </view>
+        <view v-if="imagePath.length == 0" class="ai-upload" @tap="chooseImage">
+          <text class="ai-upload-icon"></text>
+          <text class="ai-link">拍照或选择图片</text>
+          <text class="ai-muted">请确保金额和日期清晰可见</text>
+        </view>
+        <view v-else>
+          <image class="ai-preview" :src="imagePath" mode="aspectFit" @tap="previewImage" />
+          <view class="ai-image-actions">
+            <text class="ai-link" @tap="chooseImage">更换图片</text>
+            <text class="ai-link" @tap="removeImage">移除</text>
+          </view>
+        </view>
+        <view v-if="canRecognize && imagePath.length > 0" class="ai-secondary" @tap="recognize">
+          <text class="ai-link">{{ recognizing ? '正在识别…' : '开始识别' }}</text>
+        </view>
+        <text v-if="status.length > 0" class="ai-status">{{ status }}</text>
+      </view>
+
+      <view class="ai-card">
+        <text class="ai-title">账单信息</text>
+        <view class="ai-types">
+          <view :class="kind == 'expense' ? 'ai-type-active' : 'ai-type'" @tap="selectKind('expense')">
+            <text :class="kind == 'expense' ? 'ai-text-active' : 'ai-label'">支出</text>
+          </view>
+          <view :class="kind == 'income' ? 'ai-type-active' : 'ai-type'" @tap="selectKind('income')">
+            <text :class="kind == 'income' ? 'ai-text-active' : 'ai-label'">收入</text>
+          </view>
+        </view>
+        <view class="ai-field">
+          <text class="ai-label">金额</text>
+          <text class="ai-currency">¥</text>
+          <input :value="amount" class="ai-amount" type="digit" :maxlength="13" :disabled="recognizing" placeholder="0.00" @input="setAmount" />
+        </view>
+        <view class="ai-field">
+          <text class="ai-label">分类</text>
+          <input :value="category" class="ai-input" :maxlength="24" :disabled="recognizing" placeholder="填写分类" @input="setCategory" />
+        </view>
+        <view class="ai-field" @tap="toggleAccounts">
+          <text class="ai-label">账户</text>
+          <text class="ai-value">{{ account.length > 0 ? account : '选择账户' }}</text>
+          <text class="ai-icon"></text>
+        </view>
+        <view v-if="accountsOpen" class="ai-accounts">
+          <view
+            v-for="item in accounts"
+            :key="item.id"
+            :class="account == item.name ? 'ai-account-active' : 'ai-account'"
+            @tap="selectAccount(item.name)"
+          >
+            <text class="ai-label">{{ item.name }}</text>
+          </view>
+        </view>
+        <view class="ai-field">
+          <text class="ai-label">日期</text>
+          <input :value="date" class="ai-input" :maxlength="10" :disabled="recognizing" placeholder="YYYY-MM-DD" @input="setDate" />
+        </view>
+        <view class="ai-field">
+          <text class="ai-label">备注</text>
+          <input :value="note" class="ai-input" :maxlength="140" :disabled="recognizing" placeholder="填写商家或备注" @input="setNote" />
+        </view>
+      </view>
+      <action-bar safe-area>
+        <action-btn label="保存记账" icon="" :disabled="recognizing" @press="save" />
+      </action-bar>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import { ref } from 'vue';
+import { onUnload } from '@dcloudio/uni-app';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { accounts, addTransaction, loadLedger } from '@/services/ledger';
+import { openScreen } from '@/services/screen';
+import { receiptRecognitionUrl, uploadReceipt } from './recognize';
+
+loadLedger();
+
+const today = new Date();
+const date = ref(today.getFullYear().toString() + '-' + (today.getMonth() + 1).toString().padStart(2, '0') + '-' + today.getDate().toString().padStart(2, '0'));
+const imagePath = ref('');
+const canRecognize = receiptRecognitionUrl.length > 0;
+const status = ref(canRecognize ? '' : '自动识别服务待配置，可手动填写账单。');
+const recognizing = ref(false);
+const kind = ref('expense');
+const amount = ref('');
+const category = ref('');
+const account = ref('');
+const accountsOpen = ref(false);
+const note = ref('');
+let saving = false;
+let activeUpload: UploadTask | null = null;
+
+onUnload(() => {
+  activeUpload?.abort();
+});
+
+function setAmount(event: UniInputEvent) {
+  amount.value = event.detail.value;
+}
+
+function setCategory(event: UniInputEvent) {
+  category.value = event.detail.value;
+}
+
+function setDate(event: UniInputEvent) {
+  date.value = event.detail.value;
+}
+
+function setNote(event: UniInputEvent) {
+  note.value = event.detail.value;
+}
+
+function validAmount(value: string): boolean {
+  const parsed = parseFloat(value);
+  return /^(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(value) && isFinite(parsed) && parsed > 0;
+}
+
+function validDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parts = value.split('-');
+  const year = parseInt(parts[0]);
+  const month = parseInt(parts[1]);
+  const day = parseInt(parts[2]);
+  const parsed = new Date(year, month - 1, day);
+  return parsed.getFullYear() == year && parsed.getMonth() == month - 1 && parsed.getDate() == day;
+}
+
+function toast(title: string) {
+  uni.showToast({ title, icon: 'none' });
+}
+
+function chooseImage() {
+  if (recognizing.value) return;
+  uni.chooseImage({
+    count: 1,
+    sourceType: ['album', 'camera'],
+    success: result => {
+      if (result.tempFilePaths.length == 0) return;
+      imagePath.value = result.tempFilePaths[0];
+      if (canRecognize) status.value = '';
+    },
+    fail: error => {
+      if (!error.errMsg.includes('cancel')) toast('无法打开图片，请重试');
+    }
+  });
+}
+
+function removeImage() {
+  if (recognizing.value) return;
+  imagePath.value = '';
+  if (canRecognize) status.value = '';
+}
+
+function previewImage() {
+  if (imagePath.value.length > 0) uni.previewImage({ urls: [imagePath.value] });
+}
+
+function selectKind(value: string) {
+  if (!recognizing.value) kind.value = value;
+}
+
+function toggleAccounts() {
+  if (recognizing.value) return;
+  if (accounts.value.length == 0) {
+    toast('请先添加资金账户');
+    return;
+  }
+  accountsOpen.value = !accountsOpen.value;
+}
+
+function selectAccount(name: string) {
+  account.value = name;
+  accountsOpen.value = false;
+}
+
+function fillResult(result: UTSJSONObject) {
+  const recognizedAmount = result['amount'];
+  const amountText = typeof recognizedAmount == 'string' || typeof recognizedAmount == 'number'
+    ? recognizedAmount.toString().trim()
+    : '';
+  const recognizedKind = result['kind'];
+  const recognizedCategory = result['category'];
+  const recognizedAccount = result['account'];
+  const recognizedDate = result['date'];
+  const recognizedNote = result['note'];
+
+  if (validAmount(amountText)) amount.value = amountText;
+  if (recognizedKind == 'expense' || recognizedKind == 'income') kind.value = recognizedKind as string;
+  if (typeof recognizedCategory == 'string' && recognizedCategory.trim().length > 0) {
+    category.value = recognizedCategory.trim().slice(0, 24);
+  }
+  if (typeof recognizedAccount == 'string' && accounts.value.some(item => item.name == recognizedAccount)) {
+    account.value = recognizedAccount;
+  }
+  if (typeof recognizedDate == 'string' && validDate(recognizedDate)) date.value = recognizedDate;
+  if (typeof recognizedNote == 'string' && recognizedNote.trim().length > 0) note.value = recognizedNote.trim().slice(0, 140);
+
+  status.value = validAmount(amountText) ? '请核对识别结果后保存。' : '未识别到有效金额，请手动核对并填写。';
+}
+
+function recognize() {
+  if (!canRecognize || recognizing.value || imagePath.value.length == 0) return;
+  uni.hideKeyboard();
+  accountsOpen.value = false;
+  recognizing.value = true;
+  status.value = '';
+  activeUpload = uploadReceipt(
+    imagePath.value,
+    fillResult,
+    () => { status.value = '识别失败，可以重试或手动填写。'; },
+    () => { recognizing.value = false; activeUpload = null; }
+  );
+}
+
+function save() {
+  if (saving || recognizing.value) return;
+  const amountText = amount.value.trim();
+  if (!validAmount(amountText)) {
+    toast('请输入有效金额，最多保留两位小数');
+    return;
+  }
+  if (!validDate(date.value)) {
+    toast('请输入有效日期，格式为 YYYY-MM-DD');
+    return;
+  }
+  if (!accounts.value.some(item => item.name == account.value)) {
+    toast('请选择账单账户');
+    return;
+  }
+
+  const categoryText = category.value.trim();
+  if (categoryText.length == 0) {
+    toast('请填写账单分类');
+    return;
+  }
+  saving = true;
+  uni.hideKeyboard();
+  addTransaction(kind.value, parseFloat(amountText), categoryText, account.value, '', note.value.trim(), date.value);
+  openScreen(8);
+}
+</script>
+
+<style>
+.ai-content { padding: 24rpx; }
+
+.ai-card {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.ai-heading, .ai-field, .ai-image-actions, .ai-types { flex-direction: row; align-items: center; }
+.ai-heading { margin-bottom: 20rpx; }
+.ai-icon, .ai-upload-icon { font-family: LedgerSymbols; color: #006a42; font-size: 30rpx; line-height: 36rpx; }
+.ai-heading .ai-icon { margin-right: 12rpx; }
+.ai-title { color: #191c1e; font-size: 30rpx; line-height: 40rpx; font-weight: 600; }
+
+.ai-upload {
+  min-height: 216rpx;
+  border-radius: 20rpx;
+  border: 2rpx dashed #a9c6b5;
+  background-color: #f0f7f2;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-upload-icon { font-size: 48rpx; line-height: 52rpx; margin-bottom: 12rpx; }
+.ai-link { font-size: 28rpx; line-height: 40rpx; font-weight: 600; color: #006a42; }
+.ai-muted, .ai-status { font-size: 24rpx; line-height: 34rpx; color: #54615c; }
+.ai-status { margin-top: 16rpx; }
+.ai-preview { width: 100%; height: 320rpx; background-color: #f2f4f6; border-radius: 20rpx; }
+.ai-image-actions { justify-content: space-between; padding: 16rpx 0; }
+
+.ai-secondary { align-items: center; justify-content: center; border-radius: 24rpx; height: 88rpx; }
+.ai-secondary { background-color: #e4f1e9; }
+
+.ai-types { background-color: #f2f4f6; border-radius: 24rpx; margin: 16rpx 0 4rpx; padding: 8rpx; }
+.ai-type, .ai-type-active { flex: 1; height: 56rpx; border-radius: 20rpx; align-items: center; justify-content: center; }
+.ai-type-active { background-color: #006a42; }
+.ai-label, .ai-text-active, .ai-value, .ai-input { color: #3d4a41; font-size: 28rpx; }
+.ai-label, .ai-text-active, .ai-value { line-height: 38rpx; }
+/* #ifndef APP-ANDROID */
+.ai-input { line-height: 38rpx; }
+/* #endif */
+.ai-text-active { color: #ffffff; font-weight: 600; }
+.ai-field { min-height: 82rpx; border-bottom: 2rpx solid #edf0ee; }
+.ai-field .ai-label { width: 88rpx; flex-shrink: 0; }
+.ai-accounts { flex-direction: row; flex-wrap: wrap; padding-top: 12rpx; }
+.ai-account, .ai-account-active { border-radius: 16rpx; padding: 12rpx 16rpx; margin: 0 12rpx 12rpx 0; background-color: #f2f4f6; }
+.ai-account-active { background-color: #e4f1e9; }
+.ai-currency { margin-right: 8rpx; color: #006a42; font-size: 28rpx; }
+.ai-input, .ai-amount, .ai-value { flex: 1; min-width: 0; }
+.ai-input, .ai-amount { height: 76rpx; }
+.ai-amount { color: #191c1e; font-family: LedgerNumbers; font-weight: 600; font-size: 38rpx; }
+</style>

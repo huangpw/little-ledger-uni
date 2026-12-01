@@ -1,0 +1,499 @@
+<!-- 绑定电子邮箱: reconstructed from design _9. Native components, no embedded HTML. -->
+<template>
+	<page-shell>
+		<view class="screen">
+			<nav-bar title="绑定电子邮箱" show-back :auto-back="false" @back="tap(0)" />
+			<view class="page-contained">
+				<view class="stack-pad-xs">
+					<view class="user-email-section">
+						<view class="user-email-ctr">
+							<view class="user-email-decor"></view>
+							<text class="user-email-display"></text>
+							<view class="user-email-overlay"><text class="icon-body-ctr"></text></view>
+						</view>
+						<text class="profile-email"> 绑定电子邮箱 </text>
+						<text class="profile-email-text"> 用于端到端加密数据找回、重要异常登录告警及加密月度账单推送 </text>
+				<!-- 		<view class="user-email-panel"><text class="profile-email-sm"></text>
+							<text class="profile-email-cap">仅端侧密钥本地验签 · 绝不上报第三方</text>
+						</view> -->
+					</view>
+					<view class="section-card">
+						<view class="ledger-field-stack">
+							<view class="heading-stack">
+								<view class="ledger-wrapped-row" @tap.stop="tap(1)"><text
+										class="user-email-label">邮箱地址</text></view>
+								<text class="text-accent-inline" v-if="false" data-design-id="email-valid-indicator">
+									<text class="icon-sm-accent"></text> 格式正确 </text>
+							</view>
+							<view class="user-email-surf"><text class="user-email-pale"></text>
+								<input class="input-primary-md" v-model="field0" placeholder="yourname@domain.com"
+									:maxlength="140" placeholder-class="placeholder" data-field="email-input"
+									data-design-id="email-input" />
+								<view class="user-email-clear" @tap.stop="tap(2)" data-design-id="clear-email-btn"><text
+										class="icon-lg-pale-ctr"></text></view>
+							</view>
+					<!-- 		<view class="profile-email-row"><text class="text-pale">快捷填充:</text>
+								<view class="profile-email-pill" @tap.stop="tap(3)"
+									:style="choiceStyle(&quot;s9-50&quot;, '@gmail.com')"><text
+										class="text-neutral-cap">@gmail.com</text></view>
+								<view class="profile-email-pill" @tap.stop="tap(4)"
+									:style="choiceStyle(&quot;s9-50&quot;, '@qq.com')"><text
+										class="text-neutral-cap">@qq.com</text></view>
+								<view class="profile-email-pill" @tap.stop="tap(5)"
+									:style="choiceStyle(&quot;s9-50&quot;, '@163.com')"><text
+										class="text-neutral-cap">@163.com</text></view>
+								<view class="user-email-pill" @tap.stop="tap(6)"
+									:style="choiceStyle(&quot;s9-50&quot;, '@outlook.com')"><text
+										class="text-neutral-cap">@outlook.com</text></view>
+							</view> -->
+						</view>
+						<view class="stack-top-inset">
+							<view class="row-between-space">
+								<view class="ledger-wrapped-row" @tap.stop="tap(7)"
+									:style="choiceStyle(&quot;s9-62&quot;, '验证码')"><text
+										class="user-email-label">验证码</text></view>
+								<view class="inline-row" @tap.stop="tap(8)" data-design-id="otp-btn"><text
+										class="icon-body-xs"></text>
+									<text class="profile-email-btn" data-design-id="otp-btn-text">获取验证码</text>
+								</view>
+							</view>
+							<view class="email-otp-row">
+								<view v-for="cell in otpDigits.length" :key="cell"
+									:class="otpDigits[cell - 1].length > 0 || otpFocus == cell - 1 ? 'email-otp-active' : 'email-otp-cell'"
+									:style="{ marginRight: cell < otpDigits.length ? '14rpx' : '0rpx' }"
+									:data-design-id="'otp-box-' + (cell - 1)">
+									<input class="email-otp-input" :type="otpInputType" inputmode="numeric" :maxlength="1" :value="otpDigits[cell - 1]"
+										placeholder="•" placeholder-class="email-otp-placeholder" :focus="otpFocus == cell - 1"
+										:selection-start="0" :selection-end="otpDigits[cell - 1].length" :hold-keyboard="true"
+										:aria-label="'验证码第 ' + cell + ' 位'" @input="updateOtp(cell - 1, $event)"
+										@focus="otpFocus = cell - 1" @blur="blurOtp(cell - 1)" />
+								</view>
+							</view>
+							<text class="text-sm-muted-sm" data-design-id="otp-sent-tip"> 验证码将发送至您所填写的电子邮箱，10分钟内有效
+							</text>
+						</view>
+					</view>
+		<!-- 			<view class="profile-email-code">
+						<view class="profile-email-icon"><text class="icon-lg-muted"></text></view>
+						<view class="photo-heading"><text class="user-email-code">收不到验证码？</text>
+							<text class="user-email-muted"><text class="user-email-muted"> 请排查垃圾邮件箱，或将官方发送域 </text><text
+									class="user-email-sm-md">notice@zenledger.app</text><text class="user-email-muted">
+									移入发信白名单列表。 </text></text>
+						</view>
+					</view>
+					<view class="row-center-space"><text class="profile-email-base"></text>
+						<view class="ledger-stack"><text class="text-muted-cap">绑定即代表您已知悉并同意</text>
+							<view class="ledger-wrapped-row" @tap.stop="tap(9)"><text class="text-accent">《Zen Ledger
+									离线数据与隐私保护条款》</text></view>
+						</view>
+					</view> -->
+					<action-bar safe-area>
+						<action-btn label="确认并完成绑定" icon="" design-id="submit-bind-btn" @press="tap(10)" />
+						<action-btn label="暂不绑定返回" icon="" variant="secondary" spaced @press="tap(11)" />
+					</action-bar>
+				</view>
+			</view>
+		</view>
+	</page-shell>
+</template>
+<script setup lang="uts">
+	import ActionBar from '@/components/action-bar.uvue';
+	import ActionBtn from '@/components/action-btn.uvue';
+	import NavBar from '@/components/nav-bar.uvue';
+	import PageShell from '@/components/page-shell.uvue';
+	import { ref, computed, onMounted } from 'vue';
+	import { useLedgerScreen } from '@/services/screen';
+	import BillList from '@/components/bill-list.uvue';
+	import AddList from '@/components/add-list.uvue';
+	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(9);
+
+	function formatMoney(value : number) : string { return money(value); }
+	const field0 = ref("alex.chen");
+	const otpDigits = ref<string[]>(['', '', '', '', '', '']);
+	const otpFocus = ref(-1);
+	// #ifdef WEB
+	const otpInputType = 'text';
+	// #endif
+	// #ifndef WEB
+	const otpInputType = 'number';
+	// #endif
+
+	function updateOtp(index: number, event: UniInputEvent) {
+		const digit = event.detail.value.replace(/[^0-9]/g, '').slice(0, 1);
+		// #ifdef WEB
+		const input = document.activeElement;
+		if (digit != event.detail.value && input instanceof HTMLInputElement) input.value = digit;
+		// #endif
+		otpDigits.value[index] = digit;
+		if (digit.length > 0 && index + 1 < otpDigits.value.length) otpFocus.value = index + 1;
+	}
+
+	function blurOtp(index: number) {
+		if (otpFocus.value == index) otpFocus.value = -1;
+	}
+	onMounted(() => {
+		const raw = uni.getStorageSync('little-ledger.screen.9');
+		if (typeof raw == 'string' && raw.length > 0) {
+			try {
+				const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+				if (typeof values["email-input"] == 'string') field0.value = values["email-input"] as string;
+				const savedOtp = values["real-otp"];
+				if (typeof savedOtp == 'string') {
+					for (let index = 0; index < otpDigits.value.length; index++) {
+						otpDigits.value[index] = savedOtp.charAt(index).replace(/[^0-9]/g, '');
+					}
+				}
+
+			} catch (_) { }
+		}
+	});
+	const actions : string[] = ["back", "go:9", "clear", "choice:s9-50:@gmail.com", "choice:s9-50:@qq.com", "choice:s9-50:@163.com", "choice:s9-50:@outlook.com", "choice:s9-62:6位验证码", "code", "go:4", "save:email", "back"];
+	const labels : string[] = ["", "邮箱地址", "", "@gmail.com", "@qq.com", "@163.com", "@outlook.com", "6位验证码", "获取验证码", "《Zen Ledger 离线数据与隐私保护条款》", "确认并完成绑定", "暂不绑定，返回个人中心"];
+	function tap(index : number) {
+		const values = { "email-input": field0.value, "real-otp": otpDigits.value.join('') };
+		dispatch(actions[index], labels[index], values);
+	}
+</script>
+
+
+<style>
+	.section-card {
+		margin-top: 8rpx;
+		margin-bottom: 32rpx;
+		padding: 30rpx 26rpx;
+	}
+
+	.user-email-section {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		margin-top: 0rpx;
+		margin-bottom: 0rpx;
+	}
+
+	.user-email-ctr {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		width: 154rpx;
+		height: 154rpx;
+		align-items: center;
+		justify-content: center;
+		background-image: linear-gradient(to right top, rgb(0, 106, 66), rgb(0, 134, 85));
+		border-radius: 30rpx;
+		box-shadow: 0rpx 8rpx 12rpx -8rpx rgba(0, 106, 66, 0.2);
+		margin-top: 0rpx;
+		margin-bottom: 24rpx;
+	}
+
+	.user-email-decor {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		top: 0rpx;
+		right: 0rpx;
+		bottom: 0rpx;
+		left: 0rpx;
+		background-color: rgba(255, 255, 255, 0.15);
+		border-radius: 30rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.user-email-display {
+		color: rgb(255, 255, 255);
+		font-size: 74rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 74rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.user-email-overlay {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		top: -8rpx;
+		right: -8rpx;
+		width: 38rpx;
+		height: 38rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(255, 255, 255);
+		border-radius: 24rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+	}
+
+	.profile-email {
+		color: rgb(25, 28, 30);
+		font-size: 32rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 52rpx;
+		letter-spacing: -2rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-top: 0rpx;
+		margin-bottom: 24rpx;
+	}
+
+	.profile-email-text {
+		max-width: 558rpx;
+		color: rgb(84, 97, 92);
+		font-size: 24rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-top: 0rpx;
+		margin-bottom: 24rpx;
+	}
+
+	.user-email-panel {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		background-color: rgba(216, 230, 223, 0.4);
+		border-radius: 19228rpx;
+		margin-top: 0rpx;
+		margin-bottom: 0rpx;
+		padding: 0rpx;
+	}
+
+	.profile-email-sm {
+		color: rgb(0, 106, 66);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 26rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.profile-email-cap {
+		color: rgb(90, 103, 98);
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.user-email-label {
+		color: rgb(84, 97, 92);
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		letter-spacing: 2rpx;
+		text-align: left;
+	}
+
+	.user-email-surf {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		height: 92rpx;
+		align-items: center;
+		padding-right: 24rpx;
+		padding-left: 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+		margin-bottom: 8rpx;
+	}
+
+	.user-email-pale {
+		flex-shrink: 0;
+		margin-right: 16rpx;
+		color: rgb(109, 122, 112);
+		font-size: 38rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 38rpx;
+		text-align: left;
+	}
+
+	.user-email-clear {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		padding: 8rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.profile-email-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		flex-wrap: wrap;
+		align-items: center;
+		padding-top: 8rpx;
+	}
+
+	.profile-email-pill {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 8rpx 20rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 16rpx;
+		margin-right: 8rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.user-email-pill {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 8rpx 20rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 16rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.profile-email-btn {
+		color: rgb(0, 106, 66);
+		font-size: 24rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.email-otp-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 2rpx 0rpx;
+		margin-bottom: 28rpx;
+	}
+
+	.email-otp-cell,
+	.email-otp-active {
+		display: flex;
+		flex: 1;
+		box-sizing: border-box;
+		min-width: 0rpx;
+		height: 92rpx;
+		border: 2rpx solid #f2f4f6;
+		border-radius: 16rpx;
+		background-color: #f2f4f6;
+	}
+
+	.email-otp-active {
+		border-color: #006a42;
+		background-color: #ffffff;
+	}
+
+	.email-otp-input {
+		flex: 1;
+		min-width: 0rpx;
+		color: #191c1e;
+		font-size: 40rpx;
+		font-weight: 500;
+		font-family: LedgerNumbers;
+		text-align: center;
+	}
+
+	.email-otp-placeholder {
+		color: #bccabf;
+		font-size: 56rpx;
+		text-align: center;
+	}
+
+	.profile-email-code {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: flex-start;
+		padding: 24rpx;
+		background-color: rgba(255, 255, 255, 0.7);
+		border-radius: 24rpx;
+		margin-top: 0rpx;
+		margin-bottom: 24rpx;
+	}
+
+	.profile-email-icon {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 62rpx;
+		height: 62rpx;
+		align-items: center;
+		justify-content: center;
+		margin-top: 4rpx;
+		background-color: rgba(216, 230, 223, 0.5);
+		border-radius: 19228rpx;
+		margin-right: 16rpx;
+	}
+
+	.user-email-code {
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-bottom: 8rpx;
+	}
+
+	.user-email-muted {
+		color: rgb(84, 97, 92);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.user-email-sm-md {
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.profile-email-base {
+		flex-shrink: 0;
+		color: rgb(0, 106, 66);
+		font-size: 30rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 30rpx;
+		text-align: center;
+		margin-right: 8rpx;
+	}
+</style>

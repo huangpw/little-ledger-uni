@@ -1,0 +1,7 @@
+<template>
+  <wish-panel :screen="30" />
+</template>
+
+<script setup lang="uts">
+import WishPanel from './components/wish-panel.uvue';
+</script>

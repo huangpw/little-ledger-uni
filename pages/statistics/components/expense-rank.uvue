@@ -1,0 +1,97 @@
+<template>
+  <view class="ledger-card-white">
+    <view class="section-header">
+      <view class="inline-row">
+        <text class="icon-title-gap"></text>
+        <text class="text-sub-strong">支出排行明细</text>
+      </view>
+      <text class="text-cap-subtle-md">{{ '全部时间 · ' + expenseCount + ' 笔' }}</text>
+    </view>
+    <view v-for="(rank, index) in ranks" :key="rank.group.id"
+      :class="index == ranks.length - 1 ? 'rank-last' : 'rank-item'"
+      :aria-label="'查看' + rank.group.title + '明细'" @tap="openGroup(rank.group.id)">
+      <view class="rank-row">
+        <text class="rank-position" :style="{ color: index == 0 ? '#006a42' : '#54635a' }">{{ '#' + (index + 1) }}</text>
+        <view class="rank-icon-box" :style="{ backgroundColor: rank.group.tint }">
+          <text class="rank-icon" :style="{ color: rank.group.color }">{{ rank.group.icon }}</text>
+        </view>
+        <view class="rank-copy">
+          <text class="rank-title">{{ rank.group.title }}</text>
+          <text class="text-cap-subtle-md">{{ '共 ' + rank.count + ' 笔消费' }}</text>
+        </view>
+        <view class="stack-aligned">
+          <text class="number-base-strong">{{ formatAmount(rank.amount) }}</text>
+          <text class="text-cap-muted-md">{{ share(rank.amount).toFixed(0) + '%' }}</text>
+        </view>
+        <text class="rank-arrow" aria-hidden="true"></text>
+      </view>
+      <view class="rank-track">
+        <view class="rank-fill" :style="{ width: share(rank.amount) + '%', backgroundColor: rank.group.color }"></view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+import { expenseGroupId, expenseGroups, type ExpenseGroup } from '@/services/expense-groups';
+import { loadLedger, money, transactions, type Transaction } from '@/services/ledger';
+import { screenPaths } from '@/services/routes';
+
+defineOptions({ styleIsolation: 'app' });
+loadLedger();
+
+type Rank = { group: ExpenseGroup; count: number; amount: number; order: number };
+const ranks = computed((): Rank[] => {
+  const rows = expenseGroups.map((group: ExpenseGroup, order: number): Rank => ({ group, count: 0, amount: 0, order }));
+  transactions.value.forEach((bill: Transaction) => {
+    if (bill.kind != 'expense') return;
+    const id = expenseGroupId(bill.category);
+    const row = rows.find((item: Rank): boolean => item.group.id == id);
+    if (row == null) return;
+    row.count += 1;
+    row.amount += bill.amount;
+  });
+  return rows.sort((a: Rank, b: Rank): number => a.amount == b.amount ? a.order - b.order : b.amount - a.amount);
+});
+const expenseCount = computed((): number => ranks.value.reduce((total: number, rank: Rank): number => total + rank.count, 0));
+const expenseTotal = computed((): number => ranks.value.reduce((total: number, rank: Rank): number => total + rank.amount, 0));
+
+function formatAmount(amount: number): string {
+  return '¥' + money(amount);
+}
+
+function share(amount: number): number {
+  return expenseTotal.value > 0 ? amount / expenseTotal.value * 100 : 0;
+}
+
+function openGroup(id: string) {
+  uni.navigateTo({ url: screenPaths[40] + '?group=' + id });
+}
+</script>
+
+<style>
+.rank-item { margin-bottom: 24rpx; }
+.rank-last { margin-bottom: 0rpx; }
+
+.rank-row { flex-direction: row; align-items: center; margin-bottom: 12rpx; }
+.rank-position { width: 38rpx; margin-right: 12rpx; flex-shrink: 0; font-size: 24rpx; line-height: 32rpx; font-weight: 600; }
+
+.rank-icon-box {
+  width: 62rpx;
+  height: 62rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32rpx;
+}
+
+.rank-icon, .rank-arrow { font-family: LedgerSymbols; font-size: 34rpx; line-height: 38rpx; }
+.rank-arrow { margin-left: 12rpx; flex-shrink: 0; color: #6d7a70; }
+.rank-copy { flex: 1; min-width: 0rpx; margin-right: 12rpx; }
+.rank-title { color: #191c1e; font-size: 28rpx; line-height: 38rpx; }
+
+.rank-track { width: 100%; height: 12rpx; border-radius: 6rpx; overflow: hidden; background-color: #edeef0; }
+.rank-fill { height: 100%; border-radius: 6rpx; }
+</style>

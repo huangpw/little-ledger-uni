@@ -1,0 +1,758 @@
+<!-- 数据导出: reconstructed from design _6. Native components, no embedded HTML. -->
+<template>
+	<page-shell>
+		<view class="screen"><nav-bar title="数据导出" :show-logo="true" show-back :auto-back="false" @back="tap(0)"
+				avatar="/static/design/asset-c443370500d6.jpg" />
+			<view class="page-content-pad">
+				<view class="stack-full" @tap.stop="tap(23)">
+					<view class="stack-flush-top">
+						<view class="card-clip-pad">
+							<view class="export-decoration"></view>
+							<view class="stack-relative">
+								<view class="export-row-spaced"><text class="icon-lg-xs"></text>
+									<text class="export-assets">离线资产归档</text>
+								</view>
+								<text class="export-title">导出财务数据</text>
+								<text class="export-body-gray"> 生成标准结构化明细报表，便于在 Excel、WPS 等表格软件中统计分析或长久离线备份。 </text>
+								<view class="export-panel">
+									<view class="inline-row"><text class="icon-title-gap-xs"></text>
+										<text class="text-sm-neutral">当前匹配明细</text>
+									</view>
+									<view class="inline-row"><text class="number-strong"
+											data-design-id="export-count-badge">362 笔</text>
+										<text class="text-sm-subtle">| 2026/01/01 - 至今</text>
+									</view>
+								</view>
+							</view>
+						</view>
+						<view class="ledger-card-white">
+							<view class="ledger-between"><text class="text-sub-strong">导出格式</text>
+								<text class="text-sm-subtle">推荐 .xlsx</text>
+							</view>
+							<view class="export-format-row" data-design-id="format-selector">
+								<view class="export-format-xlsx" @tap.stop="tap(1)"
+									:style="choiceStyle(&quot;format&quot;, 'xlsx')" data-design-id="format-btn-xlsx">
+									<text class="export-badge-white">推荐</text>
+									<view class="export-icon-mb"><text class="icon-title-accent"></text></view>
+									<text class="text-sub-strong">Excel 工作簿</text>
+									<text class="text-sm-gray">.xlsx (含透视表与样式)</text>
+								</view>
+								<view class="export-format-btn" @tap.stop="tap(2)"
+									:style="choiceStyle(&quot;format&quot;, 'csv')" data-design-id="format-btn-csv">
+									<view class="export-icon-fog"><text class="icon-title-muted"></text></view>
+									<text class="text-sub-strong">纯文本 CSV</text>
+									<text class="text-sm-gray">.csv (逗号分隔通用格式)</text>
+								</view>
+							</view>
+							<view class="export-stack">
+								<view class="row-between-padded" @tap.stop="tap(3)"
+									:style="choiceStyle(&quot;s6-64&quot;, '包含表头统计摘要汇总 在首行追加分类收支总额与结余')">
+									<view class="ledger-stack"><text class="body-text">包含表头统计摘要汇总</text>
+										<text class="text-sm-subtle">在首行追加分类收支总额与结余</text>
+									</view>
+									<app-check v-model="toggle0" />
+								</view>
+								<view class="export-row-between" @tap.stop="tap(4)"
+									:style="choiceStyle(&quot;s6-64&quot;, '金额千分位格式化 如 ¥12,345.00，方便阅读')">
+									<view class="ledger-stack"><text class="body-text">金额千分位格式化</text>
+										<text class="text-sm-subtle">如 ¥12,345.00，方便阅读</text>
+									</view>
+									<app-check v-model="toggle1" />
+								</view>
+							</view>
+						</view>
+						<view class="ledger-card-white">
+							<view class="ledger-between"><text class="text-sub-strong">数据筛选范围</text>
+								<text class="text-sm-accent" @tap.stop="tap(5)"
+									:style="choiceStyle(&quot;s6-80&quot;, '重置条件')">重置条件</text>
+							</view>
+							<view class="ledger-form-field"><text class="text-sm-neutral">时间跨度</text>
+								<view class="export-date-pills" data-design-id="date-pills">
+									<view class="export-pill-fog" @tap.stop="tap(6)"
+										:style="choiceStyle(&quot;range&quot;, 'this_month')"><text
+											class="text">本月</text></view>
+									<view class="export-pill-fog" @tap.stop="tap(7)"
+										:style="choiceStyle(&quot;range&quot;, 'last_3m')"><text class="text">近 3
+											个月</text></view>
+									<view class="export-pill-accent" @tap.stop="tap(8)"
+										:style="choiceStyle(&quot;range&quot;, 'this_year')"><text
+											class="text-sm-white-ctr">本年度(2026)</text></view>
+									<view class="export-pill-fog" @tap.stop="tap(9)"
+										:style="choiceStyle(&quot;range&quot;, 'all')"><text class="text">全部历史</text>
+									</view>
+									<view class="export-panel-fog" @tap.stop="tap(10)"
+										:style="choiceStyle(&quot;range&quot;, 'custom')"><text
+											class="export-icon-gray"></text>
+										<text class="text">自定义</text>
+									</view>
+								</view>
+								<view class="export-panel-tight"><text class="text-body-neutral">精准区间</text>
+									<text class="export-number-body">2026-01-01 至 2026-11-28</text>
+								</view>
+							</view>
+							<view class="export-stack"><text class="text-sm-neutral">交易类型</text>
+								<view class="export-type-pills" data-design-id="type-pills">
+									<view class="export-expense-btn" @tap.stop="tap(11)"
+										:style="choiceStyle(&quot;type-pills&quot;, '支出')"><app-check v-model="toggle2"
+											style="display: none;" v-if="false" />
+										<text class="icon"></text>
+										<text class="export-expense">支出</text>
+									</view>
+									<view class="export-expense-btn" @tap.stop="tap(12)"
+										:style="choiceStyle(&quot;type-pills&quot;, '收入')"><app-check v-model="toggle3"
+											style="display: none;" v-if="false" />
+										<text class="icon"></text>
+										<text class="export-expense">收入</text>
+									</view>
+									<view class="export-send-btn" @tap.stop="tap(13)"
+										:style="choiceStyle(&quot;type-pills&quot;, '转账')"><app-check v-model="toggle4"
+											style="display: none;" v-if="false" />
+										<text class="icon"></text>
+										<text class="export-expense">转账</text>
+									</view>
+								</view>
+							</view>
+							<view class="export-panel-pad">
+								<view class="ledger-icon-row">
+									<view class="icon-fog"><text class="export-icon-lg"></text></view>
+									<view class="ledger-text-stack"><text class="body-text">结算账户范围</text>
+										<text class="export-payment">招商银行、微信零钱、支付宝等 6 个账户</text>
+									</view>
+								</view>
+								<view class="end-row"><text class="export-accent">全部 (6)</text>
+									<text class="export-icon-lg"></text>
+								</view>
+							</view>
+							<view class="export-panel-pad">
+								<view class="ledger-icon-row">
+									<view class="icon-fog"><text class="export-icon-lg"></text></view>
+									<view class="ledger-text-stack"><text class="body-text">收支分类</text>
+										<text class="export-payment">包含餐饮美食、数码科技、居家日用全部</text>
+									</view>
+								</view>
+								<view class="end-row"><text class="export-accent">全部分类</text>
+									<text class="export-icon-lg"></text>
+								</view>
+							</view>
+						</view>
+						<view class="ledger-card-white">
+							<view class="ledger-between">
+								<view class="ledger-stack"><text class="text-sub-strong">导出字段预览</text>
+									<text class="text-sm-subtle">已预选 8 个核心财务字段</text>
+								</view>
+								<view class="inline-row" @tap.stop="tap(14)"
+									:style="choiceStyle(&quot;s6-159&quot;, '查看明细')"><text class="export-fields-ctr"
+										data-design-id="fields-toggle-text">查看明细</text>
+									<text class="icon-lg-accent-ctr" data-design-id="fields-toggle-icon"></text>
+								</view>
+							</view>
+							<view class="export-row-wrap"><text class="export-date-label">交易时间</text>
+								<text class="export-date-label">收支类型</text>
+								<text class="export-date-label">金额 (CNY)</text>
+								<text class="export-date-label">主分类 / 子分类</text>
+								<text class="export-date-label">账户名称</text>
+								<text class="export-date-label">商户 / 对象</text>
+								<text class="export-date-label">备注详情</text>
+								<text class="export-badge-gray">凭证图片链接</text>
+							</view>
+							<view class="export-stack" v-if="detailsOpen" data-design-id="fields-detail">
+								<view class="export-note-button" @tap.stop="tap(15)"
+									:style="choiceStyle(&quot;fields-detail&quot;, '包含备注与自定义标签 (Tags)')"><text
+										class="body-text">包含备注与自定义标签 (Tags)</text>
+									<app-check v-model="toggle5" />
+								</view>
+								<view class="export-panel" @tap.stop="tap(16)"
+									:style="choiceStyle(&quot;fields-detail&quot;, '包含关联转账信息 (来源/去向账户)')"><text
+										class="body-text">包含关联转账信息 (来源/去向账户)</text>
+									<app-check v-model="toggle6" />
+								</view>
+								<view class="export-panel" @tap.stop="tap(17)"
+									:style="choiceStyle(&quot;fields-detail&quot;, '包含收据附件标记 (是否有图片凭证)')"><text
+										class="body-text">包含收据附件标记 (是否有图片凭证)</text>
+									<app-check v-model="toggle7" />
+								</view>
+							</view>
+						</view>
+						<view class="ledger-card-white">
+							<view class="ledger-between"><text class="text-sub-strong">历史导出记录</text>
+								<text class="text-sm-subtle">本地保留 7 天</text>
+							</view>
+							<view class="export-panel-mt">
+								<view class="ledger-icon-row">
+									<view class="export-icon-space"><text class="icon-title-accent"></text></view>
+									<view class="ledger-text-stack"><text
+											class="text-body-md-clip">2026年11月财务流水.xlsx</text>
+										<text class="export-payment">2026-11-20 18:24 · 24.8 KB · 86 笔</text>
+									</view>
+								</view>
+								<view class="end-row">
+									<view class="export-icon" @tap.stop="tap(18)"
+										:style="choiceStyle(&quot;s6-216&quot;, '分享历史文件')"><text
+											class="export-icon-muted"></text></view>
+									<view class="export-icon-box" @tap.stop="tap(19)"
+										:style="choiceStyle(&quot;s6-216&quot;, '下载历史文件')"><text
+											class="export-icon-muted"></text></view>
+								</view>
+							</view>
+							<view class="export-panel-mt">
+								<view class="ledger-icon-row">
+									<view class="export-icon-sage"><text class="icon-title-forest"></text></view>
+									<view class="ledger-text-stack"><text
+											class="text-body-md-clip">2025全年度收支汇总备份.csv</text>
+										<text class="export-payment">2026-01-02 10:15 · 128.2 KB · 1,420 笔</text>
+									</view>
+								</view>
+								<view class="end-row">
+									<view class="export-icon" @tap.stop="tap(20)"
+										:style="choiceStyle(&quot;s6-233&quot;, '分享历史文件')"><text
+											class="export-icon-muted"></text></view>
+									<view class="export-icon-box" @tap.stop="tap(21)"
+										:style="choiceStyle(&quot;s6-233&quot;, '下载历史文件')"><text
+											class="export-icon-muted"></text></view>
+								</view>
+							</view>
+						</view>
+						<action-bar safe-area hint="数据均在本地安全脱敏打包，绝不上传第三方服务器" hint-icon="">
+							<action-btn label="生成并导出数据 (362 笔)" icon="" design-id="start-export-btn" label-id="btn-label" @press="tap(22)" />
+						</action-bar>
+					</view>
+				</view>
+			</view>
+		</view>
+	</page-shell>
+</template>
+<script setup lang="uts">
+	import ActionBar from '@/components/action-bar.uvue';
+	import ActionBtn from '@/components/action-btn.uvue';
+	import AppCheck from '@/components/app-check.uvue';
+	import NavBar from '@/components/nav-bar.uvue';
+	import PageShell from '@/components/page-shell.uvue';
+	import { ref, computed, onMounted } from 'vue';
+	import { useLedgerScreen } from '@/services/screen';
+	import BillList from '@/components/bill-list.uvue';
+	import AddList from '@/components/add-list.uvue';
+	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(6);
+
+	function formatMoney(value : number) : string { return money(value); }
+	const toggle0 = ref(true);
+	const toggle1 = ref(true);
+	const toggle2 = ref(true);
+	const toggle3 = ref(true);
+	const toggle4 = ref(true);
+	const toggle5 = ref(true);
+	const toggle6 = ref(true);
+	const toggle7 = ref(false);
+	onMounted(() => {
+		const raw = uni.getStorageSync('little-ledger.screen.6');
+		if (typeof raw == 'string' && raw.length > 0) {
+			try {
+				const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+
+				if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
+				if (typeof values["toggle1"] == 'string') toggle1.value = values["toggle1"] == 'true';
+				if (typeof values["toggle2"] == 'string') toggle2.value = values["toggle2"] == 'true';
+				if (typeof values["toggle3"] == 'string') toggle3.value = values["toggle3"] == 'true';
+				if (typeof values["toggle4"] == 'string') toggle4.value = values["toggle4"] == 'true';
+				if (typeof values["toggle5"] == 'string') toggle5.value = values["toggle5"] == 'true';
+				if (typeof values["toggle6"] == 'string') toggle6.value = values["toggle6"] == 'true';
+				if (typeof values["toggle7"] == 'string') toggle7.value = values["toggle7"] == 'true';
+			} catch (_) { }
+		}
+	});
+	const actions : string[] = ["back", "choice:format:xlsx", "choice:format:csv", "choice:s6-64:包含表头统计摘要汇总 在首行追加分类收支总额与结余", "choice:s6-64:金额千分位格式化 如 ¥12,345.00，方便阅读", "choice:s6-80:重置条件", "choice:range:this_month", "choice:range:last_3m", "choice:range:this_year", "choice:range:all", "choice:range:custom", "choice:type-pills:支出", "choice:type-pills:收入", "choice:type-pills:转账", "choice:s6-159:查看明细", "choice:fields-detail:包含备注与自定义标签 (Tags)", "choice:fields-detail:包含关联转账信息 (来源/去向账户)", "choice:fields-detail:包含收据附件标记 (是否有图片凭证)", "choice:s6-216:分享历史文件", "choice:s6-216:下载历史文件", "choice:s6-233:分享历史文件", "choice:s6-233:下载历史文件", "export", "export"];
+	const labels : string[] = ["", "推荐 Excel 工作簿 .xlsx (含透视表与样式)", "纯文本 CSV .csv (逗号分隔通用格式)", "包含表头统计摘要汇总 在首行追加分类收支总额与结余", "金额千分位格式化 如 ¥12,345.00，方便阅读", "重置条件", "本月", "近 3 个月", "本年度(2026)", "全部历史", "自定义", "支出", "收入", "转账", "查看明细", "包含备注与自定义标签 (Tags)", "包含关联转账信息 (来源/去向账户)", "包含收据附件标记 (是否有图片凭证)", "", "", "", "", "生成并导出数据 (362 笔)", "离线资产归档 导出财务数据 生成标准结构化明细报表，便于在 Excel、WPS 等表格软件中统计分析或长久离线备份。 当前匹配明细 362 笔 | 2026/01/01 - 至今 导出格式 推荐 .xlsx 推荐 Excel 工作簿 .xlsx (含透视表与样式) 纯文本 CSV .csv (逗号分隔通用格式) 包含表头统计摘要汇总 在首行追加分类收支总额与结余 金额千分位格式化 如 ¥12,345.00，方便阅读 数据筛选范围 重置条件 时间跨度 本月 近 3 个月 本年度(2026) 全部历史 自定义 精准区间 2026-01-01 至 2026-11-28 交易类型 支出 收入 转账 结算账户范围 招商银行、微信零钱、支付宝等 6 个账户 全部 (6) 收支分类 包含餐饮美食、数码科技、居家日用全部 全部分类 导出字段预览 已预选 8 个核心财务字段 查看明细 交易时间 收支类型 金额 (CNY) 主分类 / 子分类 账户名称 商户 / 对象 备注详情 凭证图片链接 包含备注与自定义标签 (Tags) 包含关联转账信息 (来源/去向账户) 包含收据附件标记 (是否有图片凭证) 历史导出记录 本地保留 7 天 2026年11月财务流水.xlsx 2026-11-20 18:24 · 24.8 KB · 86 笔 2025全年度收支汇总备份.csv 2026-01-02 10:15 · 128.2 KB · 1,420 笔 生成并导出数据 (362 笔) 数据均在本地安全脱敏打包，绝不上传第三方服务器"];
+	function tap(index : number) {
+		const values = { "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString(), "toggle2": toggle2.value.toString(), "toggle3": toggle3.value.toString(), "toggle4": toggle4.value.toString(), "toggle5": toggle5.value.toString(), "toggle6": toggle6.value.toString(), "toggle7": toggle7.value.toString() };
+		dispatch(actions[index], labels[index], values);
+	}
+</script>
+
+
+<style>
+	.export-decoration {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: absolute;
+		right: -46rpx;
+		bottom: -46rpx;
+		width: 246rpx;
+		height: 246rpx;
+		background-color: rgba(216, 230, 223, 0.3);
+		border-radius: 19228rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.export-row-spaced {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		margin-bottom: 16rpx;
+	}
+
+	.export-assets {
+		color: rgb(0, 106, 66);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.export-title {
+		color: rgb(25, 28, 30);
+		font-size: 40rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 52rpx;
+		letter-spacing: -2rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-bottom: 16rpx;
+	}
+
+	.export-body-gray {
+		color: rgb(61, 74, 65);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-bottom: 16rpx;
+	}
+
+	.export-panel {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 16rpx;
+		margin-top: 8rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+	}
+
+	.export-format-row {
+		display: flex;
+		flex-direction: row;
+		margin-top: 24rpx;
+	}
+
+	.export-format-xlsx, .export-format-btn {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex: 1;
+		width: 0rpx;
+		min-width: 0rpx;
+		position: relative;
+		align-items: flex-start;
+		padding: 24rpx;
+		border-radius: 16rpx;
+		margin-bottom: 16rpx;
+	}
+
+	.export-format-xlsx {
+		background-color: rgba(216, 230, 223, 0.4);
+		margin-right: 24rpx;
+	}
+
+	.export-badge-white {
+		position: absolute;
+		top: 16rpx;
+		right: 16rpx;
+		padding: 4rpx 12rpx;
+		background-color: rgb(0, 106, 66);
+		color: rgb(255, 255, 255);
+		border-radius: 19228rpx;
+		font-size: 24rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.export-icon-mb {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 62rpx;
+		height: 62rpx;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 8rpx;
+		background-color: rgba(0, 134, 85, 0.15);
+		border-radius: 16rpx;
+	}
+
+	.export-format-btn {
+		background-color: rgb(242, 244, 246);
+		opacity: 0.8;
+	}
+
+	.export-icon-fog {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 62rpx;
+		height: 62rpx;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 8rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 16rpx;
+	}
+
+	.export-stack {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding-top: 8rpx;
+		margin-top: 24rpx;
+	}
+
+	.export-row-between {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 8rpx;
+		padding-bottom: 8rpx;
+		margin-top: 16rpx;
+	}
+
+	.export-date-pills, .export-row-wrap {
+		margin-bottom: -12rpx;
+	}
+
+	.export-pill-fog, .export-pill-accent, .export-panel-fog,
+	.export-date-label, .export-badge-gray {
+		margin-bottom: 12rpx;
+	}
+
+	.export-date-pills {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		flex-wrap: wrap;
+		margin-top: 8rpx;
+	}
+
+	.export-pill-fog {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 12rpx 24rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		margin-right: 12rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.export-pill-accent {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 12rpx 24rpx;
+		background-color: rgb(0, 106, 66);
+		border-radius: 19228rpx;
+		margin-right: 12rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.export-panel-fog {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding: 12rpx 24rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+	}
+
+	.export-icon-gray {
+		color: rgb(61, 74, 65);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 26rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.export-panel-tight {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 16rpx 24rpx;
+		margin-top: 8rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+	}
+
+	.export-number-body {
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: LedgerNumbers;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.export-type-pills {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		margin-top: 8rpx;
+		flex-wrap: wrap;
+		align-items: stretch;
+	}
+
+	.export-expense-btn {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: center;
+		padding: 16rpx;
+		background-color: rgba(0, 134, 85, 0.15);
+		border-radius: 16rpx;
+		width: 31.6973%;
+		margin-right: 2.454%;
+		margin-bottom: 16rpx;
+	}
+
+	.export-expense {
+		color: rgb(0, 106, 66);
+		font-size: 28rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.export-send-btn {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: center;
+		padding: 16rpx;
+		background-color: rgba(0, 134, 85, 0.15);
+		border-radius: 16rpx;
+		width: 31.6973%;
+		margin-bottom: 16rpx;
+	}
+
+	.export-panel-pad {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 24rpx;
+		margin-top: 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+	}
+
+	.export-icon-lg {
+		color: rgb(61, 74, 65);
+		font-size: 34rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.export-payment {
+		color: rgb(109, 122, 112);
+		overflow: hidden;
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.export-accent {
+		color: rgb(0, 106, 66);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.export-fields-ctr {
+		color: rgb(0, 106, 66);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.export-row-wrap {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		flex-wrap: wrap;
+		padding-top: 8rpx;
+		margin-top: 24rpx;
+	}
+
+	.export-date-label {
+		padding: 8rpx 16rpx;
+		background-color: rgb(242, 244, 246);
+		color: rgb(61, 74, 65);
+		border-radius: 8rpx;
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 12rpx;
+	}
+
+	.export-badge-gray {
+		padding: 8rpx 16rpx;
+		background-color: rgb(242, 244, 246);
+		color: rgb(61, 74, 65);
+		border-radius: 8rpx;
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.export-note-button {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 16rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+	}
+
+	.export-panel-mt {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding: 16rpx;
+		margin-top: 16rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 16rpx;
+	}
+
+	.export-icon-space {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 70rpx;
+		height: 70rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgba(0, 134, 85, 0.15);
+		border-radius: 16rpx;
+		margin-right: 16rpx;
+	}
+
+	.export-icon {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 70rpx;
+		height: 70rpx;
+		align-items: center;
+		justify-content: center;
+		border-radius: 19228rpx;
+		margin-right: 8rpx;
+	}
+
+	.export-icon-muted {
+		color: rgb(84, 97, 92);
+		font-size: 36rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 36rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.export-icon-box {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 70rpx;
+		height: 70rpx;
+		align-items: center;
+		justify-content: center;
+		border-radius: 19228rpx;
+	}
+
+	.export-icon-sage {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: 70rpx;
+		height: 70rpx;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(216, 230, 223);
+		border-radius: 16rpx;
+		margin-right: 16rpx;
+	}
+</style>

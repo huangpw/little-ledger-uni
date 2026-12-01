@@ -1,0 +1,76 @@
+<template>
+  <page-shell>
+    <nav-bar title="记一笔" show-back avatar="/static/design/asset-c443370500d6.jpg" />
+    <view class="record-content">
+      <view class="record-tabs-wrap">
+        <view class="record-tabs">
+          <view
+            v-for="tab in tabs"
+            :key="tab.value"
+            :class="activeTab == tab.value ? 'record-tab-active' : 'record-tab'"
+            @tap="selectTab(tab.value)"
+          >
+            <text :class="activeTab == tab.value ? 'record-tab-on' : 'record-tab-label'">{{ tab.label }}</text>
+          </view>
+        </view>
+      </view>
+      <expense-form v-show="activeTab == 'expense'" />
+      <income-form v-show="activeTab == 'income'" />
+      <transfer-form v-show="activeTab == 'transfer'" />
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+import { onLoad } from '@dcloudio/uni-app';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import ExpenseForm from './components/expense-form.uvue';
+import IncomeForm from './components/income-form.uvue';
+import TransferForm from './components/transfer-form.uvue';
+
+type RecordTab = { value: string; label: string };
+const tabs: RecordTab[] = [
+  { value: 'expense', label: '支出' },
+  { value: 'income', label: '收入' },
+  { value: 'transfer', label: '转账' }
+];
+const activeTab = ref('expense');
+
+function selectTab(value: string) {
+  uni.hideKeyboard();
+  if (value == 'expense' || value == 'income' || value == 'transfer') activeTab.value = value;
+}
+
+onLoad((options) => {
+  if (options != null) {
+    const type = options['type'];
+    if (typeof type == 'string') selectTab(type);
+  }
+});
+
+</script>
+
+
+<style>
+.record-content { background-color: #f8f9fb; }
+
+.record-tabs-wrap { padding: 24rpx; }
+
+.record-tabs {
+  flex-direction: row;
+  height: 76rpx;
+  padding: 8rpx;
+  border-radius: 38rpx;
+  background-color: #e7e8ea;
+}
+
+.record-tab, .record-tab-active { flex: 1; align-items: center; justify-content: center; border-radius: 30rpx; }
+
+.record-tab-active { background-color: #006a42; }
+
+.record-tab-label, .record-tab-on { font-size: 28rpx; line-height: 38rpx; font-weight: 500; color: #54615c; }
+
+.record-tab-on { color: #ffffff; }
+</style>

@@ -1,0 +1,981 @@
+<!-- 成就海报: reconstructed from design _25. Native components, no embedded HTML. -->
+<template>
+<page-shell>
+<view class="screen"><nav-bar title="成就海报" show-back :auto-back="false" @back="tap(0)"><template #right>
+<nav-action icon="" label="保存海报" :style="choiceStyle(&quot;s25-10&quot;, '保存海报')" @press="tap(1)" />
+<nav-action icon="" label="分享海报" :style="choiceStyle(&quot;s25-10&quot;, '分享海报')" @press="tap(2)" />
+<nav-action icon="" accent label="拾账记" />
+</template></nav-bar>
+<view class="page-content-pad"><view class="stack-contained"><view class="poster-badge-card"><view class="inline-row"><text class="icon-lg-xs"></text>
+<text class="text-sm-md">恭喜解锁稀有成就「百日自律」</text></view>
+<text class="poster-badge">全国TOP 5%</text></view>
+<view class="poster-row"><view class="poster-decor"></view>
+<view class="poster-poster-card" data-design-id="poster-card"><view class="poster-decor-a"></view>
+<view class="poster-decor-b"></view>
+<view class="poster-row-between"><view class="inline-row"><view class="poster-a"><view class="poster-panel-green"><image class="rounded-image-full" src="/static/design/asset-3b64bf75f294.jpg" mode="aspectFill"></image></view>
+<text class="poster-badge-white"> <text class="icon-xs-white"></text> </text></view>
+<view class="ledger-stack"><view class="inline-row"><text class="poster-sub-strong">自律记账人</text>
+<text class="poster-badge-cap">Lv.4</text></view>
+<text class="poster-sm-muted">已连续记账 100 天</text></view></view>
+<view class="stack-aligned"><view class="inline-row"><text class="poster-icon"></text>
+<text class="poster-sub-accent">拾账记</text></view>
+<text class="poster-cap-pale-md">Zen Ledger</text></view></view>
+<view class="poster-stack"><view class="poster-row-ctr"><view class="poster-decor-c"></view>
+<view class="poster-decor-surf"></view>
+<view class="poster-panel-ctr"><view class="poster-card-ctr"><text class="poster-icon-xl"></text>
+<text class="poster-num-white">100 DAYS</text></view>
+<text class="poster-icon-mint"></text>
+<text class="poster-icon-ctr"></text></view></view>
+<view class="poster-panel-surf"><text class="poster-icon-body"></text>
+<text class="poster-sub-bold-sm">「百日自律」勋章</text>
+<text class="icon-body-ctr"></text></view>
+<text class="text-sm-ctr" data-design-id="rank-stat"><text class="text-sm-ctr"> 已击败全国 </text><text class="num-accent">95.2%</text><text class="text-sm-ctr"> 记账达人 </text></text></view>
+<view class="poster-card"><view class="row-top-aligned"><text class="poster-icon-title"></text>
+<text class="poster-sm-neutral"> 让每一次收支，都化作笃定自律的生活秩序。感谢你持续 100 天的认真记录与用心生活。 </text></view></view>
+<view class="poster-data-stats" data-design-id="data-stats-row"><view class="poster-sm"><text class="text-cap-ctr">累计记录</text>
+<view class="ledger-row-offset"><text class="poster-number-bold">362</text>
+<text class="poster-muted">笔</text></view></view>
+<view class="poster-stack-sm-a"><text class="text-cap-ctr">结余健康率</text>
+<view class="ledger-row-offset"><text class="poster-number-sub">98</text>
+<text class="poster-xs-accent">%</text></view></view>
+<view class="poster-stack-sm-b"><text class="text-cap-ctr">习惯健康分</text>
+<view class="ledger-row-offset"><text class="poster-number-bold">96</text>
+<text class="poster-muted">分</text></view></view></view>
+<view class="poster-row-a"><view class="ledger-stack"><view class="inline-row"><text class="poster-icon-muted"></text>
+<text class="poster-xs-muted">ZL-2024-100D-#8839</text></view>
+<text class="poster-cap-gray-md">长按扫码，开启极简自律记账</text></view>
+<view class="poster-panel-fog"><image class="ledger-cover-image" src="/static/design/vector-0460522aafd7.png" mode="scaleToFill"></image></view></view></view></view>
+<view class="stack-space"><view class="stack-space"><view class="spaced-heading"><text class="text-md-strong">海报版式风格</text>
+<text class="text-cap-muted-md">4 种精选典雅配色</text></view>
+<view class="poster-row-wrap"><view class="poster-theme-ctr" @tap.stop="tap(3)" :style="choiceStyle(&quot;s25-138&quot;, '极简翡翠')" data-design-id="theme-btn-emerald"><view class="poster-icon-box"><text class="icon-base-ctr"></text></view>
+<text class="poster-accent">极简翡翠</text></view>
+<view class="poster-theme-ctr" @tap.stop="tap(4)" :style="choiceStyle(&quot;s25-138&quot;, '暗金夜光')" data-design-id="theme-btn-midnight"><view class="poster-box-primary"><text class="poster-icon-base"></text></view>
+<text class="text-cap-ctr">暗金夜光</text></view>
+<view class="poster-theme-ctr" @tap.stop="tap(5)" :style="choiceStyle(&quot;s25-138&quot;, '清素象牙')" data-design-id="theme-btn-pure"><view class="poster-icon-fog"><text class="poster-base-icon"></text></view>
+<text class="text-cap-ctr">清素象牙</text></view>
+<view class="poster-theme-btn" @tap.stop="tap(6)" :style="choiceStyle(&quot;s25-138&quot;, '羊皮温润')" data-design-id="theme-btn-parchment"><view class="poster-icon-pink"><text class="poster-icon-brown"></text></view>
+<text class="text-cap-ctr">羊皮温润</text></view></view></view>
+<view class="poster-sync-card"><view class="section-header" @tap.stop="tap(7)" :style="choiceStyle(&quot;s25-163&quot;, '展示记账战报数据')"><view class="inline-row"><text class="poster-icon-accent"></text>
+<text class="body-text">展示记账战报数据</text></view>
+<app-check v-model="toggle0" /></view>
+<view class="section-header" @tap.stop="tap(8)" :style="choiceStyle(&quot;s25-163&quot;, '展示击败百分比排名')"><view class="inline-row"><text class="poster-icon-accent"></text>
+<text class="body-text">展示击败百分比排名</text></view>
+<app-check v-model="toggle1" /></view>
+<view class="ledger-between" @tap.stop="tap(9)" :style="choiceStyle(&quot;s25-163&quot;, '同步佩戴荣誉头像挂件 个人主页及社区动态将展示翡翠光环')"><view class="inline-row"><text class="poster-icon-accent"></text>
+<view class="ledger-stack"><text class="body-text">同步佩戴荣誉头像挂件</text>
+<text class="text-cap-muted">个人主页及社区动态将展示翡翠光环</text></view></view>
+<app-check v-model="toggle2" /></view></view></view>
+<view class="stack"><action-bar>
+	<action-btn label="保存高清海报到相册" icon="" @press="tap(10)" />
+</action-bar>
+<view class="poster-copy-ctr"><text class="poster-share-label">快速分享至</text>
+<view class="row-center"><view class="poster-stack-space" @tap.stop="tap(11)" :style="choiceStyle(&quot;s25-197&quot;, '微信')"><view class="poster-icon-silver"><text class="icon-ctr-title"></text></view>
+<text class="poster-cap-muted">微信</text></view>
+<view class="poster-stack-space" @tap.stop="tap(12)" :style="choiceStyle(&quot;s25-197&quot;, '朋友圈')"><view class="poster-icon-silver"><text class="icon-ctr-title"></text></view>
+<text class="poster-cap-muted">朋友圈</text></view>
+<view class="poster-stack-space" @tap.stop="tap(13)" :style="choiceStyle(&quot;s25-197&quot;, '小红书')"><view class="poster-icon-silver"><text class="poster-title-icon"></text></view>
+<text class="poster-cap-muted">小红书</text></view>
+<view class="poster-stack-space" @tap.stop="tap(14)" :style="choiceStyle(&quot;s25-197&quot;, '微博')"><view class="poster-icon-silver"><text class="icon-title-ctr"></text></view>
+<text class="poster-cap-muted">微博</text></view>
+<view class="poster-copy-btn" @tap.stop="tap(15)"><view class="poster-icon-silver"><text class="poster-ctr-icon"></text></view>
+<text class="poster-cap-muted">复制链接</text></view></view></view>
+<view class="row-center-a"><text class="icon-accent-base"></text>
+<text class="text-sm-muted-ctr">已自动佩戴「翡翠微光挂件」至个人头像</text></view></view>
+<view class="poster-toast-msg" data-design-id="toast-msg"><text class="icon-lg-mint-sm"></text>
+<text class="text-sm-off-white" data-design-id="toast-text">专属成就链接已复制至剪贴板</text></view></view></view></view>
+</page-shell>
+</template>
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import AppCheck from '@/components/app-check.uvue';
+import NavAction from '@/components/nav-action.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { ref, computed, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import BillList from '@/components/bill-list.uvue';
+import AddList from '@/components/add-list.uvue';
+import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(25);
+
+function formatMoney(value: number): string { return money(value); }
+const toggle0 = ref(true);
+const toggle1 = ref(true);
+const toggle2 = ref(true);
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.25');
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+
+ if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
+if (typeof values["toggle1"] == 'string') toggle1.value = values["toggle1"] == 'true';
+if (typeof values["toggle2"] == 'string') toggle2.value = values["toggle2"] == 'true';
+ } catch (_) {}
+ }
+});
+const actions: string[] = ["back","choice:s25-10:保存海报","choice:s25-10:分享海报","choice:s25-138:极简翡翠","choice:s25-138:暗金夜光","choice:s25-138:清素象牙","choice:s25-138:羊皮温润","choice:s25-163:展示记账战报数据","choice:s25-163:展示击败百分比排名","choice:s25-163:同步佩戴荣誉头像挂件 个人主页及社区动态将展示翡翠光环","poster","choice:s25-197:微信","choice:s25-197:朋友圈","choice:s25-197:小红书","choice:s25-197:微博","copy"];
+const labels: string[] = ["","","","极简翡翠","暗金夜光","清素象牙","羊皮温润","展示记账战报数据","展示击败百分比排名","同步佩戴荣誉头像挂件 个人主页及社区动态将展示翡翠光环","保存高清海报到相册","微信","朋友圈","小红书","微博","复制链接"];
+function tap(index: number) {
+  const values = { "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString(), "toggle2": toggle2.value.toString() };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+<style>
+.poster-badge-card {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  background-color: rgba(216, 230, 223, 0.4);
+  border-radius: 19228rpx;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+}
+
+.poster-badge {
+  padding: 4rpx 16rpx;
+  background-color: rgb(0, 106, 66);
+  color: rgb(255, 255, 255);
+  border-radius: 19228rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.poster-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  justify-content: center;
+  margin-top: 0rpx;
+  margin-bottom: 24rpx;
+  padding-top: 0rpx;
+  padding-bottom: 0rpx;
+}
+
+.poster-decor {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 0rpx;
+  right: 0rpx;
+  bottom: 0rpx;
+  left: 0rpx;
+  background-color: rgba(0, 106, 66, 0.15);
+  border-radius: 24rpx;
+  transform: translate(0rpx, 0rpx) scale(0.95, 0.95);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.poster-poster-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  justify-content: space-between;
+  padding: 38rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 24rpx 70rpx 0rpx rgba(0, 106, 66, 0.12);
+  overflow: hidden;
+}
+
+.poster-decor-a {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: -124rpx;
+  right: -124rpx;
+  width: 370rpx;
+  height: 370rpx;
+  background-color: rgba(128, 250, 185, 0.3);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.poster-decor-b {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 308rpx;
+  left: -92rpx;
+  width: 276rpx;
+  height: 276rpx;
+  background-color: rgba(216, 230, 223, 0.5);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.poster-row-between {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  z-index: 10;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 30rpx;
+}
+
+.poster-a {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  margin-right: 20rpx;
+}
+
+.poster-panel-green {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 76rpx;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx;
+  background-color: rgb(0, 134, 85);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.poster-badge-white {
+  position: absolute;
+  right: -8rpx;
+  bottom: -8rpx;
+  width: 30rpx;
+  height: 30rpx;
+  background-color: rgb(0, 106, 66);
+  color: rgb(255, 255, 255);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  font-size: 20rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.poster-sub-strong {
+  color: rgb(25, 28, 30);
+  font-size: 30rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.poster-badge-cap {
+  padding: 4rpx 12rpx;
+  background-color: rgb(128, 250, 185);
+  color: rgb(0, 33, 17);
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.poster-sm-muted {
+  margin-top: 8rpx;
+  color: rgb(84, 97, 92);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.poster-icon {
+  color: rgb(0, 106, 66);
+  font-size: 30rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 30rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.poster-sub-accent {
+  color: rgb(0, 106, 66);
+  font-size: 30rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 42rpx;
+  letter-spacing: -2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.poster-cap-pale-md {
+  color: rgb(109, 122, 112);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  letter-spacing: 2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.poster-stack {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  z-index: 10;
+  align-items: center;
+  margin-top: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.poster-row-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 216rpx;
+  height: 216rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.poster-decor-c {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 0rpx;
+  right: 0rpx;
+  bottom: 0rpx;
+  left: 0rpx;
+  background-color: rgba(128, 250, 185, 0.4);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.poster-decor-surf {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  bottom: 16rpx;
+  left: 16rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 4rpx 8rpx 0rpx inset rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.poster-panel-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 154rpx;
+  height: 154rpx;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx;
+  background-image: linear-gradient(to right top, rgb(0, 106, 66), rgb(0, 134, 85));
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 16rpx 38rpx 0rpx rgba(0, 106, 66, 0.35);
+}
+
+.poster-card-ctr {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx;
+  background-image: linear-gradient(to right bottom, rgb(0, 106, 66), rgb(0, 134, 85), rgb(0, 82, 50));
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 4rpx 8rpx 0rpx inset rgba(0, 0, 0, 0.05);
+}
+
+.poster-icon-xl {
+  color: rgb(128, 250, 185);
+  font-size: 50rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 50rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-num-white {
+  margin-top: 4rpx;
+  color: rgb(255, 255, 255);
+  font-size: 28rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 38rpx;
+  letter-spacing: 2rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-icon-mint {
+  position: absolute;
+  top: -12rpx;
+  right: 16rpx;
+  color: rgb(128, 250, 185);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-icon-ctr {
+  position: absolute;
+  bottom: -8rpx;
+  left: -8rpx;
+  color: rgb(128, 250, 185);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 26rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-panel-surf {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 8rpx 24rpx;
+  margin-bottom: 8rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 19228rpx;
+}
+
+.poster-icon-body {
+  color: rgb(0, 106, 66);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 26rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.poster-sub-bold-sm {
+  color: rgb(25, 28, 30);
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: sans-serif;
+  line-height: 42rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.poster-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  z-index: 10;
+  padding: 26rpx;
+  margin-top: 16rpx;
+  margin-bottom: 16rpx;
+  background-color: rgba(242, 244, 246, 0.8);
+  border-radius: 24rpx;
+}
+
+.poster-icon-title {
+  flex-shrink: 0;
+  margin-top: 4rpx;
+  color: rgb(0, 106, 66);
+  opacity: 0.8;
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: left;
+  margin-right: 16rpx;
+}
+
+.poster-sm-neutral {
+  color: rgb(61, 74, 65);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.poster-data-stats {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  z-index: 10;
+  padding-top: 24rpx;
+  padding-bottom: 24rpx;
+  margin-top: 16rpx;
+  margin-bottom: 16rpx;
+  background-color: rgba(237, 238, 240, 0.5);
+  border-radius: 24rpx;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.poster-sm {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  width: 31.6973%;
+  margin-right: 2.454%;
+  margin-bottom: 16rpx;
+}
+
+.poster-number-bold {
+  color: rgb(25, 28, 30);
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 4rpx;
+}
+
+.poster-muted {
+  color: rgb(84, 97, 92);
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-stack-sm-a {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  align-items: center;
+  width: 31.6973%;
+  margin-right: 2.454%;
+  margin-bottom: 16rpx;
+}
+
+.poster-number-sub {
+  color: rgb(0, 106, 66);
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 42rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 4rpx;
+}
+
+.poster-xs-accent {
+  color: rgb(0, 106, 66);
+  font-size: 22rpx;
+  font-weight: 700;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-stack-sm-b {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  width: 31.6973%;
+  margin-bottom: 16rpx;
+}
+
+.poster-row-a {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  z-index: 10;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24rpx;
+  margin-top: 8rpx;
+}
+
+.poster-icon-muted {
+  color: rgb(84, 97, 92);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 24rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.poster-xs-muted {
+  color: rgb(84, 97, 92);
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  letter-spacing: 2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.poster-cap-gray-md {
+  margin-top: 4rpx;
+  color: rgb(61, 74, 65);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.poster-panel-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 92rpx;
+  height: 92rpx;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx;
+  background-color: rgb(225, 226, 228);
+  border-radius: 16rpx;
+}
+
+.poster-row-wrap {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-top: 0rpx;
+  margin-bottom: 0rpx;
+  padding-top: 0rpx;
+}
+
+.poster-theme-ctr {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 16rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 24rpx;
+  margin-left: 0rpx;
+  margin-bottom: 0rpx;
+  width: 0rpx;
+  min-width: 0rpx;
+  flex: 1;
+}
+
+.poster-icon-box {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  margin-bottom: 12rpx;
+}
+
+.poster-accent {
+  color: rgb(0, 106, 66);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-box-primary {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(25, 28, 30);
+  border-radius: 19228rpx;
+  margin-bottom: 12rpx;
+}
+
+.poster-icon-base {
+  color: rgb(128, 250, 185);
+  font-size: 30rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 30rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-icon-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(225, 226, 228);
+  border-radius: 19228rpx;
+  margin-bottom: 12rpx;
+}
+
+.poster-base-icon {
+  color: rgb(25, 28, 30);
+  font-size: 30rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 30rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-theme-btn {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 16rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-right: 0rpx;
+  margin-left: 0rpx;
+  margin-bottom: 0rpx;
+  width: 0rpx;
+  min-width: 0rpx;
+  flex: 1;
+}
+
+.poster-icon-pink {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(244, 236, 225);
+  border-radius: 19228rpx;
+  margin-bottom: 12rpx;
+}
+
+.poster-icon-brown {
+  color: rgb(120, 91, 58);
+  font-size: 30rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 30rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-sync-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 26rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  margin-top: 0rpx;
+  margin-bottom: 0rpx;
+}
+
+.poster-icon-accent {
+  color: rgb(0, 106, 66);
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 16rpx;
+}
+
+.poster-copy-ctr {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  margin-bottom: 24rpx;
+  margin-top: 24rpx;
+}
+
+.poster-share-label {
+  color: rgb(84, 97, 92);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-bottom: 16rpx;
+}
+
+.poster-stack-space {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  margin-right: 30rpx;
+}
+
+.poster-icon-silver {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 84rpx;
+  height: 84rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(231, 232, 234);
+  border-radius: 19228rpx;
+  margin-bottom: 8rpx;
+}
+
+.poster-cap-muted {
+  color: rgb(84, 97, 92);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-title-icon {
+  color: rgb(202, 72, 74);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-copy-btn {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+}
+
+.poster-ctr-icon {
+  color: rgb(25, 28, 30);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.poster-toast-msg {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: fixed;
+  bottom: 62rpx;
+  left: 50%;
+  z-index: 50;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background-color: rgb(46, 49, 50);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 16rpx 20rpx -12rpx rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translate(-188rpx, 0rpx);
+}
+</style>

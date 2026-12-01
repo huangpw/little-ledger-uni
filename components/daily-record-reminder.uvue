@@ -1,0 +1,146 @@
+<template>
+  <view v-if="visible" class="record-reminder" :style="{ top: bannerTop + 'rpx' }">
+    <view class="record-reminder-head">
+      <view class="record-reminder-app" @tap="openRecord">
+        <image class="record-reminder-logo" src="/static/design/app-logo.png" mode="aspectFit" />
+        <text class="record-reminder-name">拾账记</text>
+        <text class="record-reminder-time">{{ shownTime }}</text>
+      </view>
+      <view class="record-reminder-close" role="button" aria-label="关闭记账提示" @tap.stop="dismiss">
+        <text class="record-reminder-close-icon"></text>
+      </view>
+    </view>
+    <view class="record-reminder-message" role="button" aria-label="前往记一笔" @tap="openRecord">
+      <text class="record-reminder-title">🌿 今天有值得记录的美好生活吗？</text>
+      <text class="record-reminder-detail">轻触开启，用 10 秒记下今日的咖啡与微风。</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { onPageHide, onPageShow } from '@dcloudio/uni-app';
+import { onBeforeUnmount, ref, watch } from 'vue';
+import { claimDailyRecordReminder, dailyRecordReminderReady } from '@/services/daily-record-reminder';
+import { safeInsetRpx } from '@/services/layout';
+import { screenPaths } from '@/services/routes';
+
+const props = defineProps({
+  blocked: { type: Boolean, default: false }
+});
+const dismissDelay = 10000;
+const visible = ref(false);
+const shownTime = ref('');
+const bannerTop = ref(0);
+let pageVisible = false;
+let dismissTimer: number | null = null;
+
+function measureTop(): number {
+  const info = uni.getWindowInfo();
+  const width = info.windowWidth > 0 ? info.windowWidth : info.screenWidth;
+  let navbarBottom = info.statusBarHeight + uni.rpx2px(72);
+  // #ifdef MP-WEIXIN
+  const capsule = uni.getMenuButtonBoundingClientRect();
+  if (capsule != null && capsule.width > 0 && capsule.bottom > 0) {
+    navbarBottom = Math.max(navbarBottom, capsule.bottom);
+  }
+  // #endif
+  return safeInsetRpx(navbarBottom, width) + 12;
+}
+
+function dismiss() {
+  const pending = dismissTimer;
+  if (pending != null) clearTimeout(pending);
+  dismissTimer = null;
+  visible.value = false;
+}
+
+function showReminder() {
+  if (!pageVisible || props.blocked || !dailyRecordReminderReady.value || !claimDailyRecordReminder()) return;
+  const now = new Date();
+  shownTime.value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+  bannerTop.value = measureTop();
+  visible.value = true;
+  dismissTimer = setTimeout(() => dismiss(), dismissDelay);
+}
+
+function openRecord() {
+  if (!visible.value) return;
+  dismiss();
+  uni.navigateTo({ url: screenPaths[21] });
+}
+
+onPageShow(() => {
+  pageVisible = true;
+  showReminder();
+});
+onPageHide(() => {
+  pageVisible = false;
+  dismiss();
+});
+onBeforeUnmount(() => dismiss());
+
+watch(dailyRecordReminderReady, () => showReminder());
+watch((): boolean => props.blocked, (blocked: boolean) => {
+  if (blocked) dismiss();
+  else showReminder();
+});
+</script>
+
+<style>
+.record-reminder {
+  position: fixed;
+  z-index: 1003;
+  left: 24rpx;
+  right: 24rpx;
+  max-width: 702rpx;
+  margin: 0 auto;
+  padding: 16rpx 20rpx 20rpx;
+  border: 2rpx solid #e5eee9;
+  border-radius: 26rpx;
+  background-color: #ffffff;
+  box-shadow: 0rpx 8rpx 28rpx rgba(23, 47, 35, 0.14);
+}
+
+.record-reminder-head, .record-reminder-app, .record-reminder-close {
+  flex-direction: row;
+  align-items: center;
+}
+
+.record-reminder-app { flex: 1; min-width: 0rpx; min-height: 56rpx; }
+
+.record-reminder-logo { width: 38rpx; height: 38rpx; margin-right: 10rpx; }
+
+.record-reminder-name, .record-reminder-title {
+  color: #191c1e;
+  font-size: 28rpx;
+  line-height: 38rpx;
+  font-weight: 600;
+}
+
+.record-reminder-name { flex: 1; }
+
+.record-reminder-time, .record-reminder-detail {
+  color: #54615c;
+  font-size: 24rpx;
+  line-height: 34rpx;
+}
+
+.record-reminder-close {
+  width: 56rpx;
+  height: 56rpx;
+  margin-left: 10rpx;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.record-reminder-close-icon {
+  color: #54615c;
+  font-family: LedgerSymbols;
+  font-size: 30rpx;
+  line-height: 38rpx;
+}
+
+.record-reminder-message { padding-top: 4rpx; }
+
+.record-reminder-detail { margin-top: 4rpx; }
+</style>

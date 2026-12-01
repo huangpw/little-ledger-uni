@@ -1,0 +1,41 @@
+<template>
+  <view class="record-field-head">
+    <text class="record-field-icon">{{ icon }}</text>
+    <text class="record-field-label">{{ label }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+defineProps({
+  icon: { type: String, required: true },
+  label: { type: String, required: true }
+});
+</script>
+
+<style>
+.record-field-head {
+  flex-direction: row;
+  align-items: center;
+}
+
+.record-field-icon {
+  color: #6d7a70;
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 16rpx;
+}
+
+.record-field-label {
+  color: #3d4a41;
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+</style>

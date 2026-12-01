@@ -1,0 +1,297 @@
+<template>
+  <view :class="last ? 'vault-card-last' : 'vault-card'">
+    <view class="row-space-mb">
+      <view class="home-card-white">
+        <image class="ledger-cover-image" :src="cover" mode="aspectFill" />
+        <text :class="featured ? 'home-badge-accent' : 'home-badge-white'">{{ rank }}</text>
+      </view>
+      <view class="photo-heading">
+        <view class="ledger-between">
+          <text :class="featured ? 'home-xs-accent-xs' : 'home-xs-muted-xs'">{{ rank + ' · ' + category }}</text>
+          <text class="home-prog-value">{{ progressLabel }}</text>
+        </view>
+        <text class="home-md-strong">{{ title }}</text>
+        <view class="ledger-row-offset">
+          <text class="text-sm-gray-xs">已存</text>
+          <text class="home-amount-value">{{ saved }}</text>
+          <text class="home-cap-neutral">{{ '/ ' + target }}</text>
+        </view>
+        <view class="card-fog">
+          <view class="wish-progress-a" :style="{ width: barWidth }"></view>
+        </view>
+      </view>
+    </view>
+    <view class="home-row-between">
+      <view class="ledger-icon-row">
+        <text class="icon-sm-accent-xs">{{ icon }}</text>
+        <text class="home-cap-gray-clip"><text class="home-cap-gray-clip">还差 </text><text class="home-cap-danger-md">{{ remaining }}</text><text class="home-cap-gray-clip">{{ ' · ' + note }}</text></text>
+      </view>
+      <view class="home-deposit-btn" @tap.stop="openDeposit">
+        <text class="home-icon-white"></text>
+        <text class="home-deposit-label">存入</text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { openScreen } from '@/services/screen';
+
+defineOptions({ styleIsolation: 'app' });
+
+defineProps({
+  cover: { type: String, required: true },
+  rank: { type: String, required: true },
+  category: { type: String, required: true },
+  title: { type: String, required: true },
+  progressLabel: { type: String, required: true },
+  barWidth: { type: String, required: true },
+  saved: { type: String, required: true },
+  target: { type: String, required: true },
+  remaining: { type: String, required: true },
+  note: { type: String, required: true },
+  icon: { type: String, required: true },
+  featured: { type: Boolean, default: false },
+  last: { type: Boolean, default: false }
+});
+
+function openDeposit() {
+  openScreen(28);
+}
+</script>
+
+<style>
+.vault-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  min-width: 538rpx;
+  height: 100%;
+  justify-content: space-between;
+  padding: 26rpx;
+  background-color: rgb(242, 244, 246);
+  border-width: 2rpx;
+  border-color: rgba(188, 202, 191, 0.3);
+  border-radius: 24rpx;
+  margin-right: 24rpx;
+  margin-left: 0rpx;
+}
+
+.home-card-white {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  width: 124rpx;
+  height: 124rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(255, 255, 255);
+  border-width: 2rpx;
+  border-color: rgba(188, 202, 191, 0.3);
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-right: 24rpx;
+}
+
+.home-badge-accent {
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  padding-right: 8rpx;
+  padding-left: 8rpx;
+  background-color: rgb(0, 106, 66);
+  color: rgb(255, 255, 255);
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.home-xs-accent-xs {
+  padding: 4rpx 12rpx;
+  background-color: rgba(128, 250, 185, 0.3);
+  color: rgb(0, 106, 66);
+  border-radius: 8rpx;
+  overflow: hidden;
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 8rpx;
+}
+
+.home-prog-value {
+  flex-shrink: 0;
+  color: rgb(0, 106, 66);
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 38rpx;
+  text-align: left;
+}
+
+.home-md-strong {
+  margin-top: 4rpx;
+  color: rgb(25, 28, 30);
+  overflow: hidden;
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-amount-value {
+  color: rgb(25, 28, 30);
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.home-cap-neutral {
+  color: rgb(61, 74, 65);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.home-row-between {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12rpx;
+  border-top-width: 2rpx;
+  border-color: rgba(237, 238, 240, 0.6);
+}
+
+.home-cap-gray-clip {
+  color: rgb(61, 74, 65);
+  overflow: hidden;
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-cap-danger-md {
+  color: rgb(168, 47, 52);
+  font-size: 24rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.home-deposit-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 8rpx 24rpx;
+  margin-left: 16rpx;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.home-icon-white {
+  color: rgb(255, 255, 255);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 26rpx;
+  text-align: center;
+  flex-shrink: 1;
+  margin-right: 8rpx;
+}
+
+.home-deposit-label {
+  color: rgb(255, 255, 255);
+  font-size: 26rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.home-badge-white {
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  padding-right: 8rpx;
+  padding-left: 8rpx;
+  background-color: rgb(84, 97, 92);
+  color: rgb(255, 255, 255);
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.home-xs-muted-xs {
+  padding: 4rpx 12rpx;
+  background-color: rgba(216, 230, 223, 0.4);
+  color: rgb(84, 97, 92);
+  border-radius: 8rpx;
+  overflow: hidden;
+  font-size: 22rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 8rpx;
+}
+
+.vault-card-last {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  min-width: 538rpx;
+  height: 100%;
+  justify-content: space-between;
+  padding: 26rpx;
+  background-color: rgb(242, 244, 246);
+  border-width: 2rpx;
+  border-color: rgba(188, 202, 191, 0.3);
+  border-radius: 24rpx;
+  margin-right: 0rpx;
+  margin-left: 0rpx;
+}
+</style>

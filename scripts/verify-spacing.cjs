@@ -1,11 +1,62 @@
-const fs=require('fs'),{dependency,browserPath}=require('./runtime.cjs'),{chromium}=dependency('playwright');
-(async()=>{const b=await chromium.launch({headless:true,executablePath:browserPath()}),p=await b.newPage({viewport:{width:390,height:844}}),policy=JSON.parse(fs.readFileSync('scripts/spacing-policy.json'));let bad=[];
-for(const [file,entry] of Object.entries(policy)){
- const mode=file.match(/ledger-record-(\w+)/)?.[1],route=mode?'pages/record/index?type='+mode:file.replace('.uvue','');await p.goto((process.env.LEDGER_BASE_URL||'http://localhost:5173')+'/#/'+route);await p.reload();await p.locator('.ledger-shell').waitFor();
- for(const [name,rules]of Object.entries(entry.rules)){
-  const el=p.locator('.'+name).first();if(!await el.count())continue;
-  const measured=await el.evaluate((e,rules)=>{const st=getComputedStyle(e), rect=e.getBoundingClientRect();if(!rect.width||!rect.height)return [];return Object.entries(rules).filter(([,v])=>v==='$page'||v==='$card').filter(([k])=>Math.abs(parseFloat(st.getPropertyValue(k))-12)>0.1).map(([k])=>[k,st.getPropertyValue(k)])},rules);if(measured.length)bad.push({file,name,measured});
- }
+const fs = require('node:fs');
+const path = require('node:path');
+const { dependency, browserPath } = require('./runtime.cjs');
+const { chromium } = dependency('playwright');
+const { PAGE_SPACE_RPX, CARD_SPACE_RPX } = require('./spacing.cjs');
+const { DESIGN_WIDTH, RPX_WIDTH } = require('./style-units.cjs');
+const policy = require('./spacing-policy.json');
+
+async function verifySpacing() {
+  const browser = await chromium.launch({ headless: true, executablePath: browserPath() });
+  try {
+    const page = await browser.newPage({ viewport: { width: DESIGN_WIDTH, height: 844 } });
+    const base = process.env.LEDGER_BASE_URL || 'http://localhost:5173';
+    const mismatches = [];
+
+    for (const [file, { rules }] of Object.entries(policy)) {
+      const mode = file.match(/^pkg\/record\/components\/(expense|income|transfer)-form\.uvue$/)?.[1];
+      const isBillDrawer = file === 'pages/ledger/components/bill-drawer.uvue';
+      const route = isBillDrawer ? 'pages/ledger/index?detail=preview' : mode ? 'pkg/record/index?type=' + mode : file.replace('.uvue', '');
+      await page.goto(base + '/#/' + route);
+      await page.reload();
+      await page.locator('.page-shell').waitFor();
+      if (isBillDrawer) await page.locator('.bill-content').waitFor();
+      const checks = new Map();
+      for (const { selector, ...declarations } of Object.values(rules)) {
+        if (!selector) continue;
+        for (const [property, value] of Object.entries(declarations)) {
+          if (value === '$page' || value === '$card') {
+            const expectedRpx = value === '$page' ? PAGE_SPACE_RPX : CARD_SPACE_RPX;
+            const expected = expectedRpx * DESIGN_WIDTH / RPX_WIDTH;
+            checks.set(selector + ':' + property, { selector, property, expected });
+          }
+        }
+      }
+      for (const { selector, property, expected } of checks.values()) {
+        const observed = await page.locator('.' + selector).evaluateAll((elements, property) =>
+          elements.filter(element => {
+            const { width, height } = element.getBoundingClientRect();
+            return width > 0 && height > 0;
+          }).map(element => getComputedStyle(element).getPropertyValue(property)),
+          property
+        );
+        const failures = observed.filter(value => Math.abs(parseFloat(value) - expected) > 0.1 || !value);
+        if (failures.length) mismatches.push({ file, selector, property, expected, observed: failures });
+      }
+    }
+
+    const result = { layouts: Object.keys(policy).length, spacingRpx: PAGE_SPACE_RPX, mismatches };
+    const reportDir = process.env.LEDGER_REPORT_DIR || 'docs/design/verification';
+    fs.mkdirSync(reportDir, { recursive: true });
+    fs.writeFileSync(path.join(reportDir, 'spacing.json'), JSON.stringify(result, null, 2) + '\n');
+    console.log(JSON.stringify(result));
+    if (mismatches.length) process.exitCode = 1;
+  } finally {
+    await browser.close();
+  }
 }
-const result={layouts:Object.keys(policy).length,spacingPx:12,mismatches:bad};
-fs.mkdirSync('docs/design/verification',{recursive:true});fs.writeFileSync('docs/design/verification/spacing.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));if(bad.length)process.exitCode=1;await b.close()})();
+
+verifySpacing().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

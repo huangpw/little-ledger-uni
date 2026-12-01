@@ -1,0 +1,201 @@
+<!-- income: content of the shared record page. -->
+<template>
+	<view class="ledger-record-form" data-record-mode="income">
+		<view class="page-body">
+			<view class="stack-full">
+				<amount-card v-model="amount" icon="" label="工资薪酬" currency="+ ¥">
+					<view class="ledger-panel">
+						<view class="inline-row"><text class="icon-md-accent"></text>
+							<text class="text-cap-muted-md">本月累计已入账</text>
+						</view>
+						<text class="num-accent-strong">¥ 21,800.00</text>
+					</view>
+				</amount-card>
+				<category-grid income :selected="selectedCategory" @select="selectCategory">
+					<template #title>
+						<field-title icon="" label="常用收入分类" />
+					</template>
+					<template #hint>
+						<text class="text-cap-muted-md">精选分类</text>
+					</template>
+				</category-grid>
+				<view class="stack-space-mt">
+					<view class="income-acct-picker">
+						<view class="row-between-space">
+							<view class="inline-row"><text class="income-icon"></text>
+								<text class="income-acct-label">收款账户</text>
+							</view>
+							<text class="text-accent-inline"> <text class="icon-accent"></text> 已选借记卡 </text>
+						</view>
+						<scroll-view class="income-payment-ctr" direction="horizontal" :show-scrollbar="false">
+							<view class="h-row">
+								<view class="income-panel-sage" @tap.stop="tap(0)"
+									:style="choiceStyle(&quot;receiving-accounts&quot;, '招商银行(储蓄卡 4829)')"><text
+										class="icon-md-accent-sm"></text>
+									<text class="income-salary">招商银行(储蓄卡 4829)</text>
+								</view>
+								<view class="income-panel-surf" @tap.stop="tap(1)"
+									:style="choiceStyle(&quot;receiving-accounts&quot;, '微信零钱')"><text
+										class="income-icon-muted"></text>
+									<text class="text-sm-muted-ctr">微信零钱</text>
+								</view>
+								<view class="income-panel-surf" @tap.stop="tap(2)"
+									:style="choiceStyle(&quot;receiving-accounts&quot;, '支付宝')"><text
+										class="income-icon-muted"></text>
+									<text class="text-sm-muted-ctr">支付宝</text>
+								</view>
+								<view class="income-panel" @tap.stop="tap(3)"
+									:style="choiceStyle(&quot;receiving-accounts&quot;, '现金钱包')"><text
+										class="income-icon-muted"></text>
+									<text class="text-sm-muted-ctr">现金钱包</text>
+								</view>
+							</view>
+						</scroll-view>
+					</view>
+					<view class="row-wrap-a"><detail-row label="入账日期" value="今天 11月28日" @select="tap(4)" />
+						<detail-row note label="备忘备注" value="11月绩效薪酬到账"
+							:style="choiceStyle(&quot;income-note&quot;, '备忘备注 11月绩效薪酬到账')" @select="tap(5)" />
+					</view>
+				</view>
+				<save-btn label="保存收入" ai-entry @submit="submitRecord" />
+				<view class="fixed-footer" data-design-id="save-toast"><text class="icon-title-mint-sm"></text>
+					<text class="text-body-off">收入记账已保存，结余已自动更新！</text>
+				</view>
+			</view>
+		</view>
+	</view>
+</template>
+<script setup lang="uts">
+	import FieldTitle from './field-title.uvue';
+	import CategoryGrid from './category-grid.uvue';
+	import DetailRow from './detail-row.uvue';
+	import SaveBtn from './save-btn.uvue';
+	import AmountCard from './amount-card.uvue';
+	import { computed } from 'vue';
+	import { useLedgerScreen } from '@/services/screen';
+	defineOptions({ styleIsolation: 'app' });
+	const { dispatch, amount, choiceStyle, choices } = useLedgerScreen(17);
+	const categoryGroup = 'income-categories';
+	const selectedCategory = computed(() : string => {
+		const choice = choices.value.find(item => item.group == categoryGroup);
+		return choice == null ? '工资' : choice.value;
+	});
+
+	function selectCategory(label : string) {
+		dispatch('choice:' + categoryGroup + ':' + label, label, {});
+	}
+
+	const actions : string[] = ["choice:receiving-accounts:招商银行(储蓄卡 4829)", "choice:receiving-accounts:微信零钱", "choice:receiving-accounts:支付宝", "choice:receiving-accounts:现金钱包", "date", "choice:income-note:备忘备注 11月绩效薪酬到账", "save:record"];
+	const labels : string[] = ["招商银行(储蓄卡 4829)", "微信零钱", "支付宝", "现金钱包", "入账日期 今天 11月28日", "备忘备注 11月绩效薪酬到账", "完成"];
+	function tap(index : number) {
+		dispatch(actions[index], labels[index], {});
+	}
+
+	function submitRecord() {
+		tap(6);
+	}
+</script>
+
+
+<style>
+	.income-salary {
+		color: rgb(0, 106, 66);
+		font-size: 26rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.income-acct-picker {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding: 24rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 30rpx;
+		box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(0, 0, 0, 0.02);
+		margin-top: 0rpx;
+		margin-bottom: 24rpx;
+	}
+
+	.income-icon {
+		color: rgb(84, 97, 92);
+		font-size: 30rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 32rpx;
+		text-align: left;
+		flex-shrink: 1;
+		margin-right: 12rpx;
+	}
+
+	.income-acct-label {
+		color: rgb(84, 97, 92);
+		font-size: 26rpx;
+		font-weight: 500;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
+
+	.income-payment-ctr {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		padding-bottom: 4rpx;
+		height: 84rpx;
+	}
+
+	.income-panel-sage {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		align-items: center;
+		padding: 12rpx 24rpx;
+		background-color: rgb(216, 230, 223);
+		border-radius: 19228rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+		margin-right: 16rpx;
+	}
+
+	.income-panel-surf {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		align-items: center;
+		padding: 12rpx 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 19228rpx;
+		margin-right: 16rpx;
+	}
+
+	.income-icon-muted {
+		color: rgb(84, 97, 92);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 28rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-right: 12rpx;
+	}
+
+	.income-panel {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		align-items: center;
+		padding: 12rpx 24rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 19228rpx;
+	}
+</style>

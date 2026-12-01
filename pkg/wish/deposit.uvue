@@ -1,0 +1,716 @@
+<!-- 存入心愿金库: reconstructed from design _28. Native components, no embedded HTML. -->
+<template>
+<page-shell>
+<view class="screen"><nav-bar title="存入心愿金库" show-back :auto-back="false" @back="tap(0)"><template #right>
+<nav-action icon="" accent label="拾账记" />
+</template></nav-bar>
+<view class="page-body-pad-flex"><view class="stack-contained"><view class="card-padded-soft"><view class="deposit-decor"></view>
+<view class="deposit-target-row"><view class="deposit-card-fog"><image class="ledger-cover-image" src="/static/design/asset-f9400370ae61.jpg" mode="aspectFill"></image>
+<text class="deposit-accent">数码</text></view>
+<view class="photo-heading"><view class="heading-stack"><text class="text-strong">富士 XT-5 微单相机</text>
+<text class="deposit-tag">数码品质</text></view>
+<text class="deposit-sm-neutral"> <text class="text-sm-neutral">目标总额</text> <text class="number-base-strong">¥10,000</text> </text></view></view>
+<view class="deposit-section"><view class="deposit-split"><view class="row-bottom-aligned"><text class="text-sm-gray-xs">已存</text>
+<text class="number-strong">{{ '¥' + formatMoney(cameraSaved).replace('.00', '') }}</text>
+<text class="text-sm-muted">(68%)</text></view>
+<view class="row-bottom-aligned"><text class="text-sm-gray-xs">还差</text>
+<text class="num-danger-strong">¥3,200</text></view></view>
+<view class="deposit-card"><view class="deposit-decor-ctr"></view>
+<view class="deposit-prog-prev" data-design-id="progress-preview"></view>
+<view class="deposit-decor-ctr"></view></view>
+<view class="row-between"><text class="text-inline-muted"> <text class="deposit-badge"></text> 现存进度 68% </text>
+<text class="text-accent-inline" data-design-id="preview-tag"> <text class="deposit-badge-left"></text> 存入后达 78% </text></view></view></view>
+<view class="card-padded-shadow"><view class="ledger-between"><view class="ledger-wrapped-row" @tap.stop="tap(1)" :style="choiceStyle(&quot;s28-65&quot;, '存入金额')"><text class="text-sub-fixed">存入金额</text></view>
+<text class="text-sm-neutral">自动计算达标倒计时</text></view>
+<view class="deposit-panel-surf"><text class="deposit-currency">¥</text>
+<input class="deposit-input" v-model="amount" placeholder="0.00" :maxlength="140" type="digit" placeholder-class="placeholder" data-field="deposit-input" data-design-id="deposit-input" />
+<view class="deposit-clear-btn" @tap.stop="tap(2)" data-design-id="clear-btn"><text class="deposit-clear-icon"></text></view></view>
+<view class="deposit-presets" data-design-id="quick-capsules"><view class="deposit-pill-fog" @tap.stop="tap(3)"><text class="deposit-sm-center">¥200</text></view>
+<view class="deposit-pill-fog" @tap.stop="tap(4)"><text class="deposit-sm-center">¥500</text></view>
+<view class="deposit-pill-sage" @tap.stop="tap(5)"><text class="text-accent-sm">¥1,000</text></view>
+<view class="deposit-pill-fog" @tap.stop="tap(6)"><text class="deposit-sm-center">¥2,000</text></view>
+<view class="deposit-card-sm" @tap.stop="tap(7)"><text class="deposit-sm-ctr-a">全额</text>
+<text class="text-cap-ctr">¥3,200</text></view></view>
+<view class="deposit-idea-tag" data-design-id="insight-pill"><view class="deposit-icon-box"><text class="icon-base-accent"></text></view>
+<text class="deposit-insight" data-design-id="insight-text"><text class="deposit-insight"> 本次存入后，进度将提升至 </text><text class="deposit-sm-accent">78%</text><text class="deposit-insight">，预计提前 </text><text class="deposit-sm-accent">12</text><text class="deposit-insight"> 天达成愿望！ </text></text></view></view>
+<view class="card-padded-shadow"><view class="ledger-between"><view class="ledger-wrapped-row" @tap.stop="tap(8)" :style="choiceStyle(&quot;s28-108&quot;, '支出账户')"><text class="text-sub-fixed">支出账户</text></view>
+<text class="text-sm-neutral">优先从可用资金扣除</text></view>
+<view class="ledger-form-field" data-design-id="account-group"><view class="deposit-bal-btn" @tap.stop="tap(9)" :style="choiceStyle(&quot;account-group&quot;, '招商银行储蓄卡 (8829) 可用余额 ¥28,500.00')"><view class="ledger-icon-row"><view class="deposit-icon-pink"><text class="icon-title-danger"></text></view>
+<view class="ledger-text-stack"><view class="inline-row"><text class="deposit-body-md-sm">招商银行储蓄卡</text>
+<text class="text-sm-muted">(8829)</text></view>
+<text class="text-cap-gray-md">可用余额 ¥28,500.00</text></view></view>
+<view class="wish-deposit-row"><text class="icon-lg-title"></text></view>
+<app-check v-model="toggle0" style="display: none;" v-if="false" /></view>
+<view class="deposit-pay-btn" @tap.stop="tap(10)" :style="choiceStyle(&quot;account-group&quot;, '微信支付零钱 可用余额 ¥1,420.50')"><view class="ledger-icon-row"><view class="deposit-icon-sage"><text class="icon-title-accent"></text></view>
+<view class="ledger-text-stack"><text class="deposit-account-name">微信支付零钱</text>
+<text class="text-cap-gray-md">可用余额 ¥1,420.50</text></view></view>
+<view class="wish-deposit-row"><text class="deposit-icon-faint"></text></view>
+<app-check v-model="toggle1" style="display: none;" v-if="false" /></view>
+<view class="deposit-pay-btn" @tap.stop="tap(11)" :style="choiceStyle(&quot;account-group&quot;, '支付宝余额 可用余额 ¥3,880.00')"><view class="ledger-icon-row"><view class="deposit-icon-fog"><text class="deposit-icon-title"></text></view>
+<view class="ledger-text-stack"><text class="deposit-account-name">支付宝余额</text>
+<text class="text-cap-gray-md">可用余额 ¥3,880.00</text></view></view>
+<view class="wish-deposit-row"><text class="deposit-icon-faint"></text></view>
+<app-check v-model="toggle2" style="display: none;" v-if="false" /></view>
+<view class="deposit-pay-btn" @tap.stop="tap(12)" :style="choiceStyle(&quot;account-group&quot;, '工商银行储蓄卡 (1042) 可用余额 ¥1,549.50')"><view class="ledger-icon-row"><view class="deposit-icon-pink"><text class="icon-title-danger"></text></view>
+<view class="ledger-text-stack"><view class="inline-row"><text class="deposit-body-md-sm">工商银行储蓄卡</text>
+<text class="text-sm-muted">(1042)</text></view>
+<text class="text-cap-gray-md">可用余额 ¥1,549.50</text></view></view>
+<view class="wish-deposit-row"><text class="deposit-icon-faint"></text></view>
+<app-check v-model="toggle3" style="display: none;" v-if="false" /></view></view></view>
+<view class="card-padded-shadow"><view class="ledger-between"><view class="ledger-wrapped-row" @tap.stop="tap(13)" :style="choiceStyle(&quot;s28-177&quot;, '存入账户')"><text class="text-sub-fixed">存入账户</text></view>
+<text class="text-sm-neutral">资金将归集至专属目标金库</text></view>
+<view class="ledger-form-field"><view class="deposit-bal-btn" @tap.stop="tap(14)" :style="choiceStyle(&quot;s28-182&quot;, '招商银行储蓄卡 (8829) 心愿专户 专属子账户 · 专款专用受保护')"><view class="ledger-icon-row"><view class="deposit-icon-pink"><text class="icon-title-danger"></text></view>
+<view class="ledger-text-stack"><view class="inline-row"><text class="deposit-body-md-sm">招商银行储蓄卡 (8829)</text>
+<text class="deposit-wish-label">心愿专户</text></view>
+<text class="text-cap-gray-md">专属子账户 · 专款专用受保护</text></view></view>
+<view class="wish-deposit-row"><text class="icon-lg-title"></text></view>
+<app-check v-model="toggle4" style="display: none;" v-if="false" /></view>
+<view class="deposit-pay-btn" @tap.stop="tap(15)" :style="choiceStyle(&quot;s28-182&quot;, '支付宝 - 余额宝心愿专户 年化约 1.85% · 边存边赚收益')"><view class="ledger-icon-row"><view class="deposit-icon-fog"><text class="deposit-icon-title"></text></view>
+<view class="ledger-text-stack"><view class="inline-row"><text class="deposit-account-name">支付宝 - 余额宝心愿专户</text></view>
+<text class="text-cap-gray-md">年化约 1.85% · 边存边赚收益</text></view></view>
+<view class="wish-deposit-row"><text class="deposit-icon-faint"></text></view>
+<app-check v-model="toggle5" style="display: none;" v-if="false" /></view>
+<view class="deposit-pay-btn" @tap.stop="tap(16)" :style="choiceStyle(&quot;s28-182&quot;, '微信支付 - 零钱理财专户 理财通专属稳健增值')"><view class="ledger-icon-row"><view class="deposit-icon-sage"><text class="icon-title-accent"></text></view>
+<view class="ledger-text-stack"><view class="inline-row"><text class="deposit-account-name">微信支付 - 零钱理财专户</text></view>
+<text class="text-cap-gray-md">理财通专属稳健增值</text></view></view>
+<view class="wish-deposit-row"><text class="deposit-icon-faint"></text></view>
+<app-check v-model="toggle6" style="display: none;" v-if="false" /></view>
+<view class="deposit-pay-btn" @tap.stop="tap(17)" :style="choiceStyle(&quot;s28-182&quot;, '工商银行储蓄卡 (1042) 定期心愿存单 · 到期自动转存')"><view class="ledger-icon-row"><view class="deposit-icon-pink"><text class="icon-title-danger"></text></view>
+<view class="ledger-text-stack"><view class="inline-row"><text class="deposit-account-name">工商银行储蓄卡 (1042)</text></view>
+<text class="text-cap-gray-md">定期心愿存单 · 到期自动转存</text></view></view>
+<view class="wish-deposit-row"><text class="deposit-icon-faint"></text></view>
+<app-check v-model="toggle7" style="display: none;" v-if="false" /></view></view></view>
+<view class="card-padded-shadow"><view class="ledger-between"><view class="ledger-stack"><view class="inline-row"><text class="deposit-date-label">开启每周定存计划</text>
+<text class="icon-lg-accent"></text></view>
+<text class="text-sm-mt">每周一同一时间自动存入该金额</text></view>
+<view class="deposit-plan-ctr" @tap.stop="tap(18)" :style="choiceStyle(&quot;s28-246&quot;, '')" data-design-id="plan-toggle"><view class="deposit-toggle-ctr" data-design-id="toggle-circle"></view></view></view>
+<view class="deposit-section-lg"><view class="ledger-between" @tap.stop="tap(19)" :style="choiceStyle(&quot;s28-257&quot;, '心愿存入便签 仅自己可见')"><text class="text-sm-neutral">心愿存入便签</text>
+<text class="text-cap-muted-md">仅自己可见</text></view>
+<view class="deposit-panel-page"><text class="deposit-icon-muted"></text>
+<input class="input-primary-sm" v-model="field1" placeholder="写一句鼓励自己的话..." :maxlength="30" placeholder-class="placeholder" data-field="memo-input" data-design-id="memo-input" /></view></view></view>
+<action-bar safe-area hint="存入金额将冻结在心愿专用户头，不计入日常可用流动支出" hint-icon="">
+	<action-btn :label="'确认存入 ¥' + amountDisplay" icon="" design-id="submit-btn" label-id="btn-label" @press="tap(20)" />
+</action-bar></view></view></view>
+</page-shell>
+</template>
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import AppCheck from '@/components/app-check.uvue';
+import NavAction from '@/components/nav-action.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { ref, computed, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import BillList from '@/components/bill-list.uvue';
+import AddList from '@/components/add-list.uvue';
+import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(28);
+
+function formatMoney(value: number): string { return money(value); }
+const field0 = ref("1000");
+const field1 = ref("本周省下的咖啡基金，距离微单又近一步");
+const toggle0 = ref(true);
+const toggle1 = ref(false);
+const toggle2 = ref(false);
+const toggle3 = ref(false);
+const toggle4 = ref(true);
+const toggle5 = ref(false);
+const toggle6 = ref(false);
+const toggle7 = ref(false);
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.28');
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+ if (typeof values["deposit-input"] == 'string') field0.value = values["deposit-input"] as string;
+if (typeof values["memo-input"] == 'string') field1.value = values["memo-input"] as string;
+ if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
+if (typeof values["toggle1"] == 'string') toggle1.value = values["toggle1"] == 'true';
+if (typeof values["toggle2"] == 'string') toggle2.value = values["toggle2"] == 'true';
+if (typeof values["toggle3"] == 'string') toggle3.value = values["toggle3"] == 'true';
+if (typeof values["toggle4"] == 'string') toggle4.value = values["toggle4"] == 'true';
+if (typeof values["toggle5"] == 'string') toggle5.value = values["toggle5"] == 'true';
+if (typeof values["toggle6"] == 'string') toggle6.value = values["toggle6"] == 'true';
+if (typeof values["toggle7"] == 'string') toggle7.value = values["toggle7"] == 'true';
+ } catch (_) {}
+ }
+});
+const actions: string[] = ["back","choice:s28-65:存入金额","clear","amount:200","amount:500","amount:1000","amount:2000","amount:3200","choice:s28-108:支出账户","choice:account-group:招商银行储蓄卡 (8829) 可用余额 ¥28,500.00","choice:account-group:微信支付零钱 可用余额 ¥1,420.50","choice:account-group:支付宝余额 可用余额 ¥3,880.00","choice:account-group:工商银行储蓄卡 (1042) 可用余额 ¥1,549.50","choice:s28-177:存入账户","choice:s28-182:招商银行储蓄卡 (8829) 心愿专户 专属子账户 · 专款专用受保护","choice:s28-182:支付宝 - 余额宝心愿专户 年化约 1.85% · 边存边赚收益","choice:s28-182:微信支付 - 零钱理财专户 理财通专属稳健增值","choice:s28-182:工商银行储蓄卡 (1042) 定期心愿存单 · 到期自动转存","choice:s28-246:","choice:s28-257:心愿存入便签 仅自己可见","save:deposit"];
+const labels: string[] = ["","存入金额","","¥200","¥500","¥1,000","¥2,000","全额 ¥3,200","支出账户","招商银行储蓄卡 (8829) 可用余额 ¥28,500.00","微信支付零钱 可用余额 ¥1,420.50","支付宝余额 可用余额 ¥3,880.00","工商银行储蓄卡 (1042) 可用余额 ¥1,549.50","存入账户","招商银行储蓄卡 (8829) 心愿专户 专属子账户 · 专款专用受保护","支付宝 - 余额宝心愿专户 年化约 1.85% · 边存边赚收益","微信支付 - 零钱理财专户 理财通专属稳健增值","工商银行储蓄卡 (1042) 定期心愿存单 · 到期自动转存","","心愿存入便签 仅自己可见","确认存入 ¥1,000.00"];
+function tap(index: number) {
+  const values = { "deposit-input": field0.value, "memo-input": field1.value, "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString(), "toggle2": toggle2.value.toString(), "toggle3": toggle3.value.toString(), "toggle4": toggle4.value.toString(), "toggle5": toggle5.value.toString(), "toggle6": toggle6.value.toString(), "toggle7": toggle7.value.toString() };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+<style>
+.deposit-decor {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: -92rpx;
+  right: -92rpx;
+  width: 276rpx;
+  height: 276rpx;
+  background-color: rgba(216, 230, 223, 0.3);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.deposit-target-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  z-index: 10;
+  align-items: flex-start;
+}
+
+.deposit-card-fog {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  width: 124rpx;
+  height: 124rpx;
+  background-color: rgb(237, 238, 240);
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-right: 24rpx;
+}
+
+.deposit-accent {
+  position: absolute;
+  right: 8rpx;
+  bottom: 8rpx;
+  padding-right: 8rpx;
+  padding-left: 8rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: rgb(0, 106, 66);
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-tag {
+  flex-shrink: 0;
+  padding: 4rpx 16rpx;
+  background-color: rgb(216, 230, 223);
+  color: rgb(18, 30, 26);
+  border-radius: 19228rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+}
+
+.deposit-sm-neutral {
+  color: rgb(61, 74, 65);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-section {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  z-index: 10;
+  padding-top: 24rpx;
+  margin-top: 30rpx;
+}
+
+.deposit-split {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.deposit-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 100%;
+  height: 20rpx;
+  margin-top: 16rpx;
+  background-color: rgb(231, 232, 234);
+  border-radius: 19228rpx;
+  overflow: hidden;
+}
+
+.deposit-decor-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 0rpx;
+  left: 0rpx;
+  width: 68%;
+  height: 100%;
+  background-color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.deposit-prog-prev {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: absolute;
+  top: 0rpx;
+  left: 0rpx;
+  width: 78%;
+  height: 100%;
+  background-color: rgba(98, 221, 158, 0.7);
+  border-radius: 19228rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.deposit-badge {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: rgb(0, 106, 66);
+  color: rgb(84, 97, 92);
+  border-radius: 19228rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 26rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-badge-left {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: rgb(98, 221, 158);
+  color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 26rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-panel-surf {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-end;
+  padding: 24rpx 30rpx;
+  margin-top: 24rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 24rpx;
+}
+
+.deposit-currency {
+  color: rgb(25, 28, 30);
+  font-size: 52rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 64rpx;
+  letter-spacing: -2rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 16rpx;
+}
+
+.deposit-input {
+  width: 100%;
+  color: rgb(25, 28, 30);
+  font-size: 52rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  /* #ifndef APP-ANDROID */
+  line-height: 64rpx;
+  letter-spacing: -2rpx;
+  /* #endif */
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 16rpx;
+  /* #ifdef APP-ANDROID */
+  height: 64rpx;
+  /* #endif */
+  /* #ifndef APP-ANDROID */
+  height: 44rpx;
+  /* #endif */
+  min-width: 0;
+}
+
+.deposit-clear-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx;
+  border-radius: 19228rpx;
+}
+
+.deposit-clear-icon {
+  color: rgb(109, 122, 112);
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.deposit-presets {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 8rpx;
+  margin-top: 24rpx;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.deposit-pill-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 16rpx 8rpx;
+  background-color: rgb(237, 238, 240);
+  border-radius: 16rpx;
+  width: 18.5276%;
+  margin-right: 1.8405%;
+  margin-bottom: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.deposit-sm-center {
+  color: rgb(25, 28, 30);
+  font-size: 26rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: center;
+}
+
+.deposit-pill-sage {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 16rpx 8rpx;
+  background-color: rgb(216, 230, 223);
+  border-radius: 16rpx;
+  box-shadow: 0rpx 0rpx 0rpx 0rpx rgba(59, 130, 246, 0.5);
+  width: 18.5276%;
+  margin-right: 1.8405%;
+  margin-bottom: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.deposit-card-sm {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 8rpx;
+  background-color: rgb(237, 238, 240);
+  border-radius: 16rpx;
+  width: 18.5276%;
+  margin-bottom: 12rpx;
+}
+
+.deposit-sm-ctr-a {
+  color: rgb(25, 28, 30);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: center;
+  flex-shrink: 1;
+}
+
+.deposit-idea-tag {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 24rpx;
+  margin-top: 24rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 16rpx;
+}
+
+.deposit-icon-box {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 46rpx;
+  height: 46rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(216, 230, 223);
+  border-radius: 19228rpx;
+  margin-right: 16rpx;
+}
+
+.deposit-insight {
+  color: rgb(61, 74, 65);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-sm-accent {
+  color: rgb(0, 106, 66);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-bal-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 16rpx;
+}
+
+.deposit-icon-pink {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(255, 218, 214);
+  border-radius: 19228rpx;
+  margin-right: 16rpx;
+}
+
+.deposit-body-md-sm {
+  color: rgb(25, 28, 30);
+  overflow: hidden;
+  font-size: 26rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 36rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12rpx;
+}
+
+.wish-deposit-row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: center;
+  margin-left: 16rpx;
+}
+
+.deposit-pay-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  margin-top: 16rpx;
+  background-color: rgb(248, 249, 251);
+  border-radius: 16rpx;
+}
+
+.deposit-icon-sage {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(216, 230, 223);
+  border-radius: 19228rpx;
+  margin-right: 16rpx;
+}
+
+.deposit-icon-faint {
+  color: rgb(188, 202, 191);
+  font-size: 42rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 42rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-icon-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(237, 238, 240);
+  border-radius: 19228rpx;
+  margin-right: 16rpx;
+}
+
+.deposit-icon-title {
+  color: rgb(25, 28, 30);
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-wish-label {
+  padding: 4rpx 12rpx;
+  background-color: rgb(216, 230, 223);
+  color: rgb(18, 30, 26);
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 30rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.deposit-date-label {
+  color: rgb(25, 28, 30);
+  font-size: 26rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 36rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 12rpx;
+}
+
+.deposit-plan-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  width: 92rpx;
+  height: 46rpx;
+  align-items: center;
+  padding: 4rpx;
+  background-color: rgb(225, 226, 228);
+  border-radius: 19228rpx;
+}
+
+.deposit-toggle-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  width: 38rpx;
+  height: 38rpx;
+  background-color: rgb(255, 255, 255);
+  border-radius: 19228rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  transform: translate(0rpx, 0rpx);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.deposit-section-lg {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding-top: 8rpx;
+  margin-top: 30rpx;
+}
+
+.deposit-panel-page {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  position: relative;
+  align-items: center;
+  padding: 20rpx;
+  margin-top: 12rpx;
+  background-color: rgb(248, 249, 251);
+  border-radius: 16rpx;
+}
+
+.deposit-icon-muted {
+  color: rgb(84, 97, 92);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+  margin-right: 16rpx;
+}
+
+.deposit-account-name {
+  color: rgb(25, 28, 30);
+  font-size: 26rpx;
+  font-weight: 500;
+  line-height: 36rpx;
+  flex-shrink: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+</style>

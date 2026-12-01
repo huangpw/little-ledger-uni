@@ -1,0 +1,575 @@
+<!-- 金库转出: reconstructed from design _32. Native components, no embedded HTML. -->
+<template>
+<page-shell>
+<view class="screen"><nav-bar title="金库转出" show-back :auto-back="false" @back="tap(0)"></nav-bar>
+<view class="page-body-pad-flex"><view class="stack-full"><view class="section-card"><view class="ledger-between"><view class="ledger-icon-row"><text class="icon-lg-accent-sm"></text>
+<text class="text-sm-gray-clip">转出标的</text></view>
+<text class="badge-cap-gray-md">心愿金库</text></view>
+<view class="ledger-form-field"><text class="text-sub-clip">富士 XT-5 微单相机 (16-80mm 套机)</text>
+<view class="withdraw-split"><text class="text-sm-neutral">当前金库可转出总额</text>
+<text class="withdraw-amt-value">{{ '¥' + formatMoney(cameraSaved) }}</text></view></view>
+<view class="withdraw-flow-card"><text class="withdraw-icon-left"></text>
+<text class="withdraw-sm-brown"><text class="withdraw-sm-brown"> 提示：若全额转出，该心愿的储蓄进度将由 </text><text class="withdraw-prog-left">{{ cameraProgress.toFixed(0) + '%' }}</text><text class="withdraw-sm-brown"> 归零；若部分转出，预计达成时间将相应顺延。 </text></text></view></view>
+<view class="section-card"><view class="ledger-between"><text class="text-sub-strong">转出金额</text>
+<text class="text-sm-neutral">当前最大可转 <text class="text-sm-md">{{ '¥' + formatMoney(cameraSaved) }}</text></text></view>
+<view class="withdraw-panel-ctr"><text class="withdraw-currency">¥</text>
+<input class="input-num-primary" v-model="amount" placeholder="0.00" :maxlength="140" type="digit" placeholder-class="placeholder" data-field="withdraw-amount-input" data-design-id="withdraw-amount-input" />
+<view class="withdraw-icon-fog" @tap.stop="tap(1)"><text class="icon-base-gray-ctr"></text></view></view>
+<view class="row-wrap"><view class="withdraw-pill" @tap.stop="tap(2)"><text class="withdraw-num">¥500</text></view>
+<view class="withdraw-chip" @tap.stop="tap(3)"><text class="withdraw-number-sm">¥1,000</text></view>
+<view class="withdraw-pill" @tap.stop="tap(4)"><text class="withdraw-num">¥2,000</text></view>
+<view class="withdraw-pill-surf" @tap.stop="tap(5)"><text class="withdraw-num">全额 ¥6.8k</text></view></view>
+<view class="withdraw-transfer"><view class="inline-row"><text class="icon-lg-gap"></text>
+<text class="withdraw-flow-name">转出后金库剩余</text></view>
+<view class="ledger-wrapped-row"><text class="withdraw-sim-left" data-design-id="sim-remaining">¥5,800.00</text>
+<text class="withdraw-sim-prog" data-design-id="sim-progress">达成进度更新为 58.0% (差 ¥4,200)</text></view></view></view>
+<view class="section-card"><view class="ledger-stack"><text class="text-sub-strong">收款账户</text>
+<text class="withdraw-wish">资金将解除心愿锁定并实时回到可用账户</text></view>
+<view class="withdraw-accounts" data-design-id="account-group"><view class="withdraw-panel" @tap.stop="tap(6)" :style="choiceStyle(&quot;account-group&quot;, '招商银行储蓄卡 (8829) 原路返回 当前可用 ¥28,500.00')"><view class="ledger-icon-row"><view class="withdraw-icon-ctr"><text class="withdraw-icon-pink"></text></view>
+<view class="ledger-text-stack"><view class="inline-row"><text class="withdraw-body-sm">招商银行储蓄卡 (8829)</text>
+<text class="withdraw-back">原路返回</text></view>
+<text class="text-gray">当前可用 ¥28,500.00</text></view></view>
+<app-check v-model="toggle0" style="display: none;" v-if="false" />
+<text class="withdraw-symbol"></text></view>
+<view class="withdraw-pay" @tap.stop="tap(7)" :style="choiceStyle(&quot;account-group&quot;, '微信支付零钱 实时到账 当前可用 ¥1,420.50')"><view class="ledger-icon-row"><view class="withdraw-icon-box"><text class="withdraw-icon-lg"></text></view>
+<view class="ledger-text-stack"><view class="inline-row"><text class="withdraw-body-sm">微信支付零钱</text>
+<text class="withdraw-badge">实时到账</text></view>
+<text class="text-gray">当前可用 ¥1,420.50</text></view></view>
+<app-check v-model="toggle1" style="display: none;" v-if="false" />
+<text class="icon-title-faint"></text></view>
+<view class="withdraw-pay" @tap.stop="tap(8)" :style="choiceStyle(&quot;account-group&quot;, '支付宝余额 实时到账 当前可用 ¥3,880.00')"><view class="ledger-icon-row"><view class="withdraw-icon-a"><text class="withdraw-icon-lt"></text></view>
+<view class="ledger-text-stack"><view class="inline-row"><text class="withdraw-body-sm">支付宝余额</text>
+<text class="withdraw-badge">实时到账</text></view>
+<text class="text-gray">当前可用 ¥3,880.00</text></view></view>
+<app-check v-model="toggle2" style="display: none;" v-if="false" />
+<text class="icon-title-faint"></text></view>
+<view class="withdraw-pay" @tap.stop="tap(9)" :style="choiceStyle(&quot;account-group&quot;, '中国工商银行储蓄卡 (1042) 当前可用 ¥1,549.50')"><view class="ledger-icon-row"><view class="withdraw-icon-b"><text class="withdraw-icon-lg-a"></text></view>
+<view class="ledger-text-stack"><text class="withdraw-body-left">中国工商银行储蓄卡 (1042)</text>
+<text class="text-gray">当前可用 ¥1,549.50</text></view></view>
+<app-check v-model="toggle3" style="display: none;" v-if="false" />
+<text class="icon-title-faint"></text></view></view></view>
+<view class="card"><view class="ledger-between"><text class="text-sub-strong">转出原因</text>
+<text class="text-cap-gray-md">用于账本统计与自律复盘 · 选填</text></view>
+<view class="withdraw-reasons" data-design-id="reason-capsules"><view class="withdraw-date-btn" @tap.stop="tap(10)" :style="choiceStyle(&quot;reason-capsules&quot;, '应急周转')"><text class="text-accent">应急周转</text></view>
+<view class="withdraw-pill-ctr" @tap.stop="tap(11)" :style="choiceStyle(&quot;reason-capsules&quot;, '找到更优替代')"><text class="text-neutral-cap">找到更优替代</text></view>
+<view class="withdraw-pill-ctr" @tap.stop="tap(12)" :style="choiceStyle(&quot;reason-capsules&quot;, '暂缓心愿')"><text class="text-neutral-cap">暂缓心愿</text></view>
+<view class="withdraw-pill-pad" @tap.stop="tap(13)" :style="choiceStyle(&quot;reason-capsules&quot;, '日常生活超支补足')"><text class="text-neutral-cap">日常生活超支补足</text></view></view>
+<view class="withdraw-card-surf"><input class="input-primary-sm" v-model="field1" placeholder="记录本次转出原因，理智消费..." :maxlength="140" placeholder-class="placeholder" data-field="reason-note-input" data-design-id="reason-note-input" /></view></view>
+<action-bar fixed hint="资金解除锁定即时生效，本地账本将自动记录一笔【金库转出】流水" hint-icon="">
+	<action-btn :label="'确认转出 ¥' + amountDisplay" icon="" design-id="confirm-withdraw-btn" label-id="btn-text" @press="tap(14)" />
+</action-bar></view></view></view>
+</page-shell>
+</template>
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import AppCheck from '@/components/app-check.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { ref, computed, onMounted } from 'vue';
+import { useLedgerScreen } from '@/services/screen';
+import BillList from '@/components/bill-list.uvue';
+import AddList from '@/components/add-list.uvue';
+import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(32);
+
+function formatMoney(value: number): string { return money(value); }
+const field0 = ref("1000");
+const field1 = ref("近期突发紧急维修开支，临时周转");
+const toggle0 = ref(true);
+const toggle1 = ref(false);
+const toggle2 = ref(false);
+const toggle3 = ref(false);
+onMounted(() => {
+ const raw = uni.getStorageSync('little-ledger.screen.32');
+ if (typeof raw == 'string' && raw.length > 0) {
+ try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+ if (typeof values["withdraw-amount-input"] == 'string') field0.value = values["withdraw-amount-input"] as string;
+if (typeof values["reason-note-input"] == 'string') field1.value = values["reason-note-input"] as string;
+ if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
+if (typeof values["toggle1"] == 'string') toggle1.value = values["toggle1"] == 'true';
+if (typeof values["toggle2"] == 'string') toggle2.value = values["toggle2"] == 'true';
+if (typeof values["toggle3"] == 'string') toggle3.value = values["toggle3"] == 'true';
+ } catch (_) {}
+ }
+});
+const actions: string[] = ["back","back","amount:500","amount:1000","amount:2000","amount:6.8","choice:account-group:招商银行储蓄卡 (8829) 原路返回 当前可用 ¥28,500.00","choice:account-group:微信支付零钱 实时到账 当前可用 ¥1,420.50","choice:account-group:支付宝余额 实时到账 当前可用 ¥3,880.00","choice:account-group:中国工商银行储蓄卡 (1042) 当前可用 ¥1,549.50","choice:reason-capsules:应急周转","choice:reason-capsules:找到更优替代","choice:reason-capsules:暂缓心愿","choice:reason-capsules:日常生活超支补足","save:withdraw"];
+const labels: string[] = ["","","¥500","¥1,000","¥2,000","全额 ¥6.8k","招商银行储蓄卡 (8829) 原路返回 当前可用 ¥28,500.00","微信支付零钱 实时到账 当前可用 ¥1,420.50","支付宝余额 实时到账 当前可用 ¥3,880.00","中国工商银行储蓄卡 (1042) 当前可用 ¥1,549.50","应急周转","找到更优替代","暂缓心愿","日常生活超支补足","确认转出 ¥1,000.00"];
+function tap(index: number) {
+  const values = { "withdraw-amount-input": field0.value, "reason-note-input": field1.value, "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString(), "toggle2": toggle2.value.toString(), "toggle3": toggle3.value.toString() };
+  dispatch(actions[index], labels[index], values);
+}
+</script>
+
+
+<style>
+.withdraw-split {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 8rpx;
+}
+
+.withdraw-amt-value {
+  color: rgb(0, 106, 66);
+  font-size: 40rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 52rpx;
+  letter-spacing: -2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-flow-card {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: flex-start;
+  padding: 20rpx;
+  margin-top: 24rpx;
+  background-color: rgba(255, 251, 235, 0.8);
+  border-radius: 24rpx;
+}
+
+.withdraw-icon-left {
+  flex-shrink: 0;
+  margin-top: 4rpx;
+  color: rgb(217, 119, 6);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: left;
+  margin-right: 16rpx;
+}
+
+.withdraw-sm-brown {
+  color: rgb(120, 53, 15);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-prog-left {
+  color: rgb(120, 53, 15);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-panel-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  margin-top: 24rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 24rpx;
+}
+
+.withdraw-currency {
+  margin-right: 12rpx;
+  color: rgb(25, 28, 30);
+  font-size: 52rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 64rpx;
+  letter-spacing: -2rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-icon-fog {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 54rpx;
+  height: 54rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(225, 226, 228);
+  border-radius: 19228rpx;
+}
+
+.withdraw-pill {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 16rpx 8rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 24rpx;
+  width: 23.6842%;
+  margin-right: 1.7544%;
+  margin-bottom: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.withdraw-num {
+  color: rgb(25, 28, 30);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: center;
+}
+
+.withdraw-chip {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 16rpx 8rpx;
+  background-color: rgb(0, 106, 66);
+  border-radius: 24rpx;
+  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+  width: 23.6842%;
+  margin-right: 1.7544%;
+  margin-bottom: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.withdraw-number-sm {
+  color: rgb(255, 255, 255);
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: LedgerNumbers;
+  line-height: 34rpx;
+  text-align: center;
+}
+
+.withdraw-pill-surf {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 16rpx 8rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 24rpx;
+  width: 23.6842%;
+  margin-bottom: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.withdraw-transfer {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  margin-top: 24rpx;
+  background-color: rgba(216, 230, 223, 0.4);
+  border-radius: 24rpx;
+}
+
+.withdraw-flow-name {
+  color: rgb(90, 103, 98);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-sim-left {
+  color: rgb(0, 106, 66);
+  font-size: 28rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 38rpx;
+  text-align: right;
+  flex-shrink: 1;
+}
+
+.withdraw-sim-prog {
+  color: rgb(61, 74, 65);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: right;
+  flex-shrink: 1;
+}
+
+.withdraw-wish {
+  margin-top: 4rpx;
+  color: rgb(61, 74, 65);
+  font-size: 24rpx;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 32rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-accounts {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  margin-top: 20rpx;
+}
+
+.withdraw-panel {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  background-color: rgba(242, 244, 246, 0.7);
+  border-radius: 24rpx;
+}
+
+.withdraw-icon-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(239, 68, 68, 0.1);
+  border-radius: 24rpx;
+  margin-right: 20rpx;
+}
+
+.withdraw-icon-pink {
+  color: rgb(220, 38, 38);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-body-sm {
+  color: rgb(25, 28, 30);
+  overflow: hidden;
+  font-size: 26rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 36rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12rpx;
+}
+
+.withdraw-back {
+  flex-shrink: 0;
+  padding-right: 12rpx;
+  padding-left: 12rpx;
+  background-color: rgba(0, 106, 66, 0.1);
+  color: rgb(0, 106, 66);
+  border-radius: 19228rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+}
+
+.withdraw-symbol {
+  flex-shrink: 0;
+  color: rgb(0, 106, 66);
+  font-size: 38rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 38rpx;
+  text-align: left;
+}
+
+.withdraw-pay {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  margin-top: 12rpx;
+  border-radius: 24rpx;
+}
+
+.withdraw-icon-box {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(16, 185, 129, 0.1);
+  border-radius: 24rpx;
+  margin-right: 20rpx;
+}
+
+.withdraw-icon-lg {
+  color: rgb(5, 150, 105);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-badge {
+  flex-shrink: 0;
+  padding-right: 12rpx;
+  padding-left: 12rpx;
+  background-color: rgb(237, 238, 240);
+  color: rgb(61, 74, 65);
+  border-radius: 19228rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 28rpx;
+  text-align: left;
+}
+
+.withdraw-icon-a {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(59, 130, 246, 0.1);
+  border-radius: 24rpx;
+  margin-right: 20rpx;
+}
+
+.withdraw-icon-lt {
+  color: rgb(37, 99, 235);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-icon-b {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(244, 63, 94, 0.1);
+  border-radius: 24rpx;
+  margin-right: 20rpx;
+}
+
+.withdraw-icon-lg-a {
+  color: rgb(190, 18, 60);
+  font-size: 34rpx;
+  font-weight: 400;
+  font-family: LedgerSymbols;
+  line-height: 34rpx;
+  text-align: left;
+  flex-shrink: 1;
+}
+
+.withdraw-body-left {
+  color: rgb(25, 28, 30);
+  overflow: hidden;
+  font-size: 26rpx;
+  font-weight: 500;
+  font-family: sans-serif;
+  line-height: 36rpx;
+  text-align: left;
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.withdraw-reasons {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+}
+
+.withdraw-date-btn {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 8rpx 20rpx;
+  background-color: rgba(0, 106, 66, 0.1);
+  border-radius: 24rpx;
+  margin-right: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.withdraw-pill-ctr {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 8rpx 20rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 24rpx;
+  margin-right: 12rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.withdraw-pill-pad {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 8rpx 20rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 24rpx;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.withdraw-card-surf {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  padding: 20rpx;
+  margin-top: 20rpx;
+  background-color: rgb(242, 244, 246);
+  border-radius: 24rpx;
+}
+</style>

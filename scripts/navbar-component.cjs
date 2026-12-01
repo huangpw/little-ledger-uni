@@ -21,8 +21,8 @@ function children(source) {
 }
 const escaped=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 exports.extractNavbar=function(source,id,title){
-  if(source.includes("from '@/components/ledger-navbar.uvue'"))return source;
-  let match=/<view\b[^>]+:style="\{ paddingTop: safeTop \+ 'px' \}"[^>]*>/.exec(source);
+  if(source.includes("from '@/components/nav-bar.uvue'"))return source;
+  let match=/<view\b[^>]+:style="\{ paddingTop: safeTopRpx \+ 'rpx' \}"[^>]*>/.exec(source);
   if(!match&&[27,30].includes(id))match=new RegExp('<view class="s'+id+'-3">').exec(source);
   if(!match)return source;
   const header=viewAt(source,match.index);
@@ -48,14 +48,14 @@ exports.extractNavbar=function(source,id,title){
   // Main screens use the component's standard search/avatar UI.
   if([1,8,10].includes(id)){attrs+=` show-search avatar="/static/design/asset-c443370500d6.jpg" @search="${backAction}"`;right='';}
   const inner=body+(right?`<template #right>${right}</template>`:'');
-  const replacement=`<ledger-navbar ${attrs}>${inner}</ledger-navbar>`;
+  const replacement=`<nav-bar ${attrs}>${inner}</nav-bar>`;
   source=source.slice(0,header.start)+replacement+source.slice(header.end);
-  source=source.replace(/:style="\{ paddingTop: \(56 \+ safeTop\) \+ 'px' \}"/g,'style="padding-top: 0px;"');
+  source=source.replace(/:style="\{ paddingTop: \(108 \+ safeTopRpx\) \+ 'rpx' \}"/g,'style="padding-top: 0rpx;"');
   // Preserve all content and event handlers; remove styles owned only by the old header.
   const former=new Set([...header.html.matchAll(/class="([^"]+)"/g)].flatMap(m=>m[1].split(/\s+/)));
   const template=source.slice(0,source.indexOf('</template>'));
   const used=new Set([...template.matchAll(/class="([^"]+)"/g)].flatMap(m=>m[1].split(/\s+/)));
   source=source.replace(/\.([\w-]+)\s*\{[^}]*\}/g,(rule,name)=>former.has(name)&&!used.has(name)?'':rule);
-  source=source.replace(/(<script setup lang="uts">\s*)/,'$1import LedgerNavbar from \'@/components/ledger-navbar.uvue\';\n');
+  source=source.replace(/(<script setup lang="uts">\s*)/,'$1import NavBar from \'@/components/nav-bar.uvue\';\n');
   return source;
 };
