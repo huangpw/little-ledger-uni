@@ -1,9 +1,7 @@
 <!-- 存入心愿金库: reconstructed from design _28. Native components, no embedded HTML. -->
 <template>
 <page-shell>
-<view class="screen"><nav-bar title="存入心愿金库" show-back :auto-back="false" @back="tap(0)"><template #right>
-<nav-action icon="" accent label="拾账记" />
-</template></nav-bar>
+<view class="screen"><nav-bar title="存入心愿金库" show-back :auto-back="false" @back="tap(0)" />
 <view class="page-body-pad-flex"><view class="stack-contained"><view class="card-padded-soft"><view class="deposit-decor"></view>
 <view class="deposit-target-row"><view class="deposit-card-fog"><image class="ledger-cover-image" src="/static/design/asset-f9400370ae61.jpg" mode="aspectFill"></image>
 <text class="deposit-accent">数码</text></view>
@@ -97,7 +95,6 @@
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import AppCheck from '@/components/app-check.uvue';
-import NavAction from '@/components/nav-action.uvue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
 import { ref, computed, onMounted } from 'vue';

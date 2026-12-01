@@ -281,34 +281,35 @@
 		</view>
 		<view class="budget-rules-dismiss" @tap="closeBudgetRules" @touchmove.stop.prevent />
 	</view>
-	<view class="budget-modal" v-if="budgetOpen" data-design-id="budgetModal">
-		<view class="budget-modal-mask" @tap="closeBudgetEditor" @touchmove.stop.prevent />
-		<view class="budget-card-extra">
-			<view class="budget-dot-silver"></view>
-			<view class="row-between-lg"><text class="text-sub-strong">调整11月总预算</text>
-				<view class="icon-box-fog" role="button" aria-label="关闭预算调整" @tap="closeBudgetEditor"><text class="icon-lg-center"></text>
+	<view v-if="budgetOpen || budgetSheetVisible" class="budget-modal" data-design-id="budgetModal">
+		<cl-popup v-model="budgetOpen" direction="bottom" :show-header="false" :enable-portal="false"
+			@open="budgetSheetVisible = true" @closed="budgetSheetVisible = false">
+			<view class="budget-card-extra" role="dialog" aria-modal="true" aria-label="调整总预算">
+				<view class="row-between-lg"><text class="text-sub-strong">调整11月总预算</text>
+					<view class="icon-box-fog" role="button" aria-label="关闭预算调整" @tap="closeBudgetEditor"><text class="icon-lg-center"></text>
+					</view>
 				</view>
+				<text class="budget-sm-muted">调整总额后，各子分类的参考可用额度将自动平滑换算。</text>
+				<view class="budget-panel"><text class="budget-currency-a">¥</text>
+					<input class="budget-input-left" v-model="field0" placeholder="" :maxlength="140"
+						type="digit" placeholder-class="placeholder" data-field="inputBudgetVal"
+						data-design-id="inputBudgetVal" />
+				</view>
+				<view class="budget-row">
+					<view class="budget-pill-space" @tap.stop="tap(8)"><text
+							class="budget-cap-md-ctr">¥6,000</text></view>
+					<view class="budget-pill-sage" @tap.stop="tap(9)"><text
+							class="budget-cap-strong">¥8,000</text></view>
+					<view class="budget-pill-fog" @tap.stop="tap(10)"><text
+							class="budget-cap-md-ctr">¥10,000</text></view>
+					<view class="budget-pill-space" @tap.stop="tap(11)"><text
+							class="budget-cap-md-ctr">¥12,000</text></view>
+				</view>
+				<action-bar>
+					<action-btn label="确认更新预算" @press="tap(12)" />
+				</action-bar>
 			</view>
-			<text class="budget-sm-muted">调整总额后，各子分类的参考可用额度将自动平滑换算。</text>
-			<view class="budget-panel"><text class="budget-currency-a">¥</text>
-				<input class="budget-input-left" v-model="field0" placeholder="" :maxlength="140"
-					type="digit" placeholder-class="placeholder" data-field="inputBudgetVal"
-					data-design-id="inputBudgetVal" />
-			</view>
-			<view class="budget-row">
-				<view class="budget-pill-space" @tap.stop="tap(8)"><text
-						class="budget-cap-md-ctr">¥6,000</text></view>
-				<view class="budget-pill-sage" @tap.stop="tap(9)"><text
-						class="budget-cap-strong">¥8,000</text></view>
-				<view class="budget-pill-fog" @tap.stop="tap(10)"><text
-						class="budget-cap-md-ctr">¥10,000</text></view>
-				<view class="budget-pill-space" @tap.stop="tap(11)"><text
-						class="budget-cap-md-ctr">¥12,000</text></view>
-			</view>
-			<action-bar>
-				<action-btn label="确认更新预算" @press="tap(12)" />
-			</action-bar>
-		</view>
+		</cl-popup>
 	</view>
 </template>
 <script setup lang="uts">
@@ -329,6 +330,7 @@
 	const toggle0 = ref(true);
 	const toggle1 = ref(false);
 	const rulesOpen = ref(false);
+	const budgetSheetVisible = ref(false);
 
 	function closeBudgetRules() {
 		rulesOpen.value = false;
@@ -1012,15 +1014,6 @@
 		align-self: stretch;
 	}
 
-	.budget-modal-mask {
-		position: absolute;
-		top: 0rpx;
-		left: 0rpx;
-		width: 100%;
-		height: 100%;
-		background-color: rgba(0, 0, 0, 0.4);
-	}
-
 	.budget-rules-panel {
 		position: relative;
 		z-index: 1;
@@ -1052,43 +1045,12 @@
 		border-top: 2rpx solid #edf0ed;
 	}
 
-	.budget-modal {
-		flex-direction: column;
-		align-items: flex-end;
-		justify-content: center;
-	}
-
 	.budget-card-extra {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		flex-direction: column;
 		box-sizing: border-box;
-		flex-shrink: 1;
 		width: 100%;
 		max-width: 924rpx;
+		align-self: center;
 		padding: 46rpx;
-		background-color: rgb(255, 255, 255);
-		border-top-left-radius: 30rpx;
-		border-top-right-radius: 30rpx;
-		box-shadow: 0rpx 48rpx 96rpx -24rpx rgba(0, 0, 0, 0.25);
-		transform: none;
-	}
-
-	.budget-dot-silver {
-		display: flex;
-		flex-direction: row;
-		box-sizing: border-box;
-		flex-shrink: 1;
-		width: 76rpx;
-		height: 8rpx;
-		margin-right: auto;
-		margin-bottom: 30rpx;
-		margin-left: auto;
-		background-color: rgb(231, 232, 234);
-		border-radius: 19228rpx;
-		flex-wrap: wrap;
-		align-items: center;
 	}
 
 	.budget-sm-muted {
@@ -1156,20 +1118,25 @@
 		align-items: stretch;
 	}
 
-	.budget-pill-space {
+	.budget-pill-space, .budget-pill-sage, .budget-pill-fog {
 		display: flex;
 		flex-direction: row;
 		box-sizing: border-box;
 		flex-shrink: 1;
-		padding-top: 12rpx;
-		padding-bottom: 12rpx;
-		background-color: rgb(237, 238, 240);
-		border-radius: 16rpx;
 		width: 31.8436%;
-		margin-right: 2.2346%;
+		min-height: 64rpx;
 		margin-bottom: 16rpx;
-		flex-wrap: wrap;
+		border-radius: 16rpx;
 		align-items: center;
+		justify-content: center;
+	}
+
+	.budget-pill-space, .budget-pill-sage {
+		margin-right: 2.2346%;
+	}
+
+	.budget-pill-space, .budget-pill-fog {
+		background-color: rgb(237, 238, 240);
 	}
 
 	.budget-cap-md-ctr {
@@ -1182,19 +1149,7 @@
 	}
 
 	.budget-pill-sage {
-		display: flex;
-		flex-direction: row;
-		box-sizing: border-box;
-		flex-shrink: 1;
-		padding-top: 12rpx;
-		padding-bottom: 12rpx;
 		background-color: rgb(216, 230, 223);
-		border-radius: 16rpx;
-		width: 31.8436%;
-		margin-right: 2.2346%;
-		margin-bottom: 16rpx;
-		flex-wrap: wrap;
-		align-items: center;
 	}
 
 	.budget-cap-strong {
@@ -1204,20 +1159,5 @@
 		font-family: sans-serif;
 		line-height: 32rpx;
 		text-align: center;
-	}
-
-	.budget-pill-fog {
-		display: flex;
-		flex-direction: row;
-		box-sizing: border-box;
-		flex-shrink: 1;
-		padding-top: 12rpx;
-		padding-bottom: 12rpx;
-		background-color: rgb(237, 238, 240);
-		border-radius: 16rpx;
-		width: 31.8436%;
-		margin-bottom: 16rpx;
-		flex-wrap: wrap;
-		align-items: center;
 	}
 </style>

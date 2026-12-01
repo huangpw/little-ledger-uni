@@ -1,0 +1,106 @@
+import { computed, ref, type ComputedRef, type Ref } from 'vue';
+
+export type MessageItem = {
+  id: string;
+  title: string;
+  body: string;
+  type: string;
+  time: string;
+  icon: string;
+  iconColor: string;
+  iconBackground: string;
+};
+
+const messages: MessageItem[] = [
+  {
+    id: 'monthly-budget',
+    title: '新一月预算提醒',
+    body: '12 月开始了，可以根据本月的开销计划调整各分类的预算。',
+    type: '预算提醒',
+    time: '12月1日 09:00',
+    icon: '\ue850',
+    iconColor: '#006a42',
+    iconBackground: '#e4f1e9'
+  },
+  {
+    id: 'daily-reminder',
+    title: '记得补记今天的开销',
+    body: '花一分钟回顾今天的收支，把还没记下的账单补上吧。',
+    type: '记账提醒',
+    time: '11月30日 21:30',
+    icon: '\ue7f5',
+    iconColor: '#8b5100',
+    iconBackground: '#fff0da'
+  },
+  {
+    id: 'new-achievement',
+    title: '解锁「记账新手」成就',
+    body: '你完成了第一笔记账，获得了「记账新手」徽章。',
+    type: '成就通知',
+    time: '11月29日 18:20',
+    icon: '\uea3f',
+    iconColor: '#73509a',
+    iconBackground: '#f1e9fa'
+  },
+  {
+    id: 'weekly-report',
+    title: '本周账单回顾',
+    body: '本周共记下 8 笔收支，可以在统计页查看各分类的支出占比。',
+    type: '账单周报',
+    time: '11月29日 10:00',
+    icon: '\uef6e',
+    iconColor: '#285c91',
+    iconBackground: '#e7f0fb'
+  },
+  {
+    id: 'welcome',
+    title: '欢迎使用小小记账',
+    body: '从一笔日常收支开始，随时在账单里回顾每一笔花销。',
+    type: '系统消息',
+    time: '11月26日 09:00',
+    icon: '\ue88e',
+    iconColor: '#54635a',
+    iconBackground: '#edf1ee'
+  }
+];
+
+type MessageCenter = {
+  messages: MessageItem[];
+  readIds: Ref<string[]>;
+  unreadMessages: ComputedRef<MessageItem[]>;
+  markRead: (id: string) => void;
+  markAllRead: () => void;
+};
+
+const readStorageKey = 'little-ledger.message.read.v1';
+const readIds = ref<string[]>(['weekly-report', 'welcome']);
+const unreadMessages = computed((): MessageItem[] =>
+  messages.filter((message: MessageItem): boolean => !readIds.value.includes(message.id))
+);
+let loaded = false;
+
+function setReadIds(ids: string[]) {
+  readIds.value = ids;
+  uni.setStorageSync(readStorageKey, ids.join(','));
+}
+
+const markRead = (id: string): void => {
+  if (readIds.value.includes(id)) return;
+  setReadIds(readIds.value.concat([id]));
+};
+
+const markAllRead = (): void => {
+  setReadIds(messages.map((message: MessageItem): string => message.id));
+};
+
+export function useMessages(): MessageCenter {
+  if (!loaded) {
+    const savedReadIds = uni.getStorageSync(readStorageKey);
+    if (typeof savedReadIds == 'string' && savedReadIds.length > 0) {
+      readIds.value = savedReadIds.split(',');
+    }
+    loaded = true;
+  }
+
+  return { messages, readIds, unreadMessages, markRead, markAllRead };
+}

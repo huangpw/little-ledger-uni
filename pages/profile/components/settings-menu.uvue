@@ -4,6 +4,20 @@
       <text class="user-gray-strong">系统与偏好</text>
     </view>
     <view class="card-white">
+      <view class="user-payment-btn" role="button" :aria-label="'消息中心，' + unreadLabel" @tap.stop="openMenu(36)">
+        <view class="user-icon-box-fog">
+          <text class="icon-title-neutral" aria-hidden="true"></text>
+        </view>
+        <view class="user-stack-space">
+          <text class="text-md-md">消息中心</text>
+          <text class="text-sm-gray-clip">记账提醒与系统通知</text>
+        </view>
+        <view class="message-count-tag" :style="{ backgroundColor: unreadMessages.length > 0 ? '#e4f1e9' : '#edf1ee' }" aria-hidden="true">
+          <text class="message-count-label" :style="{ color: unreadMessages.length > 0 ? '#006a42' : '#54635a' }">{{ unreadLabel }}</text>
+        </view>
+        <text class="icon-title-faint" aria-hidden="true"></text>
+      </view>
+      <view class="profile-row-silver"></view>
       <view class="user-payment-btn" @tap.stop="openMenu(12)">
         <view class="user-icon-box-fog">
           <text class="icon-title-neutral"></text>
@@ -36,7 +50,10 @@
             <text class="text-sm-gray-clip">{{ amountHidden ? '汇总金额及账户余额已隐藏' : '汇总金额及账户余额可见' }}</text>
           </view>
         </view>
-        <app-switch :model-value="amountHidden" readonly data-design-id="privacy-toggle" />
+        <view class="settings-row-end">
+          <app-switch :model-value="amountHidden" readonly data-design-id="privacy-toggle" />
+          <text class="icon-title-faint" style="margin-left: 12rpx" aria-hidden="true"></text>
+        </view>
       </view>
       <view class="profile-row-silver"></view>
       <view class="user-payment-btn" @tap.stop="openMenu(4)">
@@ -58,7 +75,7 @@
           <text class="text-md-md">关于我们</text>
           <text class="text-sm-gray-clip">拾账记 v1.0.0</text>
         </view>
-        <view class="about-meta">
+        <view class="settings-row-end">
           <!-- <text class="text-cap-gray-md" style="margin-right: 12rpx">已是最新版</text> -->
           <text class="icon-title-faint"></text>
         </view>
@@ -68,11 +85,15 @@
 </template>
 
 <script setup lang="uts">
+import { computed } from 'vue';
 import AppSwitch from '@/components/app-switch.uvue';
 import { useAmountPrivacy } from '@/services/amount-privacy';
+import { useMessages } from '@/services/messages';
 import { openScreen } from '@/services/screen';
 
 const { amountHidden } = useAmountPrivacy();
+const { unreadMessages } = useMessages();
+const unreadLabel = computed((): string => unreadMessages.value.length.toString() + ' 条未读');
 
 defineOptions({ styleIsolation: 'app' });
 
@@ -111,7 +132,20 @@ function openMenu(screen: number) {
   padding: 24rpx;
 }
 
-.about-meta {
+.message-count-tag {
+  flex-shrink: 0;
+  margin-right: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 18rpx;
+}
+
+.message-count-label {
+  font-size: 22rpx;
+  line-height: 30rpx;
+  font-weight: 500;
+}
+
+.settings-row-end {
   display: flex;
   flex-direction: row;
   align-items: center;

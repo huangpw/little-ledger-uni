@@ -173,13 +173,16 @@
 									<text class="text-sm-muted">账户主题色</text>
 									<text class="text-cap-accent-md" data-design-id="color-label">{{ themeColorName }}</text>
 								</view>
-								<view class="acct-form-color" data-design-id="color-picker-row">
-									<view v-for="option in themeColors" :key="option.color" class="account-color-option"
-										:style="{ backgroundColor: option.color }" :aria-label="option.name"
-										:aria-pressed="themeColor == option.color" @tap.stop="themeColor = option.color">
-										<text v-if="themeColor == option.color" class="icon-white-title" aria-hidden="true"></text>
+								<scroll-view class="acct-form-color" direction="horizontal" :show-scrollbar="false"
+									data-design-id="color-picker-row">
+									<view class="h-row" :style="{ width: colorRowWidth }">
+											<view v-for="option in themeColors" :key="option.color" class="account-color-option"
+												:style="{ backgroundColor: option.color }" :aria-label="option.name"
+												:aria-pressed="themeColor == option.color" @tap.stop="themeColor = option.color">
+												<text v-if="themeColor == option.color" class="icon-white-title" aria-hidden="true"></text>
+											</view>
 									</view>
-								</view>
+								</scroll-view>
 							</view>
 							<view class="acct-form-stack">
 								<view class="row-wrap-space" @tap.stop="tap(18)"
@@ -244,8 +247,15 @@
 		{ name: '岩石灰', color: '#54615c' },
 		{ name: '珊瑚红', color: '#ca484a' },
 		{ name: '深莓红', color: '#a82f34' },
-		{ name: '苔灰绿', color: '#6d7a70' }
+		{ name: '苔灰绿', color: '#6d7a70' },
+		{ name: '海湾蓝', color: '#286398' },
+		{ name: '雾紫', color: '#705787' },
+		{ name: '孔雀青', color: '#147874' },
+		{ name: '琥珀棕', color: '#9c5b25' },
+		{ name: '玫瑰粉', color: '#a34e73' }
 	];
+	// 每个色块宽 70rpx，右侧间距 24rpx。
+	const colorRowWidth = themeColors.length * (70 + 24) + 'rpx';
 	const themeColor = ref(themeColors[0].color);
 	const themeColorName = computed((): string =>
 		themeColors.find((option: ThemeColor): boolean => option.color == themeColor.value)?.name ?? themeColors[0].name
@@ -589,19 +599,20 @@
 		flex-shrink: 1;
 	}
 
-	.acct-color-heading,
-	.acct-form-color {
+	.acct-color-heading {
 		display: flex;
 		flex-direction: row;
 		box-sizing: border-box;
 		flex-shrink: 1;
 		align-items: center;
-		justify-content: flex-start;
-	}
-
-	.acct-color-heading {
 		justify-content: space-between;
 		margin-bottom: 12rpx;
+	}
+
+	.acct-form-color {
+		width: 100%;
+		height: 78rpx;
+		flex-shrink: 0;
 	}
 
 	.account-color-option {
