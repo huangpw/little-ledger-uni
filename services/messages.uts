@@ -54,7 +54,7 @@ const messages: MessageItem[] = [
   },
   {
     id: 'welcome',
-    title: '欢迎使用小小记账',
+    title: '欢迎使用拾账记',
     body: '从一笔日常收支开始，随时在账单里回顾每一笔花销。',
     type: '系统消息',
     time: '11月26日 09:00',

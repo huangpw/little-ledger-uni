@@ -1,0 +1,253 @@
+<template>
+  <view class="onboarding" :style="safePadding">
+    <template v-if="!completed">
+      <view class="guide-header">
+        <view class="guide-brand">
+          <image class="guide-logo" src="/static/design/app-logo.png" mode="aspectFit" />
+          <text class="guide-name">拾账记</text>
+        </view>
+        <view class="guide-skip" role="button" @tap="openHome">
+          <text class="guide-skip-label">跳过</text>
+        </view>
+      </view>
+
+      <swiper class="guide-swiper" :current="current" @change="changeSlide">
+        <swiper-item v-for="slide in slides" :key="slide.title">
+          <view class="guide-slide">
+            <view class="guide-art">
+              <image class="guide-illustration" :src="slide.image" mode="aspectFill" />
+            </view>
+            <text class="guide-title">{{ slide.title }}</text>
+            <text class="guide-detail">{{ slide.detail }}</text>
+          </view>
+        </swiper-item>
+      </swiper>
+
+      <view class="guide-footer">
+        <view class="guide-dots" :aria-label="'第 ' + (current + 1).toString() + ' 页，共 ' + slides.length.toString() + ' 页'">
+          <view v-for="(slide, index) in slides" :key="slide.title"
+            :class="index == current ? 'guide-dot guide-dot-active' : 'guide-dot'" />
+        </view>
+        <button class="guide-button" :disabled="opening" @tap="advance">
+          {{ current == slides.length - 1 ? '开始记账' : '下一步' }}
+        </button>
+      </view>
+    </template>
+    <view v-else-if="retry" class="guide-retry">
+      <text class="guide-detail">暂时无法打开首页</text>
+      <button class="guide-button guide-retry-button" :disabled="opening" @tap="openHome">重新打开</button>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { onReady } from '@dcloudio/uni-app';
+import { ref } from 'vue';
+import { screenPaths } from '@/services/routes';
+
+type GuideSlide = { image: string; title: string; detail: string };
+
+const completionKey = 'little-ledger.onboarding.completed';
+const slides: GuideSlide[] = [
+  { image: '/static/design/onboarding-record.jpg', title: '随手记一笔', detail: '记录日常收支，按分类整理每一笔账单。' },
+  { image: '/static/design/onboarding-insights.jpg', title: '看懂钱花在哪', detail: '查看每月收支和消费分类，随时了解预算还剩多少。' },
+  { image: '/static/design/onboarding-wishlist.jpg', title: '为心愿慢慢攒', detail: '把想实现的目标加入心愿清单，用心愿金库记录存钱进度。' }
+];
+const completed = ref(false);
+const current = ref(0);
+const opening = ref(false);
+const retry = ref(false);
+const safePadding = ref<UTSJSONObject>({});
+
+try {
+  completed.value = uni.getStorageSync(completionKey) == 'true';
+} catch (_) {}
+
+onReady(() => {
+  if (completed.value) {
+    openHome();
+    return;
+  }
+  const info = uni.getWindowInfo();
+  safePadding.value = {
+    paddingTop: Math.max(info.statusBarHeight, info.safeAreaInsets.top) + 'px',
+    paddingBottom: Math.max(uni.rpx2px(40), info.safeAreaInsets.bottom + uni.rpx2px(24)) + 'px'
+  };
+});
+
+function changeSlide(event: UniSwiperChangeEvent) {
+  current.value = event.detail.current;
+}
+
+function advance() {
+  if (current.value < slides.length - 1) {
+    current.value += 1;
+  } else {
+    openHome();
+  }
+}
+
+function openHome() {
+  if (opening.value) return;
+  opening.value = true;
+  uni.reLaunch({
+    url: screenPaths[1],
+    success: () => {
+      if (completed.value) return;
+      try {
+        uni.setStorageSync(completionKey, 'true');
+      } catch (_) {}
+    },
+    fail: () => {
+      opening.value = false;
+      if (completed.value) {
+        retry.value = true;
+      } else {
+        uni.showToast({ title: '暂时无法打开首页，请重试', icon: 'none' });
+      }
+    }
+  });
+}
+</script>
+
+<style>
+.onboarding {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  flex-direction: column;
+  background-color: #f8f9fb;
+}
+
+.guide-header {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 40rpx;
+}
+
+.guide-brand {
+  flex-direction: row;
+  align-items: center;
+}
+
+.guide-logo {
+  width: 56rpx;
+  height: 56rpx;
+  margin-right: 12rpx;
+}
+
+.guide-name {
+  color: #173222;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.guide-skip {
+  justify-content: center;
+  min-height: 88rpx;
+  padding-left: 24rpx;
+}
+
+.guide-skip-label {
+  color: #465c4e;
+  font-size: 28rpx;
+}
+
+.guide-swiper {
+  flex: 1;
+}
+
+.guide-slide {
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48rpx;
+}
+
+.guide-art {
+  width: 468rpx;
+  height: 624rpx;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36rpx;
+  border-radius: 44rpx;
+  overflow: hidden;
+  background-color: #f8f9fb;
+}
+
+.guide-illustration {
+  width: 100%;
+  height: 100%;
+}
+
+.guide-title {
+  color: #173222;
+  font-size: 52rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.guide-detail {
+  max-width: 520rpx;
+  margin-top: 16rpx;
+  color: #465c4e;
+  font-size: 30rpx;
+  line-height: 44rpx;
+  text-align: center;
+}
+
+.guide-footer {
+  align-items: center;
+  padding: 20rpx 40rpx 0;
+}
+
+.guide-dots {
+  flex-direction: row;
+  margin-bottom: 28rpx;
+}
+
+.guide-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin: 0 6rpx;
+  border-radius: 6rpx;
+  background-color: #a6c0b0;
+}
+
+.guide-dot-active {
+  width: 30rpx;
+  background-color: #006a42;
+}
+
+.guide-button {
+  width: 100%;
+  max-width: 560rpx;
+  height: 96rpx;
+  padding: 0;
+  border-width: 0;
+  border-radius: 48rpx;
+  background-color: #006a42;
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 96rpx;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.guide-retry {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.guide-retry-button {
+  margin-top: 24rpx;
+}
+</style>

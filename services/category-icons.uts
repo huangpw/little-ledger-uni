@@ -1,0 +1,36 @@
+export type IconOption = { id: string; name: string; group: string; glyph: string };
+
+export const expenseIcons: IconOption[] = [
+  { id: 'local_cafe', name: '咖啡', group: '餐饮', glyph: '' },
+  { id: 'restaurant', name: '餐厅', group: '餐饮', glyph: '' },
+  { id: 'fastfood', name: '快餐', group: '餐饮', glyph: '' },
+  { id: 'lunch_dining', name: '午餐', group: '餐饮', glyph: '' },
+  { id: 'sports_bar', name: '酒吧', group: '餐饮', glyph: '' },
+  { id: 'shopping_bag', name: '购物袋', group: '购物', glyph: '' },
+  { id: 'shopping_cart', name: '购物车', group: '购物', glyph: '' },
+  { id: 'checkroom', name: '衣物', group: '购物', glyph: '' },
+  { id: 'directions_car', name: '汽车', group: '交通', glyph: '' },
+  { id: 'subway', name: '地铁', group: '交通', glyph: '' },
+  { id: 'directions_bus', name: '公交', group: '交通', glyph: '' },
+  { id: 'local_gas_station', name: '加油', group: '交通', glyph: '' },
+  { id: 'flight', name: '飞机', group: '交通', glyph: '' },
+  { id: 'sports_esports', name: '游戏', group: '娱乐', glyph: '' },
+  { id: 'movie', name: '电影', group: '娱乐', glyph: '' },
+  { id: 'fitness_center', name: '健身', group: '生活', glyph: '' },
+  { id: 'menu_book', name: '阅读', group: '生活', glyph: '' },
+  { id: 'medical_services', name: '医疗', group: '生活', glyph: '' },
+  { id: 'pets', name: '宠物', group: '居家', glyph: '' },
+  { id: 'home', name: '住房', group: '居家', glyph: '' }
+];
+
+export const incomeIcons: IconOption[] = [
+  { id: 'payments', name: '工资', group: '工作', glyph: '' },
+  { id: 'workspace_premium', name: '奖金', group: '工作', glyph: '' },
+  { id: 'work', name: '兼职', group: '工作', glyph: '' },
+  { id: 'trending_up', name: '理财', group: '投资', glyph: '' },
+  { id: 'savings', name: '储蓄', group: '投资', glyph: '' },
+  { id: 'redeem', name: '红包', group: '其他', glyph: '' },
+  { id: 'refund', name: '退款', group: '其他', glyph: '' },
+  { id: 'receipt_long', name: '报销', group: '其他', glyph: '' },
+  { id: 'more_horiz', name: '其他', group: '其他', glyph: '' }
+];

@@ -1,0 +1,560 @@
+<template>
+  <cl-page :back-top="false" :scrollable="false">
+    <view class="page-shell account-categories-page">
+      <view class="account-categories-panel">
+        <nav-bar title="账户分类" show-back :fixed="false" :auto-back="false" @back="cancelSelection">
+          <template #right>
+            <nav-action :icon="editMode ? '' : ''" :label="editMode ? '退出编辑' : '编辑分类'"
+              :background-color="editMode ? '#d8e6df' : '#edeef0'" @press="toggleEditMode" />
+            <nav-action icon="" label="新增账户分类" accent @press="openEditor(null)" />
+          </template>
+        </nav-bar>
+
+        <view class="account-pins">
+          <view class="account-pins-heading">
+            <view class="account-pins-title-row">
+              <text class="account-pins-title">置顶分类</text>
+              <text class="account-pins-count">{{ pinnedAccountCategoryIds.length }} / {{ maxPinnedAccountCategories }}</text>
+            </view>
+            <view class="account-pins-manage" role="button" :aria-pressed="pinMode" @tap="togglePinMode">
+              <text class="account-pins-action-icon" aria-hidden="true">{{ pinMode ? '' : '' }}</text>
+              <text class="account-pins-action-label">{{ pinMode ? '完成' : pinnedAccountCategoryIds.length == 0 ? '添加' : '管理置顶' }}</text>
+            </view>
+          </view>
+          <view v-if="pinnedCategories.length > 0" class="account-pins-grid">
+            <view v-for="(category, index) in pinnedCategories" :key="category.id" class="account-pin-card"
+              :class="!pinMode && selectedId == category.id ? 'account-pin-card-selected' : ''"
+              :style="{ marginRight: index % 4 == 3 ? '0rpx' : '2%' }"
+              role="button" :aria-label="pinMode ? '移除置顶：' + category.name : category.name"
+              :aria-pressed="!pinMode && selectedId == category.id" @tap="activatePinnedCategory(category)">
+              <text class="account-category-glyph" :style="{ color: category.color }" aria-hidden="true">{{ category.icon }}</text>
+              <text class="account-pin-name">{{ category.name }}</text>
+              <text v-if="pinMode" class="account-pin-remove" aria-hidden="true"></text>
+            </view>
+          </view>
+          <text v-if="pinMode || pinnedCategories.length == 0" class="account-pins-hint">{{ pinHint }}</text>
+        </view>
+
+        <scroll-view class="account-categories-scroll" direction="vertical">
+          <text class="account-categories-list-title">全部分类</text>
+          <view class="account-categories-grid">
+            <view v-for="(category, index) in accountCategories" :key="category.id"
+              class="account-category-card"
+              :class="!pinMode && selectedId == category.id ? 'account-category-card-selected' : ''"
+              :style="{ marginRight: index % 2 == 0 ? '2%' : '0rpx' }"
+              role="button" :aria-label="categoryCardLabel(category)"
+              :aria-disabled="pinMode && pinnedAccountCategoryIds.includes(category.id)"
+              :aria-pressed="!pinMode && selectedId == category.id" @tap="activateListCategory(category)">
+              <view v-if="!pinMode && !editMode && selectedId == category.id"
+                class="account-category-selection-accent" aria-hidden="true" />
+              <view class="account-category-badge"
+                :class="!pinMode && selectedId == category.id ? 'account-category-badge-selected' : ''">
+                <text class="account-category-glyph" :style="{ color: category.color }" aria-hidden="true">{{ category.icon }}</text>
+              </view>
+              <view class="account-category-copy">
+                <text class="account-category-name"
+                  :class="!pinMode && selectedId == category.id ? 'account-category-name-selected' : ''">{{ category.name }}</text>
+                <text v-if="(category.subtitle ?? '').length > 0" class="account-category-subtitle">{{ category.subtitle }}</text>
+              </view>
+              <text v-if="pinMode" class="account-category-indicator"
+                :class="pinnedAccountCategoryIds.includes(category.id) ? 'account-category-pin-added' : ''"
+                aria-hidden="true">{{ pinnedAccountCategoryIds.includes(category.id) ? '' : '' }}</text>
+              <text v-else-if="editMode" class="account-category-indicator" aria-hidden="true"></text>
+              <view v-else-if="selectedId == category.id" class="account-category-selected-mark" aria-hidden="true">
+                <view class="account-category-check-disc">
+                  <text class="account-category-selected-check"></text>
+                </view>
+                <text class="account-category-selected-label">已选</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+
+        <view class="account-categories-footer">
+          <action-bar row safe-area>
+            <action-btn label="取消" icon="" variant="secondary" :weight="4" :disabled="returning" @press="cancelSelection" />
+            <action-btn label="确认选择" icon="" :weight="6" spaced :disabled="returning" @press="confirmSelection" />
+          </action-bar>
+        </view>
+      </view>
+
+      <cl-popup v-model="editorOpen" direction="bottom" size="78%" :show-header="false" :enable-portal="false"
+        :swipe-close="false" @close="cancelEditorDrag">
+        <view class="account-category-editor" role="dialog" aria-modal="true" :aria-label="editorTitle">
+          <view class="account-category-drag-area" role="button" aria-label="下滑关闭分类编辑"
+            @tap.stop="closeEditor" @touchstart.stop="startEditorDrag" @touchmove.stop.prevent
+            @touchend.stop="finishEditorDrag" @touchcancel.stop="cancelEditorDrag">
+            <view class="account-category-drag-bar" aria-hidden="true" />
+          </view>
+          <view class="account-category-editor-header">
+            <text class="account-category-editor-title">{{ editorTitle }}</text>
+            <nav-action icon="" label="关闭分类编辑" background-color="#edeef0" @press="closeEditor" />
+          </view>
+
+          <scroll-view class="account-category-editor-scroll" direction="vertical">
+            <view class="account-category-editor-fields">
+              <text class="account-category-field-label">分类名称</text>
+              <input class="account-category-input" v-model="categoryName" :maxlength="16"
+                placeholder="例如：交通卡、旅行基金" aria-label="分类名称" @input="editorError = ''" />
+
+              <text class="account-category-field-label">分类副标题（选填）</text>
+              <input class="account-category-input" v-model="categorySubtitle" :maxlength="20"
+                placeholder="例如：日常通勤支出" aria-label="分类副标题" />
+
+              <text class="account-category-field-label">分类图标</text>
+              <view class="account-category-icon-grid">
+                <view v-for="option in accountIcons" :key="option.glyph" class="account-category-icon-cell"
+                  role="button" :aria-label="option.name" :aria-pressed="categoryIcon == option.glyph"
+                  @tap="categoryIcon = option.glyph">
+                  <view class="account-category-icon-choice"
+                    :class="categoryIcon == option.glyph ? 'account-category-icon-chosen' : ''">
+                    <text class="account-category-glyph"
+                      :style="{ color: categoryIcon == option.glyph ? categoryColor : '#54615c' }"
+                      aria-hidden="true">{{ option.glyph }}</text>
+                  </view>
+                </view>
+              </view>
+
+              <text class="account-category-field-label">图标颜色</text>
+              <view class="account-category-colors">
+                <view v-for="option in accountColors" :key="option.color" class="account-category-color-cell"
+                  role="button" :aria-label="option.name" :aria-pressed="categoryColor == option.color"
+                  @tap="categoryColor = option.color">
+                  <view class="account-category-color" :style="{ backgroundColor: option.color }">
+                    <text v-if="categoryColor == option.color" class="account-category-color-check"
+                      aria-hidden="true"></text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </scroll-view>
+
+          <view class="account-category-editor-footer">
+            <text v-if="editorError.length > 0" class="account-category-error">{{ editorError }}</text>
+            <action-bar>
+              <action-btn label="保存分类" icon="" @press="saveCategory" />
+            </action-bar>
+          </view>
+        </view>
+      </cl-popup>
+    </view>
+  </cl-page>
+</template>
+
+<script setup lang="uts">
+import { computed, ref } from 'vue';
+import { onLoad } from '@dcloudio/uni-app';
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import NavAction from '@/components/nav-action.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import { accountCategorySelection, accountColors, accountIcons, defaultAccountCategoryId, defaultAccountColor, maxPinnedAccountCategories, type AccountCategory } from '@/services/account-categories';
+import { accountCategories, findAccountCategory, loadLedger, pinnedAccountCategoryIds, saveAccountCategory, setAccountCategoryPinned } from '@/services/ledger';
+import { goBack } from '@/services/screen';
+
+loadLedger();
+
+const selectedId = ref(defaultAccountCategoryId);
+const returning = ref(false);
+const editMode = ref(false);
+const pinMode = ref(false);
+const pinnedCategories = computed((): AccountCategory[] => {
+  const categories: AccountCategory[] = [];
+  for (const id of pinnedAccountCategoryIds.value) {
+    const category = findAccountCategory(id);
+    if (category != null) categories.push(category);
+  }
+  return categories;
+});
+const pinHint = computed((): string => {
+  const count = pinnedCategories.value.length;
+  if (!pinMode.value) return '还没有置顶分类';
+  if (count == 0) return '点下方分类，添加到置顶区';
+  if (count >= maxPinnedAccountCategories) return '已达到上限，点置顶图标可移除';
+  return '点下方分类追加，点置顶图标移除';
+});
+const editorOpen = ref(false);
+const editingId = ref('');
+const categoryName = ref('');
+const categorySubtitle = ref('');
+const categoryIcon = ref('');
+const categoryColor = ref(defaultAccountColor);
+const editorError = ref('');
+const editorTitle = computed((): string => editingId.value.length > 0 ? '编辑账户分类' : '新增账户分类');
+const editorSwipeThreshold = uni.rpx2px(56);
+let draggingEditor = false;
+let editorDragStartX = 0;
+let editorDragStartY = 0;
+let pickingForAccount = false;
+
+onLoad(options => {
+  if (options == null) return;
+  pickingForAccount = options['pick'] == '1';
+  const id = options['categoryId'] ?? '';
+  if (findAccountCategory(id) != null) selectedId.value = id;
+});
+
+function toggleEditMode() {
+  pinMode.value = false;
+  editMode.value = !editMode.value;
+}
+
+function togglePinMode() {
+  editMode.value = false;
+  pinMode.value = !pinMode.value;
+}
+
+function categoryCardLabel(category: AccountCategory): string {
+  const subtitle = category.subtitle ?? '';
+  const label = subtitle.length > 0 ? category.name + '，' + subtitle : category.name;
+  if (pinMode.value) {
+    return (pinnedAccountCategoryIds.value.includes(category.id) ? '已置顶：' : '置顶：') + label;
+  }
+  return editMode.value ? '编辑' + label : label;
+}
+
+function activateListCategory(category: AccountCategory) {
+  if (!pinMode.value) {
+    activateCategory(category);
+    return;
+  }
+  if (pinnedAccountCategoryIds.value.includes(category.id)) return;
+  if (pinnedAccountCategoryIds.value.length >= maxPinnedAccountCategories) {
+    uni.showToast({ title: '最多置顶 ' + maxPinnedAccountCategories.toString() + ' 个分类', icon: 'none' });
+    return;
+  }
+  updatePin(category.id, true);
+}
+
+function activatePinnedCategory(category: AccountCategory) {
+  if (pinMode.value) updatePin(category.id, false);
+  else activateCategory(category);
+}
+
+function updatePin(id: string, pinned: boolean) {
+  if (!setAccountCategoryPinned(id, pinned)) {
+    uni.showToast({ title: '保存失败，请重试', icon: 'none' });
+  }
+}
+
+function openEditor(category: AccountCategory | null) {
+  editingId.value = category?.id ?? '';
+  categoryName.value = category?.name ?? '';
+  categorySubtitle.value = category?.subtitle ?? '';
+  categoryIcon.value = category?.icon ?? '';
+  categoryColor.value = category?.color ?? defaultAccountColor;
+  editorError.value = '';
+  editorOpen.value = true;
+}
+
+function closeEditor() {
+  cancelEditorDrag();
+  if (!editorOpen.value) return;
+  uni.hideKeyboard();
+  editorOpen.value = false;
+}
+
+function startEditorDrag(event: UniTouchEvent) {
+  draggingEditor = editorOpen.value && event.touches.length == 1;
+  if (!draggingEditor) return;
+  const touch = event.touches[0];
+  editorDragStartX = touch.clientX;
+  editorDragStartY = touch.clientY;
+}
+
+function cancelEditorDrag() {
+  draggingEditor = false;
+}
+
+function finishEditorDrag(event: UniTouchEvent) {
+  if (!draggingEditor) return;
+  cancelEditorDrag();
+  if (event.touches.length > 0 || event.changedTouches.length != 1) return;
+  const touch = event.changedTouches[0];
+  const distanceDown = touch.clientY - editorDragStartY;
+  const distanceAcross = Math.abs(touch.clientX - editorDragStartX);
+  if (distanceDown >= editorSwipeThreshold && distanceDown > distanceAcross) closeEditor();
+}
+
+function activateCategory(category: AccountCategory) {
+  if (editMode.value) openEditor(category);
+  else selectedId.value = category.id;
+}
+
+function saveCategory() {
+  if (!editorOpen.value) return;
+  const name = categoryName.value.trim();
+  if (name.length == 0) {
+    editorError.value = '请输入分类名称';
+    return;
+  }
+  const id = editingId.value.length > 0 ? editingId.value : 'custom-' + Date.now().toString();
+  if (accountCategories.value.some((item: AccountCategory): boolean =>
+    item.id != id && item.name.toLowerCase() == name.toLowerCase()
+  )) {
+    editorError.value = '这个分类名称已存在';
+    return;
+  }
+  const category: AccountCategory = { id, name, subtitle: categorySubtitle.value.trim(), icon: categoryIcon.value, color: categoryColor.value };
+  if (!saveAccountCategory(category)) {
+    editorError.value = '保存失败，请重试';
+    return;
+  }
+  closeEditor();
+}
+
+function cancelSelection() {
+  if (editorOpen.value) {
+    closeEditor();
+    return;
+  }
+  returnToAccount('');
+}
+
+function confirmSelection() {
+  if (findAccountCategory(selectedId.value) != null) returnToAccount(selectedId.value);
+}
+
+function returnToAccount(id: string) {
+  if (returning.value) return;
+  if (getCurrentPages().length <= 1) {
+    goBack();
+    return;
+  }
+  returning.value = true;
+  if (pickingForAccount) accountCategorySelection.value = id;
+  uni.navigateBack({
+    fail: () => {
+      if (pickingForAccount) accountCategorySelection.value = '';
+      returning.value = false;
+      uni.showToast({ title: '无法返回上一页，请重试', icon: 'none' });
+    }
+  });
+}
+</script>
+
+<style>
+.account-categories-page {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: 0;
+  align-items: center;
+  background-color: #f8f9fb;
+}
+
+.account-categories-panel { display: flex; flex: 1; width: 100%; max-width: 750rpx; flex-direction: column; }
+.account-categories-scroll { flex: 1; min-height: 0; }
+.account-categories-list-title { margin: 4rpx 24rpx 0; font-size: 28rpx; line-height: 38rpx; font-weight: 600; color: #191c1e; }
+.account-categories-grid { display: flex; flex-direction: row; flex-wrap: wrap; padding: 12rpx 24rpx 24rpx; }
+
+.account-pins {
+  display: flex;
+  flex-direction: column;
+  margin: 16rpx 24rpx;
+  padding: 12rpx 16rpx 16rpx;
+  flex-shrink: 0;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+}
+
+.account-pins-heading, .account-pins-title-row, .account-pins-manage {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.account-pins-heading { justify-content: space-between; }
+.account-pins-title { font-size: 28rpx; line-height: 38rpx; font-weight: 600; color: #191c1e; }
+.account-pins-count { margin-left: 12rpx; font-size: 24rpx; line-height: 34rpx; color: #54615c; }
+.account-pins-manage { min-height: 64rpx; padding: 0 12rpx; border-radius: 16rpx; background-color: #e4f1e9; }
+.account-pins-action-icon { margin-right: 4rpx; font-family: LedgerSymbols; font-size: 28rpx; line-height: 34rpx; color: #006a42; }
+.account-pins-action-label { font-size: 24rpx; line-height: 34rpx; font-weight: 600; color: #006a42; }
+.account-pins-grid { display: flex; flex-direction: row; flex-wrap: wrap; }
+
+.account-pin-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 23.5%;
+  margin-top: 12rpx;
+  min-height: 96rpx;
+  padding: 8rpx 6rpx;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #f2f4f6;
+  border-radius: 16rpx;
+  background-color: #f2f4f6;
+}
+
+.account-pin-card-selected { background-color: #e4f1e9; border-color: #006a42; }
+.account-pin-name { width: 100%; color: #3d4a41; font-size: 22rpx; line-height: 30rpx; text-align: center; lines: 1; text-overflow: ellipsis; }
+.account-pin-remove { position: absolute; top: 2rpx; right: 4rpx; font-family: LedgerSymbols; font-size: 24rpx; line-height: 28rpx; color: #a82f34; }
+.account-pins-hint { margin-top: 8rpx; color: #54615c; font-size: 24rpx; line-height: 34rpx; }
+
+.account-category-card {
+  position: relative;
+  width: 49%;
+  min-height: 104rpx;
+  margin-bottom: 16rpx;
+  padding: 16rpx 12rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 2rpx solid #eef0ee;
+  border-radius: 22rpx;
+  background-color: #ffffff;
+}
+
+.account-category-card-selected {
+  background-color: #e4f1e9;
+  background-image: linear-gradient(to right bottom, #dcefe4, #f6fbf8);
+  border-color: #74a88d;
+  box-shadow: 0rpx 4rpx 14rpx rgba(0, 106, 66, 0.12);
+}
+
+.account-category-selection-accent {
+  position: absolute;
+  top: 20rpx;
+  bottom: 20rpx;
+  left: 3rpx;
+  width: 5rpx;
+  border-radius: 3rpx;
+  background-color: #006a42;
+}
+
+.account-category-badge {
+  width: 62rpx;
+  height: 62rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  background-color: #f2f4f6;
+}
+
+.account-category-badge-selected { background-color: #c9e5d5; }
+.account-category-glyph, .account-category-indicator, .account-category-color-check, .account-category-selected-check {
+  font-family: LedgerSymbols;
+}
+.account-category-glyph { font-size: 34rpx; line-height: 40rpx; }
+.account-category-copy { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.account-category-name { font-size: 26rpx; line-height: 36rpx; color: #191c1e; }
+.account-category-name-selected { color: #005232; font-weight: 600; }
+.account-category-subtitle { margin-top: 2rpx; font-size: 22rpx; line-height: 30rpx; color: #54615c; }
+.account-category-indicator { margin-left: 6rpx; flex-shrink: 0; font-size: 28rpx; line-height: 36rpx; color: #006a42; }
+.account-category-pin-added { color: #54615c; }
+
+.account-category-selected-mark {
+  display: flex;
+  flex-direction: row;
+  min-height: 36rpx;
+  margin-left: 8rpx;
+  padding: 4rpx 8rpx 4rpx 5rpx;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  background-color: #006a42;
+}
+
+.account-category-check-disc {
+  display: flex;
+  width: 22rpx;
+  height: 22rpx;
+  margin-right: 5rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11rpx;
+  background-color: #eaf7ef;
+}
+
+.account-category-selected-check { color: #005232; font-size: 17rpx; line-height: 22rpx; }
+.account-category-selected-label { color: #ffffff; font-size: 20rpx; line-height: 26rpx; font-weight: 600; }
+
+.account-categories-footer {
+  padding: 16rpx 24rpx 0;
+  flex-shrink: 0;
+  border-top: 2rpx solid #eef0ee;
+  background-color: #ffffff;
+}
+
+.account-category-editor {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: 750rpx;
+  align-self: center;
+  padding: 0 24rpx 16rpx;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.account-category-drag-area {
+  display: flex;
+  width: 176rpx;
+  height: 44rpx;
+  flex-shrink: 0;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.account-category-drag-bar {
+  width: 72rpx;
+  height: 7rpx;
+  border-radius: 4rpx;
+  background-color: #b9bfbc;
+}
+
+.account-category-editor-header { display: flex; flex-direction: row; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.account-category-editor-title { font-size: 32rpx; line-height: 42rpx; font-weight: 600; color: #191c1e; }
+.account-category-editor-scroll { flex: 1; min-height: 0; }
+.account-category-editor-fields { padding-bottom: 16rpx; }
+.account-category-editor-footer { flex-shrink: 0; padding-top: 12rpx; }
+
+.account-category-field-label {
+  margin-top: 16rpx;
+  margin-bottom: 8rpx;
+  font-size: 26rpx;
+  line-height: 36rpx;
+  font-weight: 600;
+  color: #3d4a41;
+}
+
+.account-category-input {
+  height: 76rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  border-radius: 16rpx;
+  background-color: #f2f4f6;
+  font-size: 28rpx;
+  color: #191c1e;
+}
+
+.account-category-icon-grid { display: flex; flex-direction: row; flex-wrap: wrap; }
+.account-category-icon-cell { width: 16.6%; height: 72rpx; align-items: center; justify-content: center; }
+.account-category-icon-choice {
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  background-color: #f2f4f6;
+}
+.account-category-icon-chosen { background-color: #d8e6df; }
+.account-category-colors { display: flex; flex-direction: row; }
+.account-category-color-cell { flex: 1; height: 64rpx; align-items: center; justify-content: center; }
+.account-category-color { width: 48rpx; height: 48rpx; align-items: center; justify-content: center; border-radius: 24rpx; }
+.account-category-color-check { font-size: 26rpx; line-height: 32rpx; color: #ffffff; }
+.account-category-error { margin-bottom: 12rpx; font-size: 24rpx; line-height: 34rpx; color: #a82f34; }
+</style>

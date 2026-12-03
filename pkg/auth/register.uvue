@@ -1,438 +1,529 @@
 <!-- 注册用户: reconstructed from design _34. Native components, no embedded HTML. -->
 <template>
-<page-shell>
-<view class="screen"><nav-bar title="注册用户" show-back :auto-back="false" @back="tap(0)"></nav-bar>
-<view class="page-body-pad-flex"><view class="stack-pad-xs"><view class="section-card"><view class="ledger-stack"><text class="register-num">注册用户</text>
-<text class="text-sm-muted-sm">加入 小小记账，开启纯粹自律的资产管理体验</text></view></view>
-<view class="section-card" data-design-id="registerForm"><view class="ledger-stack"><view class="register-row-ctr"><view class="inline-row" @tap.stop="tap(1)" :style="choiceStyle(&quot;s34-19&quot;, '用户昵称 *')"><text class="ledger-text-small">用户昵称</text>
-<text class="register-sm-danger">*</text></view>
-<text class="text-sm-muted" data-design-id="charCount">{{ field0.length + '/12' }}</text></view>
-<view class="register-panel"><text class="register-icon"></text>
-<input class="input-primary-body" v-model="field0" placeholder="怎么称呼您（如：摄影生活家）" :maxlength="12" placeholder-class="placeholder" data-field="nickname" data-design-id="nickname" /></view></view>
-<view class="ledger-form-field"><view class="register-row-ctr"><view class="inline-row" @tap.stop="tap(2)" :style="choiceStyle(&quot;s34-32&quot;, '手机号码 *')"><text class="ledger-text-small">手机号码</text>
-<text class="register-sm-danger">*</text></view>
-<text class="text-sm-muted">仅用于安全验证</text></view>
-<view class="register-panel"><view class="register-row-space"><text class="icon-lg-muted"></text>
-<text class="register-number">+86</text>
-<text class="register-icon-base"></text></view>
-<input class="register-phone" v-model="field1" placeholder="请输入11位中国大陆手机号" :maxlength="11" type="number" placeholder-class="placeholder" data-field="phone" data-design-id="phone" /></view></view>
-<view class="ledger-form-field"><view class="register-row-ctr"><view class="inline-row" @tap.stop="tap(3)" :style="choiceStyle(&quot;s34-50&quot;, '安全验证码 *')"><text class="ledger-text-small">安全验证码</text>
-<text class="register-sm-danger">*</text></view></view>
-<view class="register-panel-mt"><text class="register-icon"></text>
-<input class="register-sms-code" v-model="field2" placeholder="请输入 6 位验证码" :maxlength="6" placeholder-class="placeholder" data-field="smsCode" data-design-id="smsCode" />
-<view class="register-code-btn" @tap.stop="tap(4)" data-design-id="codeBtn"><text class="text-sm-white-ctr">获取验证码</text></view></view></view>
-<view class="ledger-form-field"><view class="register-row-ctr"><view class="ledger-wrapped-row" @tap.stop="tap(5)" :style="choiceStyle(&quot;s34-63&quot;, '电子邮箱 (备用资产凭证)')"><text class="register-email">电子邮箱 (备用资产凭证)</text></view></view>
-<view class="register-panel"><text class="register-icon"></text>
-<input class="input-primary-body" v-model="field3" placeholder="用于接收账单月报与资产恢复" :maxlength="140" placeholder-class="placeholder" data-field="email" data-design-id="email" /></view></view>
-<view class="ledger-form-field"><view class="register-row-ctr"><view class="inline-row" @tap.stop="tap(6)" :style="choiceStyle(&quot;s34-71&quot;, '设置登录密码 *')"><text class="ledger-text-small">设置登录密码</text>
-<text class="register-sm-danger">*</text></view>
-<view class="ledger-wrapped-row" v-if="false" data-design-id="pwdStrongBadge"><text class="icon-base-accent"></text>
-<text class="register-pwd-label">已输入强密码</text></view></view>
-<view class="register-panel"><text class="register-icon"></text>
-<input class="register-phone" v-model="field4" placeholder="8-20位字符，包含字母与数字" :maxlength="140" :password="!passwordVisible" placeholder-class="placeholder" data-field="password" data-design-id="password" />
-<view class="register-row" @tap.stop="tap(7)"><text class="icon-muted" data-design-id="pwdEyeIcon"></text></view></view>
-<view class="register-stack-mt"><view class="ledger-wrap"><view class="register-bar-weak" data-design-id="barWeak"></view>
-<view class="register-bar-weak" data-design-id="barMedium"></view>
-<view class="register-bar" data-design-id="barStrong"></view></view>
-<view class="register-row-a"><text class="text-cap-muted" data-design-id="strengthText">安全强度：待输入</text>
-<text class="text-cap-muted">建议：字母+数字组合</text></view></view></view>
-<view class="register-stack-off"><view class="row-top-aligned" @tap.stop="tap(10)"><app-check v-model="toggle0" style="display: none;" data-design-id="agreementCheck" />
-<view class="signup-check" data-design-id="customCheckbox"><text class="icon-base-white"></text></view>
-<view class="register-stack"><text class="register-sm-gray">我已认真阅读并同意</text>
-<view class="ledger-wrapped-row" @tap.stop="tap(8)"><text class="register-sm-accent">《拾账记用户协议》</text></view>
-<text class="register-sm-gray">与</text>
-<view class="ledger-wrapped-row" @tap.stop="tap(9)"><text class="register-sm-accent">《隐私保护指引》</text></view>
-</view></view></view>
-<view class="register-stack-off"><action-bar>
-	<action-btn label="注册并开启记账之旅" end-icon="" design-id="submitBtn" @press="tap(11)" />
-</action-bar></view></view>
-<view class="register-sign-btn" @tap.stop="tap(13)"><text class="register-muted">已有账号？</text>
-<view class="register-sign-a" @tap.stop="tap(12)"><text class="register-sign-in">去登录</text>
-<text class="icon-ctr-base"></text></view></view>
-<view class="register-stack-ctr"><view class="inline-row"></view></view></view></view></view>
-</page-shell>
+	<page-shell>
+		<view class="screen">
+			<nav-bar title="注册用户" show-back :auto-back="false" @back="tap(0)"></nav-bar>
+			<view class="page-body-pad-flex">
+				<view class="stack-pad-xs">
+					<view class="section-card">
+						<view class="ledger-stack"><text class="register-num">注册用户</text>
+							<text class="text-sm-muted-sm">加入 拾账记，开启纯粹省钱的资产管理体验</text>
+						</view>
+					</view>
+					<view class="section-card" data-design-id="registerForm">
+						<view class="ledger-stack">
+							<view class="register-row-ctr">
+								<view class="inline-row" @tap.stop="tap(1)"
+									:style="choiceStyle(&quot;s34-19&quot;, '用户昵称 *')"><text
+										class="ledger-text-small">用户昵称</text>
+									<text class="register-sm-danger">*</text>
+								</view>
+								<text class="text-sm-muted"
+									data-design-id="charCount">{{ field0.length + '/12' }}</text>
+							</view>
+							<view class="register-panel"><text class="register-icon"></text>
+								<input class="input-primary-body" v-model="field0" placeholder="怎么称呼您（如：摄影生活家）"
+									:maxlength="12" placeholder-class="placeholder" data-field="nickname"
+									data-design-id="nickname" />
+							</view>
+						</view>
+						<view class="ledger-form-field">
+							<view class="register-row-ctr">
+								<view class="inline-row" @tap.stop="tap(2)"
+									:style="choiceStyle(&quot;s34-32&quot;, '手机号码 *')"><text
+										class="ledger-text-small">手机号码</text>
+									<text class="register-sm-danger">*</text>
+								</view>
+								<text class="text-sm-muted">仅用于安全验证</text>
+							</view>
+							<view class="register-panel">
+								<view class="register-row-space"><text class="icon-lg-muted"></text>
+									<text class="register-number">+86</text>
+									<text class="register-icon-base"></text>
+								</view>
+								<input class="register-phone" v-model="field1" placeholder="请输入11位中国大陆手机号"
+									:maxlength="11" type="number" placeholder-class="placeholder" data-field="phone"
+									data-design-id="phone" />
+							</view>
+						</view>
+						<view class="ledger-form-field">
+							<view class="register-row-ctr">
+								<view class="inline-row" @tap.stop="tap(3)"
+									:style="choiceStyle(&quot;s34-50&quot;, '安全验证码 *')"><text
+										class="ledger-text-small">安全验证码</text>
+									<text class="register-sm-danger">*</text>
+								</view>
+							</view>
+							<view class="register-panel-mt"><text class="register-icon"></text>
+								<input class="register-sms-code" v-model="field2" placeholder="请输入 6 位验证码"
+									:maxlength="6" placeholder-class="placeholder" data-field="smsCode"
+									data-design-id="smsCode" />
+								<view class="register-code-btn" @tap.stop="tap(4)" data-design-id="codeBtn"><text
+										class="text-sm-white-ctr">获取验证码</text></view>
+							</view>
+						</view>
+						<view class="ledger-form-field">
+							<view class="register-row-ctr">
+								<view class="ledger-wrapped-row" @tap.stop="tap(5)"
+									:style="choiceStyle(&quot;s34-63&quot;, '电子邮箱 (备用资产凭证)')"><text
+										class="register-email">电子邮箱 (备用资产凭证)</text></view>
+							</view>
+							<view class="register-panel"><text class="register-icon"></text>
+								<input class="input-primary-body" v-model="field3" placeholder="用于接收账单月报与资产恢复"
+									:maxlength="140" placeholder-class="placeholder" data-field="email"
+									data-design-id="email" />
+							</view>
+						</view>
+						<view class="ledger-form-field">
+							<view class="register-row-ctr">
+								<view class="inline-row" @tap.stop="tap(6)"
+									:style="choiceStyle(&quot;s34-71&quot;, '设置登录密码 *')"><text
+										class="ledger-text-small">设置登录密码</text>
+									<text class="register-sm-danger">*</text>
+								</view>
+								<view class="ledger-wrapped-row" v-if="false" data-design-id="pwdStrongBadge"><text
+										class="icon-base-accent"></text>
+									<text class="register-pwd-label">已输入强密码</text>
+								</view>
+							</view>
+							<view class="register-panel"><text class="register-icon"></text>
+								<input class="register-phone" v-model="field4" placeholder="8-20位字符，包含字母与数字"
+									:maxlength="140" :password="!passwordVisible" placeholder-class="placeholder"
+									data-field="password" data-design-id="password" />
+								<view class="register-row" @tap.stop="tap(7)"><text class="icon-muted"
+										data-design-id="pwdEyeIcon"></text></view>
+							</view>
+							<view class="register-stack-mt">
+								<view class="ledger-wrap">
+									<view class="register-bar-weak" data-design-id="barWeak"></view>
+									<view class="register-bar-weak" data-design-id="barMedium"></view>
+									<view class="register-bar" data-design-id="barStrong"></view>
+								</view>
+								<view class="register-row-a"><text class="text-cap-muted"
+										data-design-id="strengthText">安全强度：待输入</text>
+									<text class="text-cap-muted">建议：字母+数字组合</text>
+								</view>
+							</view>
+						</view>
+						<view class="register-agreement">
+							<view class="register-agreement-check">
+								<app-check v-model="toggle0" rounded role="checkbox" aria-label="同意用户协议与隐私保护指引"
+									:aria-checked="toggle0" data-design-id="agreementCheck" />
+							</view>
+							<view class="register-agreement-copy">
+								<text class="register-sm-gray" @tap.stop="toggle0 = !toggle0">我已认真阅读并同意</text>
+								<view class="register-agreement-links">
+									<text class="register-sm-accent" @tap.stop="tap(8)">《拾账记用户协议》</text>
+									<view class="inline-row">
+										<text class="register-sm-gray">与</text>
+										<text class="register-sm-accent" @tap.stop="tap(9)">《隐私保护指引》</text>
+									</view>
+								</view>
+							</view>
+						</view>
+						<view class="register-stack-off"><action-bar>
+								<action-btn label="注册并开启记账之旅" end-icon="" design-id="submitBtn" @press="tap(10)" />
+							</action-bar></view>
+					</view>
+					<view class="register-sign-btn" @tap.stop="tap(12)"><text class="register-muted">已有账号？</text>
+						<view class="register-sign-a" @tap.stop="tap(11)"><text class="register-sign-in">去登录</text>
+							<text class="icon-ctr-base"></text>
+						</view>
+					</view>
+					<view class="register-stack-ctr">
+						<view class="inline-row"></view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</page-shell>
 </template>
 <script setup lang="uts">
-import ActionBar from '@/components/action-bar.uvue';
-import ActionBtn from '@/components/action-btn.uvue';
-import AppCheck from '@/components/app-check.uvue';
-import NavBar from '@/components/nav-bar.uvue';
-import PageShell from '@/components/page-shell.uvue';
-import { ref, computed, onMounted } from 'vue';
-import { useLedgerScreen } from '@/services/screen';
-import BillList from '@/components/bill-list.uvue';
-import AddList from '@/components/add-list.uvue';
-import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
-const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(34);
+	import ActionBar from '@/components/action-bar.uvue';
+	import ActionBtn from '@/components/action-btn.uvue';
+	import AppCheck from '@/components/app-check.uvue';
+	import NavBar from '@/components/nav-bar.uvue';
+	import PageShell from '@/components/page-shell.uvue';
+	import { ref, computed, onMounted } from 'vue';
+	import { useLedgerScreen } from '@/services/screen';
+	import BillList from '@/components/bill-list.uvue';
+	import AddList from '@/components/add-list.uvue';
+	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
+	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(34);
 
-function formatMoney(value: number): string { return money(value); }
-const field0 = ref("");
-const field1 = ref("");
-const field2 = ref("");
-const field3 = ref("");
-const field4 = ref("");
-const toggle0 = ref(true);
-onMounted(() => {
- const raw = uni.getStorageSync('little-ledger.screen.34');
- if (typeof raw == 'string' && raw.length > 0) {
- try { const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
- if (typeof values["nickname"] == 'string') field0.value = values["nickname"] as string;
-if (typeof values["phone"] == 'string') field1.value = values["phone"] as string;
-if (typeof values["smsCode"] == 'string') field2.value = values["smsCode"] as string;
-if (typeof values["email"] == 'string') field3.value = values["email"] as string;
-if (typeof values["password"] == 'string') field4.value = values["password"] as string;
- if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
- } catch (_) {}
- }
-});
-const actions: string[] = ["back","choice:s34-19:用户昵称 *","choice:s34-32:手机号码 *","choice:s34-50:安全验证码 *","code","choice:s34-63:电子邮箱 (备用资产凭证)","choice:s34-71:设置登录密码 *","password","go:4","go:41","go:4","register","go:33","go:33"];
-const labels: string[] = ["","用户昵称 *","手机号码 *","安全验证码 *","获取验证码","电子邮箱 (备用资产凭证)","设置登录密码 *","","《拾账记用户协议》","《隐私保护指引》","我已认真阅读并同意 《拾账记用户协议》 与 《隐私保护指引》","注册并开启记账之旅","去登录","已有账号？ 去登录"];
-function tap(index: number) {
-  const values = { "nickname": field0.value, "phone": field1.value, "smsCode": field2.value, "email": field3.value, "password": field4.value, "toggle0": toggle0.value.toString() };
-  dispatch(actions[index], labels[index], values);
-}
+	function formatMoney(value : number) : string { return money(value); }
+	const field0 = ref("");
+	const field1 = ref("");
+	const field2 = ref("");
+	const field3 = ref("");
+	const field4 = ref("");
+	const toggle0 = ref(true);
+	onMounted(() => {
+		const raw = uni.getStorageSync('little-ledger.screen.34');
+		if (typeof raw == 'string' && raw.length > 0) {
+			try {
+				const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
+				if (typeof values["nickname"] == 'string') field0.value = values["nickname"] as string;
+				if (typeof values["phone"] == 'string') field1.value = values["phone"] as string;
+				if (typeof values["smsCode"] == 'string') field2.value = values["smsCode"] as string;
+				if (typeof values["email"] == 'string') field3.value = values["email"] as string;
+				if (typeof values["password"] == 'string') field4.value = values["password"] as string;
+				if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
+			} catch (_) { }
+		}
+	});
+	const actions : string[] = ["back", "choice:s34-19:用户昵称 *", "choice:s34-32:手机号码 *", "choice:s34-50:安全验证码 *", "code", "choice:s34-63:电子邮箱 (备用资产凭证)", "choice:s34-71:设置登录密码 *", "password", "go:4", "go:41", "register", "go:33", "go:33"];
+	const labels : string[] = ["", "用户昵称 *", "手机号码 *", "安全验证码 *", "获取验证码", "电子邮箱 (备用资产凭证)", "设置登录密码 *", "", "《拾账记用户协议》", "《隐私保护指引》", "注册并开启记账之旅", "去登录", "已有账号？ 去登录"];
+	function tap(index : number) {
+		const values = { "nickname": field0.value, "phone": field1.value, "smsCode": field2.value, "email": field3.value, "password": field4.value, "toggle0": toggle0.value.toString() };
+		dispatch(actions[index], labels[index], values);
+	}
 </script>
 
 
 <style>
-.register-num {
-  color: rgb(25, 28, 30);
-  font-size: 40rpx;
-  font-weight: 600;
-  font-family: LedgerNumbers;
-  line-height: 52rpx;
-  letter-spacing: -2rpx;
-  text-align: left;
-  flex-shrink: 1;
-}
+	.register-num {
+		color: rgb(25, 28, 30);
+		font-size: 40rpx;
+		font-weight: 600;
+		font-family: LedgerNumbers;
+		line-height: 52rpx;
+		letter-spacing: -2rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
 
-.register-row-ctr {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  align-items: center;
-  justify-content: space-between;
-  padding-right: 4rpx;
-  padding-left: 4rpx;
-}
+	.register-row-ctr {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding-right: 4rpx;
+		padding-left: 4rpx;
+	}
 
-.register-sm-danger {
-  margin-left: 8rpx;
-  color: rgb(168, 47, 52);
-  font-size: 26rpx;
-  font-weight: 400;
-  font-family: sans-serif;
-  line-height: 34rpx;
-  text-align: left;
-  flex-shrink: 1;
-}
+	.register-sm-danger {
+		margin-left: 8rpx;
+		color: rgb(168, 47, 52);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
 
-.register-panel {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  position: relative;
-  align-items: center;
-  padding: 20rpx 24rpx;
-  margin-top: 8rpx;
-  background-color: rgb(242, 244, 246);
-  border-radius: 24rpx;
-}
+	.register-panel {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		align-items: center;
+		padding: 20rpx 24rpx;
+		margin-top: 8rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
 
-.register-icon {
-  flex-shrink: 0;
-  margin-right: 16rpx;
-  color: rgb(84, 97, 92);
-  font-size: 38rpx;
-  font-weight: 400;
-  font-family: LedgerSymbols;
-  line-height: 38rpx;
-  text-align: left;
-}
+	.register-icon {
+		flex-shrink: 0;
+		margin-right: 16rpx;
+		color: rgb(84, 97, 92);
+		font-size: 38rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 38rpx;
+		text-align: left;
+	}
 
-.register-row-space {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  align-items: center;
-  padding-right: 20rpx;
-  margin-right: 16rpx;
-  border-right-width: 2rpx;
-  border-color: rgba(188, 202, 191, 0.3);
-}
+	.register-row-space {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		align-items: center;
+		padding-right: 20rpx;
+		margin-right: 16rpx;
+		border-right-width: 2rpx;
+		border-color: rgba(188, 202, 191, 0.3);
+	}
 
-.register-number {
-  margin-left: 8rpx;
-  color: rgb(25, 28, 30);
-  font-size: 28rpx;
-  font-weight: 400;
-  font-family: LedgerNumbers;
-  line-height: 38rpx;
-  text-align: left;
-  flex-shrink: 1;
-}
+	.register-number {
+		margin-left: 8rpx;
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: LedgerNumbers;
+		line-height: 38rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
 
-.register-icon-base {
-  margin-left: 8rpx;
-  color: rgb(84, 97, 92);
-  font-size: 30rpx;
-  font-weight: 400;
-  font-family: LedgerSymbols;
-  line-height: 30rpx;
-  text-align: left;
-  flex-shrink: 1;
-}
+	.register-icon-base {
+		margin-left: 8rpx;
+		color: rgb(84, 97, 92);
+		font-size: 30rpx;
+		font-weight: 400;
+		font-family: LedgerSymbols;
+		line-height: 30rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
 
-.register-phone {
-  width: 100%;
-  color: rgb(25, 28, 30);
-  font-size: 28rpx;
-  font-weight: 400;
-  font-family: LedgerNumbers;
-  /* #ifndef APP-ANDROID */
-  line-height: 38rpx;
-  letter-spacing: 2rpx;
-  /* #endif */
-  text-align: left;
-  flex-shrink: 1;
-  height: 44rpx;
-  min-width: 0;
-}
+	.register-phone {
+		width: 100%;
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: LedgerNumbers;
+		/* #ifndef APP-ANDROID */
+		line-height: 38rpx;
+		letter-spacing: 2rpx;
+		/* #endif */
+		text-align: left;
+		flex-shrink: 1;
+		height: 44rpx;
+		min-width: 0;
+	}
 
-.register-panel-mt {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  position: relative;
-  align-items: center;
-  padding-top: 12rpx;
-  padding-right: 12rpx;
-  padding-bottom: 12rpx;
-  padding-left: 24rpx;
-  margin-top: 8rpx;
-  background-color: rgb(242, 244, 246);
-  border-radius: 24rpx;
-}
+	.register-panel-mt {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		position: relative;
+		align-items: center;
+		padding-top: 12rpx;
+		padding-right: 12rpx;
+		padding-bottom: 12rpx;
+		padding-left: 24rpx;
+		margin-top: 8rpx;
+		background-color: rgb(242, 244, 246);
+		border-radius: 24rpx;
+	}
 
-.register-sms-code {
-  width: 100%;
-  color: rgb(25, 28, 30);
-  font-size: 28rpx;
-  font-weight: 400;
-  font-family: LedgerNumbers;
-  /* #ifndef APP-ANDROID */
-  line-height: 38rpx;
-  letter-spacing: 2rpx;
-  /* #endif */
-  text-align: left;
-  flex-shrink: 1;
-  height: 44rpx;
-  min-width: 0;
-}
+	.register-sms-code {
+		width: 100%;
+		color: rgb(25, 28, 30);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: LedgerNumbers;
+		/* #ifndef APP-ANDROID */
+		line-height: 38rpx;
+		letter-spacing: 2rpx;
+		/* #endif */
+		text-align: left;
+		flex-shrink: 1;
+		height: 44rpx;
+		min-width: 0;
+	}
 
-.register-code-btn {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  padding: 16rpx 24rpx;
-  background-color: rgb(0, 106, 66);
-  border-radius: 24rpx;
-  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
-  flex-wrap: wrap;
-  align-items: center;
-}
+	.register-code-btn {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		padding: 16rpx 24rpx;
+		background-color: rgb(0, 106, 66);
+		border-radius: 24rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+		flex-wrap: wrap;
+		align-items: center;
+	}
 
-.register-email {
-  color: rgb(25, 28, 30);
-  font-size: 26rpx;
-  font-weight: 400;
-  font-family: sans-serif;
-  line-height: 34rpx;
-  text-align: left;
-}
+	.register-email {
+		color: rgb(25, 28, 30);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+	}
 
-.register-pwd-label {
-  margin-left: 8rpx;
-  color: rgb(0, 106, 66);
-  font-size: 26rpx;
-  font-weight: 400;
-  font-family: sans-serif;
-  line-height: 34rpx;
-  text-align: left;
-  flex-shrink: 1;
-}
+	.register-pwd-label {
+		margin-left: 8rpx;
+		color: rgb(0, 106, 66);
+		font-size: 26rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 34rpx;
+		text-align: left;
+		flex-shrink: 1;
+	}
 
-.register-row {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  width: 62rpx;
-  height: 62rpx;
-  align-items: center;
-  justify-content: center;
-  margin-right: -8rpx;
-}
+	.register-row {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		width: 62rpx;
+		height: 62rpx;
+		align-items: center;
+		justify-content: center;
+		margin-right: -8rpx;
+	}
 
-.register-stack-mt {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  padding-top: 12rpx;
-  margin-top: 8rpx;
-}
+	.register-stack-mt {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding-top: 12rpx;
+		margin-top: 8rpx;
+	}
 
-.register-bar-weak {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  height: 12rpx;
-  background-color: rgb(237, 238, 240);
-  border-radius: 19228rpx;
-  width: 31.7739%;
-  margin-right: 2.3392%;
-  margin-bottom: 16rpx;
-  flex-wrap: wrap;
-  align-items: center;
-}
+	.register-bar-weak {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		height: 12rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		width: 31.7739%;
+		margin-right: 2.3392%;
+		margin-bottom: 16rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
 
-.register-bar {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  height: 12rpx;
-  background-color: rgb(237, 238, 240);
-  border-radius: 19228rpx;
-  width: 31.7739%;
-  margin-bottom: 16rpx;
-  flex-wrap: wrap;
-  align-items: center;
-}
+	.register-bar {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		height: 12rpx;
+		background-color: rgb(237, 238, 240);
+		border-radius: 19228rpx;
+		width: 31.7739%;
+		margin-bottom: 16rpx;
+		flex-wrap: wrap;
+		align-items: center;
+	}
 
-.register-row-a {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  justify-content: space-between;
-  padding-right: 4rpx;
-  padding-left: 4rpx;
-  margin-top: 8rpx;
-}
+	.register-row-a {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		justify-content: space-between;
+		padding-right: 4rpx;
+		padding-left: 4rpx;
+		margin-top: 8rpx;
+	}
 
-.register-stack-off {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  padding-top: 16rpx;
-  margin-top: 24rpx;
-}
+	.register-stack-off {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		padding-top: 16rpx;
+		margin-top: 24rpx;
+	}
 
-.signup-check {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  width: 38rpx;
-  height: 38rpx;
-  align-items: center;
-  justify-content: center;
-  margin-top: 4rpx;
-  margin-left: 20rpx;
-  background-color: rgb(0, 106, 66);
-  border-radius: 16rpx;
-  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
-}
+	.register-agreement {
+		display: flex;
+		flex-direction: row;
+		align-items: flex-start;
+		margin-top: 24rpx;
+		padding: 16rpx;
+		border-radius: 16rpx;
+		background-color: #f3f7f4;
+	}
 
-.register-stack {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  margin-left: 20rpx;
-}
+	.register-agreement-check {
+		flex-shrink: 0;
+		margin-right: 12rpx;
+	}
 
-.register-sm-gray {
-  color: rgb(61, 74, 65);
-  font-size: 26rpx;
-  font-weight: 400;
-  font-family: sans-serif;
-  line-height: 34rpx;
-  text-align: left;
-}
+	.register-agreement-copy {
+		flex: 1;
+		min-width: 0rpx;
+		flex-direction: column;
+	}
 
-.register-sm-accent {
-  color: rgb(0, 106, 66);
-  font-size: 26rpx;
-  font-weight: 400;
-  font-family: sans-serif;
-  line-height: 34rpx;
-  text-align: left;
-}
+	.register-agreement-links {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		margin-top: 4rpx;
+	}
 
-.register-sign-btn {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  align-items: center;
-  justify-content: center;
-  padding: 24rpx;
-  background-color: rgb(255, 255, 255);
-  border-radius: 24rpx;
-  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
-  margin-top: 0rpx;
-  margin-bottom: 24rpx;
-}
+	.register-sm-gray, .register-sm-accent {
+		font-size: 24rpx;
+		font-family: sans-serif;
+		line-height: 36rpx;
+		text-align: left;
+	}
 
-.register-muted {
-  color: rgb(84, 97, 92);
-  font-size: 28rpx;
-  font-weight: 400;
-  font-family: sans-serif;
-  line-height: 38rpx;
-  text-align: center;
-  flex-shrink: 1;
-}
+	.register-sm-gray {
+		color: rgb(61, 74, 65);
+		font-weight: 400;
+	}
 
-.register-sign-a {
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  align-items: center;
-  margin-left: 12rpx;
-}
+	.register-sm-accent {
+		color: rgb(0, 106, 66);
+		font-weight: 500;
+	}
 
-.register-sign-in {
-  color: rgb(0, 106, 66);
-  font-size: 28rpx;
-  font-weight: 400;
-  font-family: sans-serif;
-  line-height: 38rpx;
-  text-align: center;
-  flex-shrink: 1;
-  margin-right: 8rpx;
-}
+	.register-sign-btn {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: center;
+		padding: 24rpx;
+		background-color: rgb(255, 255, 255);
+		border-radius: 24rpx;
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
+		margin-top: 0rpx;
+		margin-bottom: 24rpx;
+	}
 
-.register-stack-ctr {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  flex-shrink: 1;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0rpx;
-  margin-bottom: 0rpx;
-  padding: 0rpx;
-}
+	.register-muted {
+		color: rgb(84, 97, 92);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: center;
+		flex-shrink: 1;
+	}
+
+	.register-sign-a {
+		display: flex;
+		flex-direction: row;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		margin-left: 12rpx;
+	}
+
+	.register-sign-in {
+		color: rgb(0, 106, 66);
+		font-size: 28rpx;
+		font-weight: 400;
+		font-family: sans-serif;
+		line-height: 38rpx;
+		text-align: center;
+		flex-shrink: 1;
+		margin-right: 8rpx;
+	}
+
+	.register-stack-ctr {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		flex-shrink: 1;
+		align-items: center;
+		justify-content: center;
+		margin-top: 0rpx;
+		margin-bottom: 0rpx;
+		padding: 0rpx;
+	}
 </style>

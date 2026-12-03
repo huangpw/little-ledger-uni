@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { browserPath, dependency } = require('./runtime.cjs');
-const { pages, subPackages = [] } = require('../pages.json');
+const { browserPath, dependency, readWebPagesConfig } = require('./runtime.cjs');
+const { pages, subPackages = [] } = readWebPagesConfig();
 const { chromium } = dependency('playwright');
 
 async function verifyPages() {

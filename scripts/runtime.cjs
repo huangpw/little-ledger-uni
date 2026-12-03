@@ -11,3 +11,9 @@ exports.browserPath = function() {
   const candidates = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'];
   return candidates.find(candidate => fs.existsSync(candidate));
 };
+
+exports.readWebPagesConfig = function() {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'pages.json'), 'utf8');
+  const appOnlyPages = /^[ \t]*\/\/ #ifdef APP-ANDROID \|\| APP-IOS[ \t]*\r?\n[\s\S]*?^[ \t]*\/\/ #endif[ \t]*$/gm;
+  return JSON.parse(source.replace(appOnlyPages, ''));
+};

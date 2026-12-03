@@ -1,54 +1,75 @@
 <template>
-  <page-shell>
-    <nav-bar title="壁纸灵感库" show-back />
-    <view class="wallpaper-content">
-      <view class="wallpaper-filters">
-        <view v-for="theme in themes" :key="theme"
-          :class="selectedTheme == theme ? 'wallpaper-filter-active' : 'wallpaper-filter'"
-          @tap="selectTheme(theme)">
-          <text :class="selectedTheme == theme ? 'wallpaper-filter-text-active' : 'wallpaper-filter-text'">{{ theme }}</text>
-        </view>
-      </view>
-      <view v-for="(row, index) in wallpaperRows" :key="index" class="wallpaper-row">
-        <view v-for="(item, column) in row" :key="item.src" class="wallpaper-card"
-          :style="{ marginRight: column == 0 && row.length > 1 ? '24rpx' : '0rpx' }">
-          <view class="wallpaper-preview" :aria-label="'预览' + item.title" @tap="previewWallpaper(item.src)">
-            <image class="wallpaper-image" :src="item.src" mode="aspectFill" />
-          </view>
-          <view class="wallpaper-info">
-            <text class="wallpaper-title">{{ item.title }}</text>
-            <text class="wallpaper-theme">{{ item.theme }}</text>
-            <view v-if="canPick" class="wallpaper-use" :aria-label="'将' + item.title + '用作封面'" @tap="useWallpaper(item.src)">
-              <text class="wallpaper-use-label">用作封面</text>
+  <cl-page :back-top="false" :scrollable="false">
+    <view class="wallpaper-page">
+      <view class="wallpaper-library">
+        <nav-bar title="壁纸灵感库" :fixed="false" show-back />
+        <scroll-view class="wallpaper-filters" direction="horizontal" :show-scrollbar="false"
+          :scroll-into-view="visibleTabId" :scroll-with-animation="true">
+          <view class="wallpaper-filter-row" :style="{ width: (themes.length * tabWidth + 12).toString() + 'rpx' }">
+            <view v-for="(theme, index) in themes" :key="theme" :id="'wallpaper-tab-' + index.toString()"
+              :class="currentThemeIndex == index ? 'wallpaper-filter-active' : 'wallpaper-filter'"
+              :style="{ width: tabWidth + 'rpx' }"
+              @tap="selectTheme(index)">
+              <text :class="currentThemeIndex == index ? 'wallpaper-filter-text-active' : 'wallpaper-filter-text'">{{ theme }}</text>
             </view>
           </view>
-        </view>
+        </scroll-view>
+        <swiper class="wallpaper-swiper" :current="currentThemeIndex" @change="changeTheme">
+          <swiper-item v-for="(rows, index) in rowsByTheme" :key="themes[index]">
+            <scroll-view class="wallpaper-scroll" direction="vertical">
+              <view class="wallpaper-content" :style="{ paddingBottom: bottomInset }">
+                <view v-for="(row, rowIndex) in rows" :key="rowIndex" class="wallpaper-row">
+                  <view v-for="(item, column) in row" :key="item.src" class="wallpaper-card"
+                    :style="{ marginRight: column == 0 && row.length > 1 ? '24rpx' : '0rpx' }">
+                    <view class="wallpaper-preview" :aria-label="'预览' + item.title" @tap="previewWallpaper(item.src)">
+                      <image class="wallpaper-image" :src="item.src" mode="aspectFill" :lazy-load="true" />
+                    </view>
+                    <view class="wallpaper-info">
+                      <text class="wallpaper-title">{{ item.title }}</text>
+                      <text class="wallpaper-theme">{{ item.theme }}</text>
+                      <view v-if="canPick" class="wallpaper-use" :aria-label="'将' + item.title + '用作封面'" @tap="useWallpaper(item.src)">
+                        <text class="wallpaper-use-label">用作封面</text>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </scroll-view>
+          </swiper-item>
+        </swiper>
       </view>
     </view>
-  </page-shell>
+  </cl-page>
 </template>
 
 <script setup lang="uts">
 import { computed, ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import NavBar from '@/components/nav-bar.uvue';
-import PageShell from '@/components/page-shell.uvue';
-import { featuredWallpapers, wallpapers, wallpaperSelection, type Wallpaper } from './wallpapers';
+import { wallpapers, wallpaperSelection, type Wallpaper } from './wallpapers';
 
-const themes = ['全部'].concat(featuredWallpapers.map((item: Wallpaper): string => item.theme));
-const selectedTheme = ref('全部');
+const allTheme = '全部';
+const tabWidth = 115;
+const themes = [allTheme];
+for (const item of wallpapers) {
+  if (!themes.includes(item.theme)) themes.push(item.theme);
+}
+const currentThemeIndex = ref(0);
+const visibleTabId = computed((): string => 'wallpaper-tab-' + currentThemeIndex.value.toString());
+const bottomInset = uni.getWindowInfo().safeAreaInsets.bottom.toString() + 'px';
 const canPick = ref(false);
 let returning = false;
 
 onLoad(options => {
   if (options == null) return;
   const theme = options['theme'] ?? '';
-  if (themes.includes(theme)) selectedTheme.value = theme;
+  const index = themes.indexOf(theme);
+  if (index >= 0) currentThemeIndex.value = index;
   canPick.value = options['pick'] == '1' && getCurrentPages().length > 1;
 });
 
-const wallpaperRows = computed((): Wallpaper[][] => {
-  const filtered = selectedTheme.value == '全部' ? wallpapers : wallpapers.filter((item: Wallpaper): boolean => item.theme == selectedTheme.value);
+const rowsByTheme = themes.map((theme: string): Wallpaper[][] => {
+  const filtered = theme == allTheme ? wallpapers : wallpapers.filter((item: Wallpaper): boolean => item.theme == theme);
   const rows: Wallpaper[][] = [];
   for (let index = 0; index < filtered.length; index += 2) {
     rows.push(filtered.slice(index, index + 2));
@@ -56,8 +77,12 @@ const wallpaperRows = computed((): Wallpaper[][] => {
   return rows;
 });
 
-function selectTheme(theme: string) {
-  selectedTheme.value = theme;
+function selectTheme(index: number) {
+  currentThemeIndex.value = index;
+}
+
+function changeTheme(event: UniSwiperChangeEvent) {
+  if (event.detail.source == 'touch') selectTheme(event.detail.current);
 }
 
 function previewWallpaper(src: string) {
@@ -79,22 +104,41 @@ function useWallpaper(src: string) {
 </script>
 
 <style>
-.wallpaper-content {
-  padding: 24rpx;
+.wallpaper-page {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  align-items: center;
+  background-color: #f8f9fb;
+}
+
+.wallpaper-library {
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 750rpx;
 }
 
 .wallpaper-filters {
-  flex-direction: row;
-  padding: 6rpx;
-  margin-bottom: 24rpx;
+  height: 84rpx;
+  margin: 24rpx 24rpx 0;
   border-radius: 20rpx;
   background-color: #edf1ee;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.wallpaper-filter-row {
+  box-sizing: border-box;
+  flex-direction: row;
+  padding: 6rpx;
 }
 
 .wallpaper-filter, .wallpaper-filter-active {
-  flex: 1;
-  width: 0rpx;
-  min-height: 72rpx;
+  height: 72rpx;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border-radius: 14rpx;
@@ -109,6 +153,10 @@ function useWallpaper(src: string) {
 
 .wallpaper-filter-text { color: #3d4a41; font-weight: 400; }
 .wallpaper-filter-text-active { color: #ffffff; font-weight: 600; }
+
+.wallpaper-swiper { flex: 1; }
+.wallpaper-scroll { height: 100%; }
+.wallpaper-content { padding: 24rpx 24rpx 0; }
 
 .wallpaper-row {
   flex-direction: row;

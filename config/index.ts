@@ -3,7 +3,7 @@ import type { Config } from "@/.cool/types";
 export const isDev = process.env.NODE_ENV == "development";
 export const ignoreTokens: string[] = [];
 export const config = {
-	name: "小小记账",
+	name: "拾账记",
 	locale: "zh-cn",
 	website: "",
 	showDarkButton: false,

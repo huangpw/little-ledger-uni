@@ -16,12 +16,56 @@
 	"mp-weixin": {
 		"appid": "wxe233fbef4d9972c4",
 		"packOptions": {
-			"ignore": [
-				{ "type": "folder", "value": "static/fonts" }
-			]
+			"ignore": [{
+				"type": "folder",
+				"value": "static/fonts"
+			}]
 		},
 		"setting": {
-			"compileHotReLoad": false
+			"compileHotReLoad": false,
+			"minified": true
+		}
+	},
+	"app": {
+		"distribute": {
+			"icons": {
+				"android": {
+					"hdpi": "unpackage/res/icons/72x72.png",
+					"xhdpi": "unpackage/res/icons/96x96.png",
+					"xxhdpi": "unpackage/res/icons/144x144.png",
+					"xxxhdpi": "unpackage/res/icons/192x192.png"
+				},
+				"ios": {
+					"appstore": "unpackage/res/icons/1024x1024.png"
+				}
+			}
+		}
+	},
+	"app-android": {
+		"distribute": {
+			"modules": {},
+			"icons": {
+				"hdpi": "unpackage/res/icons/72x72.png",
+				"xhdpi": "unpackage/res/icons/96x96.png",
+				"xxhdpi": "unpackage/res/icons/144x144.png",
+				"xxxhdpi": "unpackage/res/icons/192x192.png"
+			},
+			"splashScreens": {
+				"default": {}
+			},
+			"schemes": "shizhangji"
+		}
+	},
+	"app-ios": {
+		"distribute": {
+			"modules": {},
+			"icons": {
+				"appstore": "unpackage/res/icons/1024x1024.png"
+			},
+			"splashScreens": {
+				"storyboard": "docs/CustomStoryboard.zip"
+			},
+			"urltypes": "shizhangji"
 		}
 	}
 }

@@ -2,6 +2,7 @@
     "version" : "1.0",
     "configurations" : [
         {
+            "customPlaygroundType" : "device",
             "iOSProjectStandardBaseHistory" : {
                 "current" : "Pandora_simulator_debug_5.34.app"
             },

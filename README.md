@@ -1,4 +1,4 @@
-# 小小记账 · Little Ledger
+# 拾账记 · Little Ledger
 
 基于 **uni-app x + Cool Unix / Cool UI + UTS** 的移动端记账界面。按提供的 Stitch 设计资料还原 33 份页面设计（记账三种状态共用一个页面），保留浅绿主题、图标、数字字体、图表、卡片、键盘、表单与底部导航。
 

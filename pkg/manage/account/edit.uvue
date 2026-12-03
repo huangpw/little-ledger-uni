@@ -36,49 +36,24 @@
 										<text class="acct-badge-body-sm"></text>
 										<text class="text-sub-strong">选择账户类型</text>
 									</view>
-								<text class="text-cap-subtle-md" data-design-id="selected-type-indicator">储蓄卡 /
-									银行卡</text>
+								<text class="text-cap-subtle-md acct-type-indicator" data-design-id="selected-type-indicator">{{ selectedTypeLabel }}</text>
 							</view>
 							<view class="grid-top-inset" data-design-id="account-type-grid">
-								<view class="acct-card-sage" @tap.stop="tap(5)"
-									:style="choiceStyle(&quot;account-type-grid&quot;, '储蓄卡')">
-									<view class="acct-form-icon-box"><text class="icon-ctr-title"></text></view>
-									<text class="text-sm-ctr">储蓄卡</text>
+								<view v-for="(category, index) in quickCategories" :key="category.id" class="acct-card-surf"
+									:class="selectedCategoryId == category.id ? 'acct-card-selected' : ''"
+									:style="{ marginRight: index % 4 == 3 ? '0rpx' : '2.3952%' }"
+									role="button" :aria-pressed="selectedCategoryId == category.id" @tap.stop="selectedCategoryId = category.id">
+									<view class="acct-icon-box-fog" :class="selectedCategoryId == category.id ? 'acct-type-icon-selected' : ''">
+										<text class="icon-title-ctr" :style="{ color: selectedCategoryId == category.id ? category.color : '#54615c' }">{{ category.icon }}</text>
+									</view>
+									<text class="acct-type-name" :class="selectedCategoryId == category.id ? 'acct-type-name-selected' : ''">{{ category.name }}</text>
 								</view>
-								<view class="acct-card-surf" @tap.stop="tap(6)"
-									:style="choiceStyle(&quot;account-type-grid&quot;, '信用卡')">
-									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
-									<text class="text-sm-muted-ctr">信用卡</text>
-								</view>
-								<view class="acct-card-surf" @tap.stop="tap(7)"
-									:style="choiceStyle(&quot;account-type-grid&quot;, '微信支付')">
-									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
-									<text class="text-sm-muted-ctr">微信支付</text>
-								</view>
-								<view class="acct-payment-ctr" @tap.stop="tap(8)"
-									:style="choiceStyle(&quot;account-type-grid&quot;, '支付宝')">
-									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
-									<text class="text-sm-muted-ctr">支付宝</text>
-								</view>
-								<view class="acct-card-surf" @tap.stop="tap(9)"
-									:style="choiceStyle(&quot;account-type-grid&quot;, '现金零钱')">
-									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
-									<text class="text-sm-muted-ctr">现金零钱</text>
-								</view>
-								<view class="acct-card-surf" @tap.stop="tap(10)"
-									:style="choiceStyle(&quot;account-type-grid&quot;, '理财投资')">
-									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
-									<text class="text-sm-muted-ctr">理财投资</text>
-								</view>
-								<view class="acct-card-surf" @tap.stop="tap(11)"
-									:style="choiceStyle(&quot;account-type-grid&quot;, '梦想金')">
-									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
-									<text class="text-sm-muted-ctr">梦想金</text>
-								</view>
-								<view class="acct-payment-ctr" @tap.stop="tap(12)"
-									:style="choiceStyle(&quot;account-type-grid&quot;, '其他账户')">
-									<view class="acct-icon-box-fog"><text class="icon-title-ctr"></text></view>
-									<text class="text-sm-muted-ctr">其他账户</text>
+								<view class="acct-card-surf" :class="otherSelected ? 'acct-card-selected' : ''" role="button"
+									:aria-pressed="otherSelected" aria-label="选择其他账户分类" @tap.stop="openAccountCategories">
+									<view class="acct-icon-box-fog" :class="otherSelected ? 'acct-type-icon-selected' : ''">
+										<text class="icon-title-ctr" :style="{ color: otherSelected ? selectedCategory.color : '#54615c' }">{{ otherSelected ? selectedCategory.icon : '' }}</text>
+									</view>
+									<text class="acct-type-name" :class="otherSelected ? 'acct-type-name-selected' : ''">其他账户</text>
 								</view>
 							</view>
 						</view>
@@ -98,7 +73,7 @@
 								</view>
 							</view>
 							<view class="acct-form-stack">
-								<view class="row-wrap-space" @tap.stop="tap(13)"
+								<view class="row-wrap-space" @tap.stop="tap(5)"
 									:style="choiceStyle(&quot;s19-97&quot;, '账户名称 *')"><text
 										class="text-sm-fixed">账户名称</text>
 									<text class="acct-sm-danger">*</text>
@@ -110,7 +85,7 @@
 								</view>
 							</view>
 							<view class="acct-form-stack" data-design-id="card-digits-wrapper">
-								<view class="row-wrap-space" @tap.stop="tap(14)"
+								<view class="row-wrap-space" @tap.stop="tap(6)"
 									:style="choiceStyle(&quot;card-digits-wrapper&quot;, '卡号 / 账号末四位 (选填)')"><text
 										class="text-sm-fixed">卡号 / 账号末四位 (选填)</text></view>
 								<view class="acct-panel-surf"><text class="icon-title-pale-sm"></text>
@@ -134,7 +109,7 @@
 								<text class="acct-badge-red">防逾期助手</text>
 							</view>
 							<view class="acct-form-stack">
-								<view class="row-wrap-space" @tap.stop="tap(15)"
+								<view class="row-wrap-space" @tap.stop="tap(7)"
 									:style="choiceStyle(&quot;s19-129&quot;, '信用总额度')"><text
 										class="text-sm-fixed">信用总额度</text></view>
 								<view class="acct-panel-surf"><text class="acct-currency-a">¥</text>
@@ -145,7 +120,7 @@
 							</view>
 							<view class="ledger-wrap">
 								<view class="acct-stack-form">
-									<view class="row-wrap-space" @tap.stop="tap(16)"
+									<view class="row-wrap-space" @tap.stop="tap(8)"
 										:style="choiceStyle(&quot;s19-137&quot;, '每月账单日')"><text
 											class="text-sm-fixed">每月账单日</text></view>
 									<view class="acct-form-panel"><text class="body-text"
@@ -154,7 +129,7 @@
 									</view>
 								</view>
 								<view class="acct-stack-form">
-									<view class="row-wrap-space" @tap.stop="tap(17)"
+									<view class="row-wrap-space" @tap.stop="tap(9)"
 										:style="choiceStyle(&quot;s19-145&quot;, '每月还款日')"><text
 											class="text-sm-fixed">每月还款日</text></view>
 									<view class="acct-form-panel"><text class="body-text"
@@ -185,7 +160,7 @@
 								</scroll-view>
 							</view>
 							<view class="acct-form-stack">
-								<view class="row-wrap-space" @tap.stop="tap(18)"
+								<view class="row-wrap-space" @tap.stop="tap(10)"
 									:style="choiceStyle(&quot;s19-180&quot;, '备注信息 (选填)')"><text
 										class="text-sm-fixed">备注信息 (选填)</text></view>
 								<view class="acct-form-panel-a"><text class="acct-icon-pale"></text>
@@ -198,7 +173,7 @@
 								<view class="account-form-stack"><text class="text-body-md">设为默认记账账户</text>
 									<text class="text-cap-subtle-md">日常快速记一笔时优先自动选定</text>
 								</view>
-								<view class="acct-switch-def" @tap.stop="tap(19)"
+								<view class="acct-switch-def" @tap.stop="tap(11)"
 									:style="choiceStyle(&quot;s19-187&quot;, '')"
 									data-design-id="switch-default-account"><text class="acct-form-default"
 										data-design-id="default-account-thumb"></text></view>
@@ -206,9 +181,9 @@
 						</view>
 						<action-bar safe-area hint="账户数据保存在本地加密沙盒中，可随时在“我的-数据备份”导出">
 							<action-btn label="保存并开启记账" icon="" design-id="main-submit-btn" label-id="submit-btn-text"
-								@press="tap(20)" />
+								@press="tap(12)" />
 							<action-btn v-if="false" label="删除此账户" icon="" variant="danger" spaced
-								design-id="delete-account-btn" @press="tap(21)" />
+								design-id="delete-account-btn" @press="tap(13)" />
 						</action-bar>
 					</view>
 					<view class="acct-toast-notify" data-design-id="toast-notify"><text
@@ -227,38 +202,87 @@
 	import NavBar from '@/components/nav-bar.uvue';
 	import PageShell from '@/components/page-shell.uvue';
 	import { ref, computed, onMounted } from 'vue';
+	import { onShow } from '@dcloudio/uni-app';
 	import { useLedgerScreen } from '@/services/screen';
-	import BillList from '@/components/bill-list.uvue';
-	import AddList from '@/components/add-list.uvue';
-	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
-	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(19);
+	import { screenPaths } from '@/services/routes';
+	import { findAccountCategory } from '@/services/ledger';
+	import { accountCategorySelection, accountColors, defaultAccountCategories, defaultAccountCategoryId, otherAccountCategoryId, type AccountCategory, type AccountColor } from '@/services/account-categories';
 
-	function formatMoney(value : number) : string { return money(value); }
+	const { dispatch, choiceStyle } = useLedgerScreen(19);
+
 	const field0 = ref("0.00");
 	const field1 = ref("招商银行储蓄卡");
 	const field2 = ref("8829");
 	const field3 = ref("");
 	const field4 = ref("");
 	const includeInNetAssets = ref(true);
+	const selectedCategoryId = ref(defaultAccountCategoryId);
+	const defaultQuickCategories = defaultAccountCategories.filter((category: AccountCategory): boolean => category.id != otherAccountCategoryId);
+	const quickCategorySlots = ref<AccountCategory[]>(defaultQuickCategories.slice());
+	const quickCategories = computed((): AccountCategory[] => quickCategorySlots.value
+		.map((category: AccountCategory): AccountCategory => findAccountCategory(category.id) ?? category)
+	);
+	const selectedCategory = computed((): AccountCategory =>
+		findAccountCategory(selectedCategoryId.value) ?? defaultAccountCategories[0]
+	);
+	const selectedTypeLabel = computed((): string =>
+		selectedCategory.value.id == defaultAccountCategoryId && selectedCategory.value.name == '储蓄卡'
+			? '储蓄卡 / 银行卡'
+			: selectedCategory.value.name
+	);
+	const otherSelected = computed((): boolean => selectedCategoryId.value == otherAccountCategoryId);
+	let choosingCategory = false;
 
-	type ThemeColor = { name: string; color: string };
-	const themeColors: ThemeColor[] = [
-		{ name: '翡翠绿', color: '#006a42' },
-		{ name: '岩石灰', color: '#54615c' },
-		{ name: '珊瑚红', color: '#ca484a' },
-		{ name: '深莓红', color: '#a82f34' },
-		{ name: '苔灰绿', color: '#6d7a70' },
-		{ name: '海湾蓝', color: '#286398' },
-		{ name: '雾紫', color: '#705787' },
-		{ name: '孔雀青', color: '#147874' },
-		{ name: '琥珀棕', color: '#9c5b25' },
-		{ name: '玫瑰粉', color: '#a34e73' }
-	];
+	onShow(() => {
+		if (!choosingCategory) return;
+		choosingCategory = false;
+		selectAccountCategory(accountCategorySelection.value);
+		accountCategorySelection.value = '';
+	});
+
+	function selectAccountCategory(id: string) {
+		const category = findAccountCategory(id);
+		if (category == null) return;
+		selectedCategoryId.value = id;
+		if (id == otherAccountCategoryId || quickCategorySlots.value.some((item: AccountCategory): boolean => item.id == id)) return;
+		const slots: AccountCategory[] = [category];
+		quickCategorySlots.value = slots.concat(quickCategorySlots.value.slice(0, defaultQuickCategories.length - 1));
+	}
+
+	function restoreQuickCategories(savedIds: string) {
+		const slots: AccountCategory[] = [];
+		for (const id of savedIds.split(',')) {
+			if (slots.length == defaultQuickCategories.length) break;
+			if (id == otherAccountCategoryId || slots.some((item: AccountCategory): boolean => item.id == id)) continue;
+			const category = findAccountCategory(id);
+			if (category != null) slots.push(category);
+		}
+		for (const category of defaultQuickCategories) {
+			if (slots.length == defaultQuickCategories.length) break;
+			if (!slots.some((item: AccountCategory): boolean => item.id == category.id)) slots.push(category);
+		}
+		quickCategorySlots.value = slots;
+	}
+
+	function openAccountCategories() {
+		if (choosingCategory) return;
+		choosingCategory = true;
+		accountCategorySelection.value = '';
+		uni.navigateTo({
+			url: screenPaths[45] + '?pick=1&categoryId=' + encodeURIComponent(selectedCategoryId.value),
+			fail: () => {
+				choosingCategory = false;
+				uni.showToast({ title: '无法打开账户分类', icon: 'none' });
+			}
+		});
+	}
+
+	const themeColors = accountColors;
 	// 每个色块宽 70rpx，右侧间距 24rpx。
 	const colorRowWidth = themeColors.length * (70 + 24) + 'rpx';
 	const themeColor = ref(themeColors[0].color);
 	const themeColorName = computed((): string =>
-		themeColors.find((option: ThemeColor): boolean => option.color == themeColor.value)?.name ?? themeColors[0].name
+		themeColors.find((option: AccountColor): boolean => option.color == themeColor.value)?.name ?? themeColors[0].name
 	);
 	onMounted(() => {
 		const raw = uni.getStorageSync('little-ledger.screen.19');
@@ -272,18 +296,32 @@
 				if (typeof values["credit-limit"] == 'string') field3.value = values["credit-limit"] as string;
 				if (typeof values["account-notes"] == 'string') field4.value = values["account-notes"] as string;
 				includeInNetAssets.value = values['toggle-net-asset'] != 'false';
+				const savedQuickCategoryIds = values['account-quick-category-ids'];
+				if (typeof savedQuickCategoryIds == 'string') restoreQuickCategories(savedQuickCategoryIds);
+				const savedCategoryId = values['account-category-id'];
+				if (typeof savedCategoryId == 'string' && findAccountCategory(savedCategoryId) != null) {
+					selectAccountCategory(savedCategoryId);
+				} else {
+					selectAccountCategory(defaultAccountCategoryId);
+				}
 				const savedColor = values['account-color'];
-				if (typeof savedColor == 'string' && themeColors.some((option: ThemeColor): boolean => option.color == savedColor)) {
+				if (typeof savedColor == 'string' && themeColors.some((option: AccountColor): boolean => option.color == savedColor)) {
 					themeColor.value = savedColor;
 				}
 
 			} catch (_) { }
 		}
 	});
-	const actions : string[] = ["back", "choice:s19-16:新增模式", "choice:s19-16:编辑示例", "save:settings", "choice:s19-28:选择账户类型", "choice:account-type-grid:储蓄卡", "choice:account-type-grid:信用卡", "choice:account-type-grid:微信支付", "choice:account-type-grid:支付宝", "choice:account-type-grid:现金零钱", "choice:account-type-grid:理财投资", "choice:account-type-grid:梦想金", "choice:account-type-grid:其他账户", "choice:s19-97:账户名称 *", "choice:card-digits-wrapper:卡号 / 账号末四位 (选填)", "choice:s19-129:信用总额度", "choice:s19-137:每月账单日", "choice:s19-145:每月还款日", "choice:s19-180:备注信息 (选填)", "choice:s19-187:", "save:reminder", "delete"];
-	const labels : string[] = ["", "新增模式", "编辑示例", "保存", "选择账户类型", "储蓄卡", "信用卡", "微信支付", "支付宝", "现金零钱", "理财投资", "梦想金", "其他账户", "账户名称 *", "卡号 / 账号末四位 (选填)", "信用总额度", "每月账单日", "每月还款日", "备注信息 (选填)", "", "保存并开启记账", "删除此账户"];
+	const actions : string[] = ["back", "choice:s19-16:新增模式", "choice:s19-16:编辑示例", "save:settings", "choice:s19-28:选择账户类型", "choice:s19-97:账户名称 *", "choice:card-digits-wrapper:卡号 / 账号末四位 (选填)", "choice:s19-129:信用总额度", "choice:s19-137:每月账单日", "choice:s19-145:每月还款日", "choice:s19-180:备注信息 (选填)", "choice:s19-187:", "save:reminder", "delete"];
+	const labels : string[] = ["", "新增模式", "编辑示例", "保存", "选择账户类型", "账户名称 *", "卡号 / 账号末四位 (选填)", "信用总额度", "每月账单日", "每月还款日", "备注信息 (选填)", "", "保存并开启记账", "删除此账户"];
 	function tap(index : number) {
-		const values = { "balance-input": field0.value, "account-name": field1.value, "account-digits": field2.value, "credit-limit": field3.value, "account-notes": field4.value, "account-color": themeColor.value, "toggle-net-asset": includeInNetAssets.value.toString() };
+		const quickCategoryIds = quickCategorySlots.value.map((item: AccountCategory): string => item.id).join(',');
+		const values = {
+			"balance-input": field0.value, "account-name": field1.value, "account-digits": field2.value,
+			"credit-limit": field3.value, "account-notes": field4.value, "account-category-id": selectedCategoryId.value,
+			"account-color": themeColor.value, "toggle-net-asset": includeInNetAssets.value.toString(),
+			"account-quick-category-ids": quickCategoryIds
+		};
 		dispatch(actions[index], labels[index], values);
 	}
 </script>
@@ -325,77 +363,45 @@
 		padding-top: 0rpx;
 	}
 
-	.acct-card-sage {
-		display: flex;
-		flex-direction: column;
-		box-sizing: border-box;
-		flex-shrink: 1;
-		align-items: center;
-		justify-content: center;
-		padding: 20rpx;
-		background-color: rgb(216, 230, 223);
-		border-radius: 24rpx;
-		width: 23.2036%;
-		margin-right: 2.3952%;
-		margin-bottom: 16rpx;
-	}
-
-	.acct-form-icon-box {
-		display: flex;
-		flex-direction: row;
-		box-sizing: border-box;
-		flex-shrink: 1;
-		width: 76rpx;
-		height: 76rpx;
-		align-items: center;
-		justify-content: center;
-		margin-bottom: 8rpx;
-		background-color: rgba(0, 106, 66, 0.1);
-		border-radius: 19228rpx;
-	}
-
 	.acct-card-surf {
 		display: flex;
 		flex-direction: column;
 		box-sizing: border-box;
-		flex-shrink: 1;
 		align-items: center;
 		justify-content: center;
-		padding: 20rpx;
-		background-color: rgb(242, 244, 246);
+		padding: 20rpx 8rpx;
+		background-color: #f2f4f6;
 		border-radius: 24rpx;
 		width: 23.2036%;
-		margin-right: 2.3952%;
 		margin-bottom: 16rpx;
 	}
 
+	.acct-card-selected { background-color: #d8e6df; }
+
 	.acct-icon-box-fog {
-		display: flex;
-		flex-direction: row;
-		box-sizing: border-box;
-		flex-shrink: 1;
 		width: 76rpx;
 		height: 76rpx;
 		align-items: center;
 		justify-content: center;
 		margin-bottom: 8rpx;
-		background-color: rgb(237, 238, 240);
-		border-radius: 19228rpx;
+		background-color: #edeef0;
+		border-radius: 38rpx;
 	}
 
-	.acct-payment-ctr {
-		display: flex;
-		flex-direction: column;
-		box-sizing: border-box;
-		flex-shrink: 1;
-		align-items: center;
-		justify-content: center;
-		padding: 20rpx;
-		background-color: rgb(242, 244, 246);
-		border-radius: 24rpx;
-		width: 23.2036%;
-		margin-bottom: 16rpx;
+	.acct-type-icon-selected { background-color: rgba(0, 106, 66, 0.1); }
+
+	.acct-type-name {
+		width: 100%;
+		font-size: 26rpx;
+		line-height: 34rpx;
+		text-align: center;
+		color: #54615c;
+		lines: 1;
+		text-overflow: ellipsis;
 	}
+
+	.acct-type-name-selected { color: #006a42; font-weight: 600; }
+	.acct-type-indicator { max-width: 50%; text-align: right; }
 
 	.acct-row-space {
 		display: flex;

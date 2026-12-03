@@ -1,0 +1,61 @@
+import { ref } from 'vue';
+import { expenseIcons, incomeIcons } from './category-icons';
+
+export type AccountCategory = { id: string; name: string; subtitle?: string; icon: string; color: string };
+export type AccountColor = { name: string; color: string };
+export type AccountIcon = { name: string; glyph: string };
+
+export const defaultAccountCategoryId = 'debit';
+export const otherAccountCategoryId = 'other';
+export const defaultAccountColor = '#006a42';
+export const maxPinnedAccountCategories = 7;
+export const accountCategorySelection = ref('');
+
+export const defaultAccountCategories: AccountCategory[] = [
+  { id: defaultAccountCategoryId, name: '储蓄卡', subtitle: '借记卡与存款', icon: '', color: defaultAccountColor },
+  { id: 'credit', name: '信用卡', subtitle: '刷卡消费与还款', icon: '', color: defaultAccountColor },
+  { id: 'wechat', name: '微信支付', subtitle: '零钱与零钱通', icon: '', color: defaultAccountColor },
+  { id: 'alipay', name: '支付宝', subtitle: '余额与余额宝', icon: '', color: defaultAccountColor },
+  { id: 'cash', name: '现金零钱', subtitle: '随身现金与零钱', icon: '', color: defaultAccountColor },
+  { id: 'investment', name: '理财投资', subtitle: '基金与股票等资产', icon: '', color: defaultAccountColor },
+  { id: 'savings', name: '梦想金', subtitle: '心愿与目标储蓄', icon: '', color: defaultAccountColor },
+  { id: otherAccountCategoryId, name: '其他账户', subtitle: '其他资金账户', icon: '', color: defaultAccountColor }
+];
+
+export const accountColors: AccountColor[] = [
+  { name: '翡翠绿', color: defaultAccountColor },
+  { name: '岩石灰', color: '#54615c' },
+  { name: '珊瑚红', color: '#ca484a' },
+  { name: '深莓红', color: '#a82f34' },
+  { name: '苔灰绿', color: '#6d7a70' },
+  { name: '海湾蓝', color: '#286398' },
+  { name: '雾紫', color: '#705787' },
+  { name: '孔雀青', color: '#147874' },
+  { name: '琥珀棕', color: '#9c5b25' },
+  { name: '玫瑰粉', color: '#a34e73' }
+];
+
+const accountSpecificIcons: AccountIcon[] = [
+  { name: '银行卡', glyph: '' },
+  { name: '信用卡', glyph: '' },
+  { name: '聊天', glyph: '' },
+  { name: '钱包', glyph: '' },
+  { name: '现金', glyph: '' },
+  { name: '理财', glyph: '' },
+  { name: '储蓄', glyph: '' },
+  { name: '银行', glyph: '' },
+  { name: '交通', glyph: '' },
+  { name: '礼物', glyph: '' },
+  { name: '账单', glyph: '' }
+];
+
+function buildAccountIcons(): AccountIcon[] {
+  const icons = accountSpecificIcons.slice();
+  for (const option of expenseIcons.concat(incomeIcons)) {
+    if (icons.some((icon: AccountIcon): boolean => icon.glyph == option.glyph)) continue;
+    icons.push({ name: option.name, glyph: option.glyph } as AccountIcon);
+  }
+  return icons;
+}
+
+export const accountIcons = buildAccountIcons();

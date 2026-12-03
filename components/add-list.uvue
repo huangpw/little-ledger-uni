@@ -2,7 +2,14 @@
   <view class="added-list">
     <template v-if="kind == 'accounts'">
       <view v-for="account in addedAccounts" :key="account.id" class="added-card">
-        <view class="row"><view class="badge"><text class="glyph"></text></view><view class="copy"><text class="name">{{ account.name }}</text><text class="muted">{{ account.type + ' · 本机账户' }}</text></view><text class="amount">{{ '¥' + account.balance.toFixed(2) }}</text></view>
+        <view class="row">
+          <view class="badge"><text class="glyph" :style="{ color: account.categoryColor }">{{ account.categoryIcon }}</text></view>
+          <view class="copy">
+            <text class="name">{{ account.name }}</text>
+            <text class="muted">{{ account.categoryName + ' · 本机账户' }}</text>
+          </view>
+          <text class="amount">{{ '¥' + account.balance.toFixed(2) }}</text>
+        </view>
       </view>
     </template>
     <template v-else>
@@ -29,13 +36,30 @@
 </template>
 <script setup lang="uts">
 import { computed } from 'vue';
-import { accounts, wishes, priorityWishIds, type Account, type Wish } from '@/services/ledger';
+import { accounts, findAccountCategory, wishes, priorityWishIds, type Account, type Wish } from '@/services/ledger';
+import { defaultAccountCategories, defaultAccountColor, type AccountCategory } from '@/services/account-categories';
 const props = defineProps({
   kind: { type: String, default: 'wishes' },
   wishId: { type: String, default: '' }
 });
 const emit = defineEmits<{ (event: 'wish-menu', id: string): void }>();
-const addedAccounts = computed((): Account[] => accounts.value.filter((item: Account): boolean => item.id.startsWith('account-')));
+type AddedAccount = { id: string; name: string; balance: number; categoryName: string; categoryIcon: string; categoryColor: string };
+
+const addedAccounts = computed((): AddedAccount[] => accounts.value
+  .filter((account: Account): boolean => account.id.startsWith('account-'))
+  .map((account: Account): AddedAccount => {
+    const defaultCategory = defaultAccountCategories.find((category: AccountCategory): boolean => category.name == account.type);
+    const category = findAccountCategory(account.categoryId ?? '') ?? findAccountCategory(defaultCategory?.id ?? '');
+    return {
+      id: account.id,
+      name: account.name,
+      balance: account.balance,
+      categoryName: category?.name ?? account.type,
+      categoryIcon: category?.icon ?? '',
+      categoryColor: category?.color ?? defaultAccountColor
+    };
+  })
+);
 const addedWishes = computed((): Wish[] => wishes.value.filter((item: Wish): boolean =>
   props.wishId.length > 0 ? item.id == props.wishId : item.id.startsWith('wish-')
 ));

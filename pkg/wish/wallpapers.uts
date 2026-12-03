@@ -2,6 +2,8 @@ import { ref } from 'vue';
 
 export type Wallpaper = { theme: string; title: string; src: string };
 
+const wallpaperPhotoDirectory = '/static/design/wallpapers/';
+
 export const featuredWallpapers: Wallpaper[] = [
   { theme: '数码', title: '复古相机', src: '/static/design/asset-3d35f9c5a7fa.jpg' },
   { theme: '品质', title: '复古音箱', src: '/static/design/asset-b4ddba2daa94.jpg' },
@@ -13,7 +15,87 @@ export const wallpapers = featuredWallpapers.concat([
   { theme: '数码', title: '微单相机', src: '/static/design/asset-33ff2146dc69.jpg' },
   { theme: '品质', title: '无线耳机', src: '/static/design/asset-cf07d6f14fe0.jpg' },
   { theme: '旅行', title: '川西自驾', src: '/static/design/asset-62a21dc0ab8b.jpg' },
-  { theme: '学习', title: '彩墨阅读器', src: '/static/design/asset-e57fb064849f.jpg' }
+  { theme: '学习', title: '彩墨阅读器', src: '/static/design/asset-e57fb064849f.jpg' },
+  { theme: '服饰', title: '纯白 T 恤', src: '/static/design/wallpaper-clothing-tshirt.jpg' },
+  { theme: '服饰', title: '经典牛仔裤', src: '/static/design/wallpaper-clothing-denim.jpg' },
+  { theme: '运动', title: '跑步鞋', src: '/static/design/wallpaper-sports-running-shoe.jpg' },
+  { theme: '运动', title: '公路骑行', src: '/static/design/wallpaper-sports-cycling.jpg' },
+  { theme: '娱乐', title: '游戏主机', src: '/static/design/wallpaper-entertainment-controller.jpg' },
+  { theme: '娱乐', title: '影院观影', src: '/static/design/wallpaper-entertainment-cinema.jpg' },
+  { theme: '家居', title: '绒面沙发', src: '/static/design/wallpaper-home-sofa.jpg' },
+  { theme: '家居', title: '简约台灯', src: '/static/design/wallpaper-home-lamp.jpg' },
+
+  { theme: '数码', title: '机械键盘', src: wallpaperPhotoDirectory + 'digital-keyboard.jpg' },
+  { theme: '数码', title: '无线鼠标', src: wallpaperPhotoDirectory + 'digital-mouse.jpg' },
+  { theme: '数码', title: '笔记本电脑', src: wallpaperPhotoDirectory + 'digital-laptop.jpg' },
+  { theme: '数码', title: '平板电脑', src: wallpaperPhotoDirectory + 'digital-tablet.jpg' },
+  { theme: '数码', title: '智能手机', src: wallpaperPhotoDirectory + 'digital-phone.jpg' },
+  { theme: '数码', title: '智能手表', src: wallpaperPhotoDirectory + 'digital-smartwatch.jpg' },
+  { theme: '数码', title: '电脑显示器', src: wallpaperPhotoDirectory + 'digital-monitor.jpg' },
+  { theme: '数码', title: '航拍无人机', src: wallpaperPhotoDirectory + 'digital-drone.jpg' },
+
+  { theme: '品质', title: '手冲咖啡', src: wallpaperPhotoDirectory + 'lifestyle-coffee.jpg' },
+  { theme: '品质', title: '香薰蜡烛', src: wallpaperPhotoDirectory + 'lifestyle-candle.jpg' },
+  { theme: '品质', title: '经典腕表', src: wallpaperPhotoDirectory + 'lifestyle-watch.jpg' },
+  { theme: '品质', title: '香水', src: wallpaperPhotoDirectory + 'lifestyle-perfume.jpg' },
+  { theme: '品质', title: '茶具套装', src: wallpaperPhotoDirectory + 'lifestyle-tea.jpg' },
+  { theme: '品质', title: '陶瓷花瓶', src: wallpaperPhotoDirectory + 'lifestyle-vase.jpg' },
+  { theme: '品质', title: '皮质钱包', src: wallpaperPhotoDirectory + 'lifestyle-wallet.jpg' },
+  { theme: '品质', title: '黑胶唱机', src: wallpaperPhotoDirectory + 'lifestyle-turntable.jpg' },
+
+  { theme: '旅行', title: '海边日落', src: wallpaperPhotoDirectory + 'travel-sunset.jpg' },
+  { theme: '旅行', title: '雪山小镇', src: wallpaperPhotoDirectory + 'travel-alpine.jpg' },
+  { theme: '旅行', title: '沙漠旅行', src: wallpaperPhotoDirectory + 'travel-desert.jpg' },
+  { theme: '旅行', title: '湖边木屋', src: wallpaperPhotoDirectory + 'travel-cabin.jpg' },
+  { theme: '旅行', title: '林间徒步', src: wallpaperPhotoDirectory + 'travel-hike.jpg' },
+  { theme: '旅行', title: '城市漫步', src: wallpaperPhotoDirectory + 'travel-street.jpg' },
+  { theme: '旅行', title: '海岸公路', src: wallpaperPhotoDirectory + 'travel-coast.jpg' },
+  { theme: '旅行', title: '火车旅行', src: wallpaperPhotoDirectory + 'travel-train.jpg' },
+
+  { theme: '学习', title: '图书馆书架', src: wallpaperPhotoDirectory + 'study-library.jpg' },
+  { theme: '学习', title: '翻开的书', src: wallpaperPhotoDirectory + 'study-book.jpg' },
+  { theme: '学习', title: '笔记本', src: wallpaperPhotoDirectory + 'study-notebook.jpg' },
+  { theme: '学习', title: '彩色文具', src: wallpaperPhotoDirectory + 'study-stationery.jpg' },
+  { theme: '学习', title: '自习桌', src: wallpaperPhotoDirectory + 'study-desk.jpg' },
+  { theme: '学习', title: '素描练习', src: wallpaperPhotoDirectory + 'study-sketch.jpg' },
+  { theme: '学习', title: '水彩练习', src: wallpaperPhotoDirectory + 'study-watercolor.jpg' },
+  { theme: '学习', title: '乐谱练习', src: wallpaperPhotoDirectory + 'study-music.jpg' },
+
+  { theme: '服饰', title: '休闲衬衫', src: wallpaperPhotoDirectory + 'clothing-shirt.jpg' },
+  { theme: '服饰', title: '针织毛衣', src: wallpaperPhotoDirectory + 'clothing-knit.jpg' },
+  { theme: '服饰', title: '牛仔夹克', src: wallpaperPhotoDirectory + 'clothing-jacket.jpg' },
+  { theme: '服饰', title: '西装外套', src: wallpaperPhotoDirectory + 'clothing-blazer.jpg' },
+  { theme: '服饰', title: '连衣裙', src: wallpaperPhotoDirectory + 'clothing-dress.jpg' },
+  { theme: '服饰', title: '休闲帆布鞋', src: wallpaperPhotoDirectory + 'clothing-sneakers.jpg' },
+  { theme: '服饰', title: '棒球帽', src: wallpaperPhotoDirectory + 'clothing-cap.jpg' },
+  { theme: '服饰', title: '冬日围巾', src: wallpaperPhotoDirectory + 'clothing-scarf.jpg' },
+
+  { theme: '运动', title: '篮球场', src: wallpaperPhotoDirectory + 'sports-basketball.jpg' },
+  { theme: '运动', title: '足球训练', src: wallpaperPhotoDirectory + 'sports-football.jpg' },
+  { theme: '运动', title: '网球拍', src: wallpaperPhotoDirectory + 'sports-tennis.jpg' },
+  { theme: '运动', title: '羽毛球', src: wallpaperPhotoDirectory + 'sports-badminton.jpg' },
+  { theme: '运动', title: '瑜伽练习', src: wallpaperPhotoDirectory + 'sports-yoga.jpg' },
+  { theme: '运动', title: '哑铃训练', src: wallpaperPhotoDirectory + 'sports-dumbbells.jpg' },
+  { theme: '运动', title: '泳池游泳', src: wallpaperPhotoDirectory + 'sports-swimming.jpg' },
+  { theme: '运动', title: '街头滑板', src: wallpaperPhotoDirectory + 'sports-skateboard.jpg' },
+
+  { theme: '娱乐', title: '桌游之夜', src: wallpaperPhotoDirectory + 'entertainment-boardgame.jpg' },
+  { theme: '娱乐', title: '拼图时光', src: wallpaperPhotoDirectory + 'entertainment-puzzle.jpg' },
+  { theme: '娱乐', title: '原声吉他', src: wallpaperPhotoDirectory + 'entertainment-guitar.jpg' },
+  { theme: '娱乐', title: '音乐现场', src: wallpaperPhotoDirectory + 'entertainment-concert.jpg' },
+  { theme: '娱乐', title: '游乐园摩天轮', src: wallpaperPhotoDirectory + 'entertainment-ferris-wheel.jpg' },
+  { theme: '娱乐', title: '麦克风', src: wallpaperPhotoDirectory + 'entertainment-microphone.jpg' },
+  { theme: '娱乐', title: '街机游戏', src: wallpaperPhotoDirectory + 'entertainment-arcade.jpg' },
+  { theme: '娱乐', title: '台球桌', src: wallpaperPhotoDirectory + 'entertainment-pool.jpg' },
+
+  { theme: '家居', title: '休闲椅', src: wallpaperPhotoDirectory + 'home-chair.jpg' },
+  { theme: '家居', title: '木质餐桌', src: wallpaperPhotoDirectory + 'home-dining.jpg' },
+  { theme: '家居', title: '卧室床品', src: wallpaperPhotoDirectory + 'home-bedding.jpg' },
+  { theme: '家居', title: '客厅地毯', src: wallpaperPhotoDirectory + 'home-rug.jpg' },
+  { theme: '家居', title: '室内绿植', src: wallpaperPhotoDirectory + 'home-plant.jpg' },
+  { theme: '家居', title: '阳台布置', src: wallpaperPhotoDirectory + 'home-balcony.jpg' },
+  { theme: '家居', title: '床头柜', src: wallpaperPhotoDirectory + 'home-nightstand.jpg' },
+  { theme: '家居', title: '厨房收纳', src: wallpaperPhotoDirectory + 'home-storage.jpg' }
 ] as Wallpaper[]);
 
 export const wallpaperSelection = ref('');

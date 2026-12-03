@@ -6,6 +6,17 @@
     }
   },
   "pages": [
+    // #ifdef APP-ANDROID || APP-IOS
+    {
+      "path": "pages/onboarding/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "欢迎使用拾账记",
+        "backgroundColor": "#f8f9fb",
+        "enablePullDownRefresh": false
+      }
+    },
+    // #endif
     {
       "path": "pages/index/index",
       "style": {
@@ -139,6 +150,15 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "新增账户",
+            "backgroundColor": "#f8f9fb",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "account/categories",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "账户分类",
             "backgroundColor": "#f8f9fb",
             "enablePullDownRefresh": false
           }

@@ -1,4 +1,5 @@
 import { ref, computed } from 'vue';
+import { defaultAccountCategories, maxPinnedAccountCategories, type AccountCategory } from './account-categories';
 
 export type Transaction = {
   id: string;
@@ -10,7 +11,7 @@ export type Transaction = {
   note: string;
   date: string;
 };
-export type Account = { id: string; name: string; balance: number; type: string; themeColor?: string };
+export type Account = { id: string; name: string; balance: number; type: string; categoryId?: string; themeColor?: string };
 export type Wish = {
   id: string;
   name: string;
@@ -22,7 +23,17 @@ export type Wish = {
   cover?: string;
 };
 export type WishDetails = { category?: string; tags?: string[]; cover?: string };
-type LedgerSnapshot = { transactions: Transaction[]; accounts: Account[]; wishes: Wish[]; priorityWishIds: string[] | null; budget: number; nickname: string; openingExpense: number };
+type LedgerSnapshot = {
+  transactions: Transaction[];
+  accounts: Account[];
+  accountCategories?: AccountCategory[];
+  pinnedAccountCategoryIds?: string[];
+  wishes: Wish[];
+  priorityWishIds: string[] | null;
+  budget: number;
+  nickname: string;
+  openingExpense: number;
+};
 
 const storageKey = 'little-ledger.data.v1';
 export const transactions = ref<Transaction[]>([
@@ -42,6 +53,8 @@ export const accounts = ref<Account[]>([
   { id: 'credit', name: '招商信用卡', balance: -1480, type: '信用卡' },
   { id: 'cash', name: '现金钱包', balance: 480, type: '现金' }
 ]);
+export const accountCategories = ref<AccountCategory[]>(defaultAccountCategories.slice());
+export const pinnedAccountCategoryIds = ref<string[]>([]);
 export const wishes = ref<Wish[]>([
   { id: 'camera', name: '富士 XT-5 微单相机', target: 10000, saved: 6800, note: '带着相机记录认真生活的点点滴滴。' },
   { id: 'desk', name: '人体工学升降桌', target: 2400, saved: 1200, note: '' },
@@ -75,6 +88,18 @@ export function refreshLedger(): boolean {
     const priorities = data.priorityWishIds ?? (data.wishes.some((wish: Wish): boolean => wish.id == 'camera') ? ['camera'] : []);
     transactions.value = data.transactions;
     accounts.value = data.accounts;
+    accountCategories.value = (data.accountCategories ?? defaultAccountCategories).map((category: AccountCategory): AccountCategory => {
+      if (category.subtitle != null) return category;
+      const preset = defaultAccountCategories.find((item: AccountCategory): boolean => item.id == category.id);
+      return { id: category.id, name: category.name, subtitle: preset?.subtitle ?? '', icon: category.icon, color: category.color };
+    });
+    const restoredPins: string[] = [];
+    const savedPins = data.pinnedAccountCategoryIds ?? [];
+    for (const id of savedPins) {
+      if (restoredPins.length >= maxPinnedAccountCategories) break;
+      if (!restoredPins.includes(id) && findAccountCategory(id) != null) restoredPins.push(id);
+    }
+    pinnedAccountCategoryIds.value = restoredPins;
     wishes.value = data.wishes;
     priorityWishIds.value = priorities;
     budget.value = data.budget;
@@ -86,9 +111,53 @@ export function refreshLedger(): boolean {
   }
 }
 export function saveLedger() {
-  const snapshot: LedgerSnapshot = { transactions: transactions.value, accounts: accounts.value, wishes: wishes.value, priorityWishIds: priorityWishIds.value, budget: budget.value, nickname: nickname.value, openingExpense: openingExpense.value };
+  const snapshot: LedgerSnapshot = {
+    transactions: transactions.value,
+    accounts: accounts.value,
+    accountCategories: accountCategories.value,
+    pinnedAccountCategoryIds: pinnedAccountCategoryIds.value,
+    wishes: wishes.value,
+    priorityWishIds: priorityWishIds.value,
+    budget: budget.value,
+    nickname: nickname.value,
+    openingExpense: openingExpense.value
+  };
   uni.setStorageSync(storageKey, JSON.stringify(snapshot));
   revision.value += 1;
+}
+
+export function findAccountCategory(id: string): AccountCategory | null {
+  return accountCategories.value.find((category: AccountCategory): boolean => category.id == id) ?? null;
+}
+
+export function setAccountCategoryPinned(id: string, pinned: boolean): boolean {
+  const previous = pinnedAccountCategoryIds.value;
+  if (previous.includes(id) == pinned) return true;
+  if (pinned && (previous.length >= maxPinnedAccountCategories || findAccountCategory(id) == null)) return false;
+  pinnedAccountCategoryIds.value = pinned ? previous.concat([id]) : previous.filter((item: string): boolean => item != id);
+  try {
+    saveLedger();
+    return true;
+  } catch (_) {
+    pinnedAccountCategoryIds.value = previous;
+    return false;
+  }
+}
+
+export function saveAccountCategory(category: AccountCategory): boolean {
+  const previous = accountCategories.value;
+  const index = previous.findIndex((item: AccountCategory): boolean => item.id == category.id);
+  const next = previous.slice();
+  if (index >= 0) next[index] = category;
+  else next.push(category);
+  accountCategories.value = next;
+  try {
+    saveLedger();
+    return true;
+  } catch (_) {
+    accountCategories.value = previous;
+    return false;
+  }
 }
 export function addTransaction(kind: string, amount: number, category: string, account: string, targetAccount: string, note: string, date: string) {
   const tx: Transaction = { id: 'tx-' + Date.now().toString(), kind, amount, category, account, targetAccount, note, date };
@@ -121,6 +190,8 @@ export function resetLedger() {
   wishes.value = [];
   priorityWishIds.value = [];
   accounts.value = [];
+  accountCategories.value = defaultAccountCategories.slice();
+  pinnedAccountCategoryIds.value = [];
   budget.value = 8000;
   openingExpense.value = 0;
   nickname.value = '记账用户';

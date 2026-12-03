@@ -1,11 +1,17 @@
 <template>
-  <view :class="modelValue ? 'check-on' : 'check-box'" @tap="toggle">
-    <text class="check-mark">{{ modelValue ? '' : '' }}</text>
+  <view
+    :class="rounded ? (modelValue ? 'check-rounded-on' : 'check-rounded') : (modelValue ? 'check-on' : 'check-box')"
+    @tap="toggle"
+  >
+    <text :class="rounded ? 'check-mark-rounded' : 'check-mark'">{{ modelValue ? '' : '' }}</text>
   </view>
 </template>
 
 <script setup lang="uts">
-const props = defineProps({ modelValue: { type: Boolean, default: false } });
+const props = defineProps({
+  modelValue: { type: Boolean, default: false },
+  rounded: { type: Boolean, default: false }
+});
 const emit = defineEmits<{
   (event: 'update:modelValue', value: boolean): void
 }>();
@@ -17,7 +23,9 @@ function toggle() {
 
 <style>
 .check-box,
-.check-on {
+.check-on,
+.check-rounded,
+.check-rounded-on {
   width: 32rpx;
   height: 32rpx;
   border-radius: 6rpx;
@@ -26,7 +34,24 @@ function toggle() {
   justify-content: center;
 }
 
-.check-on { background-color: #006a42; border-color: #006a42; }
+.check-rounded,
+.check-rounded-on {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 10rpx;
+  background-color: #ffffff;
+  border-color: #9fbdab;
+}
 
-.check-mark { font-family: LedgerSymbols; font-weight: 400; font-size: 28rpx; color: #ffffff; }
+.check-on,
+.check-rounded-on { background-color: #006a42; border-color: #006a42; }
+
+.check-mark,
+.check-mark-rounded { font-family: LedgerSymbols; font-weight: 400; font-size: 28rpx; color: #ffffff; }
+
+.check-mark-rounded {
+  font-size: 26rpx;
+  line-height: 30rpx;
+  text-align: center;
+}
 </style>
