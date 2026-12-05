@@ -212,6 +212,24 @@
             "backgroundColor": "#f8f9fb",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "family-members",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "家庭成员",
+            "backgroundColor": "#f8f9fb",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "family-invite",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "邀请家人",
+            "backgroundColor": "#f8f9fb",
+            "enablePullDownRefresh": false
+          }
         }
       ]
     },
@@ -322,7 +340,7 @@
           "path": "edit",
           "style": {
             "navigationStyle": "custom",
-            "navigationBarTitleText": "添加心愿商品",
+            "navigationBarTitleText": "添加心愿物品",
             "backgroundColor": "#f8f9fb",
             "enablePullDownRefresh": false
           }

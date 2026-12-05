@@ -140,6 +140,7 @@
                   </view>
                 </template>
                 <view :class="card.action.length > 0 ? 'wish-card-heading' : 'wish-compact-progress'">
+                  <text v-if="card.targetDate.length > 0" class="wish-compact-category">{{ '目标日期 ' + card.targetDate }}</text>
                   <wish-progress :percent="card.progress" :label="card.progressLabel" :detail="card.progressDetail" :complete="card.complete" :muted="card.mutedProgress" />
                 </view>
                 <view :class="card.action.length > 0 ? 'wishes-row-space' : 'wish-compact-amount'">

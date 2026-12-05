@@ -1,0 +1,71 @@
+<template>
+  <page-shell>
+    <nav-bar title="邀请家人" show-back />
+    <view class="family-invite-page">
+      <view class="family-invite-card">
+        <view class="family-invite-icon-box">
+          <text class="family-invite-icon" aria-hidden="true"></text>
+        </view>
+        <text class="family-invite-title">家庭账本二维码</text>
+        <text class="family-invite-description">请家人扫码查看邀请文案</text>
+        <view class="family-invite-qr" aria-label="家庭账本邀请二维码">
+          <cl-qrcode :text="familyInvitationText" :width="qrSize" :height="qrSize"
+            :padding="18" :pd-radius="0" foreground="#173b29" mode="rect" />
+        </view>
+      </view>
+      <action-bar safe-area>
+        <action-btn label="复制邀请文案" @press="copyInvitation" />
+        <action-btn label="登记待邀请家人" variant="secondary" spaced @press="registerFamilyInvite" />
+      </action-bar>
+    </view>
+  </page-shell>
+</template>
+
+<script setup lang="uts">
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import PageShell from '@/components/page-shell.uvue';
+import { rpx2px } from '@/.cool';
+import { copyFamilyInvitation, familyInvitationText, registerFamilyInvite } from '@/services/family-members';
+
+const qrSize = Math.min(224, rpx2px(400));
+
+function copyInvitation() {
+  copyFamilyInvitation();
+}
+</script>
+
+<style>
+.family-invite-page { padding: 24rpx; }
+
+.family-invite-card {
+  align-items: center;
+  padding: 40rpx 24rpx 32rpx;
+  margin-bottom: 24rpx;
+  border-radius: 28rpx;
+  background-color: #ffffff;
+}
+
+.family-invite-icon-box {
+  width: 72rpx;
+  height: 72rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+  border-radius: 24rpx;
+  background-color: #e4f1e9;
+}
+
+.family-invite-icon { color: #006a42; font-family: LedgerSymbols; font-size: 38rpx; line-height: 46rpx; }
+.family-invite-title { color: #173b29; font-size: 36rpx; line-height: 50rpx; font-weight: 700; text-align: center; }
+.family-invite-description { margin-top: 8rpx; color: #54635a; font-size: 26rpx; line-height: 38rpx; text-align: center; }
+
+.family-invite-qr {
+  margin-top: 28rpx;
+  border: 2rpx solid #e4eee7;
+  border-radius: 24rpx;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+</style>

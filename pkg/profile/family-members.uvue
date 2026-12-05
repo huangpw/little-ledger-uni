@@ -1,0 +1,373 @@
+<template>
+  <cl-page :back-top="false" :scrollable="false">
+    <view class="page-shell family-page">
+      <view class="family-layout">
+        <nav-bar title="家庭成员" :fixed="false" show-back :auto-back="false" @back="handleBack">
+          <template #right>
+            <view class="family-page-invite" role="button" @tap="inviteFamily">
+              <text class="family-page-invite-icon" aria-hidden="true"></text>
+              <text class="family-page-invite-label">邀请家人</text>
+            </view>
+          </template>
+        </nav-bar>
+
+        <view class="family-roster">
+          <view class="family-section-heading">
+            <view class="family-section-title-row">
+              <text class="family-section-title">成员资料</text>
+              <text class="family-count">{{ familyMembers.length.toString() + '位家人' }}</text>
+            </view>
+            <view v-if="familyMembers.length > 1" class="family-directory-button" role="button"
+              @tap="directoryOpen = true">
+              <text class="family-directory-button-label">全部成员</text>
+              <text class="family-member-arrow family-directory-button-arrow" aria-hidden="true"></text>
+            </view>
+          </view>
+          <scroll-view class="family-roster-scroll" direction="horizontal" :show-scrollbar="false"
+            :scroll-into-view="'family-card-' + selectedMember.id" :scroll-with-animation="true">
+            <view class="family-roster-track" :style="{ width: rosterWidth }">
+              <view v-for="(member, index) in familyMembers" :key="member.id" :id="'family-card-' + member.id"
+                class="family-member-card" :class="member.id == selectedMember.id ? 'family-member-card-selected' : ''"
+                :style="{ width: memberCardWidth + 'rpx', marginRight: index + 1 < familyMembers.length ? '12rpx' : '0rpx' }"
+                role="button" :aria-label="member.name + '，' + member.role"
+                :aria-pressed="member.id == selectedMember.id" @tap="selectMember(member.id)">
+                <view class="family-member-avatar" aria-hidden="true">
+                  <image v-if="member.avatar.length > 0" class="family-member-photo" :src="member.avatar" mode="aspectFill" />
+                  <text v-else class="family-member-initial">{{ member.name.slice(0, 1) }}</text>
+                </view>
+                <view class="family-member-copy">
+                  <text class="family-member-name">{{ member.name }}</text>
+                  <text class="family-member-role">{{ member.role }}</text>
+                </view>
+                <view v-if="member.id == selectedMember.id" class="family-member-selected-mark">
+                  <text class="family-member-selected-glyph" aria-hidden="true"></text>
+                </view>
+              </view>
+            </view>
+          </scroll-view>
+        </view>
+
+        <view class="family-section-heading family-records-heading">
+          <view class="family-records-title">
+            <text class="family-section-title">记账明细</text>
+            <text class="family-records-member">{{ selectedMember.name }}</text>
+          </view>
+          <text class="family-page-muted">{{ selectedMember.records.length.toString() + ' 笔账单' }}</text>
+        </view>
+        <scroll-view :key="selectedMember.id" class="family-records-scroll" direction="vertical">
+          <view class="family-records" :style="{ paddingBottom: bottomPadding }">
+            <bill-list v-if="selectedMember.records.length > 0" :records="selectedMember.records"
+              :mask-amounts="amountHidden" @open="openBill" />
+            <view v-else class="family-records-empty">
+              <view class="family-empty-badge">
+                <text class="family-empty-icon" aria-hidden="true"></text>
+              </view>
+              <text class="family-records-empty-title">暂无记账明细</text>
+              <text class="family-page-muted">{{ selectedMember.id == 'self' ? '记下第一笔后会在这里显示' : '这个成员目前还没有本机账单' }}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </cl-page>
+
+  <view v-if="directoryOpen" class="family-directory-layer">
+    <view class="family-directory-mask" @tap.stop="directoryOpen = false" @touchmove.stop.prevent />
+    <view class="family-directory" :style="{ height: directoryHeight, paddingBottom: bottomPadding }"
+      role="dialog" aria-modal="true" aria-label="全部成员">
+      <view class="family-directory-heading">
+        <view class="family-section-title-row">
+          <text class="family-section-title">全部成员</text>
+          <text class="family-count">{{ familyMembers.length.toString() + '位家人' }}</text>
+        </view>
+        <nav-action icon="" label="关闭成员名单" background-color="#edf1ee" @press="directoryOpen = false" />
+      </view>
+      <scroll-view class="family-directory-scroll" direction="vertical"
+        :scroll-into-view="'family-list-' + selectedMember.id">
+        <view v-for="member in familyMembers" :key="member.id" :id="'family-list-' + member.id" class="family-directory-row"
+          :class="member.id == selectedMember.id ? 'family-directory-row-selected' : ''"
+          role="button" :aria-pressed="member.id == selectedMember.id" @tap="selectMember(member.id)">
+          <view class="family-member-avatar" aria-hidden="true">
+            <image v-if="member.avatar.length > 0" class="family-member-photo" :src="member.avatar" mode="aspectFill" />
+            <text v-else class="family-member-initial">{{ member.name.slice(0, 1) }}</text>
+          </view>
+          <view class="family-member-copy">
+            <text class="family-member-name">{{ member.name }}</text>
+            <text class="family-page-muted">{{ member.role }}</text>
+          </view>
+          <text class="family-page-muted">{{ member.records.length.toString() + ' 笔账单' }}</text>
+          <text class="family-member-arrow" aria-hidden="true">{{ member.id == selectedMember.id ? '' : '' }}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <bill-drawer v-if="activeBill != null" :bill="activeBill" read-only hide-sample-content
+    :height-ratio="0.6" :mask-amounts="amountHidden" @close="closeBill" />
+</template>
+
+<script setup lang="uts">
+import { computed, ref } from 'vue';
+// #ifdef APP
+import { onBackPress } from '@dcloudio/uni-app';
+// #endif
+import BillList from '@/components/bill-list.uvue';
+import NavAction from '@/components/nav-action.uvue';
+import NavBar from '@/components/nav-bar.uvue';
+import BillDrawer from '@/pages/ledger/components/bill-drawer.uvue';
+import { rpx2px } from '@/.cool';
+import { useAmountPrivacy } from '@/services/amount-privacy';
+import { familyMembers, inviteFamily, loadFamilyMembers, type FamilyMember } from '@/services/family-members';
+import { type Transaction } from '@/services/ledger';
+import { goBack } from '@/services/screen';
+
+loadFamilyMembers();
+const { amountHidden } = useAmountPrivacy();
+const memberId = ref('self');
+const billId = ref('');
+const directoryOpen = ref(false);
+const windowInfo = uni.getWindowInfo();
+const windowHeight = windowInfo.windowHeight > 0 ? windowInfo.windowHeight : windowInfo.screenHeight;
+const bottomInset = Math.max(0, windowInfo.safeAreaInsets.bottom);
+const bottomPadding = (bottomInset + rpx2px(16)).toString() + 'px';
+const memberCardWidth = computed((): number => {
+  const count = familyMembers.value.length;
+  if (count == 1) return 702;
+  return count == 2 ? 344 : 280;
+});
+const rosterWidth = computed((): string => {
+  const count = familyMembers.value.length;
+  return (count * (memberCardWidth.value + 12) + 36).toString() + 'rpx';
+});
+const directoryHeight = computed((): string => {
+  const minHeight = windowHeight * 0.6;
+  const maxHeight = windowHeight * 0.7;
+  const contentHeight = rpx2px(110 + familyMembers.value.length * 102) + bottomInset;
+  return Math.max(minHeight, Math.min(maxHeight, contentHeight)).toString() + 'px';
+});
+const selectedMember = computed((): FamilyMember =>
+  familyMembers.value.find((member: FamilyMember): boolean => member.id == memberId.value) ?? familyMembers.value[0]
+);
+const activeBill = computed((): Transaction | null =>
+  selectedMember.value.records.find((bill: Transaction): boolean => bill.id == billId.value) ?? null
+);
+
+function selectMember(id: string) {
+  billId.value = '';
+  memberId.value = id;
+  directoryOpen.value = false;
+}
+
+function openBill(id: string) {
+  billId.value = id;
+}
+
+function closeBill() {
+  billId.value = '';
+}
+
+function dismissOverlay(): boolean {
+  if (activeBill.value != null) {
+    closeBill();
+    return true;
+  }
+  if (directoryOpen.value) {
+    directoryOpen.value = false;
+    return true;
+  }
+  return false;
+}
+
+function handleBack() {
+  if (!dismissOverlay()) goBack();
+}
+
+// #ifdef APP
+onBackPress((): boolean => dismissOverlay());
+// #endif
+</script>
+
+<style>
+.family-page {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0rpx;
+  background-color: #f8f9fb;
+}
+
+.family-layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 750rpx;
+  min-height: 0rpx;
+}
+
+.family-roster {
+  flex-shrink: 0;
+  padding: 14rpx 0 24rpx;
+  background-color: #f2f7f4;
+  border-bottom: 2rpx solid #e5eee8;
+}
+
+.family-section-heading, .family-section-title-row, .family-directory-button,
+.family-roster-track, .family-member-card, .family-records-title,
+.family-directory-heading, .family-directory-row, .family-page-invite {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.family-section-heading {
+  justify-content: space-between;
+  min-height: 56rpx;
+  margin: 0 24rpx 12rpx;
+}
+
+.family-section-title { flex-shrink: 0; color: #191c1e; font-size: 32rpx; line-height: 44rpx; font-weight: 700; }
+.family-page-muted { color: #53635a; font-size: 24rpx; line-height: 34rpx; }
+
+.family-count {
+  margin-left: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 18rpx;
+  color: #365646;
+  font-size: 22rpx;
+  line-height: 30rpx;
+  background-color: #e3eee7;
+}
+
+.family-directory-button { min-height: 56rpx; padding-left: 14rpx; }
+.family-directory-button-label { color: #006a42; font-size: 24rpx; line-height: 34rpx; font-weight: 600; }
+.family-roster-scroll { width: 100%; height: 112rpx; }
+.family-roster-track { height: 112rpx; padding: 0 24rpx; box-sizing: border-box; }
+
+.family-member-card {
+  flex-shrink: 0;
+  height: 112rpx;
+  box-sizing: border-box;
+  padding: 12rpx;
+  border: 2rpx solid #e4ede7;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+}
+
+.family-member-card-selected { border-color: #71b697; background-color: #e6f3eb; }
+
+.family-member-selected-mark {
+  display: flex;
+  width: 32rpx;
+  height: 32rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  background-color: #006a42;
+}
+
+.family-member-selected-glyph {
+  color: #ffffff;
+  font-family: LedgerSymbols;
+  font-size: 20rpx;
+  line-height: 28rpx;
+}
+
+.family-directory-row {
+  min-height: 92rpx;
+  padding: 12rpx 16rpx;
+  margin-bottom: 10rpx;
+  box-sizing: border-box;
+  border-radius: 18rpx;
+  background-color: #f5f7f6;
+}
+
+.family-directory-row-selected { background-color: #e7f3ec; }
+.family-member-avatar {
+  display: flex;
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 32rpx;
+  background-color: #d8eee2;
+}
+
+.family-member-photo { width: 100%; height: 100%; }
+.family-member-initial { color: #006a42; font-size: 26rpx; line-height: 38rpx; font-weight: 600; }
+.family-member-copy { display: flex; flex-direction: column; flex: 1; min-width: 0rpx; margin-right: 8rpx; }
+
+.family-member-name, .family-member-role, .family-records-member {
+  lines: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.family-member-name { color: #191c1e; font-size: 28rpx; line-height: 38rpx; font-weight: 600; }
+.family-member-role { color: #53635a; font-size: 22rpx; line-height: 30rpx; }
+.family-member-arrow { margin-left: 10rpx; color: #006a42; font-family: LedgerSymbols; font-size: 30rpx; line-height: 38rpx; flex-shrink: 0; }
+.family-directory-button-arrow { margin-left: 2rpx; }
+.family-records-heading { flex-shrink: 0; margin-top: 18rpx; }
+.family-records-title { flex: 1; min-width: 0rpx; margin-right: 12rpx; }
+.family-records-member { flex-shrink: 1; margin-left: 12rpx; color: #006a42; font-size: 24rpx; line-height: 34rpx; }
+.family-records-scroll, .family-directory-scroll { flex: 1; height: 0rpx; min-height: 0rpx; }
+.family-records { padding: 0 24rpx; }
+.family-records-empty { display: flex; flex-direction: column; align-items: center; padding: 40rpx 20rpx; border-radius: 24rpx; background-color: #ffffff; }
+.family-records-empty-title { color: #263c30; font-size: 28rpx; line-height: 42rpx; font-weight: 600; margin-bottom: 8rpx; }
+.family-empty-badge { display: flex; width: 72rpx; height: 72rpx; margin-bottom: 16rpx; align-items: center; justify-content: center; border-radius: 24rpx; background-color: #e4f1e9; }
+.family-empty-icon { color: #006a42; font-family: LedgerSymbols; font-size: 36rpx; line-height: 44rpx; }
+.family-page-invite { justify-content: center; min-height: 54rpx; padding: 6rpx 14rpx; border-radius: 28rpx; background-color: #e4f1e9; }
+.family-page-invite-icon { margin-right: 4rpx; color: #006a42; font-family: LedgerSymbols; font-size: 28rpx; line-height: 34rpx; }
+.family-page-invite-label { color: #006a42; font-size: 24rpx; line-height: 34rpx; font-weight: 600; }
+
+.family-directory-layer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.family-directory-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(25, 28, 30, 0.4);
+}
+
+.family-directory {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 750rpx;
+  box-sizing: border-box;
+  padding: 12rpx 24rpx 0;
+  border-top-left-radius: 28rpx;
+  border-top-right-radius: 28rpx;
+  background-color: #ffffff;
+}
+
+.family-directory-heading {
+  flex-shrink: 0;
+  justify-content: space-between;
+  padding-left: 8rpx;
+  margin-bottom: 8rpx;
+}
+</style>

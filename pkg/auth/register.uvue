@@ -94,9 +94,9 @@
 										data-design-id="pwdEyeIcon"></text></view>
 							</view>
 							<view class="register-stack-mt">
-								<view class="ledger-wrap">
-									<view class="register-bar-weak" data-design-id="barWeak"></view>
-									<view class="register-bar-weak" data-design-id="barMedium"></view>
+								<view class="register-strength-bars">
+									<view class="register-bar register-bar-spaced" data-design-id="barWeak"></view>
+									<view class="register-bar register-bar-spaced" data-design-id="barMedium"></view>
 									<view class="register-bar" data-design-id="barStrong"></view>
 								</view>
 								<view class="register-row-a"><text class="text-cap-muted"
@@ -375,33 +375,24 @@
 		margin-top: 8rpx;
 	}
 
-	.register-bar-weak {
+	.register-strength-bars {
 		display: flex;
 		flex-direction: row;
-		box-sizing: border-box;
-		flex-shrink: 1;
-		height: 12rpx;
-		background-color: rgb(237, 238, 240);
-		border-radius: 19228rpx;
-		width: 31.7739%;
-		margin-right: 2.3392%;
+		flex-wrap: nowrap;
 		margin-bottom: 16rpx;
-		flex-wrap: wrap;
-		align-items: center;
 	}
 
 	.register-bar {
-		display: flex;
-		flex-direction: row;
-		box-sizing: border-box;
-		flex-shrink: 1;
+		flex: 1;
+		width: 0rpx;
+		min-width: 0rpx;
 		height: 12rpx;
 		background-color: rgb(237, 238, 240);
-		border-radius: 19228rpx;
-		width: 31.7739%;
-		margin-bottom: 16rpx;
-		flex-wrap: wrap;
-		align-items: center;
+		border-radius: 6rpx;
+	}
+
+	.register-bar-spaced {
+		margin-right: 16rpx;
 	}
 
 	.register-row-a {

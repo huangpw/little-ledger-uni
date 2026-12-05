@@ -1,0 +1,284 @@
+<template>
+  <view v-if="modelValue || popupVisible" class="target-date-layer">
+    <cl-popup ref="popup" :model-value="modelValue" direction="bottom" :size="sheetHeight"
+      :show-header="false" :enable-portal="false"
+      @open="popupVisible = true" @opened="onPopupOpened" @close="setOpen(false)" @closed="popupVisible = false">
+      <view class="target-date-sheet" role="dialog" aria-modal="true" aria-label="选择目标日期">
+        <view class="target-date-header">
+          <view class="target-date-heading">
+            <text class="target-date-title">选择目标日期</text>
+            <text class="target-date-summary">{{ '已选 ' + formatDate(draftDate) }}</text>
+          </view>
+          <nav-action icon="" label="关闭日期选择" background-color="#edf1ee" @press="setOpen(false)" />
+        </view>
+
+        <scroll-view class="target-date-scroll" direction="vertical" :show-scrollbar="false">
+          <view class="target-date-calendar">
+            <view class="target-date-toolbar">
+              <view class="target-date-arrow" :class="canGoBack ? '' : 'target-date-arrow-disabled'"
+                role="button" :aria-label="chooseMonth ? '上一年' : '上个月'"
+                :aria-disabled="!canGoBack" @tap.stop="moveCalendar(-1)">
+                <text class="target-date-icon" aria-hidden="true"></text>
+              </view>
+              <view class="target-date-period" role="button"
+                :aria-label="chooseMonth ? '返回日期选择' : '切换年月'" :aria-pressed="chooseMonth"
+                @tap.stop="chooseMonth = !chooseMonth">
+                <text class="target-date-period-label">{{ periodLabel }}</text>
+                <text class="target-date-period-icon" aria-hidden="true">{{ chooseMonth ? '' : '' }}</text>
+              </view>
+              <view class="target-date-arrow" :class="canGoForward ? '' : 'target-date-arrow-disabled'"
+                role="button" :aria-label="chooseMonth ? '下一年' : '下个月'"
+                :aria-disabled="!canGoForward" @tap.stop="moveCalendar(1)">
+                <text class="target-date-icon" aria-hidden="true"></text>
+              </view>
+            </view>
+
+            <view v-if="chooseMonth" class="target-date-months">
+              <view v-for="month in months" :key="month" class="target-date-month-cell">
+                <view class="target-date-month" :class="month == displayedMonth ? 'target-date-month-selected' : ''"
+                  role="button" :aria-label="displayedYear.toString() + '年' + (month + 1).toString() + '月'"
+                  :aria-disabled="!monthAvailable(month)" :aria-pressed="month == displayedMonth"
+                  @tap.stop="goToMonth(month)">
+                  <text class="target-date-value" :class="!monthAvailable(month) ? 'target-date-value-disabled' : month == displayedMonth ? 'target-date-value-selected' : ''">
+                    {{ (month + 1).toString() + ' 月' }}
+                  </text>
+                </view>
+              </view>
+            </view>
+            <template v-else>
+              <view class="target-date-week">
+                <text v-for="label in weekdays" :key="label" class="target-date-weekday">{{ label }}</text>
+              </view>
+              <view v-for="(week, index) in calendarWeeks" :key="index" class="target-date-week">
+                <view v-for="(day, column) in week" :key="column" class="target-date-cell">
+                  <view v-if="day.date.length > 0" class="target-date-day"
+                    :class="day.date == draftDate ? 'target-date-day-selected' : ''"
+                    role="button" :aria-label="formatDate(day.date)" :aria-disabled="!day.available"
+                    :aria-pressed="day.date == draftDate" @tap.stop="pickDay(day)">
+                    <text class="target-date-value"
+                      :class="!day.available ? 'target-date-value-disabled' : day.date == draftDate ? 'target-date-value-selected' : ''">
+                      {{ day.label }}
+                    </text>
+                  </view>
+                </view>
+              </view>
+            </template>
+          </view>
+        </scroll-view>
+
+        <view class="target-date-footer">
+          <action-bar row>
+            <action-btn label="取消" variant="secondary" :weight="3" @press="setOpen(false)" />
+            <action-btn label="确认日期" :weight="7" spaced @press="confirmDate" />
+          </action-bar>
+        </view>
+      </view>
+    </cl-popup>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed, ref, watch } from 'vue';
+import { dayUts, rpx2px } from '@/.cool';
+import ActionBar from '@/components/action-bar.uvue';
+import ActionBtn from '@/components/action-btn.uvue';
+import NavAction from '@/components/nav-action.uvue';
+
+type CalendarDay = { date: string; label: string; available: boolean };
+
+const props = defineProps({
+  modelValue: { type: Boolean, default: false },
+  minDate: { type: String, required: true },
+  selectedDate: { type: String, default: '' }
+});
+const emit = defineEmits<{
+  (event: 'update:modelValue', open: boolean): void;
+  (event: 'confirm', value: string): void;
+}>();
+
+const weekdays: string[] = ['一', '二', '三', '四', '五', '六', '日'];
+const months: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const popup = ref<ClPopupComponentPublicInstance | null>(null);
+const popupVisible = ref(false);
+const chooseMonth = ref(false);
+const draftDate = ref('');
+const visibleMonth = ref(0);
+const sheetHeight = ref(0);
+const firstMonth = computed((): number => monthIndex(props.minDate));
+const lastYear = computed((): number => Math.max(2050, Math.floor(firstMonth.value / 12)));
+const lastMonth = computed((): number => lastYear.value * 12 + 11);
+const displayedYear = computed((): number => Math.floor(visibleMonth.value / 12));
+const displayedMonth = computed((): number => visibleMonth.value % 12);
+const canGoBack = computed((): boolean =>
+  chooseMonth.value ? displayedYear.value > Math.floor(firstMonth.value / 12) : visibleMonth.value > firstMonth.value
+);
+const canGoForward = computed((): boolean =>
+  chooseMonth.value ? displayedYear.value < lastYear.value : visibleMonth.value < lastMonth.value
+);
+const periodLabel = computed((): string => {
+  const year = displayedYear.value.toString() + ' 年';
+  return chooseMonth.value ? year : year + ' ' + (displayedMonth.value + 1).toString() + ' 月';
+});
+
+const calendarWeeks = computed((): CalendarDay[][] => {
+  const year = displayedYear.value;
+  const month = displayedMonth.value;
+  const offset = (new Date(year, month, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const weeks: CalendarDay[][] = [];
+  for (let row = 0; row < 6; row += 1) {
+    const week: CalendarDay[] = [];
+    for (let column = 0; column < weekdays.length; column += 1) {
+      const day = row * weekdays.length + column - offset + 1;
+      const date = day > 0 && day <= daysInMonth ? dayUts(new Date(year, month, day)).format('YYYY-MM-DD') : '';
+      week.push({ date, label: day.toString(), available: date >= props.minDate });
+    }
+    weeks.push(week);
+  }
+  return weeks;
+});
+
+watch((): boolean => props.modelValue, (open: boolean) => {
+  if (!open) return;
+  draftDate.value = props.selectedDate >= props.minDate ? props.selectedDate : props.minDate;
+  visibleMonth.value = monthIndex(draftDate.value);
+  chooseMonth.value = false;
+  const info = uni.getWindowInfo();
+  const windowHeight = info.windowHeight > 0 ? info.windowHeight : info.screenHeight;
+  const topInset = Math.max(info.statusBarHeight, info.safeAreaInsets.top);
+  const availableHeight = Math.max(1, windowHeight - topInset - rpx2px(24));
+  sheetHeight.value = Math.min(rpx2px(786) + info.safeAreaInsets.bottom, availableHeight);
+}, { immediate: true });
+
+function monthIndex(date: string): number {
+  return parseInt(date.slice(0, 4)) * 12 + parseInt(date.slice(5, 7)) - 1;
+}
+
+function formatDate(date: string): string {
+  if (date.length == 0) return '';
+  return date.slice(0, 4) + '年' + parseInt(date.slice(5, 7)).toString() + '月' + parseInt(date.slice(8, 10)).toString() + '日';
+}
+
+function setOpen(open: boolean) {
+  emit('update:modelValue', open);
+}
+
+function onPopupOpened() {
+  if (!props.modelValue) popup.value?.close();
+}
+
+function moveCalendar(step: number) {
+  if ((step < 0 && !canGoBack.value) || (step > 0 && !canGoForward.value)) return;
+  const next = visibleMonth.value + step * (chooseMonth.value ? 12 : 1);
+  visibleMonth.value = Math.max(firstMonth.value, Math.min(lastMonth.value, next));
+}
+
+function monthAvailable(month: number): boolean {
+  return displayedYear.value * 12 + month >= firstMonth.value;
+}
+
+function goToMonth(month: number) {
+  if (!monthAvailable(month)) return;
+  visibleMonth.value = displayedYear.value * 12 + month;
+  chooseMonth.value = false;
+}
+
+function pickDay(day: CalendarDay) {
+  if (day.available) draftDate.value = day.date;
+}
+
+function confirmDate() {
+  if (!props.modelValue || draftDate.value < props.minDate) return;
+  emit('confirm', draftDate.value);
+  setOpen(false);
+}
+</script>
+
+<style>
+.target-date-layer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1002;
+}
+
+.target-date-sheet {
+  width: 100%;
+  max-width: 750rpx;
+  height: 100%;
+  align-self: center;
+  box-sizing: border-box;
+  padding: 40rpx 32rpx 20rpx;
+}
+
+.target-date-header {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  margin-bottom: 20rpx;
+}
+
+.target-date-heading { flex: 1; }
+.target-date-title { color: #191c1e; font-size: 38rpx; line-height: 50rpx; font-weight: 700; }
+.target-date-summary { margin-top: 4rpx; color: #006a42; font-size: 24rpx; line-height: 34rpx; }
+.target-date-scroll { flex: 1; min-height: 0; }
+
+.target-date-calendar {
+  padding: 12rpx;
+  border-radius: 28rpx;
+  background-color: #f2f6f3;
+}
+
+.target-date-toolbar, .target-date-week, .target-date-period {
+  flex-direction: row;
+  align-items: center;
+}
+
+.target-date-toolbar { justify-content: space-between; }
+.target-date-period { justify-content: center; min-height: 64rpx; padding: 0 12rpx; }
+.target-date-period-label { color: #173b29; font-size: 30rpx; line-height: 42rpx; font-weight: 700; }
+.target-date-icon, .target-date-period-icon { color: #006a42; font-family: LedgerSymbols; }
+.target-date-icon { font-size: 32rpx; line-height: 40rpx; }
+.target-date-period-icon { margin-left: 4rpx; font-size: 26rpx; line-height: 36rpx; }
+
+.target-date-arrow {
+  width: 64rpx;
+  height: 64rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32rpx;
+  background-color: #ffffff;
+}
+
+.target-date-arrow-disabled { opacity: 0.35; }
+.target-date-weekday, .target-date-cell { flex: 1; width: 0rpx; }
+.target-date-weekday { color: #53655b; font-size: 24rpx; line-height: 46rpx; text-align: center; }
+.target-date-cell { height: 60rpx; align-items: center; justify-content: center; }
+
+.target-date-day {
+  width: 56rpx;
+  height: 56rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+}
+
+.target-date-day-selected, .target-date-month-selected { background-color: #006a42; }
+.target-date-value { color: #263c30; font-size: 28rpx; line-height: 38rpx; font-weight: 500; }
+.target-date-value-disabled { color: #7e8a81; }
+.target-date-value-selected { color: #ffffff; font-weight: 700; }
+
+.target-date-months { flex-direction: row; flex-wrap: wrap; padding: 16rpx 0 12rpx; }
+.target-date-month-cell { width: 33.33%; padding: 8rpx; box-sizing: border-box; }
+.target-date-month {
+  min-height: 80rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+}
+
+.target-date-footer { margin-top: 18rpx; flex-shrink: 0; }
+</style>

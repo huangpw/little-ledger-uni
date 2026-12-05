@@ -142,11 +142,15 @@ export function useLedgerScreen(screen: number): ScreenController {
       const rawSaved = values['initial-fund'];
       const note = values['wish-manifesto'];
       const cover = values['wish-cover'];
+      const targetDate = values['wish-target-date'];
       const name = typeof rawName == 'string' ? rawName.trim() : '';
       const target = typeof rawTarget == 'string' ? parseFloat(rawTarget) : NaN;
       const saved = typeof rawSaved == 'string' ? parseFloat(rawSaved) : 0;
       if (name.length == 0 || !isFinite(target) || target <= 0) { warn('请填写心愿名称和目标金额'); return; }
-      const details: WishDetails = { cover: typeof cover == 'string' ? cover : '' };
+      const details: WishDetails = {
+        cover: typeof cover == 'string' ? cover : '',
+        targetDate: typeof targetDate == 'string' ? targetDate : ''
+      };
       addWish(name, target, isFinite(saved) ? saved : 0, typeof note == 'string' ? note : '', details);
       notify('心愿已创建'); setTimeout(() => openScreen(27), 400); return;
     }

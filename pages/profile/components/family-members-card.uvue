@@ -1,0 +1,96 @@
+<template>
+  <view class="family-card" @tap="openFamily">
+    <view class="family-card-heading" role="button" aria-label="查看家庭成员和记账明细">
+      <text class="family-card-title">家庭成员</text>
+      <view class="family-card-link">
+        <text class="family-card-link-label">更多</text>
+        <text class="family-card-arrow" aria-hidden="true"></text>
+      </view>
+    </view>
+    <view class="family-card-strip">
+      <view class="family-card-people">
+        <view v-for="(member, index) in previewMembers" :key="member.id" class="family-card-avatar"
+          :class="index > 0 ? 'family-card-avatar-overlap' : ''" aria-hidden="true">
+          <image v-if="member.avatar.length > 0" class="family-card-photo" :src="member.avatar" mode="aspectFill" />
+          <text v-else class="family-card-initial">{{ member.name.slice(0, 1) }}</text>
+        </view>
+        <text class="family-card-count">{{ familyMembers.length.toString() + '位家人' }}</text>
+      </view>
+      <view class="family-card-invite" role="button" @tap.stop="inviteFamily">
+        <text class="family-card-invite-icon" aria-hidden="true"></text>
+        <text class="family-card-invite-label">邀请家人</text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+import { familyMembers, inviteFamily, loadFamilyMembers, type FamilyMember } from '@/services/family-members';
+import { openScreen } from '@/services/screen';
+
+loadFamilyMembers();
+const previewMembers = computed((): FamilyMember[] => familyMembers.value.slice(0, 3));
+
+function openFamily() {
+  openScreen(46);
+}
+</script>
+
+<style>
+.family-card {
+  padding: 22rpx 24rpx;
+  margin-bottom: 24rpx;
+  border-radius: 24rpx;
+  background-color: #ffffff;
+  box-shadow: 0rpx 2rpx 4rpx rgba(0, 0, 0, 0.05);
+}
+
+.family-card-heading, .family-card-link, .family-card-strip, .family-card-people, .family-card-invite {
+  flex-direction: row;
+  align-items: center;
+}
+
+.family-card-heading, .family-card-strip { justify-content: space-between; }
+.family-card-title { color: #191c1e; font-size: 30rpx; line-height: 42rpx; font-weight: 700; }
+.family-card-link-label { color: #54635a; font-size: 22rpx; line-height: 34rpx; }
+.family-card-arrow { color: #54635a; font-family: LedgerSymbols; font-size: 30rpx; line-height: 34rpx; }
+
+.family-card-strip {
+  min-height: 84rpx;
+  padding: 10rpx 24rpx;
+  margin-top: 12rpx;
+  border-radius: 18rpx;
+  background-color: #f2f6f4;
+}
+
+.family-card-people { flex: 1; min-width: 0rpx; }
+.family-card-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  background-color: #d8eee2;
+}
+
+.family-card-avatar-overlap { margin-left: -12rpx; }
+.family-card-photo { width: 100%; height: 100%; }
+.family-card-initial { color: #006a42; font-size: 22rpx; line-height: 30rpx; font-weight: 600; }
+.family-card-count { flex-shrink: 1; margin-left: 10rpx; color: #3d4a41; font-size: 24rpx; line-height: 34rpx; }
+
+.family-card-invite {
+  flex-shrink: 0;
+  min-height: 60rpx;
+  padding: 8rpx 14rpx;
+  margin-left: 10rpx;
+  border-radius: 30rpx;
+  background-color: #ffffff;
+}
+
+.family-card-invite-icon { margin-right: 4rpx; color: #006a42; font-family: LedgerSymbols; font-size: 28rpx; line-height: 34rpx; }
+.family-card-invite-label { color: #006a42; font-size: 24rpx; line-height: 34rpx; font-weight: 600; }
+</style>

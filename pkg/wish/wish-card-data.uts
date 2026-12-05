@@ -73,6 +73,7 @@ export type WishWaterfallCard = {
   mutedProgress: boolean;
   saved: string;
   target: string;
+  targetDate: string;
   actionStyle: string;
   actionLabel: string;
   actionIcon: string;
@@ -123,6 +124,7 @@ export function toWishWaterfallCard(wish: Wish, priority: boolean): WishWaterfal
     mutedProgress: config?.mutedProgress ?? false,
     saved,
     target: '/ ' + formatCardAmount(wish.target, compact),
+    targetDate: wish.targetDate ?? '',
     actionStyle: config?.actionStyle ?? '',
     actionLabel: config?.actionLabel ?? '',
     actionIcon: config?.actionIcon ?? '',

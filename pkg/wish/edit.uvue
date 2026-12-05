@@ -1,9 +1,9 @@
-<!-- 添加心愿商品: reconstructed from design _29. Native components, no embedded HTML. -->
+<!-- 添加心愿物品: reconstructed from design _29. Native components, no embedded HTML. -->
 <template>
 	<page-shell>
 		<view class="screen">
 			<view class="ledger-stack-page">
-				<nav-bar title="添加心愿商品" :show-logo="true" show-back :auto-back="false" @back="tap(0)">
+				<nav-bar title="添加心愿物品" :show-logo="true" show-back :auto-back="false" @back="tap(0)">
 					<template #right>
 						<nav-action icon="" label="AI识物添加" accent @press="openAiWish" />
 					</template>
@@ -171,17 +171,46 @@
 									<view class="wish-form-icon-box"><text class="icon-base-accent"></text></view>
 									<text class="wish-text-strong">智能储蓄达标测算</text>
 								</view>
-								<text class="wish-form-balance">AI结余预测</text>
+								<text v-if="!useTargetDate" class="wish-form-balance">AI结余预测</text>
 							</view>
 							<view class="wish-form-pad">
-								<view class="wish-form-tab" @tap.stop="tap(17)"
-									:style="choiceStyle(&quot;s29-170&quot;, '按月结余定存')" data-design-id="tab-monthly">
-									<text class="wish-bal-a">按月结余定存</text></view>
-								<view class="wish-tab-target" @tap.stop="tap(18)"
-									:style="choiceStyle(&quot;s29-170&quot;, '设定目标日期')"
-									data-design-id="tab-target-date"><text class="wish-form-date">设定目标日期</text></view>
+								<view class="wish-form-tab wish-form-tab-monthly"
+									:class="!useTargetDate ? 'wish-form-tab-active' : ''" role="button"
+									:aria-pressed="!useTargetDate" @tap.stop="useTargetDate = false" data-design-id="tab-monthly">
+									<text class="wish-form-date" :class="!useTargetDate ? 'wish-form-date-active' : ''">按月结余定存</text>
+								</view>
+								<view class="wish-form-tab" :class="useTargetDate ? 'wish-form-tab-active' : ''"
+									role="button" :aria-pressed="useTargetDate" @tap.stop="showTargetDatePlan" data-design-id="tab-target-date">
+									<text class="wish-form-date" :class="useTargetDate ? 'wish-form-date-active' : ''">设定目标日期</text>
+								</view>
 							</view>
-							<view class="wish-form-surface">
+							<view v-if="useTargetDate" class="wish-form-surface">
+								<view class="ledger-between wish-target-date-row" role="button" @tap.stop="openTargetDatePicker">
+									<text class="wish-text-muted">目标日期</text>
+									<view class="inline-row">
+										<text class="wish-text-accent">{{ targetDate.length > 0 ? targetDate : '请选择目标日期' }}</text>
+										<text class="wish-gallery-arrow" aria-hidden="true"></text>
+									</view>
+								</view>
+								<view class="wish-row-ctr">
+									<text class="wish-text-muted">待储蓄差额</text>
+									<text class="wish-form-amount">{{ remainingSavingsLabel }}</text>
+								</view>
+								<view v-if="targetDays > 0">
+									<view class="wish-row-ctr">
+										<text class="wish-text-muted">距离目标日期</text>
+										<text class="wish-text-accent">{{ targetDays.toString() + ' 天' }}</text>
+									</view>
+									<view class="wish-row-ctr">
+										<text class="wish-text-muted">每日需存</text>
+										<text class="wish-num-strong">{{ dailySavingsLabel }}</text>
+									</view>
+								</view>
+								<text v-else class="wish-text-muted wish-target-date-hint">
+									{{ targetDate.length > 0 ? '请选择晚于今天的目标日期' : '选好日期后查看每日需存金额' }}
+								</text>
+							</view>
+							<view v-else class="wish-form-surface">
 								<view class="ledger-between"><text class="wish-text-muted">待储蓄差额</text>
 									<text class="wish-form-amount" data-design-id="gap-amount">¥8,300.00</text>
 								</view>
@@ -197,7 +226,7 @@
 									</view>
 								</view>
 							</view>
-							<view class="wish-panel-pad">
+							<view v-if="!useTargetDate" class="wish-panel-pad">
 								<view class="wish-form-box"><text class="icon-body-accent"></text></view>
 								<text class="wish-form-smart" data-design-id="smart-quote"><text
 										class="wish-form-smart">按您近三个月每月平均结余估算，预计将在 </text><text
@@ -223,7 +252,7 @@
 							<view class="wish-form-divider"></view>
 							<view class="wish-form-stack-lg">
 								<view class="ledger-between">
-									<view class="ledger-wrapped-row" @tap.stop="tap(19)"
+									<view class="ledger-wrapped-row" @tap.stop="tap(17)"
 										:style="choiceStyle(&quot;s29-230&quot;, '心愿达成宣言 / 备忘录')"><text
 											class="wish-form-label-a">心愿达成宣言 / 备忘录</text></view>
 									<text class="wish-text-muted">仅自己可见</text>
@@ -237,13 +266,15 @@
 							</view>
 						</view>
 						<action-bar safe-area hint="心愿金库资金独立统计，不计入日常可用流动支出" hint-icon="">
-							<action-btn label="创建心愿并开启储蓄" icon="" design-id="submit-wish-btn" @press="tap(20)" />
+							<action-btn label="创建心愿并开启储蓄" icon="" design-id="submit-wish-btn" @press="saveWish" />
 						</action-bar>
 					</view>
 				</view>
 			</view>
 		</view>
 	</page-shell>
+	<wish-target-date-sheet v-model="targetDatePickerOpen" :min-date="firstTargetDate"
+		:selected-date="targetDate" @confirm="selectTargetDate" />
 </template>
 <script setup lang="uts">
 	import ActionBar from '@/components/action-bar.uvue';
@@ -252,17 +283,18 @@
 	import NavAction from '@/components/nav-action.uvue';
 	import NavBar from '@/components/nav-bar.uvue';
 	import PageShell from '@/components/page-shell.uvue';
+	import WishTargetDateSheet from './components/wish-target-date-sheet.uvue';
 	import { ref, computed, onMounted } from 'vue';
 	import { onShow } from '@dcloudio/uni-app';
+	// #ifdef APP-ANDROID
+	import { onBackPress } from '@dcloudio/uni-app';
+	// #endif
 	import { openScreen, useLedgerScreen } from '@/services/screen';
 	import { screenPaths } from '@/services/routes';
 	import { featuredWallpapers, wallpaperSelection, type Wallpaper } from './wallpapers';
-	import BillList from '@/components/bill-list.uvue';
-	import AddList from '@/components/add-list.uvue';
-	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
-	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(29);
-
-	function formatMoney(value : number) : string { return money(value); }
+	import { dayUts } from '@/.cool';
+	import { money } from '@/services/ledger';
+	const { dispatch, choiceStyle } = useLedgerScreen(29);
 
 	function openAiWish() {
 		openScreen(38);
@@ -272,6 +304,7 @@
 	let choosingWallpaper = false;
 
 	onShow(() => {
+		today.value = dayUts().format('YYYY-MM-DD');
 		if (!choosingWallpaper) return;
 		choosingWallpaper = false;
 		if (wallpaperSelection.value.length > 0) coverPath.value = wallpaperSelection.value;
@@ -302,6 +335,60 @@
 	const field4 = ref("带着相机走过春天的每一场花开，记录认真生活的点点滴滴。");
 	const toggle0 = ref(true);
 	const toggle1 = ref(true);
+	const useTargetDate = ref(false);
+	const targetDate = ref('');
+	const today = ref(dayUts().format('YYYY-MM-DD'));
+	const targetDatePickerOpen = ref(false);
+	// #ifdef APP-ANDROID
+	onBackPress((): boolean => {
+		if (!targetDatePickerOpen.value) return false;
+		targetDatePickerOpen.value = false;
+		return true;
+	});
+	// #endif
+	const firstTargetDate = computed((): string => dayUts(calendarDate(today.value)).add(1, 'day').format('YYYY-MM-DD'));
+	const targetDays = computed((): number => {
+		if (targetDate.value.length == 0) return 0;
+		// Round the difference between local midnights across daylight-saving changes.
+		return Math.round((calendarDate(targetDate.value).getTime() - calendarDate(today.value).getTime()) / 86400000);
+	});
+	const remainingSavingsCents = computed((): number | null => {
+		const target = parseFloat(field2.value);
+		if (!isFinite(target) || target <= 0) return null;
+		const initial = parseFloat(field3.value);
+		const saved = isFinite(initial) ? Math.max(0, initial) : 0;
+		return Math.max(0, Math.round(target * 100) - Math.round(saved * 100));
+	});
+	const remainingSavingsLabel = computed((): string => {
+		const cents = remainingSavingsCents.value;
+		return cents == null ? '—' : '¥' + money(cents / 100);
+	});
+	const dailySavingsLabel = computed((): string => {
+		const cents = remainingSavingsCents.value;
+		const days = targetDays.value;
+		if (cents == null || days <= 0) return '—';
+		return '¥' + money(Math.ceil(cents / days) / 100);
+	});
+
+	function calendarDate(value: string): Date {
+		const parts = value.split('-');
+		return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+	}
+
+	function showTargetDatePlan() {
+		useTargetDate.value = true;
+		if (targetDays.value <= 0) openTargetDatePicker();
+	}
+
+	function openTargetDatePicker() {
+		today.value = dayUts().format('YYYY-MM-DD');
+		targetDatePickerOpen.value = true;
+	}
+
+	function selectTargetDate(value: string) {
+		if (value > today.value) targetDate.value = value;
+	}
+
 	onMounted(() => {
 		const raw = uni.getStorageSync('little-ledger.screen.29');
 		if (typeof raw == 'string' && raw.length > 0) {
@@ -317,11 +404,28 @@
 			} catch (_) { }
 		}
 	});
-	const actions : string[] = ["back", "choice:s29-17:商品封面与识别", "recognize", "choice:s29-67:心愿名称 *", "choice:s29-77:心愿所属分类", "choice:category-group:数码3C", "choice:category-group:品质生活", "choice:category-group:居家改善", "choice:category-group:户外旅行", "choice:category-group:知识资产", "choice:category-group:桌面好物", "choice:s29-111:优先级别", "choice:priority-group:高优先级 优先存入结余", "choice:priority-group:日常心愿 稳定匀速定投", "choice:priority-group:长远梦想 随缘零钱积累", "choice:s29-138:目标总金额 *", "choice:s29-151:初始启动资金（选填）", "choice:s29-170:按月结余定存", "choice:s29-170:设定目标日期", "choice:s29-230:心愿达成宣言 / 备忘录", "save:wish"];
-	const labels : string[] = ["", "商品封面与识别", "智能识别", "心愿名称 *", "心愿所属分类", "数码3C", "品质生活", "居家改善", "户外旅行", "知识资产", "桌面好物", "优先级别", "高优先级 优先存入结余", "日常心愿 稳定匀速定投", "长远梦想 随缘零钱积累", "目标总金额 *", "初始启动资金（选填）", "按月结余定存", "设定目标日期", "心愿达成宣言 / 备忘录", "创建心愿并开启储蓄"];
+	const actions : string[] = ["back", "choice:s29-17:商品封面与识别", "recognize", "choice:s29-67:心愿名称 *", "choice:s29-77:心愿所属分类", "choice:category-group:数码3C", "choice:category-group:品质生活", "choice:category-group:居家改善", "choice:category-group:户外旅行", "choice:category-group:知识资产", "choice:category-group:桌面好物", "choice:s29-111:优先级别", "choice:priority-group:高优先级 优先存入结余", "choice:priority-group:日常心愿 稳定匀速定投", "choice:priority-group:长远梦想 随缘零钱积累", "choice:s29-138:目标总金额 *", "choice:s29-151:初始启动资金（选填）", "choice:s29-230:心愿达成宣言 / 备忘录"];
 	function tap(index : number) {
-		const values = { "wish-url-input": field0.value, "wish-name": field1.value, "target-amount": field2.value, "initial-fund": field3.value, "wish-manifesto": field4.value, "wish-cover": coverPath.value, "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString() };
-		dispatch(actions[index], labels[index], values);
+		dispatch(actions[index], '', {});
+	}
+
+	function saveWish() {
+		today.value = dayUts().format('YYYY-MM-DD');
+		if (useTargetDate.value && targetDays.value <= 0) {
+			uni.showToast({ title: '请选择晚于今天的目标日期', icon: 'none' });
+			return;
+		}
+		dispatch('save:wish', '创建心愿并开启储蓄', {
+			'wish-url-input': field0.value,
+			'wish-name': field1.value,
+			'target-amount': field2.value,
+			'initial-fund': field3.value,
+			'wish-manifesto': field4.value,
+			'wish-cover': coverPath.value,
+			'wish-target-date': useTargetDate.value ? targetDate.value : '',
+			'toggle0': toggle0.value.toString(),
+			'toggle1': toggle1.value.toString()
+		});
 	}
 </script>
 
@@ -926,7 +1030,7 @@
 		align-items: stretch;
 	}
 
-	.wish-form-tab, .wish-tab-target {
+	.wish-form-tab {
 		display: flex;
 		flex-direction: row;
 		box-sizing: border-box;
@@ -939,19 +1043,13 @@
 		border-radius: 16rpx;
 	}
 
-	.wish-form-tab {
+	.wish-form-tab-monthly {
 		margin-right: 12rpx;
-		background-color: rgb(0, 106, 66);
-		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
 	}
 
-	.wish-bal-a {
-		color: rgb(255, 255, 255);
-		font-size: 26rpx;
-		font-weight: 600;
-		font-family: sans-serif;
-		line-height: 36rpx;
-		text-align: center;
+	.wish-form-tab-active {
+		background-color: rgb(0, 106, 66);
+		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
 	}
 
 	.wish-form-date {
@@ -961,6 +1059,19 @@
 		font-family: sans-serif;
 		line-height: 36rpx;
 		text-align: center;
+	}
+
+	.wish-form-date-active {
+		color: #ffffff;
+		font-weight: 600;
+	}
+
+	.wish-target-date-row {
+		min-height: 68rpx;
+	}
+
+	.wish-target-date-hint {
+		margin-top: 20rpx;
 	}
 
 	.wish-form-surface {

@@ -1,11 +1,7 @@
 <template>
   <view v-show="!confirming" class="bill-overlay">
     <view class="bill-mask" @tap="closeDrawer" @touchmove.stop.prevent />
-    <view class="bill-card-white" :style="{
-      paddingBottom: bottomInset + 'rpx',
-      transform: 'translateY(' + dragOffset + 'rpx)',
-      transitionDuration: dragging ? '0ms' : closeDuration + 'ms'
-    }">
+    <view class="bill-card-white" :style="cardStyle">
       <view
         class="bill-txns-a"
         @touchstart="startDrag"
@@ -24,7 +20,8 @@
           </view>
         </view>
       </view>
-      <scroll-view direction="vertical" class="bill-content" :style="{ height: contentHeight + 'rpx' }">
+      <scroll-view direction="vertical" class="bill-content" :class="props.heightRatio != null ? 'bill-content-fill' : ''"
+        :style="{ height: props.heightRatio != null ? '0rpx' : contentHeight + 'rpx' }">
         <view class="bill-stack-ctr">
           <view class="bill-icon-box-sage"><text class="bill-icon-accent"></text></view>
           <text class="bill-body-neutral">{{ title }}</text>
@@ -37,7 +34,7 @@
             <text class="bill-value">{{ bill.category }}</text>
           </view>
           <view class="bill-row-between">
-            <text class="text-body-neutral">{{ bill.kind == 'transfer' ? '转出账户' : '支付账户' }}</text>
+            <text class="text-body-neutral">{{ accountLabel }}</text>
             <text class="bill-value">{{ bill.account }}</text>
           </view>
           <view v-if="bill.kind == 'transfer'" class="bill-row-between">
@@ -97,7 +94,13 @@ import { money, type Transaction } from '@/services/ledger';
 import { safeInsetRpx } from '@/services/layout';
 
 defineOptions({ styleIsolation: 'app' });
-const props = defineProps<{ bill: Transaction; readOnly: boolean; hideSampleContent?: boolean }>();
+const props = defineProps<{
+  bill: Transaction;
+  readOnly: boolean;
+  hideSampleContent?: boolean;
+  heightRatio?: number;
+  maskAmounts?: boolean;
+}>();
 const emit = defineEmits(['close', 'delete', 'edit']);
 const confirming = ref(false);
 const receiptUrl = '/static/design/illustration-24.png';
@@ -107,6 +110,7 @@ const receiptOpen = ref(false);
 
 const windowInfo = uni.getWindowInfo();
 const windowWidth = windowInfo.windowWidth > 0 ? windowInfo.windowWidth : windowInfo.screenWidth;
+const windowHeight = windowInfo.windowHeight > 0 ? windowInfo.windowHeight : windowInfo.screenHeight;
 const bottomInset = safeInsetRpx(windowInfo.safeAreaInsets.bottom, windowWidth) / 2;
 const contentHeight = Math.min(1024, safeInsetRpx(windowInfo.windowHeight * 0.68, windowWidth));
 const exitOffset = safeInsetRpx(windowInfo.windowHeight, windowWidth);
@@ -114,6 +118,16 @@ const closeDuration = 220;
 const closeThreshold = 144;
 const dragging = ref(false);
 const dragOffset = ref(0);
+const cardStyle = computed((): UTSJSONObject => {
+  const style: UTSJSONObject = {
+    paddingBottom: bottomInset + 'rpx',
+    transform: 'translateY(' + dragOffset.value + 'rpx)',
+    transitionDuration: dragging.value ? '0ms' : closeDuration + 'ms'
+  };
+  const ratio = props.heightRatio;
+  if (ratio != null) style['height'] = Math.round(windowHeight * ratio).toString() + 'px';
+  return style;
+});
 let dragStartX = 0;
 let dragStartY = 0;
 let closeTimer = 0;
@@ -162,6 +176,10 @@ onUnmounted(() => {
 
 // App Android exposes object props as Any.
 const bill = computed((): Transaction => props.bill as Transaction);
+const accountLabel = computed((): string => {
+  if (bill.value.kind == 'transfer') return '转出账户';
+  return bill.value.kind == 'income' ? '收款账户' : '支付账户';
+});
 const showSampleContent = computed((): boolean => props.hideSampleContent != true);
 const title = computed((): string => {
   const prefix = bill.value.note.split(' · ')[0];
@@ -174,6 +192,7 @@ const note = computed((): string => {
   return bill.value.note.length > 0 ? bill.value.note : '无';
 });
 const amount = computed((): string => {
+  if (props.maskAmounts == true) return '••••';
   const sign = bill.value.kind == 'income' ? '+' : bill.value.kind == 'transfer' ? '' : '−';
   return sign + '¥' + money(bill.value.amount);
 });
@@ -308,6 +327,8 @@ function confirmDelete() {
   background-color: rgb(255, 255, 255);
   padding: 24rpx;
 }
+
+.bill-content-fill { flex-grow: 1; min-height: 0rpx; }
 
 .bill-stack-ctr {
   display: flex;

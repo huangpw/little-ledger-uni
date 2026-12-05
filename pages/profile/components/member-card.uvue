@@ -24,10 +24,16 @@
           </view>
         </view>
         <text class="user-sm-gray-clip">ID: 88291034 · 已记录 362 笔账目</text>
-        <view class="ledger-icon-row">
-          <view class="user-panel-surf">
-            <text class="user-icon-accent"></text>
-            <text class="text-cap-gray-md">日常生活账本</text>
+        <view class="ledger-icon-row user-ledger-actions">
+          <view class="user-panel-surf" role="button" :aria-label="'选择账本，当前为' + ledgerLabel"
+            :aria-expanded="ledgerPickerOpen" @tap.stop="emit('choose-ledger')">
+            <text class="user-icon-accent" aria-hidden="true">{{ ledgerIcon }}</text>
+            <text class="text-cap-gray-md user-ledger-label">{{ ledgerLabel }}</text>
+            <text class="user-ledger-arrow" aria-hidden="true"></text>
+          </view>
+          <view class="user-family-join" role="button" hover-class="user-family-join-pressed" @tap.stop="joinFamily">
+            <text class="user-icon-accent user-family-join-icon" aria-hidden="true"></text>
+            <text class="user-family-join-label">加入家庭</text>
           </view>
         </view>
       </view>
@@ -52,10 +58,27 @@
 import { loadLedger, nickname } from '@/services/ledger';
 import { openScreen } from '@/services/screen';
 
+defineProps({
+  ledgerLabel: { type: String, required: true },
+  ledgerIcon: { type: String, required: true },
+  ledgerPickerOpen: { type: Boolean, default: false }
+});
+const emit = defineEmits(['choose-ledger']);
+
 loadLedger();
 
 function openProfile() {
   openScreen(22);
+}
+
+function joinFamily() {
+  uni.showModal({
+    title: '加入家庭',
+    content: '跨设备加入家庭账本暂未开放。',
+    showCancel: false,
+    confirmText: '知道了',
+    confirmColor: '#006a42'
+  });
 }
 
 function openAchievements() {
@@ -182,17 +205,37 @@ defineOptions({ styleIsolation: 'app' });
   margin-top: 8rpx;
 }
 
-.user-panel-surf {
+.user-ledger-actions { margin-top: 12rpx; }
+
+.user-panel-surf, .user-family-join {
   display: flex;
   flex-direction: row;
   box-sizing: border-box;
-  flex-shrink: 1;
   align-items: center;
-  padding: 6rpx 16rpx;
-  background-color: rgb(242, 244, 246);
-  border-radius: 19228rpx;
-  margin-top: 12rpx;
+  min-height: 44rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 24rpx;
 }
+
+.user-panel-surf {
+  flex-shrink: 1;
+  min-width: 0rpx;
+  background-color: rgb(242, 244, 246);
+}
+
+.user-ledger-label { lines: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.user-family-join {
+  flex-shrink: 0;
+  height: 44rpx;
+  justify-content: center;
+  padding: 0 16rpx;
+  margin-left: 12rpx;
+  background-color: #e4f1e9;
+}
+
+.user-family-join-pressed { opacity: 0.75; }
+.user-family-join-label { color: #006a42; font-size: 24rpx; line-height: 32rpx; font-weight: 600; }
 
 .user-icon-accent {
   color: rgb(0, 106, 66);
@@ -201,8 +244,19 @@ defineOptions({ styleIsolation: 'app' });
   font-family: LedgerSymbols;
   line-height: 26rpx;
   text-align: left;
-  flex-shrink: 1;
+  flex-shrink: 0;
   margin-right: 8rpx;
+}
+
+.user-family-join-icon { margin-right: 4rpx; }
+
+.user-ledger-arrow {
+  flex-shrink: 0;
+  margin-left: 8rpx;
+  color: #54635a;
+  font-family: LedgerSymbols;
+  font-size: 24rpx;
+  line-height: 26rpx;
 }
 
 .profile-row {

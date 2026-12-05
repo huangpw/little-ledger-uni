@@ -21,8 +21,9 @@ export type Wish = {
   category?: string;
   tags?: string[];
   cover?: string;
+  targetDate?: string;
 };
-export type WishDetails = { category?: string; tags?: string[]; cover?: string };
+export type WishDetails = { category?: string; tags?: string[]; cover?: string; targetDate?: string };
 type LedgerSnapshot = {
   transactions: Transaction[];
   accounts: Account[];
@@ -173,7 +174,8 @@ export function addTransaction(kind: string, amount: number, category: string, a
 export function addWish(name: string, target: number, saved: number, note: string, details: WishDetails = {}) {
   const wish: Wish = {
     id: 'wish-' + Date.now().toString(), name, target, saved, note,
-    category: details.category ?? '', tags: (details.tags ?? []).slice(), cover: details.cover ?? ''
+    category: details.category ?? '', tags: (details.tags ?? []).slice(), cover: details.cover ?? '',
+    targetDate: details.targetDate ?? ''
   };
   wishes.value.push(wish);
   try {

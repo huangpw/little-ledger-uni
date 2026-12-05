@@ -31,7 +31,8 @@ const props = defineProps({
   filter: { type: String, default: '全部' },
   query: { type: String, default: '' },
   records: { type: Array as PropType<Transaction[]>, default: null },
-  expenseHistory: { type: Boolean, default: false }
+  expenseHistory: { type: Boolean, default: false },
+  maskAmounts: { type: Boolean, default: false }
 });
 const emit = defineEmits<{ (event: 'open', id: string): void }>();
 type DayGroup = { date: string; items: Transaction[]; expense: number; income: number };
@@ -55,7 +56,7 @@ const groups = computed((): DayGroup[] => {
   });
   return result.sort((a: DayGroup, b: DayGroup): number => a.date == b.date ? 0 : a.date < b.date ? 1 : -1);
 });
-function formatAmount(value: number): string { return money(value); }
+function formatAmount(value: number): string { return props.maskAmounts ? '••••' : money(value); }
 function dateLabel(value: string): string {
   const day = parseInt(value.slice(5, 7)).toString() + '月' + parseInt(value.slice(8, 10)).toString() + '日';
   return props.expenseHistory ? value.slice(0, 4) + '年' + day : day;

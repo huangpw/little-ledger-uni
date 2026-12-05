@@ -1,13 +1,15 @@
 <template>
   <page-shell pull-refresh>
     <template #navbar>
-      <nav-bar title="我的" show-search show-settings @search="openSearch" @settings="openProfile" />
+      <nav-bar title="我的" show-search show-scan show-settings @search="openSearch" @settings="openProfile" />
     </template>
     <view class="screen">
       <view class="tab-content">
         <view class="user-body-stack">
-          <member-card />
+          <member-card :ledger-label="selectedBook.label" :ledger-icon="selectedBook.icon"
+            :ledger-picker-open="bookPickerOpen" @choose-ledger="openBookPicker" />
           <ledger-summary />
+          <family-members-card />
           <ledger-menu />
           <wish-card />
           <settings-menu />
@@ -15,15 +17,54 @@
       </view>
     </view>
   </page-shell>
-  <daily-record-reminder />
-  <tab-bar active="profile" :hidden="tabbarHidden" />
+  <daily-record-reminder :blocked="bookPickerOpen" />
+  <tab-bar v-if="!bookPickerOpen" active="profile" :hidden="tabbarHidden" />
+  <view v-if="bookPickerOpen" class="profile-book-layer">
+    <view class="profile-book-mask" :class="bookPickerClosing ? 'profile-book-mask-closing' : ''"
+      @tap.stop="closeBookPicker" @touchmove.stop.prevent />
+    <view class="profile-book-sheet" role="dialog" aria-modal="true" aria-label="选择账本"
+      :style="bookSheetStyle" @touchstart="startBookPickerDrag" @touchmove.stop.prevent="moveBookPickerDrag"
+      @touchend="endBookPickerDrag" @touchcancel="cancelBookPickerDrag">
+      <view class="profile-book-handle" aria-hidden="true" />
+      <view class="profile-book-heading">
+        <text class="profile-book-title">选择账本</text>
+        <nav-action icon="" label="关闭账本选择" background-color="#edf1ee" @press="closeBookPicker" />
+      </view>
+      <view v-for="(book, index) in books" :key="book.id" class="profile-book-option"
+        :class="book.id == pendingBook.id ? 'profile-book-option-selected' : ''"
+        :style="{ marginTop: index == 0 ? '12rpx' : '24rpx' }"
+        :aria-label="book.label + '，' + book.tag" :aria-pressed="book.id == pendingBook.id"
+        role="button" @tap.stop="selectBook(book)">
+        <view class="profile-book-icon-box" :style="{ backgroundColor: book.background }">
+          <text class="profile-book-icon" :style="{ color: book.color }" aria-hidden="true">{{ book.icon }}</text>
+        </view>
+        <view class="profile-book-copy">
+          <text class="profile-book-label">{{ book.label }}</text>
+          <view class="profile-book-tag" :style="{ backgroundColor: book.background }">
+            <text class="profile-book-tag-text" :style="{ color: book.color }">{{ book.tag }}</text>
+          </view>
+        </view>
+        <view v-if="book.id == pendingBook.id" class="profile-book-check">
+          <text class="profile-book-check-icon" aria-hidden="true"></text>
+        </view>
+      </view>
+      <action-btn label="确认选择" spaced @press="confirmBookSelection" />
+    </view>
+  </view>
 </template>
 
 <script setup lang="uts">
+import { computed, onUnmounted, ref } from 'vue';
+// #ifdef APP-ANDROID
+import { onBackPress } from '@dcloudio/uni-app';
+// #endif
+import ActionBtn from '@/components/action-btn.uvue';
 import DailyRecordReminder from '@/components/daily-record-reminder.uvue';
+import NavAction from '@/components/nav-action.uvue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
 import TabBar from '@/components/tab-bar.uvue';
+import FamilyMembersCard from './components/family-members-card.uvue';
 import LedgerMenu from './components/ledger-menu.uvue';
 import LedgerSummary from './components/ledger-summary.uvue';
 import MemberCard from './components/member-card.uvue';
@@ -33,6 +74,124 @@ import { openScreen } from '@/services/screen';
 import { useTabbarScroll } from '@/services/tabbar-scroll';
 
 const { hidden: tabbarHidden } = useTabbarScroll();
+
+type BookOption = { id: string; label: string; tag: string; icon: string; background: string; color: string };
+
+const bookSelectionKey = 'little-ledger.profile-book-selection';
+const books: BookOption[] = [
+  { id: 'daily', label: '日常生活账本', tag: '已有', icon: '', background: '#d8eee2', color: '#006a42' },
+  { id: 'family', label: '家庭生活账本', tag: '新增', icon: '', background: '#f4e9d6', color: '#755318' }
+];
+const selectedBook = ref<BookOption>(books[0]);
+const pendingBook = ref<BookOption>(books[0]);
+const bookPickerOpen = ref(false);
+const bookPickerClosing = ref(false);
+const bookSheetBottomPadding = ref(0);
+const bookSheetDragging = ref(false);
+const bookSheetOffset = ref(0);
+const bookSheetAnimationMs = 220;
+let bookSheetCloseTimer: number | null = null;
+let dragStartX = 0;
+let dragStartY = 0;
+const bookSheetStyle = computed((): UTSJSONObject => ({
+  paddingBottom: bookSheetBottomPadding.value + 'px',
+  transform: 'translateY(' + bookSheetOffset.value + 'px)',
+  transitionDuration: bookSheetDragging.value ? '0ms' : bookSheetAnimationMs + 'ms'
+}));
+
+try {
+  const stored = uni.getStorageSync(bookSelectionKey);
+  selectedBook.value = books.find((book: BookOption): boolean => book.id == stored) ?? books[0];
+} catch (_) {}
+
+// #ifdef APP-ANDROID
+onBackPress((): boolean => {
+  if (!bookPickerOpen.value) return false;
+  closeBookPicker();
+  return true;
+});
+// #endif
+
+onUnmounted(() => {
+  const timer = bookSheetCloseTimer;
+  if (timer != null) clearTimeout(timer);
+});
+
+function openBookPicker() {
+  if (bookPickerOpen.value) return;
+  pendingBook.value = selectedBook.value;
+  const bottomInset = uni.getWindowInfo().safeAreaInsets.bottom;
+  bookSheetBottomPadding.value = bottomInset + uni.rpx2px(20);
+  bookPickerOpen.value = true;
+}
+
+function closeBookPicker() {
+  if (!bookPickerOpen.value || bookPickerClosing.value) return;
+  bookPickerClosing.value = true;
+  bookSheetDragging.value = false;
+  bookSheetOffset.value = Math.max(bookSheetOffset.value, bookSheetBottomPadding.value + uni.rpx2px(440));
+  bookSheetCloseTimer = setTimeout(() => {
+    bookPickerOpen.value = false;
+    bookPickerClosing.value = false;
+    bookSheetOffset.value = 0;
+    bookSheetCloseTimer = null;
+  }, bookSheetAnimationMs);
+}
+
+function startBookPickerDrag(event: UniTouchEvent) {
+  if (bookPickerClosing.value) return;
+  if (event.touches.length != 1) {
+    cancelBookPickerDrag();
+    return;
+  }
+  const touch = event.touches[0];
+  dragStartX = touch.clientX;
+  dragStartY = touch.clientY;
+  bookSheetDragging.value = true;
+}
+
+function moveBookPickerDrag(event: UniTouchEvent) {
+  if (!bookSheetDragging.value) return;
+  if (event.touches.length != 1) {
+    cancelBookPickerDrag();
+    return;
+  }
+  const touch = event.touches[0];
+  const down = touch.clientY - dragStartY;
+  bookSheetOffset.value = down > Math.abs(touch.clientX - dragStartX) ? down : 0;
+}
+
+function endBookPickerDrag() {
+  if (!bookSheetDragging.value) return;
+  if (bookSheetOffset.value >= uni.rpx2px(100)) closeBookPicker();
+  else cancelBookPickerDrag();
+}
+
+function cancelBookPickerDrag() {
+  if (!bookSheetDragging.value) return;
+  bookSheetDragging.value = false;
+  bookSheetOffset.value = 0;
+}
+
+function selectBook(book: BookOption) {
+  if (!bookPickerOpen.value || bookPickerClosing.value) return;
+  pendingBook.value = book;
+}
+
+function confirmBookSelection() {
+  if (!bookPickerOpen.value || bookPickerClosing.value) return;
+  const book = pendingBook.value;
+  if (book.id != selectedBook.value.id) {
+    try {
+      uni.setStorageSync(bookSelectionKey, book.id);
+      selectedBook.value = book;
+    } catch (_) {
+      uni.showToast({ title: '账本选择暂时无法保存', icon: 'none' });
+      return;
+    }
+  }
+  closeBookPicker();
+}
 
 function openSearch() {
   openScreen(26);
@@ -55,4 +214,137 @@ function openProfile() {
   padding-right: 0rpx;
   padding-bottom: 0rpx;
 }
+
+.profile-book-layer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.profile-book-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(25, 28, 30, 0.4);
+  opacity: 1;
+  transition-property: opacity;
+  transition-duration: 220ms;
+}
+
+.profile-book-mask-closing { opacity: 0; }
+
+.profile-book-sheet {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 750rpx;
+  align-self: center;
+  padding: 14rpx 24rpx 0;
+  border-top-left-radius: 28rpx;
+  border-top-right-radius: 28rpx;
+  background-color: #ffffff;
+  transition-property: transform;
+  transition-timing-function: ease-out;
+  /* #ifdef WEB */
+  touch-action: none;
+  /* #endif */
+}
+
+.profile-book-handle {
+  width: 60rpx;
+  height: 8rpx;
+  align-self: center;
+  margin-bottom: 8rpx;
+  border-radius: 4rpx;
+  background-color: #dfe3e0;
+}
+
+.profile-book-heading {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8rpx;
+}
+
+.profile-book-title {
+  color: #191c1e;
+  font-size: 34rpx;
+  line-height: 46rpx;
+  font-weight: 700;
+}
+
+.profile-book-option {
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 92rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 24rpx;
+  background-color: #f5f7f6;
+}
+
+.profile-book-option-selected { background-color: #e7f3ec; }
+
+.profile-book-icon-box, .profile-book-check {
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-book-icon-box {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 18rpx;
+  margin-right: 16rpx;
+}
+
+.profile-book-icon, .profile-book-check-icon {
+  font-family: LedgerSymbols;
+}
+
+.profile-book-icon { font-size: 34rpx; line-height: 42rpx; }
+
+.profile-book-copy {
+  flex: 1;
+  min-width: 0rpx;
+  flex-direction: row;
+  align-items: center;
+}
+
+.profile-book-label {
+  flex-shrink: 1;
+  lines: 1;
+  text-overflow: ellipsis;
+  color: #263c30;
+  font-size: 30rpx;
+  line-height: 42rpx;
+  font-weight: 600;
+}
+
+.profile-book-tag {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 18rpx;
+}
+
+.profile-book-tag-text { font-size: 22rpx; line-height: 28rpx; font-weight: 600; }
+
+.profile-book-check {
+  width: 38rpx;
+  height: 38rpx;
+  margin-left: 12rpx;
+  border-radius: 20rpx;
+  background-color: #006a42;
+}
+
+.profile-book-check-icon { color: #ffffff; font-size: 24rpx; line-height: 32rpx; }
 </style>

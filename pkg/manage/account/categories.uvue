@@ -506,7 +506,9 @@ function returnToAccount(id: string) {
   align-self: center;
   align-items: center;
   justify-content: center;
+  /* #ifdef WEB */
   touch-action: none;
+  /* #endif */
 }
 
 .account-category-drag-bar {

@@ -1,7 +1,8 @@
 <!-- 个人资料: reconstructed from design _22. Native components, no embedded HTML. -->
 <template>
 	<page-shell>
-		<view class="screen"><nav-bar title="个人资料" :show-logo="true" show-back :auto-back="false" @back="tap(0)" />
+		<view class="screen"><nav-bar title="个人资料" :show-logo="true" show-back show-search show-scan :auto-back="false"
+				@back="tap(0)" @search="openScreen(26)" />
 			<view class="page-content-pad">
 				<view class="stack-full">
 					<view class="profile-form-stack">

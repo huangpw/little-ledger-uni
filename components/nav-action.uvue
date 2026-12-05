@@ -1,10 +1,12 @@
 <template>
-  <view class="navbar-action" :aria-label="label" @tap="emit('press')">
-    <image v-if="src.length > 0" class="nav-action-image" :src="src" mode="aspectFill"></image>
-    <view v-else-if="icon.length > 0" class="nav-action-icon-wrap" :style="{ backgroundColor: accent ? '#006a42' : backgroundColor }">
-      <text :class="accent ? 'nav-action-icon-light' : 'nav-action-icon'">{{ icon }}</text>
-    </view>
-    <text v-else class="nav-action-text">{{ label }}</text>
+  <view class="navbar-action" :class="compact ? 'navbar-action-compact' : ''" :aria-label="label" @tap="emit('press')">
+    <slot>
+      <image v-if="src.length > 0" class="nav-action-image" :src="src" mode="aspectFill"></image>
+      <view v-else-if="icon.length > 0" class="nav-action-icon-wrap" :style="{ backgroundColor: accent ? '#006a42' : backgroundColor }">
+        <text :class="accent ? 'nav-action-icon-light' : 'nav-action-icon'">{{ icon }}</text>
+      </view>
+      <text v-else class="nav-action-text">{{ label }}</text>
+    </slot>
   </view>
 </template>
 
@@ -14,6 +16,7 @@ defineProps({
   src: { type: String, default: '' },
   label: { type: String, default: '' },
   backgroundColor: { type: String, default: 'transparent' },
+  compact: { type: Boolean, default: false },
   accent: { type: Boolean, default: false }
 });
 const emit = defineEmits(['press']);
@@ -28,6 +31,8 @@ const emit = defineEmits(['press']);
   justify-content: center;
   border-radius: 38rpx;
 }
+
+.navbar-action-compact { width: 64rpx; }
 
 .nav-action-image, .nav-action-icon-wrap {
   width: 54rpx;

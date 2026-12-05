@@ -1,0 +1,108 @@
+import { computed, ref } from 'vue';
+import { loadLedger, nickname, transactions, type Transaction } from './ledger';
+import { openScreen } from './screen';
+
+type FamilyInvite = { id: string; name: string };
+export type FamilyMember = {
+  id: string;
+  name: string;
+  role: string;
+  avatar: string;
+  records: Transaction[];
+};
+
+const storageKey = 'little-ledger.family-invites';
+const invites = ref<FamilyInvite[]>([]);
+let loaded = false;
+
+const sampleMember: FamilyMember = {
+  id: 'sample-xiaohe',
+  name: '小禾',
+  role: '示例家人',
+  avatar: '',
+  records: [
+    {
+      id: 'sample-xiaohe-groceries',
+      kind: 'expense',
+      category: '购物',
+      amount: 68.5,
+      account: '微信支付',
+      targetAccount: '',
+      note: '超市采购 · 示例账单',
+      date: '2026-11-26 18:25'
+    }
+  ]
+};
+
+export const familyMembers = computed((): FamilyMember[] => {
+  const self: FamilyMember = {
+    id: 'self',
+    name: nickname.value,
+    role: '我 · 账本所有者',
+    avatar: '/static/design/asset-c443370500d6.jpg',
+    records: transactions.value
+  };
+  return [self, sampleMember].concat(invites.value.map((invite: FamilyInvite): FamilyMember => ({
+    id: invite.id,
+    name: invite.name,
+    role: '待邀请',
+    avatar: '',
+    records: []
+  })));
+});
+
+export function loadFamilyMembers() {
+  loadLedger();
+  if (loaded) return;
+  loaded = true;
+  try {
+    const raw = uni.getStorageSync(storageKey);
+    if (typeof raw != 'string' || raw.length == 0) return;
+    const stored = JSON.parse(raw) as FamilyInvite[] | null;
+    if (stored != null && Array.isArray(stored)) invites.value = stored;
+  } catch (_) {}
+}
+
+export function inviteFamily() {
+  openScreen(47);
+}
+
+export const familyInvitationText = '邀请你一起用拾账记，记录家庭生活开支。';
+
+export function copyFamilyInvitation(name: string = '') {
+  uni.setClipboardData({
+    data: name.length > 0 ? name + '，' + familyInvitationText : familyInvitationText,
+    fail: () => uni.showToast({ title: '复制邀请失败，请重试', icon: 'none' })
+  });
+}
+
+export function registerFamilyInvite() {
+  loadFamilyMembers();
+  uni.showModal({
+    title: '邀请家人',
+    editable: true,
+    placeholderText: '输入家人的称呼，登记并复制邀请文案',
+    confirmText: '复制邀请',
+    confirmColor: '#006a42',
+    success: result => {
+      if (!result.confirm) return;
+      const name = (result.content ?? '').trim();
+      if (name.length == 0 || name.length > 16) {
+        uni.showToast({ title: '请输入 1 至 16 字的称呼', icon: 'none' });
+        return;
+      }
+      if (!invites.value.some((invite: FamilyInvite): boolean => invite.name == name)) {
+        const invite: FamilyInvite = { id: 'invite-' + Date.now().toString(), name };
+        const next = invites.value.concat([invite]);
+        try {
+          uni.setStorageSync(storageKey, JSON.stringify(next));
+          invites.value = next;
+        } catch (_) {
+          uni.showToast({ title: '暂时无法登记家人，请重试', icon: 'none' });
+          return;
+        }
+      }
+      copyFamilyInvitation(name);
+    }
+  });
+}

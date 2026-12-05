@@ -401,7 +401,7 @@
 	}
 
 	.acct-type-name-selected { color: #006a42; font-weight: 600; }
-	.acct-type-indicator { max-width: 50%; text-align: right; }
+	.acct-type-indicator { width: 50%; text-align: right; }
 
 	.acct-row-space {
 		display: flex;
