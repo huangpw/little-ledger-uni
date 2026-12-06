@@ -1,6 +1,6 @@
 <template>
   <cl-page :back-top="false" :scrollable="!pullRefresh">
-    <view class="page-shell" :style="shellStyle">
+    <view :class="pageShellClass" :style="shellStyle">
       <ledger-refresh v-if="pullRefresh">
         <template #navbar><slot name="navbar"></slot></template>
         <slot></slot>
@@ -15,13 +15,23 @@
 <script setup lang="uts">
 import { computed } from 'vue';
 import LedgerRefresh from './ledger-refresh.uvue';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 
 const props = defineProps({
   pullRefresh: { type: Boolean, default: false }
 });
-const shellStyle = computed((): UTSJSONObject => props.pullRefresh
-  ? { position: 'fixed', top: '0', right: '0', bottom: '0', left: '0', minHeight: '0' }
-  : {});
+const { isExpanded, isWide, viewportHeight } = useResponsiveLayout();
+const pageShellClass = computed((): string => {
+  if (isWide.value) return 'page-shell page-shell-expanded page-shell-wide';
+  return isExpanded.value ? 'page-shell page-shell-expanded' : 'page-shell';
+});
+const shellStyle = computed((): UTSJSONObject => {
+  const style: UTSJSONObject = props.pullRefresh
+    ? { position: 'fixed', top: '0', right: '0', bottom: '0', left: '0', minHeight: '0' }
+    : {};
+  style['minHeight'] = viewportHeight.value.toString() + 'px';
+  return style;
+});
 </script>
 
 

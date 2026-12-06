@@ -1,6 +1,6 @@
 <template>
   <cl-page :back-top="false" :scrollable="false">
-    <view class="page-shell account-categories-page">
+    <view :class="'page-shell account-categories-page ' + pageLayoutClass" :style="pageLayoutStyle">
       <view class="account-categories-panel">
         <nav-bar title="账户分类" show-back :fixed="false" :auto-back="false" @back="cancelSelection">
           <template #right>
@@ -142,12 +142,14 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { computed, ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import NavAction from '@/components/nav-action.uvue';
 import NavBar from '@/components/nav-bar.uvue';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import { accountCategorySelection, accountColors, accountIcons, defaultAccountCategoryId, defaultAccountColor, maxPinnedAccountCategories, type AccountCategory } from '@/services/account-categories';
 import { accountCategories, findAccountCategory, loadLedger, pinnedAccountCategoryIds, saveAccountCategory, setAccountCategoryPinned } from '@/services/ledger';
 import { goBack } from '@/services/screen';
@@ -182,6 +184,7 @@ const categoryColor = ref(defaultAccountColor);
 const editorError = ref('');
 const editorTitle = computed((): string => editingId.value.length > 0 ? '编辑账户分类' : '新增账户分类');
 const editorSwipeThreshold = uni.rpx2px(56);
+const { pageLayoutClass, pageLayoutStyle } = useResponsiveLayout();
 let draggingEditor = false;
 let editorDragStartX = 0;
 let editorDragStartY = 0;
@@ -331,6 +334,7 @@ function returnToAccount(id: string) {
     }
   });
 }
+registerPageResize();
 </script>
 
 <style>

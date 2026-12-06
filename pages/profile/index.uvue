@@ -5,14 +5,18 @@
     </template>
     <view class="screen">
       <view class="tab-content">
-        <view class="user-body-stack">
-          <member-card :ledger-label="selectedBook.label" :ledger-icon="selectedBook.icon"
-            :ledger-picker-open="bookPickerOpen" @choose-ledger="openBookPicker" />
-          <ledger-summary />
-          <family-members-card />
-          <ledger-menu />
-          <wish-card />
-          <settings-menu />
+        <view class="user-body-stack profile-dashboard">
+          <view class="profile-dashboard-column">
+            <member-card :ledger-label="selectedBook.label" :ledger-icon="selectedBook.icon"
+              :ledger-picker-open="bookPickerOpen" @choose-ledger="openBookPicker" />
+            <ledger-summary />
+            <family-members-card />
+          </view>
+          <view class="profile-dashboard-column">
+            <ledger-menu />
+            <wish-card />
+            <settings-menu />
+          </view>
         </view>
       </view>
     </view>
@@ -54,6 +58,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { computed, onUnmounted, ref } from 'vue';
 // #ifdef APP-ANDROID
 import { onBackPress } from '@dcloudio/uni-app';
@@ -72,6 +77,7 @@ import SettingsMenu from './components/settings-menu.uvue';
 import WishCard from './components/wish-card.uvue';
 import { openScreen } from '@/services/screen';
 import { useTabbarScroll } from '@/services/tabbar-scroll';
+import { usePageResize } from '@/services/page-resize';
 
 const { hidden: tabbarHidden } = useTabbarScroll();
 
@@ -117,12 +123,19 @@ onUnmounted(() => {
   if (timer != null) clearTimeout(timer);
 });
 
+usePageResize(updateBookSheetLayout);
+
+function updateBookSheetLayout() {
+  if (!bookPickerOpen.value) return;
+  const info = uni.getWindowInfo();
+  bookSheetBottomPadding.value = info.safeAreaInsets.bottom + uni.rpx2px(20);
+}
+
 function openBookPicker() {
   if (bookPickerOpen.value) return;
   pendingBook.value = selectedBook.value;
-  const bottomInset = uni.getWindowInfo().safeAreaInsets.bottom;
-  bookSheetBottomPadding.value = bottomInset + uni.rpx2px(20);
   bookPickerOpen.value = true;
+  updateBookSheetLayout();
 }
 
 function closeBookPicker() {
@@ -200,6 +213,7 @@ function openSearch() {
 function openProfile() {
   openScreen(22);
 }
+registerPageResize();
 </script>
 
 <style>

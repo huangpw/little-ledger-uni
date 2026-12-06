@@ -29,6 +29,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import NavBar from '@/components/nav-bar.uvue';
@@ -38,6 +39,7 @@ import { goBack } from '@/services/screen';
 function leavePage() {
   goBack();
 }
+registerPageResize();
 </script>
 
 <style>

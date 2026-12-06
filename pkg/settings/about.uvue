@@ -96,6 +96,7 @@
 	</page-shell>
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 	import NavBar from '@/components/nav-bar.uvue';
 	import PageShell from '@/components/page-shell.uvue';
 	import { ref, computed, onMounted } from 'vue';
@@ -122,6 +123,7 @@
 		const values = {};
 		dispatch(actions[index], labels[index], values);
 	}
+registerPageResize();
 </script>
 
 

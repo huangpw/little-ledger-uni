@@ -92,6 +92,7 @@ import ActionBtn from '@/components/action-btn.uvue';
 import { computed, onUnmounted, ref } from 'vue';
 import { money, type Transaction } from '@/services/ledger';
 import { safeInsetRpx } from '@/services/layout';
+import { usePageResize } from '@/services/page-resize';
 
 defineOptions({ styleIsolation: 'app' });
 const props = defineProps<{
@@ -108,24 +109,32 @@ const receiptUrl = '/static/design/illustration-24.png';
 const receiptOpen = ref(false);
 // #endif
 
-const windowInfo = uni.getWindowInfo();
-const windowWidth = windowInfo.windowWidth > 0 ? windowInfo.windowWidth : windowInfo.screenWidth;
-const windowHeight = windowInfo.windowHeight > 0 ? windowInfo.windowHeight : windowInfo.screenHeight;
-const bottomInset = safeInsetRpx(windowInfo.safeAreaInsets.bottom, windowWidth) / 2;
-const contentHeight = Math.min(1024, safeInsetRpx(windowInfo.windowHeight * 0.68, windowWidth));
-const exitOffset = safeInsetRpx(windowInfo.windowHeight, windowWidth);
+const windowWidth = ref(0);
+const windowHeight = ref(0);
+const bottomInset = ref(0);
+const contentHeight = ref(0);
+const exitOffset = ref(0);
+function updateWindowLayout() {
+  const info = uni.getWindowInfo();
+  windowWidth.value = info.windowWidth > 0 ? info.windowWidth : info.screenWidth;
+  windowHeight.value = info.windowHeight > 0 ? info.windowHeight : info.screenHeight;
+  bottomInset.value = safeInsetRpx(info.safeAreaInsets.bottom, windowWidth.value) / 2;
+  contentHeight.value = Math.min(1024, safeInsetRpx(windowHeight.value * 0.68, windowWidth.value));
+  exitOffset.value = safeInsetRpx(windowHeight.value, windowWidth.value);
+}
+updateWindowLayout();
 const closeDuration = 220;
 const closeThreshold = 144;
 const dragging = ref(false);
 const dragOffset = ref(0);
 const cardStyle = computed((): UTSJSONObject => {
   const style: UTSJSONObject = {
-    paddingBottom: bottomInset + 'rpx',
+    paddingBottom: bottomInset.value + 'rpx',
     transform: 'translateY(' + dragOffset.value + 'rpx)',
     transitionDuration: dragging.value ? '0ms' : closeDuration + 'ms'
   };
   const ratio = props.heightRatio;
-  if (ratio != null) style['height'] = Math.round(windowHeight * ratio).toString() + 'px';
+  if (ratio != null) style['height'] = Math.round(windowHeight.value * ratio).toString() + 'px';
   return style;
 });
 let dragStartX = 0;
@@ -141,7 +150,7 @@ function cancelDrag() {
 function closeDrawer() {
   if (closeTimer != 0) return;
   dragging.value = false;
-  dragOffset.value = exitOffset;
+  dragOffset.value = exitOffset.value;
   closeTimer = setTimeout(() => emit('close'), closeDuration);
 }
 
@@ -161,7 +170,9 @@ function moveDrag(event: UniTouchEvent) {
   if (!dragging.value || event.touches.length != 1) return;
   const touch = event.touches[0];
   const distance = touch.clientY - dragStartY;
-  dragOffset.value = distance > Math.abs(touch.clientX - dragStartX) ? safeInsetRpx(distance, windowWidth) : 0;
+  dragOffset.value = distance > Math.abs(touch.clientX - dragStartX)
+    ? safeInsetRpx(distance, windowWidth.value)
+    : 0;
 }
 
 function endDrag() {
@@ -173,6 +184,8 @@ function endDrag() {
 onUnmounted(() => {
   if (closeTimer != 0) clearTimeout(closeTimer);
 });
+
+usePageResize(updateWindowLayout);
 
 // App Android exposes object props as Any.
 const bill = computed((): Transaction => props.bill as Transaction);

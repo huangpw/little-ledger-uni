@@ -177,6 +177,7 @@
 	</page-shell>
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 	import NavAction from '@/components/nav-action.uvue';
 	import NavBar from '@/components/nav-bar.uvue';
 	import PageShell from '@/components/page-shell.uvue';
@@ -226,6 +227,7 @@
 		const values = { "searchInput": field0.value };
 		dispatch(actions[index], labels[index], values);
 	}
+registerPageResize();
 </script>
 
 

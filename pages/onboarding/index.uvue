@@ -1,5 +1,5 @@
 <template>
-  <view class="onboarding" :style="safePadding">
+  <view :class="onboardingClass" :style="safePadding">
     <template v-if="!completed">
       <view class="guide-header">
         <view class="guide-brand">
@@ -41,9 +41,12 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { onReady } from '@dcloudio/uni-app';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { screenPaths } from '@/services/routes';
+import { useResponsiveLayout } from '@/services/responsive-layout';
+import { usePageResize } from '@/services/page-resize';
 
 type GuideSlide = { image: string; title: string; detail: string };
 
@@ -58,22 +61,33 @@ const current = ref(0);
 const opening = ref(false);
 const retry = ref(false);
 const safePadding = ref<UTSJSONObject>({});
+const { isExpanded, isWide } = useResponsiveLayout();
+const onboardingClass = computed((): string => {
+  if (isWide.value) return 'onboarding onboarding-expanded onboarding-wide';
+  return isExpanded.value ? 'onboarding onboarding-expanded' : 'onboarding';
+});
 
 try {
   completed.value = uni.getStorageSync(completionKey) == 'true';
 } catch (_) {}
+
+function updateSafePadding() {
+  const info = uni.getWindowInfo();
+  safePadding.value = {
+    paddingTop: Math.max(info.statusBarHeight, info.safeAreaInsets.top) + 'px',
+    paddingBottom: Math.max(uni.rpx2px(40), info.safeAreaInsets.bottom + uni.rpx2px(24)) + 'px'
+  };
+}
 
 onReady(() => {
   if (completed.value) {
     openHome();
     return;
   }
-  const info = uni.getWindowInfo();
-  safePadding.value = {
-    paddingTop: Math.max(info.statusBarHeight, info.safeAreaInsets.top) + 'px',
-    paddingBottom: Math.max(uni.rpx2px(40), info.safeAreaInsets.bottom + uni.rpx2px(24)) + 'px'
-  };
+  updateSafePadding();
 });
+
+usePageResize(updateSafePadding);
 
 function changeSlide(event: UniSwiperChangeEvent) {
   current.value = event.detail.current;
@@ -108,6 +122,7 @@ function openHome() {
     }
   });
 }
+registerPageResize();
 </script>
 
 <style>

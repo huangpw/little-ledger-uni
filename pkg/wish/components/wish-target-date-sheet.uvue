@@ -83,6 +83,7 @@ import { dayUts, rpx2px } from '@/.cool';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import NavAction from '@/components/nav-action.uvue';
+import { usePageResize } from '@/services/page-resize';
 
 type CalendarDay = { date: string; label: string; available: boolean };
 
@@ -143,12 +144,19 @@ watch((): boolean => props.modelValue, (open: boolean) => {
   draftDate.value = props.selectedDate >= props.minDate ? props.selectedDate : props.minDate;
   visibleMonth.value = monthIndex(draftDate.value);
   chooseMonth.value = false;
+  updateSheetHeight();
+}, { immediate: true });
+
+function updateSheetHeight() {
+  if (!props.modelValue && !popupVisible.value) return;
   const info = uni.getWindowInfo();
   const windowHeight = info.windowHeight > 0 ? info.windowHeight : info.screenHeight;
   const topInset = Math.max(info.statusBarHeight, info.safeAreaInsets.top);
   const availableHeight = Math.max(1, windowHeight - topInset - rpx2px(24));
   sheetHeight.value = Math.min(rpx2px(786) + info.safeAreaInsets.bottom, availableHeight);
-}, { immediate: true });
+}
+
+usePageResize(updateSheetHeight);
 
 function monthIndex(date: string): number {
   return parseInt(date.slice(0, 4)) * 12 + parseInt(date.slice(5, 7)) - 1;

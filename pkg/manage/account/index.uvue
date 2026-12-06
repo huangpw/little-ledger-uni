@@ -289,6 +289,7 @@
 	</page-shell>
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 	import ActionBar from '@/components/action-bar.uvue';
 	import ActionBtn from '@/components/action-btn.uvue';
 	import NavBar from '@/components/nav-bar.uvue';
@@ -320,6 +321,7 @@
 		const values = { "field0": field0.value, "field1": field1.value };
 		dispatch(actions[index], labels[index], values);
 	}
+registerPageResize();
 </script>
 
 

@@ -36,6 +36,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { onLoad } from '@dcloudio/uni-app';
 import { computed, ref } from 'vue';
 import NavBar from '@/components/nav-bar.uvue';
@@ -126,6 +127,7 @@ function acknowledge() {
 onLoad(options => {
   if (options?.['tab'] == 'privacy') selectTab('privacy');
 });
+registerPageResize();
 </script>
 
 <style>

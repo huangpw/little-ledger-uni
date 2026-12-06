@@ -21,8 +21,10 @@
 </template>
 
 <script setup lang="uts">
+import { computed, onMounted, ref } from 'vue';
 import { safeInsetRpx } from '@/services/layout';
 import { openScreen } from '@/services/screen';
+import { usePageResize } from '@/services/page-resize';
 
 type TabItem = { key: string; label: string; icon: string; screen: number };
 
@@ -38,14 +40,25 @@ const items: TabItem[] = [
   { key: 'profile', label: '我的', icon: '\uf0d3', screen: 20 }
 ];
 
-const windowInfo = uni.getWindowInfo();
-const windowWidth = windowInfo.windowWidth > 0 ? windowInfo.windowWidth : windowInfo.screenWidth;
-let bottomOffset = safeInsetRpx(windowInfo.safeAreaInsets.bottom, windowWidth) + 12;
-// #ifdef APP-ANDROID
-// Some edge-to-edge devices report a zero inset while showing the gesture handle.
-bottomOffset = Math.max(bottomOffset, 40);
-// #endif
-const hiddenTransform = 'translateY(' + (bottomOffset + 156) + 'rpx)';
+const bottomOffset = ref(12);
+
+function updateBottomOffset() {
+  const info = uni.getWindowInfo();
+  const windowWidth = info.windowWidth > 0 ? info.windowWidth : info.screenWidth;
+  let inset = safeInsetRpx(info.safeAreaInsets.bottom, windowWidth) + 12;
+  // #ifdef APP-ANDROID
+  // Some edge-to-edge devices report a zero inset while showing the gesture handle.
+  inset = Math.max(inset, 40);
+  // #endif
+  bottomOffset.value = inset;
+}
+
+const hiddenTransform = computed((): string => 'translateY(' + (bottomOffset.value + 156) + 'rpx)');
+
+onMounted(() => {
+  updateBottomOffset();
+});
+usePageResize(updateBottomOffset);
 
 function navigate(item: TabItem) {
   if (!props.hidden && props.active != item.key) openScreen(item.screen);

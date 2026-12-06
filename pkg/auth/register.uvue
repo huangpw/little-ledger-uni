@@ -139,6 +139,7 @@
 	</page-shell>
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 	import ActionBar from '@/components/action-bar.uvue';
 	import ActionBtn from '@/components/action-btn.uvue';
 	import AppCheck from '@/components/app-check.uvue';
@@ -178,6 +179,7 @@
 		const values = { "nickname": field0.value, "phone": field1.value, "smsCode": field2.value, "email": field3.value, "password": field4.value, "toggle0": toggle0.value.toString() };
 		dispatch(actions[index], labels[index], values);
 	}
+registerPageResize();
 </script>
 
 

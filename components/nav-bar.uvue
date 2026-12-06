@@ -31,16 +31,14 @@
 </template>
 
 <script setup lang="uts">
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { rpx2px } from '@/.cool';
-// #ifdef MP-WEIXIN
-import { onMounted, onUnmounted, ref } from 'vue';
-// #endif
 import NavAction from '@/components/nav-action.uvue';
 import { safeInsetRpx } from '@/services/layout';
 import { useNavBarBackground } from '@/services/nav-bar-scroll';
 import { screenPaths } from '@/services/routes';
 import { goBack, openScreen } from '@/services/screen';
+import { usePageResize } from '@/services/page-resize';
 
 const props = defineProps({
   title: { type: String, default: '' },
@@ -60,9 +58,14 @@ const props = defineProps({
 const emit = defineEmits(['back', 'search', 'settings', 'avatar']);
 const scanIconSize = rpx2px(38);
 const backgroundColor = useNavBarBackground();
-const windowInfo = uni.getWindowInfo();
-const windowWidth = windowInfo.windowWidth > 0 ? windowInfo.windowWidth : windowInfo.screenWidth;
-const topInset = computed((): number => props.safeAreaTop ? safeInsetRpx(windowInfo.statusBarHeight, windowWidth) : 0);
+const windowInfo = ref(uni.getWindowInfo());
+const windowWidth = computed((): number =>
+  windowInfo.value.windowWidth > 0 ? windowInfo.value.windowWidth : windowInfo.value.screenWidth
+);
+const topInset = computed((): number => props.safeAreaTop
+  ? safeInsetRpx(windowInfo.value.statusBarHeight, windowWidth.value)
+  : 0
+);
 
 // #ifdef MP-WEIXIN
 function measureCapsuleLayout(width: number) {
@@ -77,20 +80,20 @@ function measureCapsuleLayout(width: number) {
   return { inset: safeInsetRpx(104, width), bottom: 0 };
 }
 
-const capsuleLayout = ref(measureCapsuleLayout(windowWidth));
+const capsuleLayout = ref(measureCapsuleLayout(windowWidth.value));
+// #endif
 
-function updateCapsuleLayout() {
-  capsuleLayout.value = measureCapsuleLayout(uni.getWindowInfo().windowWidth);
+function updateWindowLayout() {
+  windowInfo.value = uni.getWindowInfo();
+  // #ifdef MP-WEIXIN
+  capsuleLayout.value = measureCapsuleLayout(windowWidth.value);
+  // #endif
 }
 
 onMounted(() => {
-  updateCapsuleLayout();
-  uni.onWindowResize(updateCapsuleLayout);
+  updateWindowLayout();
 });
-onUnmounted(() => {
-  uni.offWindowResize(updateCapsuleLayout);
-});
-// #endif
+usePageResize(updateWindowLayout);
 
 const contentHeight = computed((): number => {
   const height = Math.max(0, Math.round(props.height / 2) * 2);

@@ -16,8 +16,9 @@
 </template>
 
 <script setup lang="uts">
-import { computed, getCurrentInstance, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, getCurrentInstance, nextTick, onMounted, ref, watch } from 'vue';
 import { safeInsetRpx } from '@/services/layout';
+import { usePageResize } from '@/services/page-resize';
 
 const props = defineProps({
   fixed: { type: Boolean, default: false },
@@ -57,16 +58,9 @@ function updateLayout() {
 
 onMounted(() => {
   updateLayout();
-  // #ifdef WEB || MP-WEIXIN
-  if (props.fixed || props.safeArea) uni.onWindowResize(updateLayout);
-  // #endif
 });
 
-// #ifdef WEB || MP-WEIXIN
-onUnmounted(() => {
-  if (props.fixed || props.safeArea) uni.offWindowResize(updateLayout);
-});
-// #endif
+if (props.fixed || props.safeArea) usePageResize(updateLayout);
 
 watch(computed((): string => props.hint), () => {
   if (props.fixed) updateLayout();

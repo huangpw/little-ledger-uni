@@ -1,6 +1,6 @@
 <template>
   <cl-page :back-top="false" :scrollable="false">
-    <view class="page-shell family-page">
+    <view :class="familyPageClass" :style="pageLayoutStyle">
       <view class="family-layout">
         <nav-bar title="家庭成员" :fixed="false" show-back :auto-back="false" @back="handleBack">
           <template #right>
@@ -107,7 +107,8 @@
 </template>
 
 <script setup lang="uts">
-import { computed, ref } from 'vue';
+import { registerPageResize } from '@/services/page-resize';
+import { computed, onMounted, ref } from 'vue';
 // #ifdef APP
 import { onBackPress } from '@dcloudio/uni-app';
 // #endif
@@ -120,16 +121,31 @@ import { useAmountPrivacy } from '@/services/amount-privacy';
 import { familyMembers, inviteFamily, loadFamilyMembers, type FamilyMember } from '@/services/family-members';
 import { type Transaction } from '@/services/ledger';
 import { goBack } from '@/services/screen';
+import { useResponsiveLayout } from '@/services/responsive-layout';
+import { usePageResize } from '@/services/page-resize';
 
 loadFamilyMembers();
 const { amountHidden } = useAmountPrivacy();
+const { isExpanded, isWide, pageLayoutStyle } = useResponsiveLayout();
+const familyPageClass = computed((): string => {
+  if (isWide.value) return 'page-shell page-shell-expanded page-shell-wide family-page';
+  return isExpanded.value ? 'page-shell page-shell-expanded family-page' : 'page-shell family-page';
+});
 const memberId = ref('self');
 const billId = ref('');
 const directoryOpen = ref(false);
-const windowInfo = uni.getWindowInfo();
-const windowHeight = windowInfo.windowHeight > 0 ? windowInfo.windowHeight : windowInfo.screenHeight;
-const bottomInset = Math.max(0, windowInfo.safeAreaInsets.bottom);
-const bottomPadding = (bottomInset + rpx2px(16)).toString() + 'px';
+const windowHeight = ref(0);
+const bottomInset = ref(0);
+const bottomPadding = computed((): string => (bottomInset.value + rpx2px(16)).toString() + 'px');
+function updateWindowLayout() {
+  const info = uni.getWindowInfo();
+  windowHeight.value = info.windowHeight > 0 ? info.windowHeight : info.screenHeight;
+  bottomInset.value = Math.max(0, info.safeAreaInsets.bottom);
+}
+onMounted(() => {
+  updateWindowLayout();
+});
+usePageResize(updateWindowLayout);
 const memberCardWidth = computed((): number => {
   const count = familyMembers.value.length;
   if (count == 1) return 702;
@@ -140,9 +156,9 @@ const rosterWidth = computed((): string => {
   return (count * (memberCardWidth.value + 12) + 36).toString() + 'rpx';
 });
 const directoryHeight = computed((): string => {
-  const minHeight = windowHeight * 0.6;
-  const maxHeight = windowHeight * 0.7;
-  const contentHeight = rpx2px(110 + familyMembers.value.length * 102) + bottomInset;
+  const minHeight = windowHeight.value * 0.6;
+  const maxHeight = windowHeight.value * 0.7;
+  const contentHeight = rpx2px(110 + familyMembers.value.length * 102) + bottomInset.value;
   return Math.max(minHeight, Math.min(maxHeight, contentHeight)).toString() + 'px';
 });
 const selectedMember = computed((): FamilyMember =>
@@ -185,6 +201,7 @@ function handleBack() {
 // #ifdef APP
 onBackPress((): boolean => dismissOverlay());
 // #endif
+registerPageResize();
 </script>
 
 <style>

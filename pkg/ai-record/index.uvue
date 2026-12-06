@@ -76,6 +76,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import { ref } from 'vue';
@@ -251,6 +252,7 @@ function save() {
   addTransaction(kind.value, parseFloat(amountText), categoryText, account.value, '', note.value.trim(), date.value);
   openScreen(8);
 }
+registerPageResize();
 </script>
 
 <style>

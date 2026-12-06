@@ -97,6 +97,7 @@
 	</page-shell>
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 	import ActionBar from '@/components/action-bar.uvue';
 	import ActionBtn from '@/components/action-btn.uvue';
 	import NavBar from '@/components/nav-bar.uvue';
@@ -154,6 +155,7 @@
 		const values = { "email-input": field0.value, "real-otp": otpDigits.value.join('') };
 		dispatch(actions[index], labels[index], values);
 	}
+registerPageResize();
 </script>
 
 

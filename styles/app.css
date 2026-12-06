@@ -2746,6 +2746,119 @@ uni-page-body {
 	background-color: rgb(248, 249, 251);
 }
 
+.page-shell.page-shell-expanded {
+	width: 100%;
+	max-width: 1040px;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.onboarding-expanded {
+	width: 100%;
+	max-width: 1040px;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.page-shell-expanded .screen {
+	min-height: 0;
+	flex: 1;
+}
+
+.page-shell-expanded .page-content-pad,
+.page-shell-expanded .tab-content {
+	min-height: 0;
+}
+
+.page-shell-expanded .page-content-pad {
+	max-width: 960px;
+	align-self: center;
+}
+
+.page-shell-expanded .tab-content {
+	max-width: 1040px;
+	align-self: center;
+}
+
+.page-shell-wide .page-content-pad {
+	max-width: 1080px;
+	padding-right: 32px;
+	padding-left: 32px;
+}
+
+.page-shell-expanded .family-layout,
+.page-shell-expanded .wallpaper-library,
+.page-shell-expanded .account-categories-panel {
+	width: 100%;
+	max-width: 1040px;
+}
+
+.page-shell-wide .family-records,
+.page-shell-wide .family-section-heading,
+.page-shell-wide .family-roster-track,
+.page-shell-wide .wallpaper-content,
+.page-shell-wide .account-categories-scroll {
+	max-width: 1040px;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.page-shell-wide .action-inner {
+	max-width: 880px;
+}
+
+.page-shell-wide .nav-fixed {
+	max-width: 1040px;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.page-shell-wide .stack-contained {
+	max-width: 1040px;
+}
+
+.page-shell-wide .home-dashboard,
+.page-shell-wide .ledger-dashboard,
+.page-shell-wide .statistics-dashboard,
+.page-shell-wide .profile-dashboard {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+}
+
+.onboarding-wide .guide-header {
+	padding-right: 48px;
+	padding-left: 48px;
+}
+
+.page-shell-wide .home-dashboard-column,
+.page-shell-wide .ledger-dashboard-column,
+.page-shell-wide .statistics-dashboard-column,
+.page-shell-wide .profile-dashboard-column {
+	width: 0rpx;
+	min-width: 0rpx;
+	flex: 1;
+}
+
+.page-shell-wide .home-dashboard-column:first-child,
+.page-shell-wide .ledger-dashboard-column:first-child,
+.page-shell-wide .statistics-dashboard-column:first-child,
+.page-shell-wide .profile-dashboard-column:first-child {
+	margin-right: 48px;
+}
+
+.page-shell-expanded .screen,
+.page-shell-expanded .tab-content {
+	width: 100%;
+}
+
+.page-shell-wide .wish-overview,
+.page-shell-wide .unlock-layout,
+.page-shell-wide .unlock-row-center {
+	min-height: 0;
+	flex: 1;
+}
+
 .section-header {
 	display: flex;
 	flex-direction: row;

@@ -277,6 +277,7 @@
 		:selected-date="targetDate" @confirm="selectTargetDate" />
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 	import ActionBar from '@/components/action-bar.uvue';
 	import ActionBtn from '@/components/action-btn.uvue';
 	import AppSwitch from '@/components/app-switch.uvue';
@@ -427,6 +428,7 @@
 			'toggle1': toggle1.value.toString()
 		});
 	}
+registerPageResize();
 </script>
 
 

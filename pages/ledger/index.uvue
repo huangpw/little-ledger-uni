@@ -10,23 +10,27 @@
     </template>
     <view class="screen">
       <view class="tab-content">
-        <view class="ledger-stack-full">
-          <period-bar
-            @month="selectMonth"
-            @export="openExport"
-            @budget="openBudget"
-          />
-          <month-card />
-          <filter-bar
-            :category-style="choiceStyle('s8-71', '分类: 全部')"
-            :account-style="choiceStyle('s8-71', '账户: 全部')"
-            :sort-style="choiceStyle('s8-71', '金额排序')"
-            @choose="selectFilter"
-            @search="openSearch"
-          />
-          <filter-tags :active-filter-tag="activeFilterTag" @select="selectFilterTag" />
-          <bill-tip @close="closeTip" />
-          <bill-list :filter="ledgerFilter" @open="openBill" />
+        <view class="ledger-stack-full ledger-dashboard">
+          <view class="ledger-dashboard-column">
+            <period-bar
+              @month="selectMonth"
+              @export="openExport"
+              @budget="openBudget"
+            />
+            <month-card />
+            <filter-bar
+              :category-style="choiceStyle('s8-71', '分类: 全部')"
+              :account-style="choiceStyle('s8-71', '账户: 全部')"
+              :sort-style="choiceStyle('s8-71', '金额排序')"
+              @choose="selectFilter"
+              @search="openSearch"
+            />
+            <filter-tags :active-filter-tag="activeFilterTag" @select="selectFilterTag" />
+            <bill-tip @close="closeTip" />
+          </view>
+          <view class="ledger-dashboard-column">
+            <bill-list :filter="ledgerFilter" @open="openBill" />
+          </view>
         </view>
       </view>
     </view>
@@ -44,6 +48,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { computed, ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import BillList from '@/components/bill-list.uvue';
@@ -141,4 +146,5 @@ function editBill() {
   closeDrawer(false);
   openScreen(21);
 }
+registerPageResize();
 </script>

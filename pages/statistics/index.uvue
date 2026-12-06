@@ -10,13 +10,17 @@
     </template>
     <view class="screen">
       <view class="tab-content">
-        <view class="stack-pad-xs">
-          <period-bar />
-          <month-summary />
-          <cashflow-chart />
-          <category-chart />
-          <expense-rank />
-          <ledger-tip />
+        <view class="stack-pad-xs statistics-dashboard">
+          <view class="statistics-dashboard-column">
+            <period-bar />
+            <month-summary />
+            <cashflow-chart />
+          </view>
+          <view class="statistics-dashboard-column">
+            <category-chart />
+            <expense-rank />
+            <ledger-tip />
+          </view>
         </view>
       </view>
     </view>
@@ -26,6 +30,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import DailyRecordReminder from '@/components/daily-record-reminder.uvue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
@@ -44,4 +49,5 @@ const { hidden: tabbarHidden } = useTabbarScroll();
 function openSearch() {
   openScreen(26);
 }
+registerPageResize();
 </script>

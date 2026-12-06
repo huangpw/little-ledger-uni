@@ -49,6 +49,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { ref } from 'vue';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
@@ -64,6 +65,7 @@ const reorderSelected = ref(false);
 function openEditor() {
   openScreen(3);
 }
+registerPageResize();
 </script>
 
 <style>

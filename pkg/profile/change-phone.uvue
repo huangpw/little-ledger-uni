@@ -45,6 +45,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { ref } from 'vue';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
@@ -78,6 +79,7 @@ function confirmChange() {
   }
   uni.showToast({ title: '暂无法更换手机号码', icon: 'none' });
 }
+registerPageResize();
 </script>
 
 <style>

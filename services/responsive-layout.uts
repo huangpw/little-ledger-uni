@@ -1,0 +1,38 @@
+import { computed, onMounted, ref } from 'vue';
+import { usePageResize } from '@/services/page-resize';
+
+// Use the app window width rather than the physical display size. Fold/unfold,
+// split-screen, and rotation all change this value on the supported runtimes.
+const compactWidth = 600;
+const wideLayoutWidth = 840;
+const windowInfo = uni.getWindowInfo();
+const viewportWidth = ref(windowInfo.windowWidth > 0 ? windowInfo.windowWidth : windowInfo.screenWidth);
+const viewportHeight = ref(windowInfo.windowHeight > 0 ? windowInfo.windowHeight : windowInfo.screenHeight);
+function updateViewport() {
+  const info = uni.getWindowInfo();
+  viewportWidth.value = info.windowWidth > 0 ? info.windowWidth : info.screenWidth;
+  viewportHeight.value = info.windowHeight > 0 ? info.windowHeight : info.screenHeight;
+}
+
+function handleWindowResize() {
+  updateViewport();
+}
+
+export function useResponsiveLayout() {
+  onMounted(updateViewport);
+  usePageResize(handleWindowResize);
+
+  const isExpanded = computed((): boolean => viewportWidth.value >= compactWidth);
+  const isWide = computed((): boolean =>
+    viewportWidth.value >= wideLayoutWidth && viewportWidth.value > viewportHeight.value
+  );
+  const pageLayoutClass = computed((): string => {
+    if (isWide.value) return 'page-shell-expanded page-shell-wide';
+    return isExpanded.value ? 'page-shell-expanded' : '';
+  });
+  const pageLayoutStyle = computed((): UTSJSONObject => ({
+    minHeight: viewportHeight.value.toString() + 'px'
+  }));
+
+  return { isExpanded, isWide, pageLayoutClass, pageLayoutStyle, viewportHeight };
+}

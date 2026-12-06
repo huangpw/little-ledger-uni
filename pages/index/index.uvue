@@ -10,19 +10,23 @@
     </template>
     <view class="screen">
       <view class="tab-content">
-        <view class="stack-pad-xs">
-          <greeting
-            :balance-visible="balanceVisible"
-            @month="selectMonth"
-            @toggle-balance="toggleBalance"
-            @messages="openMessages"
-          />
-          <balance-card :balance-visible="balanceVisible" />
-          <shortcuts />
-          <spend-trend />
-          <recent-bills />
-          <wish-vault />
-          <budget-note />
+        <view class="stack-pad-xs home-dashboard">
+          <view class="home-dashboard-column home-dashboard-overview">
+            <greeting
+              :balance-visible="balanceVisible"
+              @month="selectMonth"
+              @toggle-balance="toggleBalance"
+              @messages="openMessages"
+            />
+            <balance-card :balance-visible="balanceVisible" />
+            <shortcuts />
+          </view>
+          <view class="home-dashboard-column">
+            <spend-trend />
+            <recent-bills />
+            <wish-vault />
+            <budget-note />
+          </view>
         </view>
       </view>
     </view>
@@ -32,6 +36,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import DailyRecordReminder from '@/components/daily-record-reminder.uvue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
@@ -64,4 +69,5 @@ function selectMonth() {
 function toggleBalance() {
   dispatch('visibility', '', {});
 }
+registerPageResize();
 </script>

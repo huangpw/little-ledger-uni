@@ -28,6 +28,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { ref } from 'vue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
@@ -41,6 +42,7 @@ const categoryTypes: CategoryType[] = [
   { kind: 'income', label: '收入分类', icon: '', designId: 'btn-income' }
 ];
 const categoryKind = ref(savedCategoryKind());
+registerPageResize();
 </script>
 
 <style>

@@ -189,6 +189,7 @@
 	</view>
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 	import ActionBar from '@/components/action-bar.uvue';
 	import ActionBtn from '@/components/action-btn.uvue';
 	import AppSwitch from '@/components/app-switch.uvue';
@@ -221,6 +222,7 @@
 	function tap(index : number) {
 		dispatch(actions[index], labels[index], {});
 	}
+registerPageResize();
 </script>
 
 

@@ -1,6 +1,6 @@
 <template>
   <cl-page :back-top="false" :scrollable="false">
-    <view class="wallpaper-page">
+    <view :class="wallpaperPageClass" :style="pageLayoutStyle">
       <view class="wallpaper-library">
         <nav-bar title="壁纸灵感库" :fixed="false" show-back />
         <scroll-view class="wallpaper-filters" direction="horizontal" :show-scrollbar="false"
@@ -43,12 +43,20 @@
 </template>
 
 <script setup lang="uts">
-import { computed, ref } from 'vue';
+import { registerPageResize } from '@/services/page-resize';
+import { computed, onMounted, ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import NavBar from '@/components/nav-bar.uvue';
 import { wallpapers, wallpaperSelection, type Wallpaper } from './wallpapers';
+import { useResponsiveLayout } from '@/services/responsive-layout';
+import { usePageResize } from '@/services/page-resize';
 
 const allTheme = '全部';
+const { isExpanded, isWide, pageLayoutStyle } = useResponsiveLayout();
+const wallpaperPageClass = computed((): string => {
+  if (isWide.value) return 'page-shell page-shell-expanded page-shell-wide wallpaper-page';
+  return isExpanded.value ? 'page-shell page-shell-expanded wallpaper-page' : 'page-shell wallpaper-page';
+});
 const tabWidth = 115;
 const themes = [allTheme];
 for (const item of wallpapers) {
@@ -56,7 +64,14 @@ for (const item of wallpapers) {
 }
 const currentThemeIndex = ref(0);
 const visibleTabId = computed((): string => 'wallpaper-tab-' + currentThemeIndex.value.toString());
-const bottomInset = uni.getWindowInfo().safeAreaInsets.bottom.toString() + 'px';
+const bottomInset = ref('0px');
+function updateBottomInset() {
+  bottomInset.value = uni.getWindowInfo().safeAreaInsets.bottom.toString() + 'px';
+}
+onMounted(() => {
+  updateBottomInset();
+});
+usePageResize(updateBottomInset);
 const canPick = ref(false);
 let returning = false;
 
@@ -101,6 +116,7 @@ function useWallpaper(src: string) {
     }
   });
 }
+registerPageResize();
 </script>
 
 <style>

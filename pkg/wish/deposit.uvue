@@ -92,6 +92,7 @@
 </page-shell>
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import AppCheck from '@/components/app-check.uvue';
@@ -138,6 +139,7 @@ function tap(index: number) {
   const values = { "deposit-input": field0.value, "memo-input": field1.value, "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString(), "toggle2": toggle2.value.toString(), "toggle3": toggle3.value.toString(), "toggle4": toggle4.value.toString(), "toggle5": toggle5.value.toString(), "toggle6": toggle6.value.toString(), "toggle7": toggle7.value.toString() };
   dispatch(actions[index], labels[index], values);
 }
+registerPageResize();
 </script>
 
 

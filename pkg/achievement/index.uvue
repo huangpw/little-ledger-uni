@@ -81,6 +81,7 @@
 </page-shell>
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import NavBar from '@/components/nav-bar.uvue';
@@ -111,6 +112,7 @@ function tap(index: number) {
   const values = {  };
   dispatch(actions[index], labels[index], values);
 }
+registerPageResize();
 </script>
 
 

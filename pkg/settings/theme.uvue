@@ -145,6 +145,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { computed, onMounted, ref } from 'vue';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
@@ -297,6 +298,7 @@ onMounted(() => {
     });
   } catch (_) {}
 });
+registerPageResize();
 </script>
 
 <style>

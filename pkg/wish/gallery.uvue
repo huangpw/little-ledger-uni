@@ -3,5 +3,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import WishPanel from './components/wish-panel.uvue';
+registerPageResize();
 </script>

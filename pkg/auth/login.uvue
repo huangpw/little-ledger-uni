@@ -103,6 +103,7 @@
 	</page-shell>
 </template>
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 	import ActionBar from '@/components/action-bar.uvue';
 	import ActionBtn from '@/components/action-btn.uvue';
 	import AppCheck from '@/components/app-check.uvue';
@@ -140,6 +141,7 @@
 		const values = { "account-input": field0.value, "pwd-input": field1.value, "sms-input": field2.value, "toggle0": toggle0.value.toString(), "toggle1": toggle1.value.toString() };
 		dispatch(actions[index], labels[index], values);
 	}
+registerPageResize();
 </script>
 
 

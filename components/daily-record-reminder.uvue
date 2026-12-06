@@ -23,6 +23,7 @@ import { onBeforeUnmount, ref, watch } from 'vue';
 import { claimDailyRecordReminder, dailyRecordReminderReady } from '@/services/daily-record-reminder';
 import { safeInsetRpx } from '@/services/layout';
 import { screenPaths } from '@/services/routes';
+import { usePageResize } from '@/services/page-resize';
 
 const props = defineProps({
   blocked: { type: Boolean, default: false }
@@ -63,6 +64,10 @@ function showReminder() {
   dismissTimer = setTimeout(() => dismiss(), dismissDelay);
 }
 
+function updateBannerTop() {
+  if (visible.value) bannerTop.value = measureTop();
+}
+
 function openRecord() {
   if (!visible.value) return;
   dismiss();
@@ -78,6 +83,7 @@ onPageHide(() => {
   dismiss();
 });
 onBeforeUnmount(() => dismiss());
+usePageResize(updateBannerTop);
 
 watch(dailyRecordReminderReady, () => showReminder());
 watch((): boolean => props.blocked, (blocked: boolean) => {

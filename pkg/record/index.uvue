@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="uts">
+import { registerPageResize } from '@/services/page-resize';
 import { ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import NavBar from '@/components/nav-bar.uvue';
@@ -49,7 +50,7 @@ onLoad((options) => {
     if (typeof type == 'string') selectTab(type);
   }
 });
-
+registerPageResize();
 </script>
 
 
