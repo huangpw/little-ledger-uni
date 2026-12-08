@@ -2,7 +2,9 @@
   <view class="ledger-card-white">
     <view class="section-header">
       <view class="inline-row"><text class="text-sub-strong-lg">本月支出趋势</text>
-        <text class="home-badge-gray">日均 ¥{{ trendAverage }}</text>
+        <view class="home-badge-gray">
+          <text class="home-badge-gray-text" :style="{ color: isDark ? '#c6d4cd' : '#3d4a41' }">{{ '日均 ¥' + trendAverage }}</text>
+        </view>
       </view>
       <text class="icon-title-neutral"></text>
     </view>
@@ -18,6 +20,7 @@
 
 <script setup lang="uts">
 import { money } from '@/services/ledger';
+import { isDark } from '@/services/theme';
 
 const trendAverage = money(160.65);
 const trendDates = ['11/01', '11/08', '11/15', '11/22', '11/29'];
@@ -27,16 +30,23 @@ defineOptions({ styleIsolation: 'app' });
 
 <style>
 .home-badge-gray {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
   padding: 6rpx 16rpx;
   background-color: rgb(242, 244, 246);
-  color: rgb(61, 74, 65);
   border-radius: 19228rpx;
+  flex-shrink: 0;
+}
+
+.home-badge-gray-text {
+  color: rgb(61, 74, 65);
   font-size: 22rpx;
-  font-weight: 400;
+  font-weight: 500;
   font-family: sans-serif;
   line-height: 32rpx;
-  text-align: left;
-  flex-shrink: 1;
+  white-space: nowrap;
 }
 
 .home-trend-chart {

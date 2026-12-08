@@ -1,6 +1,6 @@
 <template>
   <cl-page :back-top="false" :scrollable="false">
-    <view :class="wallpaperPageClass" :style="pageLayoutStyle">
+    <view :key="themeRootClass" :class="wallpaperPageClass" :style="pageLayoutStyle">
       <view class="wallpaper-library">
         <nav-bar title="壁纸灵感库" :fixed="false" show-back />
         <scroll-view class="wallpaper-filters" direction="horizontal" :show-scrollbar="false"

@@ -1,6 +1,6 @@
 <template>
   <cl-page :back-top="false" :scrollable="false">
-    <view :class="familyPageClass" :style="pageLayoutStyle">
+    <view :key="themeRootClass" :class="familyPageClass" :style="pageLayoutStyle">
       <view class="family-layout">
         <nav-bar title="家庭成员" :fixed="false" show-back :auto-back="false" @back="handleBack">
           <template #right>

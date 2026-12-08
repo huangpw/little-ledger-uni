@@ -1,6 +1,6 @@
 <template>
   <cl-page :back-top="false" :scrollable="!pullRefresh">
-    <view :class="pageShellClass" :style="shellStyle">
+    <view :key="preserveOnThemeChange ? 'static' : themeRootClass" :class="pageShellClass" :style="shellStyle">
       <ledger-refresh v-if="pullRefresh">
         <template #navbar><slot name="navbar"></slot></template>
         <slot></slot>
@@ -23,7 +23,8 @@ import { useResponsiveLayout } from '@/services/responsive-layout';
 import { applySystemBars, surfaceBg, themeRootClass } from '@/services/theme';
 
 const props = defineProps({
-  pullRefresh: { type: Boolean, default: false }
+  pullRefresh: { type: Boolean, default: false },
+  preserveOnThemeChange: { type: Boolean, default: false }
 });
 const { isExpanded, isWide, viewportHeight } = useResponsiveLayout();
 const pageShellClass = computed((): string => {

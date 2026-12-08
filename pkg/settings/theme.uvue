@@ -1,5 +1,5 @@
 <template>
-  <page-shell>
+  <page-shell preserve-on-theme-change>
     <view class="screen" :style="{ backgroundColor: surfaceBg }">
       <nav-bar title="主题设置" :show-logo="true" show-back :auto-back="false" @back="goBack"
         avatar="/static/design/asset-c443370500d6.jpg" />

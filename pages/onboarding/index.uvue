@@ -1,5 +1,5 @@
 <template>
-  <view :class="onboardingClass" :style="safePadding">
+  <view :key="themeRootClass" :class="onboardingClass" :style="safePadding">
     <template v-if="!completed">
       <view class="guide-header">
         <view class="guide-brand">

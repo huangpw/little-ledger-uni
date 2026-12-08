@@ -1,6 +1,6 @@
 <template>
   <cl-page :back-top="false" :scrollable="false">
-    <view :class="'page-shell account-categories-page ' + pageLayoutClass + (themeRootClass.length > 0 ? ' ' + themeRootClass : '')" :style="pageLayoutStyle">
+    <view :key="themeRootClass" :class="'page-shell account-categories-page ' + pageLayoutClass + (themeRootClass.length > 0 ? ' ' + themeRootClass : '')" :style="pageLayoutStyle">
       <view class="account-categories-panel">
         <nav-bar title="账户分类" show-back :fixed="false" :auto-back="false" @back="cancelSelection">
           <template #right>
