@@ -4,7 +4,7 @@
     <view :class="fixed ? 'nav-fixed' : 'nav'" :style="{ paddingTop: topInset + 'rpx', backgroundColor }">
       <view class="nav-row" :style="{ height: contentHeight + 'rpx' }">
         <slot name="left">
-          <view v-if="showBack" class="ledger-navbar-back" :style="{ height: contentHeight + 'rpx' }" @tap="onBack">
+          <view v-if="showBack" class="ledger-navbar-back" :style="{ height: contentHeight + 'rpx' }" @tap.stop="onBack">
             <text class="ledger-navbar-icon">{{ backIcon }}</text>
           </view>
           <image v-if="showLogo" class="ledger-navbar-logo" src="/static/design/app-logo.png" mode="aspectFit"></image>

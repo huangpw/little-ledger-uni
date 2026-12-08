@@ -1,0 +1,41 @@
+import { ref } from 'vue';
+
+export type AchievementUnlockPayload = {
+  badgeTitle: string;
+  ribbonText: string;
+  subtitle: string;
+  quote: string;
+  perk1Title: string;
+  perk1Desc: string;
+  perk2Title: string;
+  perk2Desc: string;
+};
+
+export function createDefaultUnlockPayload(): AchievementUnlockPayload {
+  return {
+    badgeTitle: '「百日自律」勋章',
+    ribbonText: '恭喜解锁新成就！',
+    subtitle: '已连续记账 100 天 · 打败 95% 记账达人',
+    quote: '“让每一次收支，都化作笃定自律的生活秩序。” 感谢你持续100天的认真记录与用心生活。',
+    perk1Title: '翡翠微光挂件',
+    perk1Desc: '个人头像尊享装扮',
+    perk2Title: '专属铭牌已解锁',
+    perk2Desc: '已收录至荣誉殿堂'
+  };
+}
+
+export const achievementUnlockVisible = ref<boolean>(false);
+export const achievementUnlockPayload = ref<AchievementUnlockPayload>(createDefaultUnlockPayload());
+
+export function showAchievementUnlockModal(payload: AchievementUnlockPayload | null = null) {
+  if (payload != null) {
+    achievementUnlockPayload.value = payload;
+  } else {
+    achievementUnlockPayload.value = createDefaultUnlockPayload();
+  }
+  achievementUnlockVisible.value = true;
+}
+
+export function closeAchievementUnlockModal() {
+  achievementUnlockVisible.value = false;
+}

@@ -1,0 +1,802 @@
+<template>
+  <view
+    v-if="isShown"
+    :class="embedded ? 'unlock-embedded-root' : 'unlock-modal-mask'"
+    :style="maskAnimStyle"
+    @tap="onMaskTap"
+  >
+    <view class="unlock-confetti" data-design-id="confetti-field">
+      <view class="unlock-dot unlock-dot-1" :style="dotStyleA"></view>
+      <view class="unlock-dot unlock-dot-2" :style="dotStyleB"></view>
+      <view class="unlock-dot unlock-dot-3" :style="dotStyleA"></view>
+      <view class="unlock-dot unlock-dot-4" :style="dotStyleB"></view>
+      <view class="unlock-dot unlock-dot-5" :style="dotStyleA"></view>
+      <view class="unlock-dot unlock-dot-6" :style="dotStyleB"></view>
+      <view class="unlock-dot unlock-dot-7" :style="dotStyleA"></view>
+      <view class="unlock-dot unlock-dot-8" :style="dotStyleB"></view>
+      <view class="unlock-dot unlock-dot-9" :style="dotStyleA"></view>
+      <view class="unlock-dot unlock-dot-10" :style="dotStyleB"></view>
+    </view>
+
+    <view class="unlock-dialog-card" :style="cardAnimStyle" @tap.stop="noop">
+      <view class="unlock-glow-top" :style="glowAnimStyle"></view>
+
+      <view v-if="!embedded" class="unlock-close-btn" @tap.stop="handleClose">
+        <text class="unlock-close-icon"></text>
+      </view>
+
+      <view class="unlock-badge-pill">
+        <text class="unlock-pill-emoji">🎉</text>
+        <text class="unlock-pill-text">{{ currentData.ribbonText }}</text>
+      </view>
+
+      <view class="unlock-stage">
+        <view class="unlock-halo-circle" :style="haloAnimStyle"></view>
+        <view class="unlock-rays-wrap" :style="raysAnimStyle">
+          <image
+            class="unlock-rays-img"
+            src="/static/design/vector-05cd162b0b78.png"
+            mode="scaleToFill"
+          />
+        </view>
+
+        <view class="unlock-sparkles-layer">
+          <view class="unlock-star-tl" :style="sparkleStyleA">
+            <image
+              class="unlock-star-img-lg"
+              src="/static/design/vector-eee30f431129.png"
+              mode="scaleToFill"
+            />
+          </view>
+          <view class="unlock-orb-tr" :style="sparkleStyleB"></view>
+          <view class="unlock-star-bl" :style="sparkleStyleB">
+            <image
+              class="unlock-star-img-sm"
+              src="/static/design/vector-c5c24471d226.png"
+              mode="scaleToFill"
+            />
+          </view>
+          <view class="unlock-orb-mr" :style="sparkleStyleA"></view>
+          <view class="unlock-orb-br" :style="sparkleStyleB"></view>
+        </view>
+
+        <view class="unlock-medal-wrap" :style="medalAnimStyle">
+          <image
+            class="unlock-medal-img"
+            src="/static/design/vector-4c46070d1fef.png"
+            mode="scaleToFill"
+          />
+          <view class="unlock-shimmer-clip">
+            <view class="unlock-shimmer-bar" :style="shimmerAnimStyle"></view>
+          </view>
+        </view>
+      </view>
+
+      <text class="unlock-title">{{ currentData.badgeTitle }}</text>
+
+      <view class="unlock-sub-pill">
+        <text class="unlock-sub-icon"></text>
+        <text class="unlock-sub-text">{{ currentData.subtitle }}</text>
+      </view>
+
+      <text class="unlock-quote">{{ currentData.quote }}</text>
+
+      <view class="unlock-perks-card">
+        <view class="unlock-perks-head">
+          <view class="unlock-perks-title-row">
+            <text class="unlock-perks-icon"></text>
+            <text class="unlock-perks-title">专属特权已解锁</text>
+          </view>
+          <view class="unlock-perks-status-row">
+            <text class="unlock-perks-status">已生效</text>
+            <text class="unlock-perks-check"></text>
+          </view>
+        </view>
+
+        <view class="unlock-perks-grid">
+          <view class="unlock-perk-item unlock-perk-item-left">
+            <view class="unlock-perk-icon-box">
+              <text class="unlock-perk-glyph"></text>
+            </view>
+            <view class="unlock-perk-copy">
+              <text class="unlock-perk-name">{{ currentData.perk1Title }}</text>
+              <text class="unlock-perk-desc">{{ currentData.perk1Desc }}</text>
+            </view>
+          </view>
+          <view class="unlock-perk-item">
+            <view class="unlock-perk-icon-box">
+              <text class="unlock-perk-glyph"></text>
+            </view>
+            <view class="unlock-perk-copy">
+              <text class="unlock-perk-name">{{ currentData.perk2Title }}</text>
+              <text class="unlock-perk-desc">{{ currentData.perk2Desc }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="unlock-actions">
+        <action-btn label="去佩戴并分享成就海报" icon="" @press="handleSharePoster" />
+        <action-btn label="收入成就陈列室" variant="secondary" spaced @press="handleCollect" />
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import ActionBtn from './action-btn.uvue';
+import {
+  achievementUnlockPayload,
+  achievementUnlockVisible,
+  closeAchievementUnlockModal,
+  type AchievementUnlockPayload
+} from '@/services/achievement-unlock';
+
+const props = defineProps({
+  embedded: { type: Boolean, default: false }
+});
+
+const emit = defineEmits(['close', 'share', 'collect']);
+
+const isShown = computed((): boolean => props.embedded || achievementUnlockVisible.value);
+const currentData = computed((): AchievementUnlockPayload => achievementUnlockPayload.value);
+
+const entered = ref<boolean>(false);
+const pulsePhase = ref<boolean>(false);
+const shimmerOn = ref<boolean>(false);
+const rayAngle = ref<number>(0);
+
+let enterTimer: number = 0;
+let pulseTimer: number = 0;
+let rayTimer: number = 0;
+let shimmerTimer: number = 0;
+
+function stopAnimations() {
+  if (enterTimer != 0) {
+    clearTimeout(enterTimer);
+    enterTimer = 0;
+  }
+  if (pulseTimer != 0) {
+    clearInterval(pulseTimer);
+    pulseTimer = 0;
+  }
+  if (rayTimer != 0) {
+    clearInterval(rayTimer);
+    rayTimer = 0;
+  }
+  if (shimmerTimer != 0) {
+    clearInterval(shimmerTimer);
+    shimmerTimer = 0;
+  }
+}
+
+function startAnimations() {
+  stopAnimations();
+  entered.value = false;
+  pulsePhase.value = false;
+  shimmerOn.value = false;
+
+  enterTimer = setTimeout(() => {
+    entered.value = true;
+    pulsePhase.value = true;
+  }, 30);
+
+  // 勋章呼吸悬浮 + 星光/粒子交替闪烁（1.5s 周期）
+  pulseTimer = setInterval(() => {
+    pulsePhase.value = !pulsePhase.value;
+  }, 1500);
+
+  // 放射光环缓慢旋转（60ms 步进，丝滑低耗）
+  rayTimer = setInterval(() => {
+    rayAngle.value = (rayAngle.value + 1.5) % 360;
+  }, 60);
+
+  // 勋章流光扫过动效（每 2.8s 扫过一次）
+  shimmerTimer = setInterval(() => {
+    shimmerOn.value = !shimmerOn.value;
+  }, 2400);
+}
+
+watch(
+  isShown,
+  (val: boolean) => {
+    if (val) {
+      startAnimations();
+    } else {
+      stopAnimations();
+      entered.value = false;
+    }
+  }
+);
+
+onMounted(() => {
+  if (isShown.value) {
+    startAnimations();
+  }
+});
+
+onUnmounted(() => {
+  stopAnimations();
+});
+
+const maskAnimStyle = computed((): UTSJSONObject => ({
+  opacity: entered.value ? '1' : '0'
+}));
+
+const cardAnimStyle = computed((): UTSJSONObject => ({
+  opacity: entered.value ? '1' : '0',
+  transform: entered.value ? 'scale(1) translateY(0rpx)' : 'scale(0.88) translateY(40rpx)'
+}));
+
+const glowAnimStyle = computed((): UTSJSONObject => ({
+  opacity: pulsePhase.value ? '0.42' : '0.24',
+  transform: pulsePhase.value ? 'translate(-216rpx, 0rpx) scale(1.06)' : 'translate(-216rpx, 0rpx) scale(0.96)'
+}));
+
+const haloAnimStyle = computed((): UTSJSONObject => ({
+  opacity: pulsePhase.value ? '0.52' : '0.28',
+  transform: pulsePhase.value ? 'scale(1.08)' : 'scale(0.94)'
+}));
+
+const raysAnimStyle = computed((): UTSJSONObject => ({
+  transform: 'rotate(' + rayAngle.value.toString() + 'deg)'
+}));
+
+const medalAnimStyle = computed((): UTSJSONObject => ({
+  transform: pulsePhase.value ? 'translateY(-8rpx) scale(1.03)' : 'translateY(4rpx) scale(0.98)'
+}));
+
+const shimmerAnimStyle = computed((): UTSJSONObject => ({
+  transform: shimmerOn.value ? 'translateX(220rpx) rotate(25deg)' : 'translateX(-220rpx) rotate(25deg)',
+  opacity: shimmerOn.value ? '0.55' : '0'
+}));
+
+const sparkleStyleA = computed((): UTSJSONObject => ({
+  opacity: pulsePhase.value ? '1' : '0.35',
+  transform: pulsePhase.value ? 'scale(1.18) translateY(-6rpx)' : 'scale(0.85) translateY(4rpx)'
+}));
+
+const sparkleStyleB = computed((): UTSJSONObject => ({
+  opacity: pulsePhase.value ? '0.35' : '1',
+  transform: pulsePhase.value ? 'scale(0.85) translateY(4rpx)' : 'scale(1.18) translateY(-6rpx)'
+}));
+
+const dotStyleA = computed((): UTSJSONObject => ({
+  opacity: pulsePhase.value ? '0.85' : '0.3',
+  transform: pulsePhase.value ? 'translateY(-12rpx) scale(1.15)' : 'translateY(8rpx) scale(0.85)'
+}));
+
+const dotStyleB = computed((): UTSJSONObject => ({
+  opacity: pulsePhase.value ? '0.3' : '0.85',
+  transform: pulsePhase.value ? 'translateY(10rpx) scale(0.85)' : 'translateY(-10rpx) scale(1.15)'
+}));
+
+function noop() {}
+
+function handleClose() {
+  if (!props.embedded) {
+    closeAchievementUnlockModal();
+  }
+  emit('close');
+}
+
+function onMaskTap() {
+  if (!props.embedded) {
+    handleClose();
+  }
+}
+
+function handleSharePoster() {
+  emit('share');
+  if (!props.embedded) {
+    closeAchievementUnlockModal();
+    uni.navigateTo({
+      url: '/pkg/achievement/poster',
+      fail: () => {
+        uni.redirectTo({ url: '/pkg/achievement/poster' });
+      }
+    });
+  }
+}
+
+function handleCollect() {
+  emit('collect');
+  if (!props.embedded) {
+    closeAchievementUnlockModal();
+    const pages = getCurrentPages();
+    const current = pages.length > 0 ? pages[pages.length - 1] : null;
+    const route = current != null && current.route != null ? current.route : '';
+    if (!route.includes('pkg/achievement/index')) {
+      uni.navigateTo({
+        url: '/pkg/achievement/index',
+        fail: () => {
+          uni.redirectTo({ url: '/pkg/achievement/index' });
+        }
+      });
+    }
+  }
+}
+</script>
+
+<style>
+.unlock-modal-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36rpx 28rpx;
+  background-color: rgba(10, 18, 34, 0.84);
+  overflow: hidden;
+  transition-property: opacity;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+}
+
+.unlock-embedded-root {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 1400rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 28rpx 48rpx;
+  background-color: rgb(15, 23, 42);
+  overflow: hidden;
+  transition-property: opacity;
+  transition-duration: 240ms;
+}
+
+.unlock-confetti {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.unlock-dot {
+  position: absolute;
+  border-radius: 999rpx;
+  transition-property: transform, opacity;
+  transition-duration: 1450ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-dot-1 { top: 14%; left: 14%; width: 14rpx; height: 14rpx; background-color: rgb(128, 250, 185); }
+.unlock-dot-2 { top: 20%; right: 18%; width: 12rpx; height: 12rpx; background-color: rgb(252, 211, 77); }
+.unlock-dot-3 { top: 28%; left: 8%; width: 10rpx; height: 10rpx; background-color: rgb(153, 246, 228); }
+.unlock-dot-4 { top: 34%; right: 10%; width: 16rpx; height: 16rpx; background-color: rgb(52, 211, 153); }
+.unlock-dot-5 { top: 52%; left: 6%; width: 12rpx; height: 12rpx; background-color: rgb(252, 211, 77); }
+.unlock-dot-6 { top: 58%; right: 8%; width: 10rpx; height: 10rpx; background-color: rgb(153, 246, 228); }
+.unlock-dot-7 { bottom: 26%; left: 16%; width: 16rpx; height: 16rpx; background-color: rgb(110, 231, 183); }
+.unlock-dot-8 { bottom: 22%; right: 15%; width: 14rpx; height: 14rpx; background-color: rgb(252, 211, 77); }
+.unlock-dot-9 { bottom: 14%; left: 28%; width: 10rpx; height: 10rpx; background-color: rgb(128, 250, 185); }
+.unlock-dot-10 { top: 12%; left: 54%; width: 10rpx; height: 10rpx; background-color: rgb(110, 231, 183); }
+
+.unlock-dialog-card {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: 680rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 28rpx 34rpx;
+  border-radius: 44rpx;
+  background-color: rgba(15, 27, 46, 0.96);
+  border-width: 2rpx;
+  border-style: solid;
+  border-color: rgba(128, 250, 185, 0.22);
+  overflow: hidden;
+  transition-property: transform, opacity;
+  transition-duration: 320ms;
+  transition-timing-function: ease-out;
+}
+
+.unlock-glow-top {
+  position: absolute;
+  top: -160rpx;
+  left: 50%;
+  width: 432rpx;
+  height: 432rpx;
+  border-radius: 999rpx;
+  background-color: rgba(128, 250, 185, 0.35);
+  transition-property: transform, opacity;
+  transition-duration: 1450ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-close-btn {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  z-index: 30;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 999rpx;
+  background-color: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unlock-close-icon {
+  font-family: LedgerSymbols;
+  font-size: 32rpx;
+  line-height: 32rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.unlock-badge-pill {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  background-color: rgba(216, 230, 223, 0.88);
+  margin-bottom: 12rpx;
+}
+
+.unlock-pill-emoji {
+  font-size: 24rpx;
+  line-height: 32rpx;
+  margin-right: 8rpx;
+}
+
+.unlock-pill-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 32rpx;
+  color: rgb(18, 30, 26);
+}
+
+.unlock-stage {
+  position: relative;
+  width: 280rpx;
+  height: 280rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4rpx;
+  margin-bottom: 8rpx;
+}
+
+.unlock-halo-circle {
+  position: absolute;
+  width: 216rpx;
+  height: 216rpx;
+  border-radius: 999rpx;
+  background-color: rgba(128, 250, 185, 0.36);
+  transition-property: transform, opacity;
+  transition-duration: 1450ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-rays-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unlock-rays-img {
+  width: 276rpx;
+  height: 276rpx;
+}
+
+.unlock-sparkles-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.unlock-star-tl {
+  position: absolute;
+  top: 16rpx;
+  left: 28rpx;
+  transition-property: transform, opacity;
+  transition-duration: 1400ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-star-img-lg {
+  width: 26rpx;
+  height: 26rpx;
+}
+
+.unlock-orb-tr {
+  position: absolute;
+  top: 30rpx;
+  right: 36rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background-color: rgb(128, 250, 185);
+  transition-property: transform, opacity;
+  transition-duration: 1400ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-star-bl {
+  position: absolute;
+  bottom: 28rpx;
+  left: 36rpx;
+  transition-property: transform, opacity;
+  transition-duration: 1400ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-star-img-sm {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.unlock-orb-mr {
+  position: absolute;
+  top: 50%;
+  right: 4rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 999rpx;
+  background-color: rgb(253, 230, 138);
+  transition-property: transform, opacity;
+  transition-duration: 1400ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-orb-br {
+  position: absolute;
+  right: 44rpx;
+  bottom: 16rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background-color: rgba(52, 211, 153, 0.85);
+  transition-property: transform, opacity;
+  transition-duration: 1400ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-medal-wrap {
+  position: relative;
+  z-index: 10;
+  width: 184rpx;
+  height: 184rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition-property: transform;
+  transition-duration: 1450ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-medal-img {
+  width: 184rpx;
+  height: 184rpx;
+}
+
+.unlock-shimmer-clip {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  bottom: 12rpx;
+  left: 12rpx;
+  border-radius: 999rpx;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.unlock-shimmer-bar {
+  position: absolute;
+  top: -40rpx;
+  bottom: -40rpx;
+  left: 0;
+  width: 64rpx;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  transition-property: transform, opacity;
+  transition-duration: 1100ms;
+  transition-timing-function: ease-in-out;
+}
+
+.unlock-title {
+  margin-top: 8rpx;
+  color: rgb(255, 255, 255);
+  font-size: 40rpx;
+  font-weight: 700;
+  font-family: LedgerNumbers;
+  line-height: 52rpx;
+  text-align: center;
+}
+
+.unlock-sub-pill {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 6rpx 20rpx;
+  margin-top: 12rpx;
+  border-radius: 999rpx;
+  background-color: rgba(216, 230, 223, 0.82);
+}
+
+.unlock-sub-icon {
+  margin-right: 8rpx;
+  color: rgb(4, 120, 87);
+  font-size: 26rpx;
+  font-family: LedgerSymbols;
+  line-height: 26rpx;
+}
+
+.unlock-sub-text {
+  color: rgb(18, 30, 26);
+  font-size: 24rpx;
+  font-weight: 500;
+  line-height: 32rpx;
+}
+
+.unlock-quote {
+  padding: 0 16rpx;
+  margin-top: 18rpx;
+  color: rgb(226, 232, 240);
+  font-size: 25rpx;
+  line-height: 36rpx;
+  text-align: center;
+}
+
+.unlock-perks-card {
+  width: 100%;
+  margin-top: 24rpx;
+  padding: 20rpx;
+  border-radius: 26rpx;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-width: 2rpx;
+  border-style: solid;
+  border-color: rgba(188, 202, 191, 0.16);
+}
+
+.unlock-perks-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.unlock-perks-title-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.unlock-perks-icon {
+  color: rgb(110, 231, 183);
+  font-size: 28rpx;
+  font-family: LedgerSymbols;
+  line-height: 28rpx;
+  margin-right: 10rpx;
+}
+
+.unlock-perks-title {
+  color: rgb(255, 255, 255);
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 34rpx;
+}
+
+.unlock-perks-status-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.unlock-perks-status {
+  color: rgb(110, 231, 183);
+  font-size: 24rpx;
+  font-weight: 500;
+  line-height: 32rpx;
+}
+
+.unlock-perks-check {
+  margin-left: 6rpx;
+  color: rgb(110, 231, 183);
+  font-size: 24rpx;
+  font-family: LedgerSymbols;
+  line-height: 24rpx;
+}
+
+.unlock-perks-grid {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.unlock-perk-item {
+  flex: 1;
+  width: 0rpx;
+  min-width: 0rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 12rpx;
+  border-radius: 20rpx;
+  border-width: 2rpx;
+  border-style: solid;
+  border-color: rgba(188, 202, 191, 0.24);
+  background-color: rgba(15, 23, 42, 0.45);
+}
+
+.unlock-perk-item-left {
+  margin-right: 16rpx;
+}
+
+.unlock-perk-icon-box {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 16rpx;
+  background-color: rgb(236, 253, 245);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.unlock-perk-glyph {
+  color: rgb(0, 106, 66);
+  font-size: 30rpx;
+  font-family: LedgerSymbols;
+  line-height: 30rpx;
+}
+
+.unlock-perk-copy {
+  flex: 1;
+  min-width: 0rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.unlock-perk-name {
+  color: rgb(255, 255, 255);
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 32rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unlock-perk-desc {
+  color: rgb(203, 213, 225);
+  font-size: 20rpx;
+  line-height: 28rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unlock-actions {
+  width: 100%;
+  margin-top: 28rpx;
+  display: flex;
+  flex-direction: column;
+}
+</style>

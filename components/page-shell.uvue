@@ -9,11 +9,13 @@
         <slot name="navbar"></slot>
         <slot></slot>
       </template>
+      <achievement-unlock-modal />
     </view>
   </cl-page>
 </template>
 <script setup lang="uts">
 import { computed } from 'vue';
+import AchievementUnlockModal from './achievement-unlock-modal.uvue';
 import LedgerRefresh from './ledger-refresh.uvue';
 import { useResponsiveLayout } from '@/services/responsive-layout';
 

@@ -1,8 +1,8 @@
 <!-- 成就徽章: reconstructed from design _15. Native components, no embedded HTML. -->
 <template>
 <page-shell>
-<view class="screen" @tap.stop="tap(13)"><nav-bar title="成就徽章" show-back :auto-back="false" @back="tap(0)" avatar="/static/design/asset-c443370500d6.jpg" />
-<view class="page-content-pad" @tap.stop="tap(12)"><view class="stack-full" @tap.stop="tap(11)"><view class="achievements-stack"><view class="card-clip-pad"><view class="badges-decor"></view>
+<view class="screen"><nav-bar title="成就徽章" show-back :auto-back="false" @back="tap(0)" avatar="/static/design/asset-c443370500d6.jpg" />
+<view class="page-content-pad"><view class="stack-full"><view class="achievements-stack"><view class="card-clip-pad"><view class="badges-decor"></view>
 <view class="stack-front"><view class="section-header"><view class="inline-row"><text class="icon-title-gap-xs"></text>
 <text class="text-sub-strong">生活更有掌控感！</text></view>
 <view class="badges-pill-sage"><text class="text-cap-forest-md">3 / 6 枚已解锁</text></view></view>
@@ -264,9 +264,9 @@ registerPageResize();
   display: flex;
   flex-direction: row;
   box-sizing: border-box;
-  flex-shrink: 1;
+  flex-shrink: 0;
   align-items: center;
-  height: 84rpx;
+  height: 60rpx;
   margin-top: 0rpx;
   margin-bottom: 24rpx;
 }
