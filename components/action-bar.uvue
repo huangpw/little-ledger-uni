@@ -1,14 +1,14 @@
 <template>
   <view class="action-host">
     <view v-if="fixed" class="action-space" :style="{ height: reservedHeight + 'rpx' }"></view>
-    <view :class="fixed ? 'action-fixed' : 'action-flow'" :style="{ paddingBottom: bottomPadding + 'rpx' }">
+    <view :class="fixed ? 'action-fixed' : 'action-flow'" :style="barStyle">
       <view class="action-inner">
         <view :class="row ? 'action-row' : 'action-stack'">
           <slot></slot>
         </view>
         <view v-if="hint.length > 0" class="action-hint">
-          <text v-if="hintIcon.length > 0" class="action-hint-icon" aria-hidden="true">{{ hintIcon }}</text>
-          <text class="action-hint-text">{{ hint }}</text>
+          <text v-if="hintIcon.length > 0" class="action-hint-icon" :style="{ color: textSecondary }" aria-hidden="true">{{ hintIcon }}</text>
+          <text class="action-hint-text" :style="{ color: textSecondary }">{{ hint }}</text>
         </view>
       </view>
     </view>
@@ -19,6 +19,7 @@
 import { computed, getCurrentInstance, nextTick, onMounted, ref, watch } from 'vue';
 import { safeInsetRpx } from '@/services/layout';
 import { usePageResize } from '@/services/page-resize';
+import { borderColor, cardBg, textSecondary } from '@/services/theme';
 
 const props = defineProps({
   fixed: { type: Boolean, default: false },
@@ -33,6 +34,14 @@ const inset = ref(0);
 const measuredHeight = ref(0);
 const bottomPadding = computed((): number => {
   return props.fixed || props.safeArea ? 8 + Math.ceil(inset.value / 4) * 2 : 0;
+});
+const barStyle = computed((): UTSJSONObject => {
+  const style: UTSJSONObject = { paddingBottom: bottomPadding.value.toString() + 'rpx' };
+  if (props.fixed) {
+    style['backgroundColor'] = cardBg.value;
+    style['borderTopColor'] = borderColor.value;
+  }
+  return style;
 });
 const reservedHeight = computed((): number => {
   const initialHeight = 98 + bottomPadding.value + (props.hint.length > 0 ? 76 : 0);

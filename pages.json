@@ -12,7 +12,7 @@
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": "欢迎使用拾账记",
-        "backgroundColor": "#f8f9fb",
+        "backgroundColor": "@bgColor",
         "enablePullDownRefresh": false
       }
     },
@@ -22,7 +22,7 @@
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": "首页",
-        "backgroundColor": "#f8f9fb",
+        "backgroundColor": "@bgColor",
         "enablePullDownRefresh": false
       }
     },
@@ -31,7 +31,7 @@
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": "账单明细",
-        "backgroundColor": "#f8f9fb",
+        "backgroundColor": "@bgColor",
         "enablePullDownRefresh": false
       }
     },
@@ -40,7 +40,7 @@
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": "统计",
-        "backgroundColor": "#f8f9fb",
+        "backgroundColor": "@bgColor",
         "enablePullDownRefresh": false
       }
     },
@@ -49,7 +49,7 @@
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": "我的",
-        "backgroundColor": "#f8f9fb",
+        "backgroundColor": "@bgColor",
         "enablePullDownRefresh": false
       }
     }
@@ -63,7 +63,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "搜索账单",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -72,7 +72,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "支出明细",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -86,7 +86,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "记一笔",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -100,7 +100,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "AI识图记账",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -114,7 +114,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "新增收支分类",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -123,7 +123,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "预算管理",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -132,7 +132,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "我的账户",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -141,7 +141,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "收支分类",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -150,7 +150,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "新增账户",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -159,7 +159,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "账户分类",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -173,7 +173,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "绑定备用邮箱",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -182,7 +182,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "个人资料",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -191,7 +191,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "微信账号授权",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -200,7 +200,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "更换手机号码",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -209,7 +209,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "修改登录密码",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -218,7 +218,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "家庭成员",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -227,7 +227,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "邀请家人",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -241,7 +241,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "隐私服务",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -250,7 +250,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "数据导出",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -259,7 +259,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "关于我们",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -268,7 +268,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "主题设置",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -277,7 +277,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "记账提醒",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -291,7 +291,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "成就徽章",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -300,7 +300,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "解锁成就",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -309,7 +309,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "成就海报",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -323,7 +323,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "心愿清单",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -332,7 +332,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "存入心愿金库",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -341,7 +341,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "添加心愿物品",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -350,7 +350,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "AI识物添加",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -359,7 +359,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "壁纸灵感库",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -368,7 +368,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "心愿卡片",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -377,7 +377,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "心愿商品详情",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -386,7 +386,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "金库转出",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -400,7 +400,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "登录",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -409,7 +409,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "注册用户",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         },
@@ -418,7 +418,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "找回密码",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -432,7 +432,7 @@
           "style": {
             "navigationStyle": "custom",
             "navigationBarTitleText": "消息中心",
-            "backgroundColor": "#f8f9fb",
+            "backgroundColor": "@bgColor",
             "enablePullDownRefresh": false
           }
         }
@@ -441,8 +441,8 @@
   ],
   "globalStyle": {
     "navigationStyle": "custom",
-    "backgroundColor": "#f8f9fb",
-    "navigationBarTextStyle": "black",
+    "backgroundColor": "@bgColor",
+    "navigationBarTextStyle": "@navTextStyle",
     "rpxCalcMaxDeviceWidth": 480,
     "rpxCalcBaseDeviceWidth": 480
   }

@@ -1,0 +1,183 @@
+import { computed, ref } from 'vue';
+import { selectedMonth, selectedYear, shiftMonth, shiftYear } from './month-picker';
+
+export type StatsPeriodMode = 'week' | 'month' | 'year';
+
+export type StatsViewData = {
+  summaryTitle: string;
+  statusLabel: string;
+  expenseInt: string;
+  expenseDec: string;
+  expenseTotal: string;
+  incomeInt: string;
+  incomeDec: string;
+  retentionRate: string;
+  prevLabel: string;
+  currLabel: string;
+  currBadge: string;
+  nextLabel: string;
+  prevIncomeH: number;
+  prevExpenseH: number;
+  currIncomeH: number;
+  currExpenseH: number;
+  nextIncomeH: number;
+  nextExpenseH: number;
+  compareText: string;
+  compareAmount: string;
+  comparePercent: string;
+};
+
+export const statsPeriodMode = ref<StatsPeriodMode>('month');
+export const statsWeekIndex = ref(4);
+
+export function setStatsPeriodMode(mode: StatsPeriodMode) {
+  statsPeriodMode.value = mode;
+}
+
+export function shiftStatsPeriod(delta: number) {
+  if (statsPeriodMode.value == 'year') {
+    shiftYear(delta);
+    return;
+  }
+  if (statsPeriodMode.value == 'month') {
+    shiftMonth(delta);
+    return;
+  }
+  let nextWeek = statsWeekIndex.value + delta;
+  if (nextWeek < 1) {
+    shiftMonth(-1);
+    nextWeek = 4;
+  } else if (nextWeek > 4) {
+    shiftMonth(1);
+    nextWeek = 1;
+  }
+  statsWeekIndex.value = nextWeek;
+}
+
+export const statsDateLabel = computed((): string => {
+  if (statsPeriodMode.value == 'year') {
+    return selectedYear.value.toString() + '年';
+  }
+  if (statsPeriodMode.value == 'week') {
+    return selectedMonth.value.toString() + '月第' + statsWeekIndex.value.toString() + '周';
+  }
+  return selectedYear.value.toString() + '年' + selectedMonth.value.toString() + '月';
+});
+
+function formatInt(value: number): string {
+  const whole = Math.floor(value);
+  const raw = whole.toString();
+  let out = '';
+  for (let i = 0; i < raw.length; i++) {
+    const pos = raw.length - i;
+    if (i > 0 && pos % 3 == 0) out += ',';
+    out += raw.charAt(i);
+  }
+  return out;
+}
+
+function formatDec(value: number): string {
+  const cents = Math.round((value - Math.floor(value)) * 100);
+  return '.' + (cents < 10 ? '0' + cents.toString() : cents.toString());
+}
+
+export const statsViewData = computed((): StatsViewData => {
+  const mode = statsPeriodMode.value;
+  const month = selectedMonth.value;
+  const year = selectedYear.value;
+  const week = statsWeekIndex.value;
+  // 不同月份/周/年给一点真实波动系数，便于切换时直观看到数据变化
+  const wave = 1 + (((month + week + year) % 5) - 2) * 0.04;
+
+  if (mode == 'week') {
+    const expense = Math.round(1185.6 * wave * 100) / 100;
+    const income = Math.round(2125.0 * wave * 100) / 100;
+    const rate = Math.max(0, ((income - expense) / income) * 100);
+    const prevW = week > 1 ? '第' + (week - 1).toString() + '周' : '上月末周';
+    const currW = '第' + week.toString() + '周';
+    const nextW = week < 4 ? '第' + (week + 1).toString() + '周' : '下月首周';
+    return {
+      summaryTitle: '当周收支总况',
+      statusLabel: '节奏平稳',
+      expenseInt: formatInt(expense),
+      expenseDec: formatDec(expense),
+      expenseTotal: '¥' + formatInt(expense) + formatDec(expense),
+      incomeInt: formatInt(income),
+      incomeDec: formatDec(income),
+      retentionRate: rate.toFixed(1),
+      prevLabel: prevW,
+      currLabel: currW,
+      currBadge: '本周',
+      nextLabel: nextW,
+      prevIncomeH: 176,
+      prevExpenseH: 112,
+      currIncomeH: 196,
+      currExpenseH: 102,
+      nextIncomeH: 184,
+      nextExpenseH: 96,
+      compareText: '相比上周支出减少 ',
+      compareAmount: '¥92.40',
+      comparePercent: ' (-7.2%)'
+    };
+  }
+
+  if (mode == 'year') {
+    const expense = Math.round(56420.8 * wave * 100) / 100;
+    const income = Math.round(102000.0 * wave * 100) / 100;
+    const rate = Math.max(0, ((income - expense) / income) * 100);
+    return {
+      summaryTitle: '当年收支总况',
+      statusLabel: '年度充裕',
+      expenseInt: formatInt(expense),
+      expenseDec: formatDec(expense),
+      expenseTotal: '¥' + formatInt(expense) + formatDec(expense),
+      incomeInt: formatInt(income),
+      incomeDec: formatDec(income),
+      retentionRate: rate.toFixed(1),
+      prevLabel: (year - 1).toString() + '年',
+      currLabel: year.toString() + '年',
+      currBadge: '本年',
+      nextLabel: (year + 1).toString() + '年',
+      prevIncomeH: 192,
+      prevExpenseH: 138,
+      currIncomeH: 222,
+      currExpenseH: 124,
+      nextIncomeH: 214,
+      nextExpenseH: 116,
+      compareText: '相比去年支出减少 ',
+      compareAmount: '¥3,180.00',
+      comparePercent: ' (-5.3%)'
+    };
+  }
+
+  const isDefaultNov = year == 2026 && month == 11;
+  const expense = isDefaultNov ? 4819.5 : Math.round(4819.5 * wave * 100) / 100;
+  const income = isDefaultNov ? 8500.0 : Math.round(8500.0 * wave * 100) / 100;
+  const rate = Math.max(0, ((income - expense) / income) * 100);
+  const prevM = month > 1 ? (month - 1).toString() + '月' : '12月';
+  const currM = month.toString() + '月';
+  const nextM = month < 12 ? (month + 1).toString() + '月' : '1月';
+  return {
+    summaryTitle: '当月收支总况',
+    statusLabel: '结余健康',
+    expenseInt: formatInt(expense),
+    expenseDec: formatDec(expense),
+    expenseTotal: '¥' + formatInt(expense) + formatDec(expense),
+    incomeInt: formatInt(income),
+    incomeDec: formatDec(income),
+    retentionRate: rate.toFixed(1),
+    prevLabel: prevM,
+    currLabel: currM,
+    currBadge: '本月',
+    nextLabel: nextM,
+    prevIncomeH: 200,
+    prevExpenseH: 126,
+    currIncomeH: 210,
+    currExpenseH: 120,
+    nextIncomeH: 204,
+    nextExpenseH: 114,
+    compareText: '相比上月支出减少 ',
+    compareAmount: '¥280.50',
+    comparePercent: ' (-5.5%)'
+  };
+});

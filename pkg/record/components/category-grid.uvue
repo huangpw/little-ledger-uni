@@ -66,6 +66,7 @@ const rows = computed((): Category[][] => {
   const categories = props.income ? incomeCategories : expenseCategories;
   return [categories.slice(0, columns), categories.slice(columns)];
 });
+defineOptions({ styleIsolation: 'app' });
 </script>
 
 <style>

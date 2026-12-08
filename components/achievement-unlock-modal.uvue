@@ -317,6 +317,7 @@ function handleCollect() {
     }
   }
 }
+defineOptions({ styleIsolation: 'app' });
 </script>
 
 <style>

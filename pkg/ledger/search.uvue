@@ -131,7 +131,7 @@
 									</view>
 								</view>
 								<view class="search-divider"></view>
-								<view class="search-result-row">
+								<view class="search-result-row" @tap.stop="openPreview('design')">
 									<view class="search-row-space">
 										<view class="icon-box-sage"><text class="search-icon-a"></text></view>
 										<view class="photo-heading">
@@ -175,18 +175,26 @@
 			</view>
 		</view>
 	</page-shell>
+	<bill-drawer
+		v-if="activeBill != null"
+		:bill="activeBill"
+		:read-only="true"
+		@close="activeBill = null"
+	/>
 </template>
 <script setup lang="uts">
 import { registerPageResize } from '@/services/page-resize';
 	import NavAction from '@/components/nav-action.uvue';
 	import NavBar from '@/components/nav-bar.uvue';
 	import PageShell from '@/components/page-shell.uvue';
+	import BillDrawer from '@/pages/ledger/components/bill-drawer.uvue';
 	import { ref, onMounted } from 'vue';
-	import { openScreen, useLedgerScreen } from '@/services/screen';
-	import { selectedTransaction, type Transaction } from '@/services/ledger';
+	import { useLedgerScreen } from '@/services/screen';
+	import { type Transaction } from '@/services/ledger';
 	const { dispatch, choiceStyle } = useLedgerScreen(26);
 
 	const field0 = ref("拿铁");
+	const activeBill = ref<Transaction | null>(null);
 	onMounted(() => {
 		const raw = uni.getStorageSync('little-ledger.screen.26');
 		if (typeof raw == 'string' && raw.length > 0) {
@@ -202,6 +210,7 @@ import { registerPageResize } from '@/services/page-resize';
 		{ key: 'coffee', title: '星巴克燕麦拿铁', date: '2026-11-20', account: '招商银行储蓄卡', category: '餐饮美食', amount: 38, kind: 'expense' },
 		{ key: 'shopping', title: '屈臣氏日用品收纳盒', date: '2026-11-18', account: '微信支付', category: '日用百货', amount: 128.5, kind: 'expense' },
 		{ key: 'ride', title: '滴滴出行商务快车', date: '2026-11-15', account: '支付宝', category: '市内交通', amount: 42, kind: 'expense' },
+		{ key: 'design', title: '商业设计知识库年度订阅', date: '2026-11-10', account: '中信信用卡', category: '学习进修', amount: 299, kind: 'expense' },
 		{ key: 'salary', title: '工资奖金', date: '2026-11-25', account: '招商银行', category: '工资', amount: 8500, kind: 'income' }
 	];
 	function openPreview(key: string) {
@@ -217,8 +226,7 @@ import { registerPageResize } from '@/services/page-resize';
 			note: preview.title,
 			date: preview.date
 		};
-		selectedTransaction.value = bill;
-		openScreen(2);
+		activeBill.value = bill;
 	}
 
 	const actions : string[] = ["back", "clear", "back", "choice:s26-19:全部", "choice:s26-19:本月支出", "choice:s26-19:餐饮美食", "choice:s26-19:微信支付", "choice:s26-19:大额 (>¥500)", "choice:s26-19:招商银行", "choice:s26-19:有凭证/小票", "choice:s26-19:转账/还款", "choice:s26-19:退款/入账", "choice:s26-19:固定周期扣款", "choice:s26-19:商务/可报销", "clear", "", "choice:historyTags:本月房租", "choice:historyTags:淘宝购物", "choice:historyTags:打车", "", "", "", "", "go:6"];

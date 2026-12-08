@@ -7,14 +7,16 @@ const handlers: ResizeHandler[] = [];
 // uni.onWindowResize is not exposed by the App VDOM runtime. Register on the
 // actual route page and fan its supported onResize lifecycle out to components.
 export function registerPageResize() {
-  onResize(() => {
+  onResize((_: OnResizeOptions) => {
     const activeHandlers = handlers.slice();
     for (const handler of activeHandlers) handler();
   });
 }
 
 export function usePageResize(handler: ResizeHandler) {
-  onMounted(() => handlers.push(handler));
+  onMounted(() => {
+    handlers.push(handler);
+  });
 
   onUnmounted(() => {
     const index = handlers.indexOf(handler);

@@ -2,7 +2,7 @@
   <view class="period-toolbar">
     <view class="panel-surface-pad" @tap.stop="emit('month')" data-design-id="monthDropdownBtn"><text
         class="icon-lg-accent-xs"></text>
-      <text class="text-sub-strong-xs">2026年11月</text>
+      <text class="text-sub-strong-xs">{{ selectedMonthLabel }}</text>
       <text class="icon-lg-gray-ctr"></text>
     </view>
     <view class="inline-row">
@@ -15,6 +15,7 @@
 </template>
 
 <script setup lang="uts">
+import { selectedMonthLabel } from '@/services/month-picker';
 const emit = defineEmits(['month', 'export', 'budget']);
 
 defineOptions({ styleIsolation: 'app' });

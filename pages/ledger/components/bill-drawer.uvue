@@ -1,5 +1,5 @@
 <template>
-  <view v-show="!confirming" class="bill-overlay">
+  <view v-show="!confirming" :class="themeRootClass.length > 0 ? 'bill-overlay ' + themeRootClass : 'bill-overlay'">
     <view class="bill-mask" @tap="closeDrawer" @touchmove.stop.prevent />
     <view class="bill-card-white" :style="cardStyle">
       <view
@@ -21,7 +21,7 @@
         </view>
       </view>
       <scroll-view direction="vertical" class="bill-content" :class="props.heightRatio != null ? 'bill-content-fill' : ''"
-        :style="{ height: props.heightRatio != null ? '0rpx' : contentHeight + 'rpx' }">
+        :style="{ height: props.heightRatio != null ? '0rpx' : contentHeight + 'rpx', backgroundColor: cardBg }">
         <view class="bill-stack-ctr">
           <view class="bill-icon-box-sage"><text class="bill-icon-accent"></text></view>
           <text class="bill-body-neutral">{{ title }}</text>
@@ -68,7 +68,7 @@
           </view>
         </view>
       </scroll-view>
-      <view v-if="!readOnly" class="bill-actions">
+      <view v-if="!readOnly" class="bill-actions" :style="{ backgroundColor: cardBg }">
         <action-bar row>
         <action-btn label="删除账单" icon="" variant="danger" :weight="2" @press="confirmDelete" />
         <action-btn label="编辑" icon="" :weight="3" spaced @press="emit('edit')" />
@@ -93,6 +93,7 @@ import { computed, onUnmounted, ref } from 'vue';
 import { money, type Transaction } from '@/services/ledger';
 import { safeInsetRpx } from '@/services/layout';
 import { usePageResize } from '@/services/page-resize';
+import { cardBg, themeRootClass } from '@/services/theme';
 
 defineOptions({ styleIsolation: 'app' });
 const props = defineProps<{
@@ -129,6 +130,7 @@ const dragging = ref(false);
 const dragOffset = ref(0);
 const cardStyle = computed((): UTSJSONObject => {
   const style: UTSJSONObject = {
+    backgroundColor: cardBg.value,
     paddingBottom: bottomInset.value + 'rpx',
     transform: 'translateY(' + dragOffset.value + 'rpx)',
     transitionDuration: dragging.value ? '0ms' : closeDuration + 'ms'
@@ -185,7 +187,9 @@ onUnmounted(() => {
   if (closeTimer != 0) clearTimeout(closeTimer);
 });
 
-usePageResize(updateWindowLayout);
+usePageResize(() => {
+  updateWindowLayout();
+});
 
 // App Android exposes object props as Any.
 const bill = computed((): Transaction => props.bill as Transaction);

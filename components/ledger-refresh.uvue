@@ -7,21 +7,23 @@
     :load-more-enabled="false"
     :refresher-threshold="refresherHeight"
     :refresher-complete-delay="360"
+    :refresher-background="surfaceBg"
+    :paging-style="{ backgroundColor: surfaceBg }"
     @query="refresh"
     @scroll="onScroll"
   >
     <template #top><slot name="navbar"></slot></template>
     <template #refresher="{ refresherStatus }">
-      <view class="ledger-refresher" :style="{ height: refresherHeightStyle }">
+      <view class="ledger-refresher" :style="{ height: refresherHeightStyle, backgroundColor: surfaceBg }">
         <image
           class="refresh-mascot"
           src="/static/design/refresh-mascot.gif"
           mode="aspectFit"
         />
-        <text class="refresh-message">{{ statusText(refresherStatus as string) }}</text>
+        <text class="refresh-message" :style="{ color: textSecondary }">{{ statusText(refresherStatus as string) }}</text>
       </view>
     </template>
-    <view class="refresh-content"><slot></slot></view>
+    <view class="refresh-content" :style="{ backgroundColor: surfaceBg }"><slot></slot></view>
   </z-paging-x>
 </template>
 
@@ -29,6 +31,7 @@
 import { onBeforeUnmount, ref } from 'vue';
 import { scroller } from '@/.cool/scroller';
 import { refreshLedger } from '@/services/ledger';
+import { surfaceBg, textSecondary } from '@/services/theme';
 import PagingState from '@/uni_modules/z-paging-x/components/z-paging-x/enums/index.uts';
 
 const paging = ref<ZPagingXComponentPublicInstance | null>(null);
@@ -78,12 +81,13 @@ function refresh() {
   width: 100%;
   align-items: center;
   justify-content: center;
-  background-color: #ffffff;
+  background-color: transparent;
 }
 
 .refresh-mascot {
   width: 88rpx;
   height: 88rpx;
+  border-radius: 44rpx;
 }
 
 .refresh-message {

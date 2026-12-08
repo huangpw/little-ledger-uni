@@ -12,8 +12,8 @@
           <text class="text-md-md">消息中心</text>
           <text class="text-sm-gray-clip">记账提醒与系统通知</text>
         </view>
-        <view class="message-count-tag" :style="{ backgroundColor: unreadMessages.length > 0 ? '#e4f1e9' : '#edf1ee' }" aria-hidden="true">
-          <text class="message-count-label" :style="{ color: unreadMessages.length > 0 ? '#006a42' : '#54635a' }">{{ unreadLabel }}</text>
+        <view class="message-count-tag" :style="{ backgroundColor: unreadMessages.length > 0 ? accentSoftBg : subtleBg }" aria-hidden="true">
+          <text class="message-count-label" :style="{ color: unreadMessages.length > 0 ? accentPrimary : textSecondary }">{{ unreadLabel }}</text>
         </view>
         <text class="icon-title-faint" aria-hidden="true"></text>
       </view>
@@ -24,7 +24,7 @@
         </view>
         <view class="user-stack-space">
           <text class="text-md-md">主题设置</text>
-          <text class="text-sm-gray-clip">浅色清爽模式 (跟随系统)</text>
+          <text class="text-sm-gray-clip">{{ themeModeLabel }}</text>
         </view>
         <text class="icon-title-faint"></text>
       </view>
@@ -90,10 +90,16 @@ import AppSwitch from '@/components/app-switch.uvue';
 import { useAmountPrivacy } from '@/services/amount-privacy';
 import { useMessages } from '@/services/messages';
 import { openScreen } from '@/services/screen';
+import { accentPrimary, accentSoftBg, isDark, subtleBg, textSecondary, themeState } from '@/services/theme';
 
 const { amountHidden } = useAmountPrivacy();
 const { unreadMessages } = useMessages();
 const unreadLabel = computed((): string => unreadMessages.value.length.toString() + ' 条未读');
+const themeModeLabel = computed((): string => {
+  if (themeState.appearance == 'dark') return '深色暗黑模式';
+  if (themeState.appearance == 'light') return '浅色清爽模式';
+  return isDark.value ? '深色暗黑模式 (跟随系统)' : '浅色清爽模式 (跟随系统)';
+});
 
 defineOptions({ styleIsolation: 'app' });
 

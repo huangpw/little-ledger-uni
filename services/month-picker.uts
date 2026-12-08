@@ -1,0 +1,38 @@
+import { computed, ref } from 'vue';
+
+export const selectedYear = ref(2026);
+export const selectedMonth = ref(11);
+export const monthPickerVisible = ref(false);
+
+export const selectedMonthLabel = computed((): string => {
+  return selectedYear.value.toString() + '年' + selectedMonth.value.toString() + '月';
+});
+
+export function openMonthPicker() {
+  monthPickerVisible.value = true;
+}
+
+export function closeMonthPicker() {
+  monthPickerVisible.value = false;
+}
+
+export function setYearMonth(year: number, month: number) {
+  const safeYear = Math.min(2035, Math.max(2020, Math.round(year)));
+  const safeMonth = Math.min(12, Math.max(1, Math.round(month)));
+  selectedYear.value = safeYear;
+  selectedMonth.value = safeMonth;
+}
+
+export function shiftMonth(delta: number) {
+  let total = selectedYear.value * 12 + (selectedMonth.value - 1) + delta;
+  const minTotal = 2020 * 12;
+  const maxTotal = 2035 * 12 + 11;
+  if (total < minTotal) total = minTotal;
+  if (total > maxTotal) total = maxTotal;
+  selectedYear.value = Math.floor(total / 12);
+  selectedMonth.value = (total % 12) + 1;
+}
+
+export function shiftYear(delta: number) {
+  setYearMonth(selectedYear.value + delta, selectedMonth.value);
+}

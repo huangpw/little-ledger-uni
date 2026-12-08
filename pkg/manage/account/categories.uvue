@@ -1,6 +1,6 @@
 <template>
   <cl-page :back-top="false" :scrollable="false">
-    <view :class="'page-shell account-categories-page ' + pageLayoutClass" :style="pageLayoutStyle">
+    <view :class="'page-shell account-categories-page ' + pageLayoutClass + (themeRootClass.length > 0 ? ' ' + themeRootClass : '')" :style="pageLayoutStyle">
       <view class="account-categories-panel">
         <nav-bar title="账户分类" show-back :fixed="false" :auto-back="false" @back="cancelSelection">
           <template #right>
@@ -153,6 +153,7 @@ import { useResponsiveLayout } from '@/services/responsive-layout';
 import { accountCategorySelection, accountColors, accountIcons, defaultAccountCategoryId, defaultAccountColor, maxPinnedAccountCategories, type AccountCategory } from '@/services/account-categories';
 import { accountCategories, findAccountCategory, loadLedger, pinnedAccountCategoryIds, saveAccountCategory, setAccountCategoryPinned } from '@/services/ledger';
 import { goBack } from '@/services/screen';
+import { themeRootClass } from '@/services/theme';
 
 loadLedger();
 
@@ -216,24 +217,6 @@ function categoryCardLabel(category: AccountCategory): string {
   return editMode.value ? '编辑' + label : label;
 }
 
-function activateListCategory(category: AccountCategory) {
-  if (!pinMode.value) {
-    activateCategory(category);
-    return;
-  }
-  if (pinnedAccountCategoryIds.value.includes(category.id)) return;
-  if (pinnedAccountCategoryIds.value.length >= maxPinnedAccountCategories) {
-    uni.showToast({ title: '最多置顶 ' + maxPinnedAccountCategories.toString() + ' 个分类', icon: 'none' });
-    return;
-  }
-  updatePin(category.id, true);
-}
-
-function activatePinnedCategory(category: AccountCategory) {
-  if (pinMode.value) updatePin(category.id, false);
-  else activateCategory(category);
-}
-
 function updatePin(id: string, pinned: boolean) {
   if (!setAccountCategoryPinned(id, pinned)) {
     uni.showToast({ title: '保存失败，请重试', icon: 'none' });
@@ -248,6 +231,10 @@ function openEditor(category: AccountCategory | null) {
   categoryColor.value = category?.color ?? defaultAccountColor;
   editorError.value = '';
   editorOpen.value = true;
+}
+
+function cancelEditorDrag() {
+  draggingEditor = false;
 }
 
 function closeEditor() {
@@ -265,10 +252,6 @@ function startEditorDrag(event: UniTouchEvent) {
   editorDragStartY = touch.clientY;
 }
 
-function cancelEditorDrag() {
-  draggingEditor = false;
-}
-
 function finishEditorDrag(event: UniTouchEvent) {
   if (!draggingEditor) return;
   cancelEditorDrag();
@@ -282,6 +265,24 @@ function finishEditorDrag(event: UniTouchEvent) {
 function activateCategory(category: AccountCategory) {
   if (editMode.value) openEditor(category);
   else selectedId.value = category.id;
+}
+
+function activateListCategory(category: AccountCategory) {
+  if (!pinMode.value) {
+    activateCategory(category);
+    return;
+  }
+  if (pinnedAccountCategoryIds.value.includes(category.id)) return;
+  if (pinnedAccountCategoryIds.value.length >= maxPinnedAccountCategories) {
+    uni.showToast({ title: '最多置顶 ' + maxPinnedAccountCategories.toString() + ' 个分类', icon: 'none' });
+    return;
+  }
+  updatePin(category.id, true);
+}
+
+function activatePinnedCategory(category: AccountCategory) {
+  if (pinMode.value) updatePin(category.id, false);
+  else activateCategory(category);
 }
 
 function saveCategory() {
@@ -306,18 +307,6 @@ function saveCategory() {
   closeEditor();
 }
 
-function cancelSelection() {
-  if (editorOpen.value) {
-    closeEditor();
-    return;
-  }
-  returnToAccount('');
-}
-
-function confirmSelection() {
-  if (findAccountCategory(selectedId.value) != null) returnToAccount(selectedId.value);
-}
-
 function returnToAccount(id: string) {
   if (returning.value) return;
   if (getCurrentPages().length <= 1) {
@@ -333,6 +322,18 @@ function returnToAccount(id: string) {
       uni.showToast({ title: '无法返回上一页，请重试', icon: 'none' });
     }
   });
+}
+
+function cancelSelection() {
+  if (editorOpen.value) {
+    closeEditor();
+    return;
+  }
+  returnToAccount('');
+}
+
+function confirmSelection() {
+  if (findAccountCategory(selectedId.value) != null) returnToAccount(selectedId.value);
 }
 registerPageResize();
 </script>

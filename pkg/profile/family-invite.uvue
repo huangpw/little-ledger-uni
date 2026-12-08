@@ -15,7 +15,7 @@
       </view>
       <action-bar safe-area>
         <action-btn label="复制邀请文案" @press="copyInvitation" />
-        <action-btn label="登记待邀请家人" variant="secondary" spaced @press="registerFamilyInvite" />
+        <action-btn label="登记待邀请家人" variant="secondary" spaced @press="handleRegisterFamilyInvite" />
       </action-bar>
     </view>
   </page-shell>
@@ -34,6 +34,10 @@ const qrSize = Math.min(224, rpx2px(400));
 
 function copyInvitation() {
   copyFamilyInvitation();
+}
+
+function handleRegisterFamilyInvite() {
+  registerFamilyInvite();
 }
 registerPageResize();
 </script>

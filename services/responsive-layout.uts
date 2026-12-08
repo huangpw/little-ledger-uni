@@ -1,5 +1,13 @@
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, type ComputedRef, type Ref } from 'vue';
 import { usePageResize } from '@/services/page-resize';
+
+export type ResponsiveLayout = {
+  isExpanded: ComputedRef<boolean>;
+  isWide: ComputedRef<boolean>;
+  pageLayoutClass: ComputedRef<string>;
+  pageLayoutStyle: ComputedRef<UTSJSONObject>;
+  viewportHeight: Ref<number>;
+};
 
 // Use the app window width rather than the physical display size. Fold/unfold,
 // split-screen, and rotation all change this value on the supported runtimes.
@@ -18,9 +26,13 @@ function handleWindowResize() {
   updateViewport();
 }
 
-export function useResponsiveLayout() {
-  onMounted(updateViewport);
-  usePageResize(handleWindowResize);
+export function useResponsiveLayout(): ResponsiveLayout {
+  onMounted(() => {
+    updateViewport();
+  });
+  usePageResize(() => {
+    handleWindowResize();
+  });
 
   const isExpanded = computed((): boolean => viewportWidth.value >= compactWidth);
   const isWide = computed((): boolean =>
@@ -34,5 +46,5 @@ export function useResponsiveLayout() {
     minHeight: viewportHeight.value.toString() + 'px'
   }));
 
-  return { isExpanded, isWide, pageLayoutClass, pageLayoutStyle, viewportHeight };
+  return { isExpanded, isWide, pageLayoutClass, pageLayoutStyle, viewportHeight } as ResponsiveLayout;
 }

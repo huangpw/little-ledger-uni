@@ -17,6 +17,15 @@
 
 <script setup lang="uts">
 import { computed } from 'vue';
+import {
+  accentPalette,
+  accentPrimary,
+  accentSoftBg,
+  cardRadius,
+  isDark
+} from '@/services/theme';
+
+defineOptions({ styleIsolation: 'app' });
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -34,18 +43,28 @@ const props = defineProps({
 const emit = defineEmits(['press']);
 
 const ink = computed((): string => {
-  if (props.variant == 'danger') return '#a82f34';
-  return props.variant == 'secondary' ? '#006a42' : '#ffffff';
+  if (props.variant == 'danger') return isDark.value ? '#f87171' : '#a82f34';
+  return props.variant == 'secondary' ? accentPrimary.value : '#ffffff';
 });
 const buttonStyle = computed((): UTSJSONObject => {
-  let background = '#006a42';
-  if (props.variant == 'secondary') background = '#e4f1e9';
-  if (props.variant == 'danger') background = '#f9e9e9';
+  let background = accentPalette.value.ink;
+  if (props.variant == 'secondary') background = accentSoftBg.value;
+  if (props.variant == 'danger') background = isDark.value ? '#3d1c20' : '#f9e9e9';
   if (props.variant == 'danger-solid') background = '#a82f34';
-  if (props.selected) background = props.variant == 'secondary' ? '#d8e6df' : '#004c30';
+  if (props.selected) {
+    background = props.variant == 'secondary'
+      ? (isDark.value ? accentPalette.value.darkSoft : accentPalette.value.pill)
+      : accentPalette.value.pressed;
+  }
   const sideBySide = props.weight > 0;
+  const r = cardRadius.value;
   return {
     backgroundColor: background,
+    borderRadius: r,
+    borderTopLeftRadius: r,
+    borderTopRightRadius: r,
+    borderBottomRightRadius: r,
+    borderBottomLeftRadius: r,
     width: sideBySide ? '0rpx' : '100%',
     flexGrow: props.weight,
     marginLeft: sideBySide && props.spaced ? '16rpx' : '0rpx',

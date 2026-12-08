@@ -4,7 +4,7 @@
       <view class="family-layout">
         <nav-bar title="家庭成员" :fixed="false" show-back :auto-back="false" @back="handleBack">
           <template #right>
-            <view class="family-page-invite" role="button" @tap="inviteFamily">
+            <view class="family-page-invite" role="button" @tap="handleInviteFamily">
               <text class="family-page-invite-icon" aria-hidden="true"></text>
               <text class="family-page-invite-label">邀请家人</text>
             </view>
@@ -71,7 +71,7 @@
     </view>
   </cl-page>
 
-  <view v-if="directoryOpen" class="family-directory-layer">
+  <view v-if="directoryOpen" :class="themeRootClass.length > 0 ? 'family-directory-layer ' + themeRootClass : 'family-directory-layer'">
     <view class="family-directory-mask" @tap.stop="directoryOpen = false" @touchmove.stop.prevent />
     <view class="family-directory" :style="{ height: directoryHeight, paddingBottom: bottomPadding }"
       role="dialog" aria-modal="true" aria-label="全部成员">
@@ -123,13 +123,19 @@ import { type Transaction } from '@/services/ledger';
 import { goBack } from '@/services/screen';
 import { useResponsiveLayout } from '@/services/responsive-layout';
 import { usePageResize } from '@/services/page-resize';
+import { themeRootClass } from '@/services/theme';
 
 loadFamilyMembers();
 const { amountHidden } = useAmountPrivacy();
 const { isExpanded, isWide, pageLayoutStyle } = useResponsiveLayout();
 const familyPageClass = computed((): string => {
-  if (isWide.value) return 'page-shell page-shell-expanded page-shell-wide family-page';
-  return isExpanded.value ? 'page-shell page-shell-expanded family-page' : 'page-shell family-page';
+  let cls = isWide.value
+    ? 'page-shell page-shell-expanded page-shell-wide family-page'
+    : isExpanded.value
+      ? 'page-shell page-shell-expanded family-page'
+      : 'page-shell family-page';
+  if (themeRootClass.value.length > 0) cls += ' ' + themeRootClass.value;
+  return cls;
 });
 const memberId = ref('self');
 const billId = ref('');
@@ -145,7 +151,9 @@ function updateWindowLayout() {
 onMounted(() => {
   updateWindowLayout();
 });
-usePageResize(updateWindowLayout);
+usePageResize(() => {
+  updateWindowLayout();
+});
 const memberCardWidth = computed((): number => {
   const count = familyMembers.value.length;
   if (count == 1) return 702;
@@ -194,12 +202,16 @@ function dismissOverlay(): boolean {
   return false;
 }
 
+function handleInviteFamily() {
+  inviteFamily();
+}
+
 function handleBack() {
   if (!dismissOverlay()) goBack();
 }
 
 // #ifdef APP
-onBackPress((): boolean => dismissOverlay());
+onBackPress((_: OnBackPressOptions): boolean => dismissOverlay());
 // #endif
 registerPageResize();
 </script>

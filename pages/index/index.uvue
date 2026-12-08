@@ -23,7 +23,7 @@
           </view>
           <view class="home-dashboard-column">
             <spend-trend />
-            <recent-bills />
+            <recent-bills @open="openBill" />
             <wish-vault />
             <budget-note />
           </view>
@@ -31,16 +31,26 @@
       </view>
     </view>
   </page-shell>
-  <daily-record-reminder />
-  <tab-bar active="home" :hidden="tabbarHidden" />
+  <daily-record-reminder :blocked="activeBill != null" />
+  <tab-bar active="home" :hidden="tabbarHidden || activeBill != null" />
+  <bill-drawer
+    v-if="activeBill != null"
+    :bill="activeBill"
+    :read-only="false"
+    @close="closeDrawer"
+    @delete="removeBill"
+    @edit="editBill"
+  />
 </template>
 
 <script setup lang="uts">
+import { computed, ref } from 'vue';
 import { registerPageResize } from '@/services/page-resize';
 import DailyRecordReminder from '@/components/daily-record-reminder.uvue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
 import TabBar from '@/components/tab-bar.uvue';
+import BillDrawer from '@/pages/ledger/components/bill-drawer.uvue';
 import BalanceCard from './components/balance-card.uvue';
 import BudgetNote from './components/budget-note.uvue';
 import Greeting from './components/greeting.uvue';
@@ -48,11 +58,36 @@ import RecentBills from './components/recent-bills.uvue';
 import Shortcuts from './components/shortcuts.uvue';
 import SpendTrend from './components/spend-trend.uvue';
 import WishVault from './components/wish-vault.uvue';
+import { deleteTransaction, transactions, type Transaction } from '@/services/ledger';
 import { openScreen, useLedgerScreen } from '@/services/screen';
 import { useTabbarScroll } from '@/services/tabbar-scroll';
 
 const { dispatch, balanceVisible } = useLedgerScreen(1);
 const { hidden: tabbarHidden } = useTabbarScroll();
+const billId = ref('');
+const activeBill = computed((): Transaction | null =>
+  transactions.value.find(bill => bill.id == billId.value) ?? null
+);
+
+function openBill(id: string) {
+  billId.value = id;
+}
+
+function closeDrawer() {
+  billId.value = '';
+}
+
+function removeBill() {
+  if (billId.value.length == 0) return;
+  deleteTransaction(billId.value);
+  closeDrawer();
+  uni.showToast({ title: '已删除', icon: 'success' });
+}
+
+function editBill() {
+  closeDrawer();
+  openScreen(21);
+}
 
 function openSearch() {
   openScreen(26);

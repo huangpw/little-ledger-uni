@@ -10,29 +10,42 @@
         <slot></slot>
       </template>
       <achievement-unlock-modal />
+      <month-picker-sheet />
     </view>
   </cl-page>
 </template>
 <script setup lang="uts">
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import AchievementUnlockModal from './achievement-unlock-modal.uvue';
 import LedgerRefresh from './ledger-refresh.uvue';
+import MonthPickerSheet from './month-picker-sheet.uvue';
 import { useResponsiveLayout } from '@/services/responsive-layout';
+import { applySystemBars, surfaceBg, themeRootClass } from '@/services/theme';
 
 const props = defineProps({
   pullRefresh: { type: Boolean, default: false }
 });
 const { isExpanded, isWide, viewportHeight } = useResponsiveLayout();
 const pageShellClass = computed((): string => {
-  if (isWide.value) return 'page-shell page-shell-expanded page-shell-wide';
-  return isExpanded.value ? 'page-shell page-shell-expanded' : 'page-shell';
+  let cls = isWide.value
+    ? 'page-shell page-shell-expanded page-shell-wide'
+    : isExpanded.value
+      ? 'page-shell page-shell-expanded'
+      : 'page-shell';
+  if (themeRootClass.value.length > 0) cls += ' ' + themeRootClass.value;
+  return cls;
 });
 const shellStyle = computed((): UTSJSONObject => {
   const style: UTSJSONObject = props.pullRefresh
     ? { position: 'fixed', top: '0', right: '0', bottom: '0', left: '0', minHeight: '0' }
     : {};
   style['minHeight'] = viewportHeight.value.toString() + 'px';
+  style['backgroundColor'] = surfaceBg.value;
   return style;
+});
+
+onMounted(() => {
+  applySystemBars();
 });
 </script>
 

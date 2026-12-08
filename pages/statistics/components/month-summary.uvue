@@ -1,26 +1,26 @@
 <template>
   <view class="card-clip-pad">
     <view class="stats-decor"></view>
-    <view class="row-between-bottom"><text class="text-sm-muted">当月收支总况</text>
-      <text class="stats-bal-label"> <text class="stats-badge-forest"></text> 结余健康 </text>
+    <view class="row-between-bottom"><text class="text-sm-muted">{{ statsViewData.summaryTitle }}</text>
+      <text class="stats-bal-label"> <text class="stats-badge-forest"></text> {{ statsViewData.statusLabel }} </text>
     </view>
     <view class="grid-top-inset">
       <view class="stats-sm"><text class="text-inline-pale"> <text
             class="stats-badge-pale"></text> 总支出 </text>
         <view class="stats-row"><text class="num-danger-strong">¥</text>
-          <text class="stats-num-strong">4,819</text>
-          <text class="text-sm-muted">.50</text>
+          <text class="stats-num-strong">{{ statsViewData.expenseInt }}</text>
+          <text class="text-sm-muted">{{ statsViewData.expenseDec }}</text>
         </view>
       </view>
       <view class="stats-sm"><text class="text-inline-pale"> <text class="stats-badge"></text> 总收入
         </text>
         <view class="stats-row"><text class="num-accent-strong">¥</text>
-          <text class="stats-num-strong">8,500</text>
-          <text class="text-sm-muted">.00</text>
+          <text class="stats-num-strong">{{ statsViewData.incomeInt }}</text>
+          <text class="text-sm-muted">{{ statsViewData.incomeDec }}</text>
         </view>
       </view>
       <view class="stats-stack-sm-a"><text class="text-sm-subtle">结余留存率</text>
-        <view class="row-mt-tight"><text class="stats-number-title">43.3</text>
+        <view class="row-mt-tight"><text class="stats-number-title">{{ statsViewData.retentionRate }}</text>
           <text class="stats-accent">%</text>
         </view>
       </view>
@@ -29,6 +29,8 @@
 </template>
 
 <script setup lang="uts">
+import { statsViewData } from '@/services/stats-period';
+
 defineOptions({ styleIsolation: 'app' });
 </script>
 

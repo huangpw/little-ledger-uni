@@ -234,13 +234,6 @@ import { registerPageResize } from '@/services/page-resize';
 	const otherSelected = computed((): boolean => selectedCategoryId.value == otherAccountCategoryId);
 	let choosingCategory = false;
 
-	onShow(() => {
-		if (!choosingCategory) return;
-		choosingCategory = false;
-		selectAccountCategory(accountCategorySelection.value);
-		accountCategorySelection.value = '';
-	});
-
 	function selectAccountCategory(id: string) {
 		const category = findAccountCategory(id);
 		if (category == null) return;
@@ -249,6 +242,13 @@ import { registerPageResize } from '@/services/page-resize';
 		const slots: AccountCategory[] = [category];
 		quickCategorySlots.value = slots.concat(quickCategorySlots.value.slice(0, defaultQuickCategories.length - 1));
 	}
+
+	onShow(() => {
+		if (!choosingCategory) return;
+		choosingCategory = false;
+		selectAccountCategory(accountCategorySelection.value);
+		accountCategorySelection.value = '';
+	});
 
 	function restoreQuickCategories(savedIds: string) {
 		const slots: AccountCategory[] = [];

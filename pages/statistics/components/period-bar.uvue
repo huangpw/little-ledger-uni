@@ -1,43 +1,85 @@
 <template>
   <view class="section-header-ctr">
     <view class="panel-white-pad">
-      <view class="stats-icon" @tap.stop="selectDirection('上个月')" :style="choiceStyle('s10-16', '上个月')">
+      <view class="stats-icon" @tap.stop="handleShiftPeriod(-1)">
         <text class="icon-lg-gray-ctr"></text>
       </view>
-      <view class="stats-date-btn" @tap.stop="selectMonth">
-        <text class="text-sub-strong">2026年11月</text>
+      <view class="stats-date-btn" @tap.stop="handleOpenMonthPicker">
+        <text class="text-sub-strong">{{ statsDateLabel }}</text>
       </view>
-      <view class="stats-icon" @tap.stop="selectDirection('下个月')" :style="choiceStyle('s10-16', '下个月')">
+      <view class="stats-icon" @tap.stop="handleShiftPeriod(1)">
         <text class="icon-lg-gray-ctr"></text>
       </view>
     </view>
     <view class="stats-date-card">
-      <view class="pill-pad" @tap.stop="selectPeriod('周')" :style="choiceStyle('s10-28', '周')">
-        <text class="text-neutral-cap">周</text></view>
-      <view class="stats-pill-accent" @tap.stop="selectPeriod('月')"
-        :style="choiceStyle('s10-28', '月')"><text class="text-cap-white-md">月</text>
+      <view
+        class="stats-period-pill"
+        :style="periodPillStyle('week')"
+        @tap.stop="handleSetPeriodMode('week')"
+      >
+        <text class="stats-period-text" :style="periodTextStyle('week')">周</text>
       </view>
-      <view class="pill-pad" @tap.stop="selectPeriod('年')" :style="choiceStyle('s10-28', '年')">
-        <text class="text-neutral-cap">年</text></view>
+      <view
+        class="stats-period-pill"
+        :style="periodPillStyle('month')"
+        @tap.stop="handleSetPeriodMode('month')"
+      >
+        <text class="stats-period-text" :style="periodTextStyle('month')">月</text>
+      </view>
+      <view
+        class="stats-period-pill"
+        :style="periodPillStyle('year')"
+        @tap.stop="handleSetPeriodMode('year')"
+      >
+        <text class="stats-period-text" :style="periodTextStyle('year')">年</text>
+      </view>
     </view>
   </view>
 </template>
 
 <script setup lang="uts">
-import { useLedgerScreen } from '@/services/screen';
+import { openMonthPicker } from '@/services/month-picker';
+import {
+  setStatsPeriodMode,
+  shiftStatsPeriod,
+  statsDateLabel,
+  statsPeriodMode,
+  type StatsPeriodMode
+} from '@/services/stats-period';
+import { accentPrimary, isDark, textSecondary } from '@/services/theme';
 
-const { dispatch, choiceStyle } = useLedgerScreen(10);
-
-function selectMonth() {
-  dispatch('month', '2026年11月', {});
+function handleShiftPeriod(delta: number) {
+  shiftStatsPeriod(delta);
 }
 
-function selectDirection(label: string) {
-  dispatch('choice:s10-16:' + label, '', {});
+function handleOpenMonthPicker() {
+  openMonthPicker();
 }
 
-function selectPeriod(label: string) {
-  dispatch('choice:s10-28:' + label, label, {});
+function handleSetPeriodMode(mode: StatsPeriodMode) {
+  setStatsPeriodMode(mode);
+}
+
+function periodPillStyle(mode: StatsPeriodMode): UTSJSONObject {
+  const active = statsPeriodMode.value == mode;
+  if (active) {
+    return {
+      backgroundColor: accentPrimary.value,
+      boxShadow: '0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.08)'
+    };
+  }
+  return {
+    backgroundColor: 'transparent',
+    boxShadow: 'none'
+  };
+}
+
+function periodTextStyle(mode: StatsPeriodMode): UTSJSONObject {
+  const active = statsPeriodMode.value == mode;
+  return {
+    color: active ? '#ffffff' : (isDark.value ? textSecondary.value : '#3d4a41'),
+    fontWeight: active ? '600' : '500'
+  };
 }
 
 defineOptions({ styleIsolation: 'app' });
@@ -69,23 +111,27 @@ defineOptions({ styleIsolation: 'app' });
   display: flex;
   flex-direction: row;
   box-sizing: border-box;
-  flex-shrink: 1;
+  flex-shrink: 0;
   align-items: center;
   background-color: rgb(231, 232, 234);
   border-radius: 19228rpx;
-  padding: 0rpx;
+  padding: 4rpx;
 }
 
-.stats-pill-accent {
+.stats-period-pill {
   display: flex;
   flex-direction: row;
   box-sizing: border-box;
-  flex-shrink: 1;
-  padding: 8rpx 26rpx;
-  background-color: rgb(0, 106, 66);
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
   border-radius: 19228rpx;
-  box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
+}
+
+.stats-period-text {
+  font-size: 24rpx;
+  line-height: 32rpx;
+  text-align: center;
 }
 </style>

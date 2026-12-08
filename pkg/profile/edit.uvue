@@ -2,7 +2,7 @@
 <template>
 	<page-shell>
 		<view class="screen"><nav-bar title="个人资料" :show-logo="true" show-back show-search show-scan :auto-back="false"
-				@back="tap(0)" @search="openScreen(26)" />
+				@back="tap(0)" @search="openSearch" />
 			<view class="page-content-pad">
 				<view class="stack-full">
 					<view class="profile-form-stack">
@@ -169,7 +169,7 @@
 			</view>
 		</view>
 	</page-shell>
-	<view v-if="accountDialogAction != ''" class="user-form-action" data-design-id="action-modal" @touchmove.stop.prevent>
+	<view v-if="accountDialogAction != ''" :class="themeRootClass.length > 0 ? 'user-form-action ' + themeRootClass : 'user-form-action'" data-design-id="action-modal" @touchmove.stop.prevent>
 		<view class="profile-form-modal" data-design-id="modal-box"
 			role="dialog" aria-modal="true" aria-labelledby="profile-account-dialog-title"
 			aria-describedby="profile-account-dialog-description">
@@ -198,6 +198,7 @@ import { registerPageResize } from '@/services/page-resize';
 	import { computed, ref } from 'vue';
 	import { useAmountPrivacy } from '@/services/amount-privacy';
 	import { openScreen, useLedgerScreen } from '@/services/screen';
+	import { themeRootClass } from '@/services/theme';
 	import BillList from '@/components/bill-list.uvue';
 	import AddList from '@/components/add-list.uvue';
 	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
@@ -205,6 +206,10 @@ import { registerPageResize } from '@/services/page-resize';
 	const { amountHidden, setAmountHidden } = useAmountPrivacy();
 	const accountDialogAction = ref('');
 	const isAccountDeletion = computed((): boolean => accountDialogAction.value == 'delete-account');
+
+	function openSearch() {
+		openScreen(26);
+	}
 
 	function confirmAccountAction() {
 		const action = accountDialogAction.value;

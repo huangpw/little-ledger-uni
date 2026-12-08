@@ -2,16 +2,19 @@
   <view class="navbar-action" :class="compact ? 'navbar-action-compact' : ''" :aria-label="label" @tap="emit('press')">
     <slot>
       <image v-if="src.length > 0" class="nav-action-image" :src="src" mode="aspectFill"></image>
-      <view v-else-if="icon.length > 0" class="nav-action-icon-wrap" :style="{ backgroundColor: accent ? '#006a42' : backgroundColor }">
-        <text :class="accent ? 'nav-action-icon-light' : 'nav-action-icon'">{{ icon }}</text>
+      <view v-else-if="icon.length > 0" class="nav-action-icon-wrap" :style="{ backgroundColor: effectiveBg }">
+        <text :class="accent ? 'nav-action-icon-light' : 'nav-action-icon'" :style="{ color: effectiveIconColor }">{{ icon }}</text>
       </view>
-      <text v-else class="nav-action-text">{{ label }}</text>
+      <text v-else class="nav-action-text" :style="{ color: isDark ? '#ffffff' : accentPrimary }">{{ label }}</text>
     </slot>
   </view>
 </template>
 
 <script setup lang="uts">
-defineProps({
+import { computed } from 'vue';
+import { accentPalette, accentPrimary, isDark } from '@/services/theme';
+
+const props = defineProps({
   icon: { type: String, default: '' },
   src: { type: String, default: '' },
   label: { type: String, default: '' },
@@ -20,10 +23,25 @@ defineProps({
   accent: { type: Boolean, default: false }
 });
 const emit = defineEmits(['press']);
+
+const effectiveBg = computed((): string => {
+  if (props.accent) return accentPalette.value.ink;
+  if (isDark.value && props.backgroundColor != 'transparent') {
+    return 'rgba(255, 255, 255, 0.14)';
+  }
+  return props.backgroundColor;
+});
+
+const effectiveIconColor = computed((): string => {
+  if (props.accent || isDark.value) return '#ffffff';
+  return '#3d4a41';
+});
 </script>
 
 <style>
 .navbar-action {
+  display: flex;
+  flex-direction: row;
   width: 76rpx;
   height: 72rpx;
   flex-shrink: 0;
@@ -37,10 +55,13 @@ const emit = defineEmits(['press']);
 .nav-action-image, .nav-action-icon-wrap {
   width: 54rpx;
   height: 54rpx;
+  flex-shrink: 0;
   border-radius: 28rpx;
 }
 
 .nav-action-icon-wrap {
+  display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
 }
@@ -48,7 +69,8 @@ const emit = defineEmits(['press']);
 .nav-action-icon, .nav-action-icon-light {
   font-family: LedgerSymbols;
   font-size: 38rpx;
-  line-height: 46rpx;
+  height: 54rpx;
+  line-height: 54rpx;
   text-align: center;
 }
 

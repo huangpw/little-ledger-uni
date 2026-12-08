@@ -25,4 +25,5 @@ function openAiRecord() {
   uni.hideKeyboard();
   openScreen(37);
 }
+defineOptions({ styleIsolation: 'app' });
 </script>

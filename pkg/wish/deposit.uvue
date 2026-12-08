@@ -12,7 +12,7 @@
 <text class="number-strong">{{ '¥' + formatMoney(cameraSaved).replace('.00', '') }}</text>
 <text class="text-sm-muted">(68%)</text></view>
 <view class="row-bottom-aligned"><text class="text-sm-gray-xs">还差</text>
-<text class="num-danger-strong">¥3,200</text></view></view>
+<text class="num-danger-strong deposit-remaining-amount">¥3,200</text></view></view>
 <view class="deposit-card"><view class="deposit-decor-ctr"></view>
 <view class="deposit-prog-prev" data-design-id="progress-preview"></view>
 <view class="deposit-decor-ctr"></view></view>

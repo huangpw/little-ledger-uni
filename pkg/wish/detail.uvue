@@ -111,7 +111,11 @@
 							</view>
 							<view class="wish-stack-space">
 								<view class="wish-detail-row-a">
-									<view class="wish-dot-accent"></view>
+									<view class="wish-axis">
+										<view class="wish-axis-spacer"></view>
+										<view class="wish-dot-accent" :style="{ borderColor: cardBg }"></view>
+										<view class="wish-axis-line-flex" :style="{ backgroundColor: lineColor }"></view>
+									</view>
 									<view class="wish-card-surface">
 										<view class="heading-stack"><text class="wish-record-title">随手结余快存</text>
 											<text class="wish-num-accent">+¥200.00</text>
@@ -140,7 +144,11 @@
 									</view>
 								</view>
 								<view class="wish-row">
-									<view class="wish-detail-dot"></view>
+									<view class="wish-axis">
+										<view class="wish-axis-line-top" :style="{ backgroundColor: lineColor }"></view>
+										<view class="wish-detail-dot" :style="{ borderColor: cardBg }"></view>
+										<view class="wish-axis-line-flex" :style="{ backgroundColor: lineColor }"></view>
+									</view>
 									<view class="wish-card-surface">
 										<view class="heading-stack"><text class="wish-record-title">每周定存自动划扣</text>
 											<text class="wish-num-accent">+¥500.00</text>
@@ -152,7 +160,11 @@
 									</view>
 								</view>
 								<view class="wish-row">
-									<view class="wish-detail-dot"></view>
+									<view class="wish-axis">
+										<view class="wish-axis-line-top" :style="{ backgroundColor: lineColor }"></view>
+										<view class="wish-detail-dot" :style="{ borderColor: cardBg }"></view>
+										<view class="wish-axis-line-flex" :style="{ backgroundColor: lineColor }"></view>
+									</view>
 									<view class="wish-card-surface">
 										<view class="heading-stack"><text class="wish-record-title">每周定存自动划扣</text>
 											<text class="wish-num-accent">+¥500.00</text>
@@ -164,7 +176,11 @@
 									</view>
 								</view>
 								<view class="wish-row">
-									<view class="wish-dot-muted"></view>
+									<view class="wish-axis">
+										<view class="wish-axis-line-top" :style="{ backgroundColor: lineColor }"></view>
+										<view class="wish-dot-muted" :style="{ borderColor: cardBg }"></view>
+										<view class="wish-axis-line-flex" :style="{ backgroundColor: lineColor }"></view>
+									</view>
 									<view class="wish-card-surface">
 										<view class="heading-stack"><text class="wish-record-title">闲置回血专存</text>
 											<text class="wish-num-accent">+¥600.00</text>
@@ -193,7 +209,11 @@
 									</view>
 								</view>
 								<view class="wish-row">
-									<view class="wish-dot-faint"></view>
+									<view class="wish-axis">
+										<view class="wish-axis-line-top" :style="{ backgroundColor: lineColor }"></view>
+										<view class="wish-dot-faint" :style="{ borderColor: cardBg }"></view>
+										<view class="wish-axis-line-flex" :style="{ backgroundColor: lineColor }"></view>
+									</view>
 									<view class="wish-card-surface">
 										<view class="heading-stack"><text class="wish-record-title">每周定存自动划扣</text>
 											<text class="wish-num-accent">+¥500.00</text>
@@ -205,7 +225,11 @@
 									</view>
 								</view>
 								<view class="wish-row">
-									<view class="wish-dot-faint"></view>
+									<view class="wish-axis">
+										<view class="wish-axis-line-top" :style="{ backgroundColor: lineColor }"></view>
+										<view class="wish-dot-faint" :style="{ borderColor: cardBg }"></view>
+										<view class="wish-axis-line-flex" :style="{ backgroundColor: lineColor }"></view>
+									</view>
 									<view class="wish-card-surface">
 										<view class="heading-stack"><text class="wish-record-title">每周定存自动划扣</text>
 											<text class="wish-num-accent">+¥500.00</text>
@@ -216,8 +240,11 @@
 										</view>
 									</view>
 								</view>
-								<view class="wish-row">
-									<view class="wish-dot-green"></view>
+								<view class="wish-row wish-row-last">
+									<view class="wish-axis">
+										<view class="wish-axis-line-top" :style="{ backgroundColor: lineColor }"></view>
+										<view class="wish-dot-green" :style="{ borderColor: cardBg }"></view>
+									</view>
 									<view class="wish-card-surface">
 										<view class="heading-stack"><text class="wish-record-title">初始心愿启动金</text>
 											<text class="wish-num-accent">+¥4,000.00</text>
@@ -275,6 +302,8 @@ import { registerPageResize } from '@/services/page-resize';
 	import BillList from '@/components/bill-list.uvue';
 	import AddList from '@/components/add-list.uvue';
 	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname, priorityWishIds } from '@/services/ledger';
+	import { cardBg, isDark } from '@/services/theme';
+	const lineColor = computed((): string => isDark.value ? 'rgba(255, 255, 255, 0.22)' : 'rgba(188, 202, 191, 0.85)');
 	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(31);
 
 	const wishId = 'camera';
@@ -760,24 +789,45 @@ registerPageResize();
 		box-sizing: border-box;
 		flex-shrink: 1;
 		position: relative;
-		align-items: flex-start;
+		align-items: stretch;
+	}
+
+	.wish-axis {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 34rpx;
+		flex-shrink: 0;
+		margin-right: 20rpx;
+	}
+
+	.wish-axis-spacer {
+		width: 2rpx;
+		height: 8rpx;
+		flex-shrink: 0;
+	}
+
+	.wish-axis-line-top {
+		width: 2rpx;
+		height: 8rpx;
+		flex-shrink: 0;
+	}
+
+	.wish-axis-line-flex {
+		width: 2rpx;
+		flex: 1;
 	}
 
 	.wish-dot-accent {
-		display: flex;
-		flex-direction: row;
 		box-sizing: border-box;
 		flex-shrink: 0;
-		z-index: 10;
-		width: 26rpx;
-		height: 26rpx;
-		margin-top: 8rpx;
+		width: 34rpx;
+		height: 34rpx;
 		background-color: rgb(0, 106, 66);
-		border-radius: 19228rpx;
-		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
-		margin-right: 24rpx;
-		flex-wrap: wrap;
-		align-items: center;
+		border-width: 6rpx;
+		border-style: solid;
+		border-color: rgb(255, 255, 255);
+		border-radius: 17rpx;
 	}
 
 	.wish-card-surface {
@@ -786,8 +836,13 @@ registerPageResize();
 		box-sizing: border-box;
 		flex: 1 1 0%;
 		padding: 20rpx;
+		margin-bottom: 26rpx;
 		background-color: rgb(242, 244, 246);
 		border-radius: 24rpx;
+	}
+
+	.wish-row-last .wish-card-surface {
+		margin-bottom: 0rpx;
 	}
 
 	.wish-num-accent {
@@ -900,42 +955,31 @@ registerPageResize();
 		box-sizing: border-box;
 		flex-shrink: 1;
 		position: relative;
-		align-items: flex-start;
-		margin-top: 26rpx;
+		align-items: stretch;
 	}
 
 	.wish-detail-dot {
-		display: flex;
-		flex-direction: row;
 		box-sizing: border-box;
 		flex-shrink: 0;
-		z-index: 10;
-		width: 26rpx;
-		height: 26rpx;
-		margin-top: 8rpx;
-		background-color: rgba(0, 106, 66, 0.7);
-		border-radius: 19228rpx;
-		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
-		margin-right: 24rpx;
-		flex-wrap: wrap;
-		align-items: center;
+		width: 34rpx;
+		height: 34rpx;
+		background-color: rgba(0, 106, 66, 0.78);
+		border-width: 6rpx;
+		border-style: solid;
+		border-color: rgb(255, 255, 255);
+		border-radius: 17rpx;
 	}
 
 	.wish-dot-muted {
-		display: flex;
-		flex-direction: row;
 		box-sizing: border-box;
 		flex-shrink: 0;
-		z-index: 10;
-		width: 26rpx;
-		height: 26rpx;
-		margin-top: 8rpx;
+		width: 34rpx;
+		height: 34rpx;
 		background-color: rgb(84, 97, 92);
-		border-radius: 19228rpx;
-		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
-		margin-right: 24rpx;
-		flex-wrap: wrap;
-		align-items: center;
+		border-width: 6rpx;
+		border-style: solid;
+		border-color: rgb(255, 255, 255);
+		border-radius: 17rpx;
 	}
 
 	.wish-icon {
@@ -960,37 +1004,27 @@ registerPageResize();
 	}
 
 	.wish-dot-faint {
-		display: flex;
-		flex-direction: row;
 		box-sizing: border-box;
 		flex-shrink: 0;
-		z-index: 10;
-		width: 26rpx;
-		height: 26rpx;
-		margin-top: 8rpx;
+		width: 34rpx;
+		height: 34rpx;
 		background-color: rgb(188, 202, 191);
-		border-radius: 19228rpx;
-		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
-		margin-right: 24rpx;
-		flex-wrap: wrap;
-		align-items: center;
+		border-width: 6rpx;
+		border-style: solid;
+		border-color: rgb(255, 255, 255);
+		border-radius: 17rpx;
 	}
 
 	.wish-dot-green {
-		display: flex;
-		flex-direction: row;
 		box-sizing: border-box;
 		flex-shrink: 0;
-		z-index: 10;
-		width: 26rpx;
-		height: 26rpx;
-		margin-top: 8rpx;
+		width: 34rpx;
+		height: 34rpx;
 		background-color: rgb(0, 134, 85);
-		border-radius: 19228rpx;
-		box-shadow: 0rpx 0rpx 0rpx 8rpx rgb(255, 255, 255);
-		margin-right: 24rpx;
-		flex-wrap: wrap;
-		align-items: center;
+		border-width: 6rpx;
+		border-style: solid;
+		border-color: rgb(255, 255, 255);
+		border-radius: 17rpx;
 	}
 
 	.wish-badge-white {

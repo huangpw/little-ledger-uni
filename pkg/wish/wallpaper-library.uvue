@@ -50,12 +50,18 @@ import NavBar from '@/components/nav-bar.uvue';
 import { wallpapers, wallpaperSelection, type Wallpaper } from './wallpapers';
 import { useResponsiveLayout } from '@/services/responsive-layout';
 import { usePageResize } from '@/services/page-resize';
+import { themeRootClass } from '@/services/theme';
 
 const allTheme = '全部';
 const { isExpanded, isWide, pageLayoutStyle } = useResponsiveLayout();
 const wallpaperPageClass = computed((): string => {
-  if (isWide.value) return 'page-shell page-shell-expanded page-shell-wide wallpaper-page';
-  return isExpanded.value ? 'page-shell page-shell-expanded wallpaper-page' : 'page-shell wallpaper-page';
+  let cls = isWide.value
+    ? 'page-shell page-shell-expanded page-shell-wide wallpaper-page'
+    : isExpanded.value
+      ? 'page-shell page-shell-expanded wallpaper-page'
+      : 'page-shell wallpaper-page';
+  if (themeRootClass.value.length > 0) cls += ' ' + themeRootClass.value;
+  return cls;
 });
 const tabWidth = 115;
 const themes = [allTheme];
@@ -71,7 +77,9 @@ function updateBottomInset() {
 onMounted(() => {
   updateBottomInset();
 });
-usePageResize(updateBottomInset);
+usePageResize(() => {
+  updateBottomInset();
+});
 const canPick = ref(false);
 let returning = false;
 

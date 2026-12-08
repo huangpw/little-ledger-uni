@@ -5,6 +5,7 @@ import { screenPaths } from './routes';
 import { loadLedger, saveLedger, addTransaction, addWish, budget, nickname, accounts, wishes, transactions, money, resetLedger, findAccountCategory, type Account, type WishDetails } from './ledger';
 import { defaultAccountColor } from './account-categories';
 import { showAchievementUnlockModal } from './achievement-unlock';
+import { openMonthPicker } from './month-picker';
 
 type Choice = { group: string; value: string };
 type ScreenController = {
@@ -215,8 +216,12 @@ export function useLedgerScreen(screen: number): ScreenController {
     if (action.startsWith('close:')) { budgetOpen.value = false; return; }
     if (action == 'export') { exportData(); return; }
     if (action == 'copy') { uni.setClipboardData({ data: screen == 22 ? '88291034' : '拾账记 · 已连续记账 100 天' }); return; }
-    if (action == 'date' || action == 'month') {
-      uni.showActionSheet({ itemList: action == 'date' ? ['今天', '昨天', '自定义日期'] : ['2026年11月', '2026年10月', '2026年9月'], success: (res) => { choose('date', res.tapIndex == 0 ? '2026-11-29' : '2026-11-28'); notify('时间范围已更新'); } }); return;
+    if (action == 'month') {
+      openMonthPicker();
+      return;
+    }
+    if (action == 'date') {
+      uni.showActionSheet({ itemList: ['今天', '昨天', '自定义日期'], success: (res) => { choose('date', res.tapIndex == 0 ? '2026-11-29' : '2026-11-28'); notify('时间范围已更新'); } }); return;
     }
     if (action == 'delete' && screen == 4) {
       confirm('清除本地账本？', '账单、账户和心愿等账本数据将被清除，无法恢复。', () => {

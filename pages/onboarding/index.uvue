@@ -47,6 +47,7 @@ import { computed, ref } from 'vue';
 import { screenPaths } from '@/services/routes';
 import { useResponsiveLayout } from '@/services/responsive-layout';
 import { usePageResize } from '@/services/page-resize';
+import { themeRootClass } from '@/services/theme';
 
 type GuideSlide = { image: string; title: string; detail: string };
 
@@ -63,8 +64,13 @@ const retry = ref(false);
 const safePadding = ref<UTSJSONObject>({});
 const { isExpanded, isWide } = useResponsiveLayout();
 const onboardingClass = computed((): string => {
-  if (isWide.value) return 'onboarding onboarding-expanded onboarding-wide';
-  return isExpanded.value ? 'onboarding onboarding-expanded' : 'onboarding';
+  let cls = isWide.value
+    ? 'onboarding onboarding-expanded onboarding-wide'
+    : isExpanded.value
+      ? 'onboarding onboarding-expanded'
+      : 'onboarding';
+  if (themeRootClass.value.length > 0) cls += ' ' + themeRootClass.value;
+  return cls;
 });
 
 try {
@@ -77,28 +83,6 @@ function updateSafePadding() {
     paddingTop: Math.max(info.statusBarHeight, info.safeAreaInsets.top) + 'px',
     paddingBottom: Math.max(uni.rpx2px(40), info.safeAreaInsets.bottom + uni.rpx2px(24)) + 'px'
   };
-}
-
-onReady(() => {
-  if (completed.value) {
-    openHome();
-    return;
-  }
-  updateSafePadding();
-});
-
-usePageResize(updateSafePadding);
-
-function changeSlide(event: UniSwiperChangeEvent) {
-  current.value = event.detail.current;
-}
-
-function advance() {
-  if (current.value < slides.length - 1) {
-    current.value += 1;
-  } else {
-    openHome();
-  }
 }
 
 function openHome() {
@@ -122,6 +106,31 @@ function openHome() {
     }
   });
 }
+
+onReady(() => {
+  if (completed.value) {
+    openHome();
+    return;
+  }
+  updateSafePadding();
+});
+
+usePageResize(() => {
+  updateSafePadding();
+});
+
+function changeSlide(event: UniSwiperChangeEvent) {
+  current.value = event.detail.current;
+}
+
+function advance() {
+  if (current.value < slides.length - 1) {
+    current.value += 1;
+  } else {
+    openHome();
+  }
+}
+
 registerPageResize();
 </script>
 

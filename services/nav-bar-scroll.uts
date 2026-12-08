@@ -1,5 +1,6 @@
 import { computed, onMounted, onUnmounted, ref, type ComputedRef } from 'vue';
 import { scroller } from '@/.cool/scroller';
+import { isDark, themeState } from '@/services/theme';
 
 export function useNavBarBackground(): ComputedRef<string> {
   const opacity = ref(0);
@@ -15,5 +16,11 @@ export function useNavBarBackground(): ComputedRef<string> {
     unsubscribe?.();
   });
 
-  return computed((): string => 'rgba(255,255,255,' + opacity.value.toString() + ')');
+  return computed((): string => {
+    const alpha = themeState.softShadows ? opacity.value * 0.92 : opacity.value;
+    if (isDark.value) {
+      return 'rgba(17,22,21,' + alpha.toString() + ')';
+    }
+    return 'rgba(255,255,255,' + alpha.toString() + ')';
+  });
 }

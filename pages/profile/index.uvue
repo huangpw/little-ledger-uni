@@ -23,7 +23,7 @@
   </page-shell>
   <daily-record-reminder :blocked="bookPickerOpen" />
   <tab-bar v-if="!bookPickerOpen" active="profile" :hidden="tabbarHidden" />
-  <view v-if="bookPickerOpen" class="profile-book-layer">
+  <view v-if="bookPickerOpen" :class="themeRootClass.length > 0 ? 'profile-book-layer ' + themeRootClass : 'profile-book-layer'">
     <view class="profile-book-mask" :class="bookPickerClosing ? 'profile-book-mask-closing' : ''"
       @tap.stop="closeBookPicker" @touchmove.stop.prevent />
     <view class="profile-book-sheet" role="dialog" aria-modal="true" aria-label="选择账本"
@@ -78,6 +78,7 @@ import WishCard from './components/wish-card.uvue';
 import { openScreen } from '@/services/screen';
 import { useTabbarScroll } from '@/services/tabbar-scroll';
 import { usePageResize } from '@/services/page-resize';
+import { themeRootClass } from '@/services/theme';
 
 const { hidden: tabbarHidden } = useTabbarScroll();
 
@@ -110,21 +111,6 @@ try {
   selectedBook.value = books.find((book: BookOption): boolean => book.id == stored) ?? books[0];
 } catch (_) {}
 
-// #ifdef APP-ANDROID
-onBackPress((): boolean => {
-  if (!bookPickerOpen.value) return false;
-  closeBookPicker();
-  return true;
-});
-// #endif
-
-onUnmounted(() => {
-  const timer = bookSheetCloseTimer;
-  if (timer != null) clearTimeout(timer);
-});
-
-usePageResize(updateBookSheetLayout);
-
 function updateBookSheetLayout() {
   if (!bookPickerOpen.value) return;
   const info = uni.getWindowInfo();
@@ -150,6 +136,29 @@ function closeBookPicker() {
     bookSheetCloseTimer = null;
   }, bookSheetAnimationMs);
 }
+
+function cancelBookPickerDrag() {
+  if (!bookSheetDragging.value) return;
+  bookSheetDragging.value = false;
+  bookSheetOffset.value = 0;
+}
+
+// #ifdef APP-ANDROID
+onBackPress((_: OnBackPressOptions): boolean => {
+  if (!bookPickerOpen.value) return false;
+  closeBookPicker();
+  return true;
+});
+// #endif
+
+onUnmounted(() => {
+  const timer = bookSheetCloseTimer;
+  if (timer != null) clearTimeout(timer);
+});
+
+usePageResize(() => {
+  updateBookSheetLayout();
+});
 
 function startBookPickerDrag(event: UniTouchEvent) {
   if (bookPickerClosing.value) return;
@@ -178,12 +187,6 @@ function endBookPickerDrag() {
   if (!bookSheetDragging.value) return;
   if (bookSheetOffset.value >= uni.rpx2px(100)) closeBookPicker();
   else cancelBookPickerDrag();
-}
-
-function cancelBookPickerDrag() {
-  if (!bookSheetDragging.value) return;
-  bookSheetDragging.value = false;
-  bookSheetOffset.value = 0;
 }
 
 function selectBook(book: BookOption) {

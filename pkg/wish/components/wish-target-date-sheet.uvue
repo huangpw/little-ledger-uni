@@ -1,5 +1,5 @@
 <template>
-  <view v-if="modelValue || popupVisible" class="target-date-layer">
+  <view v-if="modelValue || popupVisible" :class="themeRootClass.length > 0 ? 'target-date-layer ' + themeRootClass : 'target-date-layer'">
     <cl-popup ref="popup" :model-value="modelValue" direction="bottom" :size="sheetHeight"
       :show-header="false" :enable-portal="false"
       @open="popupVisible = true" @opened="onPopupOpened" @close="setOpen(false)" @closed="popupVisible = false">
@@ -84,6 +84,7 @@ import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import NavAction from '@/components/nav-action.uvue';
 import { usePageResize } from '@/services/page-resize';
+import { themeRootClass } from '@/services/theme';
 
 type CalendarDay = { date: string; label: string; available: boolean };
 
@@ -105,6 +106,19 @@ const chooseMonth = ref(false);
 const draftDate = ref('');
 const visibleMonth = ref(0);
 const sheetHeight = ref(0);
+function monthIndex(date: string): number {
+  return parseInt(date.slice(0, 4)) * 12 + parseInt(date.slice(5, 7)) - 1;
+}
+
+function updateSheetHeight() {
+  if (!props.modelValue && !popupVisible.value) return;
+  const info = uni.getWindowInfo();
+  const windowHeight = info.windowHeight > 0 ? info.windowHeight : info.screenHeight;
+  const topInset = Math.max(info.statusBarHeight, info.safeAreaInsets.top);
+  const availableHeight = Math.max(1, windowHeight - topInset - rpx2px(24));
+  sheetHeight.value = Math.min(rpx2px(786) + info.safeAreaInsets.bottom, availableHeight);
+}
+
 const firstMonth = computed((): number => monthIndex(props.minDate));
 const lastYear = computed((): number => Math.max(2050, Math.floor(firstMonth.value / 12)));
 const lastMonth = computed((): number => lastYear.value * 12 + 11);
@@ -147,20 +161,9 @@ watch((): boolean => props.modelValue, (open: boolean) => {
   updateSheetHeight();
 }, { immediate: true });
 
-function updateSheetHeight() {
-  if (!props.modelValue && !popupVisible.value) return;
-  const info = uni.getWindowInfo();
-  const windowHeight = info.windowHeight > 0 ? info.windowHeight : info.screenHeight;
-  const topInset = Math.max(info.statusBarHeight, info.safeAreaInsets.top);
-  const availableHeight = Math.max(1, windowHeight - topInset - rpx2px(24));
-  sheetHeight.value = Math.min(rpx2px(786) + info.safeAreaInsets.bottom, availableHeight);
-}
-
-usePageResize(updateSheetHeight);
-
-function monthIndex(date: string): number {
-  return parseInt(date.slice(0, 4)) * 12 + parseInt(date.slice(5, 7)) - 1;
-}
+usePageResize(() => {
+  updateSheetHeight();
+});
 
 function formatDate(date: string): string {
   if (date.length == 0) return '';
@@ -200,6 +203,7 @@ function confirmDate() {
   emit('confirm', draftDate.value);
   setOpen(false);
 }
+defineOptions({ styleIsolation: 'app' });
 </script>
 
 <style>

@@ -90,6 +90,7 @@ watch((): boolean => props.blocked, (blocked: boolean) => {
   if (blocked) dismiss();
   else showReminder();
 });
+defineOptions({ styleIsolation: 'app' });
 </script>
 
 <style>

@@ -2,31 +2,92 @@
   <view class="transaction-groups">
     <view v-if="groups.length == 0" class="empty-state">
       <image src="/static/design/illustration-24.png" class="empty-image" mode="aspectFit"></image>
-      <text class="empty-title">还没有匹配的账单</text>
-      <text class="muted">试试其他关键词，或记下第一笔收支</text>
+      <text class="empty-title" :style="{ color: textPrimary }">还没有匹配的账单</text>
+      <text class="muted" :style="{ color: textSecondary }">试试其他关键词，或记下第一笔收支</text>
     </view>
-    <view v-for="group in groups" :key="group.date" class="day-group">
+    <view v-for="group in groups" :key="group.date" class="day-group" :style="{ marginBottom: themeState.compactLedger ? '16rpx' : '24rpx' }">
       <view class="day-heading">
-        <view class="row"><text class="day-date">{{ dateLabel(group.date) }}</text><text v-if="!expenseHistory" class="day-badge">{{ dayLabel(group.date) }}</text></view>
-        <text class="day-summary">{{ '出 ¥' + formatAmount(group.expense) + (expenseHistory ? '' : '　入 ¥' + formatAmount(group.income)) }}</text>
+        <view class="row">
+          <text class="day-date" :style="{ color: textPrimary }">{{ dateLabel(group.date) }}</text>
+          <text v-if="!expenseHistory" class="day-badge" :style="{ color: textSecondary }">{{ dayLabel(group.date) }}</text>
+        </view>
+        <text class="day-summary" :style="{ color: textSecondary, fontFamily: amountFontFamily }">{{ '出 ¥' + formatAmount(group.expense) + (expenseHistory ? '' : '　入 ¥' + formatAmount(group.income)) }}</text>
       </view>
-      <view class="day-card">
-        <view v-for="(tx, index) in group.items" :key="tx.id" :class="index > 0 ? 'transaction-border' : 'transaction'" @tap="emit('open', tx.id)">
-          <view class="category-icon" :style="{ 'background-color': tx.kind == 'income' ? '#dcf8e8' : '#f7ecec' }"><text class="glyph" :style="{ color: tx.kind == 'income' ? '#006a42' : '#a82f34' }">{{ iconFor(tx.category) }}</text></view>
-          <view class="transaction-copy">
-            <view class="row"><text :class="expenseHistory ? 'history-title' : 'txn-title'">{{ titleFor(tx) }}</text><text v-if="!expenseHistory" class="category-label">{{ tx.category }}</text></view>
-            <text class="txn-meta">{{ metaFor(tx) }}</text>
+      <view class="day-card" :style="{ backgroundColor: cardBg, borderRadius: cardRadius, borderTopLeftRadius: cardRadius, borderTopRightRadius: cardRadius, borderBottomRightRadius: cardRadius, borderBottomLeftRadius: cardRadius, boxShadow: cardShadow }">
+        <view
+          v-for="(tx, index) in group.items"
+          :key="tx.id"
+          :class="index > 0 ? 'transaction-border' : 'transaction'"
+          :style="rowStyle(index > 0)"
+          @tap="emit('open', tx.id)"
+        >
+          <view
+            class="category-icon"
+            :style="{
+              backgroundColor: tx.kind == 'income' ? incomeBgColor : expenseBgColor,
+              width: themeState.compactLedger ? '60rpx' : '76rpx',
+              height: themeState.compactLedger ? '60rpx' : '76rpx',
+              borderRadius: controlRadius,
+              borderTopLeftRadius: controlRadius,
+              borderTopRightRadius: controlRadius,
+              borderBottomRightRadius: controlRadius,
+              borderBottomLeftRadius: controlRadius
+            }"
+          >
+            <text
+              class="glyph"
+              :style="{
+                color: tx.kind == 'income' ? incomeColor : expenseColor,
+                fontSize: themeState.compactLedger ? '32rpx' : '38rpx'
+              }"
+            >{{ iconFor(tx.category) }}</text>
           </view>
-          <text class="txn-amount" :style="{ color: tx.kind == 'income' ? '#006a42' : '#a82f34' }">{{ (tx.kind == 'income' ? '+' : tx.kind == 'transfer' ? '' : '−') + '¥' + formatAmount(tx.amount) }}</text>
+          <view class="transaction-copy">
+            <view class="row">
+              <text :class="expenseHistory ? 'history-title' : 'txn-title'" :style="{ color: textPrimary }">{{ titleFor(tx) }}</text>
+              <text v-if="!expenseHistory" class="category-label" :style="{ color: textSecondary, backgroundColor: subtleBg }">{{ tx.category }}</text>
+            </view>
+            <text class="txn-meta" :style="{ color: textSecondary }">{{ metaFor(tx) }}</text>
+          </view>
+          <text
+            class="txn-amount"
+            :style="{
+              color: tx.kind == 'income' ? incomeColor : tx.kind == 'transfer' ? textPrimary : expenseColor,
+              fontFamily: amountFontFamily
+            }"
+          >{{ (tx.kind == 'income' ? '+' : tx.kind == 'transfer' ? '' : '−') + '¥' + formatAmount(tx.amount) }}</text>
         </view>
       </view>
     </view>
-    <view class="list-end"><text class="end-icon"></text><text class="muted">{{ '已展示 ' + filtered.length + ' 笔账单' }}</text></view>
+    <view class="list-end">
+      <text class="end-icon" :style="{ color: accentPrimary }"></text>
+      <text class="muted" :style="{ color: textSecondary }">{{ '已展示 ' + filtered.length + ' 笔账单' }}</text>
+    </view>
   </view>
 </template>
 <script setup lang="uts">
 import { computed, type PropType } from 'vue';
 import { transactions, money, type Transaction } from '@/services/ledger';
+import {
+  accentPrimary,
+  amountFontFamily,
+  cardBg,
+  cardRadius,
+  cardShadow,
+  controlRadius,
+  dividerColor,
+  expenseBgColor,
+  expenseColor,
+  incomeBgColor,
+  incomeColor,
+  subtleBg,
+  textPrimary,
+  textSecondary,
+  themeState
+} from '@/services/theme';
+
+defineOptions({ styleIsolation: 'app' });
+
 const props = defineProps({
   filter: { type: String, default: '全部' },
   query: { type: String, default: '' },
@@ -56,6 +117,20 @@ const groups = computed((): DayGroup[] => {
   });
   return result.sort((a: DayGroup, b: DayGroup): number => a.date == b.date ? 0 : a.date < b.date ? 1 : -1);
 });
+
+function rowStyle(hasBorder: boolean): UTSJSONObject {
+  const style: UTSJSONObject = {
+    paddingTop: themeState.compactLedger ? '14rpx' : '24rpx',
+    paddingBottom: themeState.compactLedger ? '14rpx' : '24rpx',
+    paddingLeft: themeState.compactLedger ? '18rpx' : '24rpx',
+    paddingRight: themeState.compactLedger ? '18rpx' : '24rpx'
+  };
+  if (hasBorder) {
+    style['borderTopColor'] = dividerColor.value;
+  }
+  return style;
+}
+
 function formatAmount(value: number): string { return props.maskAmounts ? '••••' : money(value); }
 function dateLabel(value: string): string {
   const day = parseInt(value.slice(5, 7)).toString() + '月' + parseInt(value.slice(8, 10)).toString() + '日';

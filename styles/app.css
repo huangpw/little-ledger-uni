@@ -2167,7 +2167,7 @@ uni-page-body {
 	width: 100%;
 	min-height: 1624rpx;
 	background-color: rgb(248, 249, 251);
-	padding: 24rpx;
+	padding: 10rpx 24rpx 24rpx;
 }
 
 .tab-content {
@@ -2178,7 +2178,7 @@ uni-page-body {
 	position: relative;
 	width: 100%;
 	min-height: 1624rpx;
-	padding: 24rpx 24rpx 216rpx;
+	padding: 10rpx 24rpx 216rpx;
 	background-color: rgb(248, 249, 251);
 }
 
@@ -2201,7 +2201,7 @@ uni-page-body {
 	position: relative;
 	width: 100%;
 	background-color: rgb(248, 249, 251);
-	padding: 24rpx;
+	padding: 10rpx 24rpx 24rpx;
 }
 
 .page-contained {
@@ -2213,7 +2213,7 @@ uni-page-body {
 	width: 100%;
 	max-width: 924rpx;
 	background-color: rgb(248, 249, 251);
-	padding: 24rpx;
+	padding: 10rpx 24rpx 24rpx;
 }
 
 .ledger-panel {

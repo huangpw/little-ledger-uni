@@ -1,24 +1,25 @@
 <template>
-  <view class="family-card" @tap="openFamily">
+  <view class="family-card" :style="cardStyle" @tap="openFamily">
     <view class="family-card-heading" role="button" aria-label="查看家庭成员和记账明细">
-      <text class="family-card-title">家庭成员</text>
+      <text class="family-card-title" :style="{ color: textPrimary }">家庭成员</text>
       <view class="family-card-link">
-        <text class="family-card-link-label">更多</text>
-        <text class="family-card-arrow" aria-hidden="true"></text>
+        <text class="family-card-link-label" :style="{ color: textSecondary }">更多</text>
+        <text class="family-card-arrow" :style="{ color: isDark ? '#ffffff' : textSecondary }" aria-hidden="true"></text>
       </view>
     </view>
-    <view class="family-card-strip">
+    <view class="family-card-strip" :style="{ backgroundColor: subtleBg, borderRadius: controlRadius, borderTopLeftRadius: controlRadius, borderTopRightRadius: controlRadius, borderBottomRightRadius: controlRadius, borderBottomLeftRadius: controlRadius }">
       <view class="family-card-people">
         <view v-for="(member, index) in previewMembers" :key="member.id" class="family-card-avatar"
-          :class="index > 0 ? 'family-card-avatar-overlap' : ''" aria-hidden="true">
+          :class="index > 0 ? 'family-card-avatar-overlap' : ''"
+          :style="{ backgroundColor: accentSoftBg, borderColor: cardBg }" aria-hidden="true">
           <image v-if="member.avatar.length > 0" class="family-card-photo" :src="member.avatar" mode="aspectFill" />
-          <text v-else class="family-card-initial">{{ member.name.slice(0, 1) }}</text>
+          <text v-else class="family-card-initial" :style="{ color: accentPrimary }">{{ member.name.slice(0, 1) }}</text>
         </view>
-        <text class="family-card-count">{{ familyMembers.length.toString() + '位家人' }}</text>
+        <text class="family-card-count" :style="{ color: textPrimary }">{{ familyMembers.length.toString() + '位家人' }}</text>
       </view>
-      <view class="family-card-invite" role="button" @tap.stop="inviteFamily">
-        <text class="family-card-invite-icon" aria-hidden="true"></text>
-        <text class="family-card-invite-label">邀请家人</text>
+      <view class="family-card-invite" :style="{ backgroundColor: isDark ? '#2b3834' : '#ffffff' }" role="button" @tap.stop="handleInviteFamily">
+        <text class="family-card-invite-icon" :style="{ color: accentPrimary }" aria-hidden="true"></text>
+        <text class="family-card-invite-label" :style="{ color: accentPrimary }">邀请家人</text>
       </view>
     </view>
   </view>
@@ -28,12 +29,43 @@
 import { computed } from 'vue';
 import { familyMembers, inviteFamily, loadFamilyMembers, type FamilyMember } from '@/services/family-members';
 import { openScreen } from '@/services/screen';
+import {
+  accentPrimary,
+  accentSoftBg,
+  cardBg,
+  cardRadius,
+  cardShadow,
+  controlRadius,
+  isDark,
+  subtleBg,
+  textPrimary,
+  textSecondary
+} from '@/services/theme';
+
+defineOptions({ styleIsolation: 'app' });
 
 loadFamilyMembers();
 const previewMembers = computed((): FamilyMember[] => familyMembers.value.slice(0, 3));
 
+const cardStyle = computed((): UTSJSONObject => {
+  const r = cardRadius.value;
+  return {
+    backgroundColor: cardBg.value,
+    borderRadius: r,
+    borderTopLeftRadius: r,
+    borderTopRightRadius: r,
+    borderBottomRightRadius: r,
+    borderBottomLeftRadius: r,
+    boxShadow: cardShadow.value
+  };
+});
+
 function openFamily() {
   openScreen(46);
+}
+
+function handleInviteFamily() {
+  inviteFamily();
 }
 </script>
 

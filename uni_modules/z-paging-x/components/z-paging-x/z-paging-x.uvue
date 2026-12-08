@@ -19,7 +19,7 @@ by ZXLee
     <slot name="top" />
     <!-- 因使用component :is的时候设置的list-view在web端无法正常渲染，且不支持微信小程序，因此目前只能先写死list-view和scroll-view节点，通过v-if切换 -->
     <!-- 聊天记录模式下列表通过transform倒置(chatRecordRotateStyle)，此时数组第0项显示在底部，滚动到物理底部(视觉顶部)加载更多历史消息 -->
-    <list-view v-if="listIs === 'list-view'" ref="zpxList" class="zpx-list-view zpx-flex1" :style="[chatRecordRotateStyle]"
+    <list-view v-if="listIs === 'list-view'" ref="zpxList" class="zpx-list-view zpx-flex1" :style="[chatRecordRotateStyle, { backgroundColor: refresherBackground }]"
     <!-- #ifdef APP -->
     :associative-container="associativeContainer"
     <!-- #endif -->
@@ -84,7 +84,7 @@ by ZXLee
       </list-item>
       <!-- #endif -->
     </list-view>
-    <scroll-view v-else ref="zpxList" class="zpx-list-view zpx-flex1" :style="[chatRecordRotateStyle]"
+    <scroll-view v-else ref="zpxList" class="zpx-list-view zpx-flex1" :style="[chatRecordRotateStyle, { backgroundColor: refresherBackground }]"
     <!-- #ifdef APP -->
     :associative-container="associativeContainer"
     <!-- #endif -->

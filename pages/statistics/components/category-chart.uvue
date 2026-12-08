@@ -13,7 +13,7 @@
         <image class="stats-img-full-sq" src="/static/design/vector-61f05078404d.png"
           mode="scaleToFill"></image>
         <view class="statistics-overlay"><text class="text-sm-muted-ctr">总支出</text>
-          <text class="stats-num">¥4,819.50</text>
+          <text class="stats-num">{{ statsViewData.expenseTotal }}</text>
         </view>
       </view>
       <view class="ledger-grid-full">
@@ -60,6 +60,7 @@
 
 <script setup lang="uts">
 import { openScreen } from '@/services/screen';
+import { statsViewData } from '@/services/stats-period';
 
 function openCategories() {
   openScreen(13);

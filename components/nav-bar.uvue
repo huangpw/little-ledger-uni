@@ -1,22 +1,22 @@
 <template>
-  <view class="nav-host">
-    <view v-if="fixed && placeholder" class="nav-space" :style="{ height: totalHeight + 'rpx' }"></view>
-    <view :class="fixed ? 'nav-fixed' : 'nav'" :style="{ paddingTop: topInset + 'rpx', backgroundColor }">
+  <view class="nav-host" :style="{ backgroundColor: surfaceBg }">
+    <view v-if="fixed && placeholder" class="nav-space" :style="{ height: totalHeight + 'rpx', backgroundColor: surfaceBg }"></view>
+    <view :class="fixed ? 'nav-fixed' : 'nav'" :style="{ paddingTop: topInset + 'rpx', paddingBottom: bottomInset + 'rpx', backgroundColor: navBarBg }">
       <view class="nav-row" :style="{ height: contentHeight + 'rpx' }">
         <slot name="left">
           <view v-if="showBack" class="ledger-navbar-back" :style="{ height: contentHeight + 'rpx' }" @tap.stop="onBack">
-            <text class="ledger-navbar-icon">{{ backIcon }}</text>
+            <text class="ledger-navbar-icon" :style="{ color: isDark ? '#ffffff' : textPrimary }">{{ backIcon }}</text>
           </view>
           <image v-if="showLogo" class="ledger-navbar-logo" src="/static/design/app-logo.png" mode="aspectFit"></image>
         </slot>
         <view class="nav-copy">
-          <slot><text class="navbar-title">{{ title }}</text></slot>
+          <slot><text class="navbar-title" :style="{ color: isDark ? '#ffffff' : textPrimary }">{{ title }}</text></slot>
         </view>
-        <view class="navbar-right">
+        <view class="navbar-right" :style="{ height: contentHeight + 'rpx' }">
           <slot name="right">
             <nav-action v-if="showSearch" icon="" label="搜索" :compact="showScan" @press="emit('search')" />
             <nav-action v-if="showScan" label="扫码" compact @press="scanCode">
-              <cl-icon name="qr-scan-2-line" :size="scanIconSize" color="#3d4a41" aria-hidden="true" />
+              <cl-icon name="qr-scan-2-line" :size="scanIconSize" :color="isDark ? '#ffffff' : '#3d4a41'" aria-hidden="true" />
             </nav-action>
             <nav-action v-if="showSettings" icon="" label="设置" background-color="#edeef0" @press="emit('settings')" />
             <nav-action v-if="avatar.length > 0" :src="avatar" label="头像" @press="onAvatar" />
@@ -39,6 +39,7 @@ import { useNavBarBackground } from '@/services/nav-bar-scroll';
 import { screenPaths } from '@/services/routes';
 import { goBack, openScreen } from '@/services/screen';
 import { usePageResize } from '@/services/page-resize';
+import { isDark, surfaceBg, textPrimary } from '@/services/theme';
 
 const props = defineProps({
   title: { type: String, default: '' },
@@ -57,15 +58,20 @@ const props = defineProps({
 });
 const emit = defineEmits(['back', 'search', 'settings', 'avatar']);
 const scanIconSize = rpx2px(38);
-const backgroundColor = useNavBarBackground();
+const scrollBg = useNavBarBackground();
+const navBarBg = computed((): string => (scrollBg.value.endsWith(',0)') ? surfaceBg.value : scrollBg.value));
 const windowInfo = ref(uni.getWindowInfo());
 const windowWidth = computed((): number =>
   windowInfo.value.windowWidth > 0 ? windowInfo.value.windowWidth : windowInfo.value.screenWidth
 );
-const topInset = computed((): number => props.safeAreaTop
-  ? safeInsetRpx(windowInfo.value.statusBarHeight, windowWidth.value)
-  : 0
-);
+const bottomInset = 12;
+const topInset = computed((): number => {
+  if (!props.safeAreaTop) return bottomInset;
+  const rawTop = safeInsetRpx(windowInfo.value.statusBarHeight, windowWidth.value);
+  // 刘海屏 / 灵动岛状态栏底部自带留白，收紧 16rpx 使图标上方留白与底部 bottomInset (12rpx) 视觉一致
+  const trim = windowInfo.value.statusBarHeight >= 30 ? 16 : 6;
+  return Math.max(bottomInset, rawTop - trim);
+});
 
 // #ifdef MP-WEIXIN
 function measureCapsuleLayout(width: number) {
@@ -102,7 +108,7 @@ const contentHeight = computed((): number => {
   // #endif
   return height;
 });
-const totalHeight = computed((): number => contentHeight.value + topInset.value);
+const totalHeight = computed((): number => contentHeight.value + topInset.value + bottomInset);
 
 function onBack() {
   emit('back');
@@ -117,7 +123,7 @@ function scanCode() {
       uni.showModal({ title: '扫码结果', content: result.result, showCancel: false, confirmText: '关闭' });
     },
     fail: error => {
-      const message = error.errMsg.toLowerCase();
+      const message = `${error}`.toLowerCase();
       if (message.includes('cancel') || message.includes('取消')) return;
       uni.showToast({ title: '扫码失败，请重试', icon: 'none' });
     }
@@ -149,19 +155,19 @@ function onAvatar() {
 
 .nav-fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
 
-.nav-row { flex-direction: row; align-items: center; padding: 0 24rpx; }
+.nav-row { display: flex; flex-direction: row; align-items: center; padding: 0 24rpx; }
 
-.ledger-navbar-back { width: 76rpx; align-items: center; justify-content: center; flex-shrink: 0; margin-left: -16rpx; }
+.ledger-navbar-back { display: flex; flex-direction: row; width: 76rpx; align-items: center; justify-content: center; flex-shrink: 0; margin-left: -16rpx; }
 
-.ledger-navbar-icon { font-family: LedgerSymbols; font-size: 46rpx; line-height: 54rpx; color: #3d4a41; }
+.ledger-navbar-icon { font-family: LedgerSymbols; font-size: 46rpx; line-height: 54rpx; text-align: center; color: #3d4a41; }
 
 .ledger-navbar-logo { width: 54rpx; height: 54rpx; margin-right: 16rpx; flex-shrink: 0; }
 
-.nav-copy { flex: 1; min-width: 0; justify-content: center; }
+.nav-copy { display: flex; flex: 1; min-width: 0; height: 100%; flex-direction: row; align-items: center; }
 
-.navbar-title { font-size: 30rpx; line-height: 42rpx; font-weight: 600; color: #191c1e; lines: 1; text-overflow: ellipsis; }
+.navbar-title { font-size: 30rpx; line-height: 40rpx; font-weight: 600; color: #191c1e; lines: 1; text-overflow: ellipsis; }
 
-.navbar-right { flex-direction: row; align-items: center; flex-shrink: 0; }
+.navbar-right { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; flex-shrink: 0; }
 
 /* #ifdef MP-WEIXIN */
 .navbar-title { display: block; overflow: hidden; white-space: nowrap; }

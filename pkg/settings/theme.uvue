@@ -1,17 +1,19 @@
 <template>
   <page-shell>
-    <view class="screen">
+    <view class="screen" :style="{ backgroundColor: surfaceBg }">
       <nav-bar title="主题设置" :show-logo="true" show-back :auto-back="false" @back="goBack"
         avatar="/static/design/asset-c443370500d6.jpg" />
 
-      <view class="page-content-pad">
-        <view class="theme-section">
-          <text class="text-sub-strong">外观模式</text>
+      <view class="page-content-pad" :style="{ backgroundColor: surfaceBg }">
+        <!-- 外观模式 -->
+        <view class="theme-section" :style="sectionStyle">
+          <text class="text-sub-strong" :style="{ color: textPrimary }">外观模式</text>
           <view class="theme-modes" data-design-id="appearance-modes" role="radiogroup" aria-label="外观模式">
             <view v-for="mode in modes" :key="mode.value" class="theme-mode"
-              :style="optionStyle(appearance == mode.value)" role="radio" :aria-checked="appearance == mode.value"
-              @tap.stop="selectChoice('appearance-modes', mode.value)">
-              <view class="theme-mode-preview" :style="{ backgroundColor: mode.surface, borderColor: mode.border }">
+              :style="optionStyle(themeState.appearance == mode.value)" role="radio"
+              :aria-checked="themeState.appearance == mode.value"
+              @tap.stop="onSelectAppearance(mode.value)">
+              <view class="theme-mode-preview" :style="{ backgroundColor: mode.surface, borderColor: mode.border, borderRadius: isSharp ? '4rpx' : '12rpx', borderTopLeftRadius: isSharp ? '4rpx' : '12rpx', borderTopRightRadius: isSharp ? '4rpx' : '12rpx', borderBottomRightRadius: isSharp ? '4rpx' : '12rpx', borderBottomLeftRadius: isSharp ? '4rpx' : '12rpx' }">
                 <view class="theme-preview-header" :style="{ backgroundColor: mode.bar }"></view>
                 <view class="theme-preview-sheet" :style="{ backgroundColor: mode.card }">
                   <view class="theme-preview-line" :style="{ backgroundColor: mode.bar }"></view>
@@ -20,118 +22,127 @@
                 <view class="theme-preview-footer" :style="{ backgroundColor: mode.highlight }"></view>
               </view>
               <view class="theme-mode-label">
-                <text class="theme-mode-name">{{ mode.label }}</text>
-                <text v-if="appearance == mode.value" class="theme-check" aria-hidden="true"></text>
+                <text class="theme-mode-name" :style="{ color: textPrimary }">{{ mode.label }}</text>
+                <text v-if="themeState.appearance == mode.value" class="theme-check" :style="{ color: accentPrimary }" aria-hidden="true"></text>
               </view>
             </view>
           </view>
-          <view class="theme-auto-row">
+          <view class="theme-auto-row" :style="{ borderTopColor: dividerColor }">
             <view class="theme-setting-copy">
-              <text class="theme-setting-title">自动切换外观</text>
-              <text class="theme-description">随手机系统的浅色和深色设置切换</text>
+              <text class="theme-setting-title" :style="{ color: textPrimary }">自动切换外观</text>
+              <text class="theme-description" :style="{ color: textSecondary }">随手机系统的浅色和深色设置切换</text>
             </view>
-            <app-switch v-model="autoAppearance" :active-color="accent.ink" />
+            <app-switch :model-value="themeState.autoAppearance" :active-color="accentPrimary" @update:modelValue="onToggleAutoAppearance" />
           </view>
         </view>
 
-        <view class="theme-section">
+        <!-- 品牌强调色 -->
+        <view class="theme-section" :style="sectionStyle">
           <view class="theme-heading">
-            <text class="text-sub-strong">品牌强调色</text>
+            <text class="text-sub-strong" :style="{ color: textPrimary }">品牌强调色</text>
             <view class="theme-accent-name">
-              <view class="theme-color-dot" :style="{ backgroundColor: accent.color }" data-design-id="accent-indicator-dot"></view>
-              <text class="theme-description" data-design-id="accent-name-label">{{ accent.name }}</text>
+              <view class="theme-color-dot" :style="{ backgroundColor: accentPalette.color }" data-design-id="accent-indicator-dot"></view>
+              <text class="theme-description" :style="{ color: textSecondary }" data-design-id="accent-name-label">{{ accentPalette.name }}</text>
             </view>
           </view>
           <view class="theme-palette" data-design-id="color-palette-group" role="radiogroup" aria-label="品牌强调色">
-            <view v-for="color in palette" :key="color.value" class="theme-swatch"
-              :style="{ borderColor: accent.value == color.value ? color.ink : 'transparent' }"
-              role="radio" :aria-label="color.name" :aria-checked="accent.value == color.value"
-              @tap.stop="selectChoice('color-palette-group', color.value)">
+            <view v-for="color in ACCENT_PALETTES" :key="color.value" class="theme-swatch"
+              :style="{ borderColor: themeState.accent == color.value ? color.ink : 'transparent' }"
+              role="radio" :aria-label="color.name" :aria-checked="themeState.accent == color.value"
+              @tap.stop="onSelectAccent(color.value)">
               <view class="theme-swatch-fill" :style="{ backgroundColor: color.color }">
-                <text v-if="accent.value == color.value" class="theme-swatch-check" aria-hidden="true"></text>
+                <text v-if="themeState.accent == color.value" class="theme-swatch-check" aria-hidden="true"></text>
               </view>
             </view>
           </view>
-          <view class="theme-accent-preview">
-            <text class="theme-setting-title">效果预览</text>
+          <view class="theme-accent-preview" :style="{ backgroundColor: subtleBg, borderRadius: controlRadius, borderTopLeftRadius: controlRadius, borderTopRightRadius: controlRadius, borderBottomRightRadius: controlRadius, borderBottomLeftRadius: controlRadius }">
+            <text class="theme-setting-title" :style="{ color: textPrimary }">效果预览</text>
             <view class="theme-preview-row">
-              <view class="theme-demo-button" :style="{ backgroundColor: accent.ink }"
+              <view class="theme-demo-button" :style="{ backgroundColor: accentPalette.ink, borderRadius: controlRadius, borderTopLeftRadius: controlRadius, borderTopRightRadius: controlRadius, borderBottomRightRadius: controlRadius, borderBottomLeftRadius: controlRadius }"
                 data-design-id="preview-btn" role="button" @tap.stop="openRecord">
                 <text class="theme-demo-plus" aria-hidden="true"></text>
                 <text class="theme-demo-label">记一笔</text>
               </view>
-              <view class="theme-demo-balance">
-                <text class="theme-preview-badge" :style="{ color: accent.ink }" data-design-id="preview-badge">结余健康</text>
+              <view class="theme-demo-balance" :style="{ backgroundColor: cardBg, borderRadius: controlRadius, borderTopLeftRadius: controlRadius, borderTopRightRadius: controlRadius, borderBottomRightRadius: controlRadius, borderBottomLeftRadius: controlRadius }">
+                <text class="theme-preview-badge" :style="{ color: accentPrimary }" data-design-id="preview-badge">结余健康</text>
                 <view class="theme-demo-bars" aria-hidden="true">
                   <view v-for="height in previewBars" :key="height" class="theme-demo-bar"
-                    :style="{ height: height + 'rpx', backgroundColor: accent.color }"></view>
+                    :style="{ height: height + 'rpx', backgroundColor: accentPalette.color }"></view>
                 </view>
               </view>
             </view>
           </view>
         </view>
 
-        <view class="theme-section">
-          <text class="text-sub-strong">收支颜色</text>
+        <!-- 收支颜色 -->
+        <view class="theme-section" :style="sectionStyle">
+          <text class="text-sub-strong" :style="{ color: textPrimary }">收支颜色</text>
           <view class="theme-conventions" data-design-id="accounting-convention-group" role="radiogroup" aria-label="收支颜色">
             <view v-for="option in conventions" :key="option.value" class="theme-convention"
-              :style="optionStyle(convention == option.value)" role="radio" :aria-checked="convention == option.value"
-              @tap.stop="selectChoice('accounting-convention-group', option.value)">
+              :style="optionStyle(themeState.convention == option.value)" role="radio"
+              :aria-checked="themeState.convention == option.value"
+              @tap.stop="onSelectConvention(option.value)">
               <view class="theme-heading">
                 <view class="theme-setting-copy">
-                  <text class="theme-setting-title">{{ option.label }}</text>
-                  <text class="theme-description">{{ option.description }}</text>
+                  <text class="theme-setting-title" :style="{ color: textPrimary }">{{ option.label }}</text>
+                  <text class="theme-description" :style="{ color: textSecondary }">{{ option.description }}</text>
                 </view>
-                <view class="theme-radio" :style="radioStyle(convention == option.value)">
-                  <text v-if="convention == option.value" class="theme-radio-check" aria-hidden="true"></text>
+                <view class="theme-radio" :style="radioStyle(themeState.convention == option.value)">
+                  <text v-if="themeState.convention == option.value" class="theme-radio-check" aria-hidden="true"></text>
                 </view>
               </view>
               <view class="theme-examples">
-                <view class="theme-example">
-                  <text class="theme-description">工资入账</text>
-                  <text class="theme-amount" :style="{ color: option.income }">+¥5,200.00</text>
+                <view class="theme-example" :style="{ backgroundColor: subtleBg, borderRadius: controlRadius, borderTopLeftRadius: controlRadius, borderTopRightRadius: controlRadius, borderBottomRightRadius: controlRadius, borderBottomLeftRadius: controlRadius }">
+                  <text class="theme-description" :style="{ color: textSecondary }">工资入账</text>
+                  <text class="theme-amount" :style="{ color: option.income, fontFamily: amountFontFamily }">+¥5,200.00</text>
                 </view>
-                <view class="theme-example">
-                  <text class="theme-description">餐饮支出</text>
-                  <text class="theme-amount" :style="{ color: option.expense }">−¥128.50</text>
+                <view class="theme-example" :style="{ backgroundColor: subtleBg, borderRadius: controlRadius, borderTopLeftRadius: controlRadius, borderTopRightRadius: controlRadius, borderBottomRightRadius: controlRadius, borderBottomLeftRadius: controlRadius }">
+                  <text class="theme-description" :style="{ color: textSecondary }">餐饮支出</text>
+                  <text class="theme-amount" :style="{ color: option.expense, fontFamily: amountFontFamily }">−¥128.50</text>
                 </view>
               </view>
             </view>
           </view>
         </view>
 
-        <view class="theme-section">
-          <text class="text-sub-strong">界面细节</text>
+        <!-- 界面细节 -->
+        <view class="theme-section" :style="sectionStyle">
+          <text class="text-sub-strong" :style="{ color: textPrimary }">界面细节</text>
           <view class="theme-detail-row" role="button" aria-label="选择金额字体" @tap.stop="selectFont">
-            <text class="theme-setting-title">金额字体</text>
+            <text class="theme-setting-title" :style="{ color: textPrimary }">金额字体</text>
             <view class="theme-current-font">
-              <text class="theme-font-label">{{ amountFont }}</text>
-              <text class="theme-chevron" aria-hidden="true"></text>
+              <text class="theme-font-label" :style="{ color: textSecondary, fontFamily: amountFontFamily }">{{ amountFontOption.label }}</text>
+              <text class="theme-chevron" :style="{ color: textSecondary }" aria-hidden="true"></text>
             </view>
           </view>
-          <view class="theme-corner-row">
-            <text class="theme-setting-title">卡片与输入框圆角</text>
-            <view class="theme-segments" role="radiogroup" aria-label="圆角风格">
-              <view v-for="option in corners" :key="option" class="theme-segment"
-                :style="{ backgroundColor: corner == option ? '#d8e6df' : 'transparent' }"
-                role="radio" :aria-checked="corner == option" @tap.stop="selectChoice('s12-263', option)">
-                <text class="theme-segment-label" :style="{ color: corner == option ? '#006a42' : '#54615c' }">{{ option }}</text>
+          <view class="theme-corner-row" :style="{ borderTopColor: dividerColor }">
+            <text class="theme-setting-title" :style="{ color: textPrimary }">卡片与输入框圆角</text>
+            <view class="theme-segments" :style="{ backgroundColor: subtleBg, borderRadius: controlRadius, borderTopLeftRadius: controlRadius, borderTopRightRadius: controlRadius, borderBottomRightRadius: controlRadius, borderBottomLeftRadius: controlRadius }" role="radiogroup" aria-label="圆角风格">
+              <view v-for="option in cornerOptions" :key="option.value" class="theme-segment"
+                :style="{
+                  backgroundColor: themeState.corner == option.value ? accentPalette.ink : 'transparent',
+                  boxShadow: themeState.corner == option.value ? '0rpx 4rpx 12rpx rgba(0, 0, 0, 0.12)' : 'none',
+                  borderRadius: isSharp ? '4rpx' : '12rpx', borderTopLeftRadius: isSharp ? '4rpx' : '12rpx', borderTopRightRadius: isSharp ? '4rpx' : '12rpx', borderBottomRightRadius: isSharp ? '4rpx' : '12rpx', borderBottomLeftRadius: isSharp ? '4rpx' : '12rpx'
+                }"
+                role="radio" :aria-checked="themeState.corner == option.value"
+                @tap.stop="onSelectCorner(option.value)">
+                <text class="theme-segment-label" :style="{ color: themeState.corner == option.value ? '#ffffff' : textSecondary }">{{ option.label }}</text>
               </view>
             </view>
           </view>
-          <view class="theme-toggle-row">
+          <view class="theme-toggle-row" :style="{ borderTopColor: dividerColor }">
             <view class="theme-setting-copy">
-              <text class="theme-setting-title">磨砂与阴影</text>
-              <text class="theme-description">导航磨砂效果与卡片阴影</text>
+              <text class="theme-setting-title" :style="{ color: textPrimary }">磨砂与阴影</text>
+              <text class="theme-description" :style="{ color: textSecondary }">导航磨砂效果与卡片阴影</text>
             </view>
-            <app-switch v-model="softShadows" :active-color="accent.ink" />
+            <app-switch :model-value="themeState.softShadows" :active-color="accentPrimary" @update:modelValue="onToggleSoftShadows" />
           </view>
-          <view class="theme-last-row">
+          <view class="theme-last-row" :style="{ borderTopColor: dividerColor }">
             <view class="theme-setting-copy">
-              <text class="theme-setting-title">紧凑账单布局</text>
-              <text class="theme-description">一屏显示更多账单</text>
+              <text class="theme-setting-title" :style="{ color: textPrimary }">紧凑账单布局</text>
+              <text class="theme-description" :style="{ color: textSecondary }">一屏显示更多账单</text>
             </view>
-            <app-switch v-model="compactLedger" :active-color="accent.ink" />
+            <app-switch :model-value="themeState.compactLedger" :active-color="accentPrimary" @update:modelValue="onToggleCompactLedger" />
           </view>
         </view>
 
@@ -145,17 +156,54 @@
 </template>
 
 <script setup lang="uts">
-import { registerPageResize } from '@/services/page-resize';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted } from 'vue';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import AppSwitch from '@/components/app-switch.uvue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
-import { useLedgerScreen } from '@/services/screen';
+import { registerPageResize } from '@/services/page-resize';
+import { goBack as navBack, openScreen } from '@/services/screen';
+import {
+  ACCENT_PALETTES,
+  FONT_OPTIONS,
+  accentPalette,
+  accentPrimary,
+  accentSoftBg,
+  amountFontFamily,
+  amountFontOption,
+  borderColor,
+  cardBg,
+  cardRadius,
+  cardShadow,
+  controlRadius,
+  dividerColor,
+  initTheme,
+  isDark,
+  isSharp,
+  resetThemeSettings,
+  saveThemeSettings,
+  setAccent,
+  setAmountFont,
+  setAppearance,
+  setAutoAppearance,
+  setCompactLedger,
+  setConvention,
+  setCorner,
+  setSoftShadows,
+  subtleBg,
+  surfaceBg,
+  textPrimary,
+  textSecondary,
+  themeState,
+  type AccentKey,
+  type AppearanceKey,
+  type ConventionKey,
+  type CornerKey
+} from '@/services/theme';
 
 type AppearanceMode = {
-  value: string;
+  value: AppearanceKey;
   label: string;
   surface: string;
   border: string;
@@ -164,139 +212,144 @@ type AppearanceMode = {
   highlight: string;
 };
 
-type AccentColor = {
-  value: string;
-  name: string;
-  color: string;
-  ink: string;
-};
-
-type Convention = {
-  value: string;
+type ConventionItem = {
+  value: ConventionKey;
   label: string;
   description: string;
   income: string;
   expense: string;
 };
 
+type CornerItem = {
+  value: CornerKey;
+  label: string;
+};
+
+
+
 const modes: AppearanceMode[] = [
-  { value: '清爽浅色 明亮透彻', label: '浅色', surface: '#f1f6f2', border: '#e4ece6', card: '#ffffff', bar: '#a6c8b7', highlight: '#006a42' },
-  { value: '深色暗黑 夜间护眼', label: '深色', surface: '#202b28', border: '#202b28', card: '#35443f', bar: '#6c8479', highlight: '#80fab9' },
-  { value: '跟随系统 昼夜平滑', label: '跟随系统', surface: '#e7efec', border: '#e1e9e5', card: '#35443f', bar: '#88a59a', highlight: '#4d8772' }
+  { value: 'light', label: '浅色', surface: '#f1f6f2', border: '#e4ece6', card: '#ffffff', bar: '#a6c8b7', highlight: '#006a42' },
+  { value: 'dark', label: '深色', surface: '#202b28', border: '#202b28', card: '#35443f', bar: '#6c8479', highlight: '#80fab9' },
+  { value: 'system', label: '跟随系统', surface: '#e7efec', border: '#e1e9e5', card: '#35443f', bar: '#88a59a', highlight: '#4d8772' }
 ];
-const palette: AccentColor[] = [
-  { value: 'emerald', name: '翡翠青绿', color: '#059669', ink: '#006a42' },
-  { value: 'blue', name: '晴空蓝', color: '#2563eb', ink: '#1d4ed8' },
-  { value: 'amber', name: '琥珀橙', color: '#d97706', ink: '#a34c06' },
-  { value: 'violet', name: '罗兰紫', color: '#7c3aed', ink: '#6d28d9' },
-  { value: 'rose', name: '玫瑰红', color: '#e11d48', ink: '#be123c' },
-  { value: 'teal', name: '湖水青', color: '#0d9488', ink: '#0f766e' }
-];
-const conventions: Convention[] = [
+
+const conventions = computed((): ConventionItem[] => [
   {
-    value: '国际通用惯例 默认推荐 绿色代表资产流入(入账)，红色代表资金扣除(支出) 本月工资入账 +¥5,200.00 餐饮日常支出 -¥128.50',
+    value: 'international',
     label: '国际通用惯例',
     description: '绿色表示收入，红色表示支出',
-    income: '#006a42',
-    expense: '#a82f34'
+    income: isDark.value ? '#34d399' : '#006a42',
+    expense: isDark.value ? '#f87171' : '#a82f34'
   },
   {
-    value: '传统股市习惯 (红涨绿跌) 红色代表盈余与入账，绿色代表扣减与消费支出 本月工资入账 +¥5,200.00 餐饮日常支出 -¥128.50',
+    value: 'stock',
     label: '传统股市习惯',
     description: '红色表示收入，绿色表示支出',
-    income: '#a82f34',
-    expense: '#006a42'
+    income: isDark.value ? '#f87171' : '#a82f34',
+    expense: isDark.value ? '#34d399' : '#006a42'
   }
+]);
+
+const cornerOptions: CornerItem[] = [
+  { value: 'round', label: '极简圆润' },
+  { value: 'sharp', label: '硬朗干练' }
 ];
-const fonts = ['Plus Jakarta（推荐）', 'DIN Financial Condensed', 'San Francisco Pro', 'Monospace 等宽金融'];
-const corners = ['极简圆润', '硬朗干练'];
+
 const previewBars = [14, 26, 20, 34, 42];
-const { dispatch, choices } = useLedgerScreen(12);
-const autoAppearance = ref(true);
-const softShadows = ref(true);
-const compactLedger = ref(false);
 
-function selectedChoice(group: string, fallback: string): string {
-  const selected = choices.value.find(item => item.group == group);
-  return selected == null ? fallback : selected.value;
+function onToggleAutoAppearance(val: boolean) {
+  setAutoAppearance(val);
 }
 
-const appearance = computed((): string => selectedChoice('appearance-modes', modes[0].value));
-const accent = computed((): AccentColor => {
-  const selection = selectedChoice('color-palette-group', palette[0].value);
-  return palette.find(item => item.value == selection) ?? palette[0];
+function onToggleSoftShadows(val: boolean) {
+  setSoftShadows(val);
+}
+
+function onToggleCompactLedger(val: boolean) {
+  setCompactLedger(val);
+}
+
+const sectionStyle = computed((): UTSJSONObject => {
+  const r = cardRadius.value;
+  return {
+    backgroundColor: cardBg.value,
+    borderColor: borderColor.value,
+    borderRadius: r,
+    borderTopLeftRadius: r,
+    borderTopRightRadius: r,
+    borderBottomRightRadius: r,
+    borderBottomLeftRadius: r,
+    boxShadow: cardShadow.value
+  };
 });
-const convention = computed((): string => selectedChoice('accounting-convention-group', conventions[0].value));
-const amountFont = computed((): string => selectedChoice('amount-font', fonts[0]));
-const corner = computed((): string => selectedChoice('s12-263', corners[0]));
-
-function selectChoice(group: string, value: string) {
-  dispatch('choice:' + group + ':' + value, value, {});
-}
 
 function optionStyle(selected: boolean): UTSJSONObject {
+  const r = controlRadius.value;
   return {
-    backgroundColor: selected ? '#f1f8f4' : '#ffffff',
-    borderColor: selected ? '#006a42' : '#e1e7e3'
+    backgroundColor: selected ? accentSoftBg.value : cardBg.value,
+    borderColor: selected ? accentPrimary.value : borderColor.value,
+    borderRadius: r,
+    borderTopLeftRadius: r,
+    borderTopRightRadius: r,
+    borderBottomRightRadius: r,
+    borderBottomLeftRadius: r
   };
 }
 
 function radioStyle(selected: boolean): UTSJSONObject {
   return {
-    backgroundColor: selected ? '#006a42' : '#ffffff',
-    borderColor: selected ? '#006a42' : '#9eaea5'
+    backgroundColor: selected ? accentPrimary.value : cardBg.value,
+    borderColor: selected ? accentPrimary.value : textSecondary.value
   };
 }
 
+function onSelectAppearance(mode: AppearanceKey) {
+  setAppearance(mode);
+}
+
+function onSelectAccent(key: AccentKey) {
+  setAccent(key);
+}
+
+function onSelectConvention(key: ConventionKey) {
+  setConvention(key);
+}
+
+function onSelectCorner(key: CornerKey) {
+  setCorner(key);
+}
+
 function selectFont() {
+  const labels: string[] = FONT_OPTIONS.map((item): string => item.label);
   uni.showActionSheet({
-    itemList: fonts,
-    success: result => selectChoice('amount-font', fonts[result.tapIndex])
+    itemList: labels,
+    success: result => {
+      const picked = FONT_OPTIONS[result.tapIndex];
+      if (picked != null) setAmountFont(picked.value);
+    }
   });
 }
 
 function openRecord() {
-  dispatch('go:21', '记一笔', {});
+  openScreen(21);
 }
 
 function goBack() {
-  dispatch('back', '', {});
+  navBack();
 }
 
 function resetTheme() {
-  choices.value = [];
-  autoAppearance.value = true;
-  softShadows.value = true;
-  compactLedger.value = false;
+  resetThemeSettings();
+  uni.showToast({ title: '已恢复默认', icon: 'success', duration: 1200 });
 }
 
 function saveTheme() {
-  dispatch('save:settings', '应用并保存主题设置', {
-    toggle0: autoAppearance.value.toString(),
-    toggle1: softShadows.value.toString(),
-    toggle2: compactLedger.value.toString()
-  });
+  saveThemeSettings();
+  uni.showToast({ title: '已保存', icon: 'success', duration: 1200 });
 }
 
 onMounted(() => {
-  const raw = uni.getStorageSync('little-ledger.screen.12');
-  if (typeof raw != 'string' || raw.length == 0) return;
-
-  try {
-    const saved = JSON.parse(raw) as UTSJSONObject;
-    const values = saved['values'] as UTSJSONObject | null;
-    if (values != null) {
-      if (typeof values['toggle0'] == 'string') autoAppearance.value = values['toggle0'] == 'true';
-      if (typeof values['toggle1'] == 'string') softShadows.value = values['toggle1'] == 'true';
-      if (typeof values['toggle2'] == 'string') compactLedger.value = values['toggle2'] == 'true';
-    }
-    const savedChoices = saved['choices'] as UTSJSONObject[] | null;
-    savedChoices?.forEach(item => {
-      const group = item['group'];
-      const value = item['value'];
-      if (typeof group == 'string' && typeof value == 'string') selectChoice(group, value);
-    });
-  } catch (_) {}
+  initTheme();
 });
 registerPageResize();
 </script>
@@ -653,16 +706,17 @@ registerPageResize();
 
 .theme-segments {
   margin-top: 12rpx;
-  padding: 4rpx;
+  padding: 8rpx;
   border-radius: 16rpx;
   background-color: #f4f6f5;
 }
 
 .theme-segment {
   flex: 1;
-  min-height: 58rpx;
-  padding: 8rpx;
+  height: 64rpx;
+  padding: 0rpx;
   justify-content: center;
+  align-items: center;
   border-radius: 12rpx;
 }
 
@@ -671,5 +725,4 @@ registerPageResize();
   line-height: 34rpx;
   font-weight: 600;
 }
-
 </style>

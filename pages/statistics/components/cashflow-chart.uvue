@@ -22,42 +22,43 @@
         <view class="stats-decor-fog-b"></view>
         <view class="stats-stack-end">
           <view class="stats-row-space">
-            <view class="statistics-dot"></view>
-            <view class="statistics-dot-a"></view>
+            <view class="statistics-dot" :style="{ height: statsViewData.prevIncomeH + 'rpx' }"></view>
+            <view class="statistics-dot-a" :style="{ height: statsViewData.prevExpenseH + 'rpx' }"></view>
           </view>
-          <text class="text-sm-muted">10月</text>
+          <text class="text-sm-muted">{{ statsViewData.prevLabel }}</text>
         </view>
         <view class="stats-stack-end-a">
-          <text class="stats-badge-mint">本月</text>
+          <text class="stats-badge-mint">{{ statsViewData.currBadge }}</text>
           <view class="stats-row-space">
-            <view class="stats-dot-accent"></view>
-            <view class="stats-dot-danger"></view>
+            <view class="stats-dot-accent" :style="{ height: statsViewData.currIncomeH + 'rpx' }"></view>
+            <view class="stats-dot-danger" :style="{ height: statsViewData.currExpenseH + 'rpx' }"></view>
           </view>
-          <text class="stats-date-label">11月</text>
+          <text class="stats-date-label">{{ statsViewData.currLabel }}</text>
         </view>
         <view class="stats-stack-end-b">
           <view class="stats-row-space">
-            <view class="statistics-card">
+            <view class="statistics-card" :style="{ height: statsViewData.nextIncomeH + 'rpx' }">
               <view class="statistics-dot-b"></view>
             </view>
-            <view class="statistics-card-a">
+            <view class="statistics-card-a" :style="{ height: statsViewData.nextExpenseH + 'rpx' }">
               <view class="statistics-dot-c"></view>
             </view>
           </view>
-          <text class="text-inline-pale"> 12月<text class="stats-xs-subtle">预测</text> </text>
+          <text class="text-inline-pale"> {{ statsViewData.nextLabel }}<text class="stats-xs-subtle">预测</text> </text>
         </view>
       </view>
     </view>
     <view class="stats-expense-card"><text class="text-sm-muted"><text
-          class="text-sm-muted">相比上月支出减少 </text><text
-          class="stats-a-accent">¥280.50</text><text class="text-sm-muted">
-          (-5.5%)</text></text>
+          class="text-sm-muted">{{ statsViewData.compareText }}</text><text
+          class="stats-a-accent">{{ statsViewData.compareAmount }}</text><text class="text-sm-muted">{{ statsViewData.comparePercent }}</text></text>
       <text class="icon-base-accent"></text>
     </view>
   </view>
 </template>
 
 <script setup lang="uts">
+import { statsViewData } from '@/services/stats-period';
+
 defineOptions({ styleIsolation: 'app' });
 </script>
 

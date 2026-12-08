@@ -19,7 +19,7 @@
         </view>
         <text class="icon-title-faint"></text>
       </view>
-      <view v-if="hasCameraWish" class="profile-card">
+      <view v-if="hasCameraWish" class="profile-card" @tap.stop="openDetail">
         <view class="ledger-between">
           <view class="ledger-icon-row">
             <text class="icon-lg-accent-sm"></text>
@@ -57,6 +57,10 @@ function openDeposit() {
 
 function openWishes() {
   openScreen(27);
+}
+
+function openDetail() {
+  openScreen(31);
 }
 </script>
 

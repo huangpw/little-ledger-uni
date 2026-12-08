@@ -32,7 +32,6 @@
 import { computed } from 'vue';
 import BillRow from './bill-row.uvue';
 import { money, transactions, type Transaction } from '@/services/ledger';
-import { screenPaths } from '@/services/routes';
 import { openScreen } from '@/services/screen';
 
 type RecentTransaction = {
@@ -67,8 +66,10 @@ const recentBills = computed((): RecentTransaction[] => transactions.value.slice
   };
 }));
 
+const emit = defineEmits(['open']);
+
 function openBill(id: string) {
-  uni.navigateTo({ url: screenPaths[8] + '?billId=' + encodeURIComponent(id) });
+  emit('open', id);
 }
 
 function openBills() {

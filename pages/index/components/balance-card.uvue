@@ -1,8 +1,8 @@
 <template>
-  <view class="balance-card">
+  <view class="balance-card" :style="balanceCardStyle">
     <view class="home-balance-decor">
-      <view class="home-balance-glow"></view>
-      <view class="home-balance-orbit"></view>
+      <view class="home-balance-glow" :style="{ backgroundColor: isDark ? 'rgba(52, 211, 153, 0.14)' : 'rgba(128, 250, 185, 0.3)' }"></view>
+      <view class="home-balance-orbit" :style="{ backgroundColor: isDark ? 'rgba(52, 211, 153, 0.08)' : 'rgba(216, 230, 223, 0.4)' }"></view>
     </view>
     <view class="stack-front">
       <view class="section-header">
@@ -14,7 +14,7 @@
         </view>
       </view>
       <view class="home-balance-value"><text v-if="balanceVisible" class="num-base-strong-xs">¥</text>
-        <text class="num-hero-bold"
+        <text class="num-hero-bold" :style="{ fontFamily: amountFontFamily }"
           data-design-id="heroBalance">{{ balanceVisible ? formatMoney(monthlyBalance) : '••••' }}</text>
       </view>
       <view class="home-bal-breakdown">
@@ -25,7 +25,7 @@
             </view>
             <text class="text-gray">本月收入</text>
           </view>
-          <text class="home-hero-income"
+          <text class="home-hero-income" :style="{ color: incomeColor, fontFamily: amountFontFamily }"
             data-design-id="heroIncome">{{ balanceVisible ? '+¥' + formatMoney(monthlyIncome) : '••••' }}</text>
         </view>
         <view class="home-breakdown-space" aria-hidden="true" />
@@ -36,16 +36,16 @@
             </view>
             <text class="text-gray">本月支出</text>
           </view>
-          <text class="home-hero-expense"
+          <text class="home-hero-expense" :style="{ color: expenseColor, fontFamily: amountFontFamily }"
             data-design-id="heroExpense">{{ balanceVisible ? '−¥' + formatMoney(monthlyExpense) : '••••' }}</text>
         </view>
       </view>
       <view class="stack-top-inset">
         <view class="row-between-sm"><text class="home-budget-label">月度预算使用率</text>
-          <text class="text-cap-accent">56.7% <text v-if="balanceVisible" class="home-cap-neutral-a">(4,819.50 / 8,500)</text></text>
+          <text class="text-cap-accent" :style="{ color: accentPrimary }">56.7% <text v-if="balanceVisible" class="home-cap-neutral-a">(4,819.50 / 8,500)</text></text>
         </view>
         <view class="home-budget-track">
-          <view class="home-budget-prog"></view>
+          <view class="home-budget-prog" :style="{ backgroundColor: accentPrimary }"></view>
         </view>
       </view>
     </view>
@@ -53,9 +53,27 @@
 </template>
 
 <script setup lang="uts">
+import { computed } from 'vue';
 import { money, monthlyBalance, monthlyIncome, monthlyExpense } from '@/services/ledger';
+import { accentPrimary, amountFontFamily, cardRadius, cardShadow, expenseColor, incomeColor, isDark } from '@/services/theme';
 
 defineProps({ balanceVisible: { type: Boolean, required: true } });
+
+const balanceCardStyle = computed((): UTSJSONObject => {
+  const r = cardRadius.value;
+  return {
+    backgroundColor: isDark.value ? 'rgb(26, 34, 32)' : 'rgb(255, 255, 255)',
+    backgroundImage: isDark.value
+      ? 'linear-gradient(to right bottom, rgb(22, 50, 40), rgb(26, 34, 32), rgb(20, 28, 26))'
+      : 'linear-gradient(to right bottom, rgb(216, 230, 223), rgb(255, 255, 255), rgb(242, 244, 246))',
+    borderRadius: r,
+    borderTopLeftRadius: r,
+    borderTopRightRadius: r,
+    borderBottomRightRadius: r,
+    borderBottomLeftRadius: r,
+    boxShadow: cardShadow.value
+  };
+});
 
 defineOptions({ styleIsolation: 'app' });
 

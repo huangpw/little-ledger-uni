@@ -1,0 +1,438 @@
+import { computed, reactive, ref } from 'vue';
+import { isAuto as coolIsAuto, theme as coolTheme } from '@/.cool/theme';
+
+export type AppearanceKey = 'light' | 'dark' | 'system';
+export type AccentKey = 'emerald' | 'blue' | 'amber' | 'violet' | 'rose' | 'teal';
+export type ConventionKey = 'international' | 'stock';
+export type FontKey = 'jakarta' | 'din' | 'sf' | 'mono';
+export type CornerKey = 'round' | 'sharp';
+
+export type AccentPalette = {
+  value: AccentKey;
+  name: string;
+  color: string;
+  ink: string;
+  pressed: string;
+  soft: string;
+  pill: string;
+  darkSoft: string;
+  darkAccent: string;
+};
+
+export type FontOption = {
+  value: FontKey;
+  label: string;
+  family: string;
+};
+
+export type ThemeSettings = {
+  appearance: AppearanceKey;
+  autoAppearance: boolean;
+  accent: AccentKey;
+  convention: ConventionKey;
+  amountFont: FontKey;
+  corner: CornerKey;
+  softShadows: boolean;
+  compactLedger: boolean;
+};
+
+const STORAGE_KEY = 'little-ledger.theme.v1';
+const LEGACY_STORAGE_KEY = 'little-ledger.screen.12';
+
+export const ACCENT_PALETTES: AccentPalette[] = [
+  {
+    value: 'emerald',
+    name: '翡翠青绿',
+    color: '#059669',
+    ink: '#006a42',
+    pressed: '#004c30',
+    soft: '#e6f5ee',
+    pill: 'rgba(169, 210, 187, 0.88)',
+    darkSoft: '#163529',
+    darkAccent: '#34d399'
+  },
+  {
+    value: 'blue',
+    name: '晴空蓝',
+    color: '#2563eb',
+    ink: '#1d4ed8',
+    pressed: '#1e40af',
+    soft: '#e8f0fe',
+    pill: 'rgba(191, 219, 254, 0.92)',
+    darkSoft: '#172554',
+    darkAccent: '#60a5fa'
+  },
+  {
+    value: 'amber',
+    name: '琥珀橙',
+    color: '#d97706',
+    ink: '#b45309',
+    pressed: '#92400e',
+    soft: '#fef3c7',
+    pill: 'rgba(253, 230, 138, 0.92)',
+    darkSoft: '#451a03',
+    darkAccent: '#fbbf24'
+  },
+  {
+    value: 'violet',
+    name: '罗兰紫',
+    color: '#7c3aed',
+    ink: '#6d28d9',
+    pressed: '#5b21b6',
+    soft: '#f3e8ff',
+    pill: 'rgba(221, 214, 254, 0.92)',
+    darkSoft: '#2e1065',
+    darkAccent: '#a78bfa'
+  },
+  {
+    value: 'rose',
+    name: '玫瑰红',
+    color: '#e11d48',
+    ink: '#be123c',
+    pressed: '#9f1239',
+    soft: '#ffe4e6',
+    pill: 'rgba(254, 205, 211, 0.92)',
+    darkSoft: '#4c0519',
+    darkAccent: '#fb7185'
+  },
+  {
+    value: 'teal',
+    name: '湖水青',
+    color: '#0d9488',
+    ink: '#0f766e',
+    pressed: '#115e59',
+    soft: '#ccfbf1',
+    pill: 'rgba(153, 246, 228, 0.88)',
+    darkSoft: '#134e4a',
+    darkAccent: '#2dd4bf'
+  }
+];
+
+export const FONT_OPTIONS: FontOption[] = [
+  { value: 'jakarta', label: 'Plus Jakarta（推荐）', family: 'LedgerNumbers' },
+  { value: 'din', label: 'DIN Financial Condensed', family: 'LedgerNumbers' },
+  { value: 'sf', label: 'San Francisco Pro', family: 'sans-serif' },
+  { value: 'mono', label: 'Monospace 等宽金融', family: 'monospace' }
+];
+
+export const themeState = reactive<ThemeSettings>({
+  appearance: 'system',
+  autoAppearance: true,
+  accent: 'emerald',
+  convention: 'international',
+  amountFont: 'jakarta',
+  corner: 'round',
+  softShadows: true,
+  compactLedger: false
+});
+
+const systemDark = ref(false);
+let initialized = false;
+
+function detectSystemDark(): boolean {
+  try {
+    const appBase = uni.getAppBaseInfo();
+    const hostTheme = appBase.hostTheme ?? '';
+    if (hostTheme == 'dark') return true;
+    if (hostTheme == 'light') return false;
+  } catch (_) {}
+  try {
+    const dev = uni.getDeviceInfo();
+    const osTheme = (dev as UTSJSONObject)['osTheme'];
+    if (typeof osTheme == 'string') return osTheme == 'dark';
+  } catch (_) {}
+  // #ifdef WEB
+  try {
+    if (typeof window != 'undefined' && typeof window.matchMedia == 'function') {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+  } catch (_) {}
+  // #endif
+  return false;
+}
+
+export const isDark = computed((): boolean => {
+  if (themeState.appearance == 'dark') return true;
+  if (themeState.appearance == 'light') return false;
+  return systemDark.value;
+});
+
+export const accentPalette = computed((): AccentPalette => {
+  const found = ACCENT_PALETTES.find((item: AccentPalette): boolean => item.value == themeState.accent);
+  return found ?? ACCENT_PALETTES[0];
+});
+
+export const accentPrimary = computed((): string =>
+  isDark.value ? accentPalette.value.darkAccent : accentPalette.value.ink
+);
+
+export const accentSoftBg = computed((): string =>
+  isDark.value ? accentPalette.value.darkSoft : accentPalette.value.soft
+);
+
+export const incomeColor = computed((): string => {
+  if (themeState.convention == 'stock') return isDark.value ? '#f87171' : '#a82f34';
+  return isDark.value ? '#34d399' : '#006a42';
+});
+
+export const expenseColor = computed((): string => {
+  if (themeState.convention == 'stock') return isDark.value ? '#34d399' : '#006a42';
+  return isDark.value ? '#f87171' : '#a82f34';
+});
+
+export const incomeBgColor = computed((): string => {
+  if (themeState.convention == 'stock') return isDark.value ? '#3d1c20' : '#f7ecec';
+  return isDark.value ? '#163529' : '#dcf8e8';
+});
+
+export const expenseBgColor = computed((): string => {
+  if (themeState.convention == 'stock') return isDark.value ? '#163529' : '#dcf8e8';
+  return isDark.value ? '#3d1c20' : '#f7ecec';
+});
+
+export const surfaceBg = computed((): string => (isDark.value ? '#111615' : '#f8f9fb'));
+export const cardBg = computed((): string => (isDark.value ? '#1a2220' : '#ffffff'));
+export const subtleBg = computed((): string => (isDark.value ? '#222c29' : '#f4f6f5'));
+export const borderColor = computed((): string => (isDark.value ? '#2b3834' : '#e9eeeb'));
+export const dividerColor = computed((): string => (isDark.value ? '#26322e' : '#f2f4f6'));
+export const textPrimary = computed((): string => (isDark.value ? '#edf3f0' : '#191c1e'));
+export const textSecondary = computed((): string => (isDark.value ? '#98aaa2' : '#54615c'));
+
+export const isSharp = computed((): boolean => themeState.corner == 'sharp');
+export const themeRootClass = computed((): string => {
+  if (isDark.value && isSharp.value) return 'theme-dark-sharp';
+  if (isDark.value) return 'theme-dark-round';
+  if (isSharp.value) return 'theme-sharp';
+  return 'theme-round';
+});
+export const cardRadius = computed((): string => (isSharp.value ? '8rpx' : '24rpx'));
+export const controlRadius = computed((): string => (isSharp.value ? '6rpx' : '18rpx'));
+export const cardShadow = computed((): string => {
+  if (!themeState.softShadows) return 'none';
+  return isDark.value ? '0rpx 6rpx 20rpx rgba(0, 0, 0, 0.36)' : '0rpx 4rpx 16rpx rgba(23, 47, 35, 0.06)';
+});
+
+export const amountFontOption = computed((): FontOption => {
+  const found = FONT_OPTIONS.find((item: FontOption): boolean => item.value == themeState.amountFont);
+  return found ?? FONT_OPTIONS[0];
+});
+
+export const amountFontFamily = computed((): string => amountFontOption.value.family);
+
+export function applySystemBars() {
+  const dark = isDark.value;
+  coolIsAuto.value = themeState.appearance == 'system';
+  coolTheme.value = dark ? 'dark' : 'light';
+  // #ifdef APP
+  try {
+    uni.setAppTheme({
+      theme: themeState.appearance == 'system' ? 'auto' : themeState.appearance
+    });
+  } catch (_) {}
+  try {
+    const pages = getCurrentPages();
+    pages.forEach((p) => {
+      try {
+        p.$setPageStyle({
+          navigationBarTextStyle: dark ? 'white' : 'black',
+          backgroundColor: dark ? '#111615' : '#f8f9fb',
+          backgroundColorContent: dark ? '#111615' : '#f8f9fb'
+        });
+      } catch (_) {}
+    });
+  } catch (_) {}
+  // #endif
+  // #ifdef WEB
+  try {
+    if (typeof document != 'undefined') {
+      document.documentElement.classList.toggle('dark', dark);
+      document.body.style.backgroundColor = dark ? '#111615' : '#f8f9fb';
+    }
+  } catch (_) {}
+  // #endif
+  try {
+    if (getCurrentPages().length > 0) {
+      uni.setNavigationBarColor({
+        frontColor: dark ? '#ffffff' : '#000000',
+        backgroundColor: dark ? '#111615' : '#f8f9fb',
+        fail: () => {}
+      });
+    }
+  } catch (_) {}
+}
+
+export function setAppearance(mode: AppearanceKey) {
+  themeState.appearance = mode;
+  themeState.autoAppearance = mode == 'system';
+  applySystemBars();
+}
+
+export function setAutoAppearance(enabled: boolean) {
+  themeState.autoAppearance = enabled;
+  if (enabled) {
+    themeState.appearance = 'system';
+  } else if (themeState.appearance == 'system') {
+    themeState.appearance = systemDark.value ? 'dark' : 'light';
+  }
+  applySystemBars();
+}
+
+export function setAccent(key: AccentKey) {
+  themeState.accent = key;
+}
+
+export function setConvention(key: ConventionKey) {
+  themeState.convention = key;
+}
+
+export function setAmountFont(key: FontKey) {
+  themeState.amountFont = key;
+}
+
+export function setCorner(key: CornerKey) {
+  themeState.corner = key;
+}
+
+export function setSoftShadows(enabled: boolean) {
+  themeState.softShadows = enabled;
+}
+
+export function setCompactLedger(enabled: boolean) {
+  themeState.compactLedger = enabled;
+}
+
+export function saveThemeSettings() {
+  const payload: UTSJSONObject = {
+    appearance: themeState.appearance,
+    autoAppearance: themeState.autoAppearance,
+    accent: themeState.accent,
+    convention: themeState.convention,
+    amountFont: themeState.amountFont,
+    corner: themeState.corner,
+    softShadows: themeState.softShadows,
+    compactLedger: themeState.compactLedger
+  };
+  uni.setStorageSync(STORAGE_KEY, JSON.stringify(payload));
+  applySystemBars();
+}
+
+export function resetThemeSettings() {
+  themeState.appearance = 'system';
+  themeState.autoAppearance = true;
+  themeState.accent = 'emerald';
+  themeState.convention = 'international';
+  themeState.amountFont = 'jakarta';
+  themeState.corner = 'round';
+  themeState.softShadows = true;
+  themeState.compactLedger = false;
+  saveThemeSettings();
+}
+
+function hydrateFromLegacy() {
+  const raw = uni.getStorageSync(LEGACY_STORAGE_KEY);
+  if (typeof raw != 'string' || raw.length == 0) return;
+  try {
+    const saved = JSON.parse(raw) as UTSJSONObject;
+    const values = saved['values'] as UTSJSONObject | null;
+    if (values != null) {
+      if (typeof values['toggle0'] == 'string') themeState.autoAppearance = values['toggle0'] == 'true';
+      if (typeof values['toggle1'] == 'string') themeState.softShadows = values['toggle1'] == 'true';
+      if (typeof values['toggle2'] == 'string') themeState.compactLedger = values['toggle2'] == 'true';
+    }
+    const choices = saved['choices'] as UTSJSONObject[] | null;
+    choices?.forEach((item: UTSJSONObject) => {
+      const group = item['group'];
+      const val = item['value'];
+      if (typeof group != 'string' || typeof val != 'string') return;
+      if (group == 'appearance-modes') {
+        if (val.includes('深色')) themeState.appearance = 'dark';
+        else if (val.includes('浅色')) themeState.appearance = 'light';
+        else themeState.appearance = 'system';
+      } else if (group == 'color-palette-group') {
+        if (val == 'emerald' || val == 'blue' || val == 'amber' || val == 'violet' || val == 'rose' || val == 'teal') {
+          themeState.accent = val as AccentKey;
+        }
+      } else if (group == 'accounting-convention-group') {
+        themeState.convention = val.includes('股市') ? 'stock' : 'international';
+      } else if (group == 'amount-font') {
+        if (val.includes('DIN')) themeState.amountFont = 'din';
+        else if (val.includes('San Francisco')) themeState.amountFont = 'sf';
+        else if (val.includes('Monospace')) themeState.amountFont = 'mono';
+        else themeState.amountFont = 'jakarta';
+      } else if (group == 's12-263') {
+        themeState.corner = val.includes('硬朗') ? 'sharp' : 'round';
+      }
+    });
+  } catch (_) {}
+}
+
+export function loadThemeSettings() {
+  const raw = uni.getStorageSync(STORAGE_KEY);
+  if (typeof raw != 'string' || raw.length == 0) {
+    hydrateFromLegacy();
+    return;
+  }
+  try {
+    const saved = JSON.parse(raw) as UTSJSONObject;
+    const appearance = saved['appearance'];
+    if (appearance == 'light' || appearance == 'dark' || appearance == 'system') {
+      themeState.appearance = appearance as AppearanceKey;
+    }
+    const autoAppearance = saved['autoAppearance'];
+    if (typeof autoAppearance == 'boolean') {
+      themeState.autoAppearance = autoAppearance;
+    } else {
+      themeState.autoAppearance = themeState.appearance == 'system';
+    }
+    const accent = saved['accent'];
+    if (accent == 'emerald' || accent == 'blue' || accent == 'amber' || accent == 'violet' || accent == 'rose' || accent == 'teal') {
+      themeState.accent = accent as AccentKey;
+    }
+    const convention = saved['convention'];
+    if (convention == 'international' || convention == 'stock') {
+      themeState.convention = convention as ConventionKey;
+    }
+    const amountFont = saved['amountFont'];
+    if (amountFont == 'jakarta' || amountFont == 'din' || amountFont == 'sf' || amountFont == 'mono') {
+      themeState.amountFont = amountFont as FontKey;
+    }
+    const corner = saved['corner'];
+    if (corner == 'round' || corner == 'sharp') {
+      themeState.corner = corner as CornerKey;
+    }
+    const softShadows = saved['softShadows'];
+    if (typeof softShadows == 'boolean') themeState.softShadows = softShadows;
+    const compactLedger = saved['compactLedger'];
+    if (typeof compactLedger == 'boolean') themeState.compactLedger = compactLedger;
+  } catch (_) {}
+}
+
+export function initTheme() {
+  if (initialized) return;
+  initialized = true;
+  systemDark.value = detectSystemDark();
+  loadThemeSettings();
+  applySystemBars();
+
+  // #ifdef APP-ANDROID || APP-IOS
+  try {
+    uni.onOsThemeChange((res) => {
+      systemDark.value = res.osTheme == 'dark';
+      if (themeState.appearance == 'system') {
+        applySystemBars();
+      }
+    });
+  } catch (_) {}
+  // #endif
+
+  // #ifdef MP-WEIXIN
+  try {
+    uni.onHostThemeChange((res) => {
+      systemDark.value = res.hostTheme == 'dark';
+      if (themeState.appearance == 'system') {
+        applySystemBars();
+      }
+    });
+  } catch (_) {}
+  // #endif
+}

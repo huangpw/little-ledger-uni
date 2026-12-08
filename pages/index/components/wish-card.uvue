@@ -1,5 +1,5 @@
 <template>
-  <view :class="last ? 'vault-card-last' : 'vault-card'">
+  <view :class="last ? 'vault-card-last' : 'vault-card'" @tap="openDetail">
     <view class="row-space-mb">
       <view class="home-card-white">
         <image class="ledger-cover-image" :src="cover" mode="aspectFill" />
@@ -7,8 +7,8 @@
       </view>
       <view class="photo-heading">
         <view class="ledger-between">
-          <text :class="featured ? 'home-xs-accent-xs' : 'home-xs-muted-xs'">{{ rank + ' · ' + category }}</text>
-          <text class="home-prog-value">{{ progressLabel }}</text>
+          <text :class="featured ? 'home-xs-accent-xs' : 'home-xs-muted-xs'" :style="badgeTagStyle">{{ rank + ' · ' + category }}</text>
+          <text class="home-prog-value" :style="{ color: accentPrimary }">{{ progressLabel }}</text>
         </view>
         <text class="home-md-strong">{{ title }}</text>
         <view class="ledger-row-offset">
@@ -17,14 +17,14 @@
           <text class="home-cap-neutral">{{ '/ ' + target }}</text>
         </view>
         <view class="card-fog">
-          <view class="wish-progress-a" :style="{ width: barWidth }"></view>
+          <view class="wish-progress-a" :style="{ width: barWidth, backgroundColor: accentPrimary }"></view>
         </view>
       </view>
     </view>
-    <view class="home-row-between">
+    <view class="home-row-between" :style="{ borderTopColor: isDark ? '#2c3a35' : 'rgba(237, 238, 240, 0.6)' }">
       <view class="ledger-icon-row">
         <text class="icon-sm-accent-xs">{{ icon }}</text>
-        <text class="home-cap-gray-clip"><text class="home-cap-gray-clip">还差 </text><text class="home-cap-danger-md">{{ remaining }}</text><text class="home-cap-gray-clip">{{ ' · ' + note }}</text></text>
+        <text class="home-cap-gray-clip"><text class="home-cap-gray-clip">还差 </text><text class="home-cap-danger-md" :style="{ color: isDark ? '#ffffff' : '#a82f34' }">{{ remaining }}</text><text class="home-cap-gray-clip">{{ ' · ' + note }}</text></text>
       </view>
       <view class="home-deposit-btn" @tap.stop="openDeposit">
         <text class="home-icon-white"></text>
@@ -35,11 +35,13 @@
 </template>
 
 <script setup lang="uts">
+import { computed } from 'vue';
 import { openScreen } from '@/services/screen';
+import { accentPrimary, accentSoftBg, isDark } from '@/services/theme';
 
 defineOptions({ styleIsolation: 'app' });
 
-defineProps({
+const props = defineProps({
   cover: { type: String, required: true },
   rank: { type: String, required: true },
   category: { type: String, required: true },
@@ -54,6 +56,23 @@ defineProps({
   featured: { type: Boolean, default: false },
   last: { type: Boolean, default: false }
 });
+
+const badgeTagStyle = computed((): UTSJSONObject => {
+  if (props.featured) {
+    return {
+      backgroundColor: isDark.value ? accentSoftBg.value : 'rgba(128, 250, 185, 0.3)',
+      color: isDark.value ? '#6ee7b7' : '#006a42'
+    };
+  }
+  return {
+    backgroundColor: isDark.value ? '#2b3834' : 'rgba(216, 230, 223, 0.4)',
+    color: isDark.value ? '#d0ded7' : '#54615c'
+  };
+});
+
+function openDetail() {
+  openScreen(31);
+}
 
 function openDeposit() {
   openScreen(28);

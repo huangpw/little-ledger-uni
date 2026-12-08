@@ -1,5 +1,5 @@
 <template>
-  <view class="tabbar" :style="{ bottom: (bottomOffset / 2) + 'rpx', transform: hidden ? hiddenTransform : 'translateY(0rpx)' }">
+  <view class="tabbar" :style="tabbarStyle">
     <view class="tab-items">
       <view
         v-for="item in items"
@@ -9,11 +9,23 @@
         :hover-stay-time="80"
         @tap="navigate(item)"
       >
-        <view :class="active == item.key ? 'tab-selected' : 'tab-shell'">
-          <view :class="item.key == 'record' ? 'tab-action' : 'tab-icon-box'">
-            <text :class="item.key == 'record' ? 'tab-plus' : active == item.key ? 'tab-icon-active' : 'tab-icon'">{{ item.icon }}</text>
+        <view
+          :class="active == item.key ? 'tab-selected' : 'tab-shell'"
+          :style="active == item.key ? { backgroundColor: activePillBg } : {}"
+        >
+          <view
+            :class="item.key == 'record' ? 'tab-action' : 'tab-icon-box'"
+            :style="item.key == 'record' ? { backgroundColor: accentPalette.ink } : {}"
+          >
+            <text
+              :class="item.key == 'record' ? 'tab-plus' : active == item.key ? 'tab-icon-active' : 'tab-icon'"
+              :style="iconColorStyle(item.key)"
+            >{{ item.icon }}</text>
           </view>
-          <text :class="active == item.key ? 'tab-label-active' : 'tab-label'">{{ item.label }}</text>
+          <text
+            :class="active == item.key ? 'tab-label-active' : 'tab-label'"
+            :style="{ color: active == item.key ? accentPrimary : textSecondary }"
+          >{{ item.label }}</text>
         </view>
       </view>
     </view>
@@ -25,6 +37,13 @@ import { computed, onMounted, ref } from 'vue';
 import { safeInsetRpx } from '@/services/layout';
 import { openScreen } from '@/services/screen';
 import { usePageResize } from '@/services/page-resize';
+import {
+  accentPalette,
+  accentPrimary,
+  isDark,
+  textSecondary,
+  themeState
+} from '@/services/theme';
 
 type TabItem = { key: string; label: string; icon: string; screen: number };
 
@@ -55,6 +74,27 @@ function updateBottomOffset() {
 
 const hiddenTransform = computed((): string => 'translateY(' + (bottomOffset.value + 156) + 'rpx)');
 
+const activePillBg = computed((): string =>
+  isDark.value ? accentPalette.value.darkSoft : accentPalette.value.pill
+);
+
+const tabbarStyle = computed((): UTSJSONObject => ({
+  bottom: (bottomOffset.value / 2).toString() + 'rpx',
+  transform: props.hidden ? hiddenTransform.value : 'translateY(0rpx)',
+  backgroundColor: isDark.value
+    ? (themeState.softShadows ? 'rgba(26, 34, 32, 0.88)' : '#1a2220')
+    : (themeState.softShadows ? 'rgba(252, 253, 252, 0.82)' : '#ffffff'),
+  borderColor: isDark.value ? 'rgba(52, 68, 63, 0.85)' : 'rgba(255, 255, 255, 0.78)',
+  boxShadow: themeState.softShadows
+    ? (isDark.value ? '0rpx 10rpx 36rpx rgba(0, 0, 0, 0.45)' : '0rpx 10rpx 36rpx rgba(23, 47, 35, 0.14)')
+    : 'none'
+}));
+
+function iconColorStyle(key: string): UTSJSONObject {
+  if (key == 'record') return { color: '#ffffff' };
+  return { color: props.active == key ? accentPrimary.value : textSecondary.value };
+}
+
 onMounted(() => {
   updateBottomOffset();
 });
@@ -76,7 +116,7 @@ function navigate(item: TabItem) {
   margin-left: auto;
   margin-right: auto;
   border: 2rpx solid rgba(255, 255, 255, 0.78);
-  border-radius: 56rpx;
+  border-radius: 54rpx;
   background-color: rgba(252, 253, 252, 0.76);
   box-shadow: 0rpx 10rpx 36rpx rgba(23, 47, 35, 0.14);
   transition-property: transform;
@@ -92,14 +132,15 @@ function navigate(item: TabItem) {
 .tab-items {
   flex-direction: row;
   align-items: center;
+  box-sizing: border-box;
   height: 104rpx;
-  padding: 6rpx 10rpx;
+  padding: 8rpx;
 }
 
 .tab-item {
   flex: 1;
-  height: 92rpx;
-  padding: 0 2rpx;
+  height: 88rpx;
+  padding: 0rpx;
   align-items: center;
   justify-content: center;
 }

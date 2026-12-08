@@ -30,6 +30,7 @@ defineProps({
   complete: { type: Boolean, default: false },
   muted: { type: Boolean, default: false }
 });
+defineOptions({ styleIsolation: 'app' });
 </script>
 
 <style>

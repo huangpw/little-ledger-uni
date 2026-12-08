@@ -2,7 +2,7 @@
 	<!-- #ifdef APP -->
 	<scroll-view
 		v-if="scrollable"
-		:style="{ flex: 1 }"
+		:style="{ flex: 1, backgroundColor: surfaceBg }"
 		:scroll-top="scrollViewTop"
 		:scroll-with-animation="true"
 		@scroll="onScroll"
@@ -33,6 +33,7 @@ import Theme from "./theme.uvue";
 import Ui from "./ui.uvue";
 import { config } from "@/config";
 import { scroller } from "@/.cool";
+import { surfaceBg } from "@/services/theme";
 
 defineOptions({
 	name: "cl-page"

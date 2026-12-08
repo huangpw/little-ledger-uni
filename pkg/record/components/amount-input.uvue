@@ -1,7 +1,7 @@
 <template>
   <input
     class="amount-input"
-    :style="{ color: expense ? '#191c1e' : '#006a42' }"
+    :style="{ color: expense ? textPrimary : accentPrimary, fontFamily: amountFontFamily }"
     :value="modelValue"
     type="digit"
     :maxlength="13"
@@ -15,6 +15,8 @@
 </template>
 
 <script setup lang="uts">
+import { accentPrimary, amountFontFamily, textPrimary } from '@/services/theme';
+
 defineProps({
   modelValue: { type: String, default: '' },
   expense: { type: Boolean, default: false }
@@ -32,6 +34,7 @@ function onInput(event: UniInputEvent) {
 function dismissKeyboard() {
   uni.hideKeyboard();
 }
+defineOptions({ styleIsolation: 'app' });
 </script>
 
 <style>
@@ -44,5 +47,4 @@ function dismissKeyboard() {
   font-weight: 700;
   margin-left: 8rpx;
 }
-
 </style>

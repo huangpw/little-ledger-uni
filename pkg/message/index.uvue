@@ -52,7 +52,7 @@
       </view>
     </view>
   </page-shell>
-  <view v-if="selectedMessage != null" class="message-detail-layer">
+  <view v-if="selectedMessage != null" :class="themeRootClass.length > 0 ? 'message-detail-layer ' + themeRootClass : 'message-detail-layer'">
     <cl-popup v-model="detailOpen" direction="bottom" :show-header="false" :enable-portal="false" @closed="clearMessageDetail">
       <view class="message-detail" role="dialog" aria-modal="true" aria-label="消息详情">
         <view class="message-detail-heading">
@@ -79,6 +79,7 @@ import { computed, ref } from 'vue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
 import { useMessages, type MessageItem } from '@/services/messages';
+import { themeRootClass } from '@/services/theme';
 
 const { messages, readIds, unreadMessages, markRead, markAllRead } = useMessages();
 const showUnreadOnly = ref(false);

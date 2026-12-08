@@ -7,7 +7,7 @@
       <text class="greet-title">邓紫棋，开启省钱一天</text>
     </view>
     <view class="home-tools">
-      <view class="month-btn" @tap.stop="emit('month')"><text class="home-date-label">2026年11月</text>
+      <view class="month-btn" @tap.stop="emit('month')"><text class="home-date-label">{{ selectedMonthLabel }}</text>
         <text class="icon-base-gray-ctr"></text>
       </view>
       <view class="home-btn" @tap.stop="emit('toggle-balance')" data-design-id="toggleBalanceBtn">
@@ -21,6 +21,7 @@
 </template>
 
 <script setup lang="uts">
+import { selectedMonthLabel } from '@/services/month-picker';
 defineProps({ balanceVisible: { type: Boolean, required: true } });
 const emit = defineEmits(['month', 'toggle-balance', 'messages']);
 

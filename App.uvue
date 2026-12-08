@@ -1,11 +1,16 @@
 <script lang="uts">
+import { initTheme } from '@/services/theme';
 // #ifdef APP || MP-WEIXIN
 import { pauseDailyRecordReminder, resumeDailyRecordReminder } from '@/services/daily-record-reminder';
 // #endif
 
 export default {
+  onLaunch() {
+    initTheme();
+  },
   // #ifdef APP || MP-WEIXIN
   onShow() {
+    initTheme();
     resumeDailyRecordReminder();
   },
   onHide() {
@@ -15,4 +20,8 @@ export default {
 };
 </script>
 
-<style src="./styles/app.css"></style>
+<style>
+@import "./styles/app.css";
+@import "./styles/dark-theme.css";
+@import "./styles/sharp-theme.css";
+</style>

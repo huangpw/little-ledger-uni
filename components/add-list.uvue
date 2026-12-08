@@ -63,6 +63,7 @@ const addedAccounts = computed((): AddedAccount[] => accounts.value
 const addedWishes = computed((): Wish[] => wishes.value.filter((item: Wish): boolean =>
   props.wishId.length > 0 ? item.id == props.wishId : item.id.startsWith('wish-')
 ));
+defineOptions({ styleIsolation: 'app' });
 </script>
 
 

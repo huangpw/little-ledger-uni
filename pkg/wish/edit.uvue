@@ -302,6 +302,7 @@ import { registerPageResize } from '@/services/page-resize';
 	}
 	const wallpaperRows: Wallpaper[][] = [featuredWallpapers.slice(0, 2), featuredWallpapers.slice(2, 4)];
 	const coverPath = ref('');
+	const today = ref(dayUts().format('YYYY-MM-DD'));
 	let choosingWallpaper = false;
 
 	onShow(() => {
@@ -338,10 +339,14 @@ import { registerPageResize } from '@/services/page-resize';
 	const toggle1 = ref(true);
 	const useTargetDate = ref(false);
 	const targetDate = ref('');
-	const today = ref(dayUts().format('YYYY-MM-DD'));
 	const targetDatePickerOpen = ref(false);
+	function calendarDate(value: string): Date {
+		const parts = value.split('-');
+		return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+	}
+
 	// #ifdef APP-ANDROID
-	onBackPress((): boolean => {
+	onBackPress((_: OnBackPressOptions): boolean => {
 		if (!targetDatePickerOpen.value) return false;
 		targetDatePickerOpen.value = false;
 		return true;
@@ -371,19 +376,14 @@ import { registerPageResize } from '@/services/page-resize';
 		return '¥' + money(Math.ceil(cents / days) / 100);
 	});
 
-	function calendarDate(value: string): Date {
-		const parts = value.split('-');
-		return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+	function openTargetDatePicker() {
+		today.value = dayUts().format('YYYY-MM-DD');
+		targetDatePickerOpen.value = true;
 	}
 
 	function showTargetDatePlan() {
 		useTargetDate.value = true;
 		if (targetDays.value <= 0) openTargetDatePicker();
-	}
-
-	function openTargetDatePicker() {
-		today.value = dayUts().format('YYYY-MM-DD');
-		targetDatePickerOpen.value = true;
 	}
 
 	function selectTargetDate(value: string) {
