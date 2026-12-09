@@ -1,14 +1,14 @@
 <template>
   <view class="action-host">
-    <view v-if="fixed" class="action-space" :style="{ height: reservedHeight + 'rpx' }"></view>
+    <view v-if="fixed" class="action-space" :style="spaceStyle"></view>
     <view :class="fixed ? 'action-fixed' : 'action-flow'" :style="barStyle">
-      <view class="action-inner">
+      <view class="action-inner" :style="innerStyle">
         <view :class="row ? 'action-row' : 'action-stack'">
           <slot></slot>
         </view>
         <view v-if="hint.length > 0" class="action-hint">
-          <text v-if="hintIcon.length > 0" class="action-hint-icon" :style="{ color: textSecondary }" aria-hidden="true">{{ hintIcon }}</text>
-          <text class="action-hint-text" :style="{ color: textSecondary }">{{ hint }}</text>
+          <text v-if="hintIcon.length > 0" class="action-hint-icon" :style="hintIconStyle" aria-hidden="true">{{ hintIcon }}</text>
+          <text class="action-hint-text" :style="hintTextStyle">{{ hint }}</text>
         </view>
       </view>
     </view>
@@ -19,6 +19,7 @@
 import { computed, getCurrentInstance, nextTick, onMounted, ref, watch } from 'vue';
 import { safeInsetRpx } from '@/services/layout';
 import { usePageResize } from '@/services/page-resize';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import { borderColor, cardBg, textSecondary } from '@/services/theme';
 
 const props = defineProps({
@@ -30,22 +31,61 @@ const props = defineProps({
 });
 
 const instance = getCurrentInstance()!.proxy;
+const { isExpanded, isWide, safeBottom: safeBottomPx } = useResponsiveLayout();
 const inset = ref(0);
 const measuredHeight = ref(0);
 const bottomPadding = computed((): number => {
   return props.fixed || props.safeArea ? 8 + Math.ceil(inset.value / 4) * 2 : 0;
 });
 const barStyle = computed((): UTSJSONObject => {
-  const style: UTSJSONObject = { paddingBottom: bottomPadding.value.toString() + 'rpx' };
+  const style: UTSJSONObject = {};
+  if (isExpanded.value) {
+    const bottomPx = props.fixed || props.safeArea ? Math.max(12, Math.round(safeBottomPx.value) + 8) : 0;
+    style['paddingBottom'] = bottomPx.toString() + 'px';
+    if (props.fixed) {
+      style['paddingTop'] = '12px';
+      style['paddingLeft'] = '20px';
+      style['paddingRight'] = '20px';
+      style['backgroundColor'] = cardBg.value;
+      style['borderTopColor'] = borderColor.value;
+    }
+    return style;
+  }
+  style['paddingBottom'] = bottomPadding.value.toString() + 'rpx';
   if (props.fixed) {
     style['backgroundColor'] = cardBg.value;
     style['borderTopColor'] = borderColor.value;
   }
   return style;
 });
+const innerStyle = computed((): UTSJSONObject => isExpanded.value ? {
+  maxWidth: isWide.value ? '9999px' : '680px'
+} : {});
+const hintTextStyle = computed((): UTSJSONObject => isExpanded.value ? {
+  color: textSecondary.value,
+  fontSize: '12px',
+  lineHeight: '18px'
+} : {
+  color: textSecondary.value
+});
+const hintIconStyle = computed((): UTSJSONObject => isExpanded.value ? {
+  color: textSecondary.value,
+  fontSize: '12px',
+  lineHeight: '18px'
+} : {
+  color: textSecondary.value
+});
 const reservedHeight = computed((): number => {
   const initialHeight = 98 + bottomPadding.value + (props.hint.length > 0 ? 76 : 0);
   return measuredHeight.value > 0 ? measuredHeight.value : initialHeight;
+});
+const spaceStyle = computed((): UTSJSONObject => {
+  if (isExpanded.value) {
+    const bottomPx = Math.max(12, Math.round(safeBottomPx.value) + 8);
+    const h = 68 + bottomPx + (props.hint.length > 0 ? 32 : 0);
+    return { height: h.toString() + 'px' };
+  }
+  return { height: reservedHeight.value.toString() + 'rpx' };
 });
 
 function updateLayout() {

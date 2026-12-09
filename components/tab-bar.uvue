@@ -1,21 +1,22 @@
 <template>
   <view class="tabbar" :style="tabbarStyle">
-    <view class="tab-items">
+    <view class="tab-items" :style="tabItemsStyle">
       <view
         v-for="item in items"
         :key="item.key"
         class="tab-item"
+        :style="tabItemStyle"
         hover-class="tab-pressed"
         :hover-stay-time="80"
         @tap="navigate(item)"
       >
         <view
           :class="active == item.key ? 'tab-selected' : 'tab-shell'"
-          :style="active == item.key ? { backgroundColor: activePillBg } : {}"
+          :style="tabShellStyle(item.key)"
         >
           <view
             :class="item.key == 'record' ? 'tab-action' : 'tab-icon-box'"
-            :style="item.key == 'record' ? { backgroundColor: accentPalette.ink } : {}"
+            :style="tabIconBoxStyle(item.key)"
           >
             <text
               :class="item.key == 'record' ? 'tab-plus' : active == item.key ? 'tab-icon-active' : 'tab-icon'"
@@ -24,7 +25,7 @@
           </view>
           <text
             :class="active == item.key ? 'tab-label-active' : 'tab-label'"
-            :style="{ color: active == item.key ? accentPrimary : textSecondary }"
+            :style="tabLabelStyle(item.key)"
           >{{ item.label }}</text>
         </view>
       </view>
@@ -37,6 +38,7 @@ import { computed, onMounted, ref } from 'vue';
 import { safeInsetRpx } from '@/services/layout';
 import { openScreen } from '@/services/screen';
 import { usePageResize } from '@/services/page-resize';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import {
   accentPalette,
   accentPrimary,
@@ -59,6 +61,7 @@ const items: TabItem[] = [
   { key: 'profile', label: '我的', icon: '\uf0d3', screen: 20 }
 ];
 
+const { isExpanded, safeBottom, safeLeft, safeRight } = useResponsiveLayout();
 const bottomOffset = ref(12);
 
 function updateBottomOffset() {
@@ -72,27 +75,102 @@ function updateBottomOffset() {
   bottomOffset.value = inset;
 }
 
-const hiddenTransform = computed((): string => 'translateY(' + (bottomOffset.value + 156) + 'rpx)');
+const hiddenTransform = computed((): string =>
+  isExpanded.value
+    ? 'translateY(' + (Math.max(12, safeBottom.value + 8) + 84).toString() + 'px)'
+    : 'translateY(' + (bottomOffset.value + 156).toString() + 'rpx)'
+);
 
 const activePillBg = computed((): string =>
   isDark.value ? accentPalette.value.darkSoft : accentPalette.value.pill
 );
 
-const tabbarStyle = computed((): UTSJSONObject => ({
-  bottom: (bottomOffset.value / 2).toString() + 'rpx',
-  transform: props.hidden ? hiddenTransform.value : 'translateY(0rpx)',
-  backgroundColor: isDark.value
-    ? (themeState.softShadows ? 'rgba(26, 34, 32, 0.88)' : '#1a2220')
-    : (themeState.softShadows ? 'rgba(252, 253, 252, 0.82)' : '#ffffff'),
-  borderColor: isDark.value ? 'rgba(52, 68, 63, 0.85)' : 'rgba(255, 255, 255, 0.78)',
-  boxShadow: themeState.softShadows
-    ? (isDark.value ? '0rpx 10rpx 36rpx rgba(0, 0, 0, 0.45)' : '0rpx 10rpx 36rpx rgba(23, 47, 35, 0.14)')
-    : 'none'
-}));
+const tabbarStyle = computed((): UTSJSONObject => {
+  const style: UTSJSONObject = {
+    bottom: isExpanded.value
+      ? Math.max(10, safeBottom.value + 6).toString() + 'px'
+      : (bottomOffset.value / 2).toString() + 'rpx',
+    transform: props.hidden ? hiddenTransform.value : 'translateY(0px)',
+    backgroundColor: isDark.value
+      ? (themeState.softShadows ? 'rgba(26, 34, 32, 0.90)' : '#1a2220')
+      : (themeState.softShadows ? 'rgba(252, 253, 252, 0.88)' : '#ffffff'),
+    borderColor: isDark.value ? 'rgba(52, 68, 63, 0.85)' : 'rgba(255, 255, 255, 0.78)',
+    boxShadow: themeState.softShadows
+      ? (isDark.value ? '0px 6px 20px rgba(0, 0, 0, 0.45)' : '0px 6px 20px rgba(23, 47, 35, 0.14)')
+      : 'none'
+  };
+  if (isExpanded.value) {
+    style['maxWidth'] = '460px';
+    style['left'] = (safeLeft.value + 16).toString() + 'px';
+    style['right'] = (safeRight.value + 16).toString() + 'px';
+    style['borderWidth'] = '1px';
+    style['borderTopLeftRadius'] = '29px';
+    style['borderTopRightRadius'] = '29px';
+    style['borderBottomRightRadius'] = '29px';
+    style['borderBottomLeftRadius'] = '29px';
+  }
+  return style;
+});
+
+const tabItemsStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { height: '58px', padding: '5px' };
+});
+
+const tabItemStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { height: '48px' };
+});
+
+function tabShellStyle(key: string): UTSJSONObject {
+  const style: UTSJSONObject = props.active == key ? { backgroundColor: activePillBg.value } : {};
+  if (isExpanded.value) {
+    style['height'] = '48px';
+    style['borderTopLeftRadius'] = '24px';
+    style['borderTopRightRadius'] = '24px';
+    style['borderBottomRightRadius'] = '24px';
+    style['borderBottomLeftRadius'] = '24px';
+  }
+  return style;
+}
+
+function tabIconBoxStyle(key: string): UTSJSONObject {
+  const style: UTSJSONObject = key == 'record' ? { backgroundColor: accentPalette.value.ink } : {};
+  if (isExpanded.value) {
+    style['width'] = '26px';
+    style['height'] = '26px';
+    if (key == 'record') {
+      style['borderTopLeftRadius'] = '13px';
+      style['borderTopRightRadius'] = '13px';
+      style['borderBottomRightRadius'] = '13px';
+      style['borderBottomLeftRadius'] = '13px';
+    }
+  }
+  return style;
+}
 
 function iconColorStyle(key: string): UTSJSONObject {
-  if (key == 'record') return { color: '#ffffff' };
-  return { color: props.active == key ? accentPrimary.value : textSecondary.value };
+  const style: UTSJSONObject = key == 'record'
+    ? { color: '#ffffff' }
+    : { color: props.active == key ? accentPrimary.value : textSecondary.value };
+  if (isExpanded.value) {
+    const size = key == 'record' ? '18px' : '21px';
+    style['width'] = '22px';
+    style['height'] = '22px';
+    style['fontSize'] = size;
+    style['lineHeight'] = '22px';
+  }
+  return style;
+}
+
+function tabLabelStyle(key: string): UTSJSONObject {
+  const style: UTSJSONObject = { color: props.active == key ? accentPrimary.value : textSecondary.value };
+  if (isExpanded.value) {
+    style['fontSize'] = '11px';
+    style['lineHeight'] = '14px';
+    style['marginTop'] = '2px';
+  }
+  return style;
 }
 
 onMounted(() => {

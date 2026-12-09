@@ -53,12 +53,14 @@
 			"splashScreens": {
 				"default": {}
 			},
+			"resizeable": true,
 			"schemes": "shizhangji"
 		}
 	},
 	"app-ios": {
 		"distribute": {
 			"modules": {},
+			"devices": "universal",
 			"icons": {
 				"appstore": "unpackage/res/icons/1024x1024.png"
 			},

@@ -1,17 +1,18 @@
 <template>
-  <view class="navbar-action" :class="compact ? 'navbar-action-compact' : ''" :aria-label="label" @tap="emit('press')">
+  <view class="navbar-action" :class="compact ? 'navbar-action-compact' : ''" :style="actionWrapStyle" :aria-label="label" @tap="emit('press')">
     <slot>
-      <image v-if="src.length > 0" class="nav-action-image" :src="src" mode="aspectFill"></image>
-      <view v-else-if="icon.length > 0" class="nav-action-icon-wrap" :style="{ backgroundColor: effectiveBg }">
-        <text :class="accent ? 'nav-action-icon-light' : 'nav-action-icon'" :style="{ color: effectiveIconColor }">{{ icon }}</text>
+      <image v-if="src.length > 0" class="nav-action-image" :style="mediaStyle" :src="src" mode="aspectFill"></image>
+      <view v-else-if="icon.length > 0" class="nav-action-icon-wrap" :style="iconWrapStyle">
+        <text :class="accent ? 'nav-action-icon-light' : 'nav-action-icon'" :style="iconTextStyle">{{ icon }}</text>
       </view>
-      <text v-else class="nav-action-text" :style="{ color: isDark ? '#ffffff' : accentPrimary }">{{ label }}</text>
+      <text v-else class="nav-action-text" :style="labelTextStyle">{{ label }}</text>
     </slot>
   </view>
 </template>
 
 <script setup lang="uts">
 import { computed } from 'vue';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import { accentPalette, accentPrimary, isDark } from '@/services/theme';
 
 const props = defineProps({
@@ -23,6 +24,7 @@ const props = defineProps({
   accent: { type: Boolean, default: false }
 });
 const emit = defineEmits(['press']);
+const { isExpanded } = useResponsiveLayout();
 
 const effectiveBg = computed((): string => {
   if (props.accent) return accentPalette.value.ink;
@@ -35,6 +37,62 @@ const effectiveBg = computed((): string => {
 const effectiveIconColor = computed((): string => {
   if (props.accent || isDark.value) return '#ffffff';
   return '#3d4a41';
+});
+
+const actionWrapStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return {
+    width: props.compact ? '36px' : '40px',
+    height: '38px',
+    borderTopLeftRadius: '19px',
+    borderTopRightRadius: '19px',
+    borderBottomRightRadius: '19px',
+    borderBottomLeftRadius: '19px'
+  };
+});
+
+const mediaStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return {
+    width: '30px',
+    height: '30px',
+    borderTopLeftRadius: '15px',
+    borderTopRightRadius: '15px',
+    borderBottomRightRadius: '15px',
+    borderBottomLeftRadius: '15px'
+  };
+});
+
+const iconWrapStyle = computed((): UTSJSONObject => {
+  const style: UTSJSONObject = { backgroundColor: effectiveBg.value };
+  if (isExpanded.value) {
+    style['width'] = '30px';
+    style['height'] = '30px';
+    style['borderTopLeftRadius'] = '15px';
+    style['borderTopRightRadius'] = '15px';
+    style['borderBottomRightRadius'] = '15px';
+    style['borderBottomLeftRadius'] = '15px';
+  }
+  return style;
+});
+
+const iconTextStyle = computed((): UTSJSONObject => {
+  const style: UTSJSONObject = { color: effectiveIconColor.value };
+  if (isExpanded.value) {
+    style['fontSize'] = '20px';
+    style['height'] = '30px';
+    style['lineHeight'] = '30px';
+  }
+  return style;
+});
+
+const labelTextStyle = computed((): UTSJSONObject => {
+  const style: UTSJSONObject = { color: isDark.value ? '#ffffff' : accentPrimary.value };
+  if (isExpanded.value) {
+    style['fontSize'] = '15px';
+    style['lineHeight'] = '20px';
+  }
+  return style;
 });
 </script>
 

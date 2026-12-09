@@ -9,14 +9,14 @@
       />
     </template>
     <view class="screen">
-      <view class="tab-content">
-        <view class="stack-pad-xs statistics-dashboard">
-          <view class="statistics-dashboard-column">
+      <view class="tab-content" :style="tabContentStyle">
+        <view class="stack-pad-xs statistics-dashboard" :style="dashboardStyle">
+          <view class="statistics-dashboard-column" :style="leftColStyle">
             <period-bar />
             <month-summary />
             <cashflow-chart />
           </view>
-          <view class="statistics-dashboard-column">
+          <view class="statistics-dashboard-column" :style="rightColStyle">
             <category-chart />
             <expense-rank />
             <ledger-tip />
@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="uts">
+import { computed } from 'vue';
 import { registerPageResize } from '@/services/page-resize';
 import DailyRecordReminder from '@/components/daily-record-reminder.uvue';
 import NavBar from '@/components/nav-bar.uvue';
@@ -41,10 +42,29 @@ import ExpenseRank from './components/expense-rank.uvue';
 import LedgerTip from './components/ledger-tip.uvue';
 import MonthSummary from './components/month-summary.uvue';
 import PeriodBar from './components/period-bar.uvue';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import { openScreen } from '@/services/screen';
 import { useTabbarScroll } from '@/services/tabbar-scroll';
 
 const { hidden: tabbarHidden } = useTabbarScroll();
+const { isExpanded, isWide } = useResponsiveLayout();
+const tabContentStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return {
+    paddingLeft: isWide.value ? '20px' : '16px',
+    paddingRight: isWide.value ? '20px' : '16px',
+    paddingBottom: '96px'
+  };
+});
+const dashboardStyle = computed((): UTSJSONObject =>
+  isWide.value ? { flexDirection: 'row', alignItems: 'flex-start' } : { flexDirection: 'column' }
+);
+const leftColStyle = computed((): UTSJSONObject =>
+  isWide.value ? { flex: 1, minWidth: '0px', marginRight: '18px' } : { width: '100%' }
+);
+const rightColStyle = computed((): UTSJSONObject =>
+  isWide.value ? { flex: 1, minWidth: '0px' } : { width: '100%' }
+);
 
 function openSearch() {
   openScreen(26);

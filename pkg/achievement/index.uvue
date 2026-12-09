@@ -2,7 +2,7 @@
 <template>
 <page-shell>
 <view class="screen"><nav-bar title="成就徽章" show-back :auto-back="false" @back="tap(0)" avatar="/static/design/asset-c443370500d6.jpg" />
-<view class="page-content-pad"><view class="stack-full"><view class="achievements-stack"><view class="card-clip-pad"><view class="badges-decor"></view>
+<view class="page-content-pad"><view class="stack-full"><view class="achievements-stack"><view :style="achieveGridStyle"><view :style="achieveLeftStyle"><view class="card-clip-pad"><view class="badges-decor"></view>
 <view class="stack-front"><view class="section-header"><view class="inline-row"><text class="icon-title-gap-xs"></text>
 <text class="text-sub-strong">生活更有掌控感！</text></view>
 <view class="badges-pill-sage"><text class="text-cap-forest-md">3 / 6 枚已解锁</text></view></view>
@@ -12,7 +12,25 @@
 <text class="badges-sm-accent">3枚</text></view></view>
 <view class="badges-panel-pad"><text class="badges-icon"></text>
 <text class="badges-forest">下一里程碑：再坚持记账 2 天即可解锁「自律先锋」</text></view></view></view>
-<scroll-view class="badges-badge-ctr" direction="horizontal" :show-scrollbar="false"><view class="h-row"><view class="badges-tab-all" @tap.stop="tap(1)" :style="choiceStyle(&quot;badges&quot;, '全部徽章 (6)')" data-design-id="tab-all"><text class="text-sm-white-ctr">全部徽章 (6)</text></view>
+<view class="ledger-card-white"><view class="section-header"><view class="inline-row"><text class="icon-title-gap-xs"></text>
+<text class="text-sub-strong">徽章专属权益</text></view>
+<text class="text-sm-muted">随成就递增</text></view>
+<view class="ledger-stack"><view class="badges-panel-surf"><view class="ledger-icon-row"><view class="badges-icon-box"><text class="icon-title-accent"></text></view>
+<view class="ledger-text-stack"><text class="text-md-md-clip">Zen 专属荣誉头像挂件</text>
+<text class="text-sm-accent">已解锁 · 当前可佩戴</text></view></view>
+<view class="badges-pill-accent" @tap.stop="tap(8)"><text class="text-sm-white-ctr">去佩戴</text></view></view>
+<view class="badges-panel-surf"><view class="ledger-icon-row"><view class="badges-icon-box"><text class="icon-title-accent"></text></view>
+<view class="ledger-text-stack"><text class="text-md-md-clip">定制深浅色暗夜微光主题</text>
+<text class="text-sm-accent">已解锁 · 已应用</text></view></view>
+<view class="badges-usage-btn" @tap.stop="tap(9)" :style="choiceStyle(&quot;s15-204&quot;, '使用中')"><text class="text">使用中</text></view></view>
+<view class="badges-panel-mt"><view class="ledger-icon-row"><view class="badges-icon-fog"><text class="icon-title-muted"></text></view>
+<view class="ledger-text-stack"><text class="text-md-md-clip">账单报告专属水印印记</text>
+<text class="text-sm-muted">达成 5 枚徽章解锁 (还差 2 枚)</text></view></view>
+<text class="icon-title-fixed"></text></view></view></view>
+<view class="stack"><action-bar safe-area hint="已将每一次收支转化为清晰笃定的生活秩序">
+	<action-btn label="分享我的成就海报" icon="" :selected="shareSelected" @press="tap(10)" />
+</action-bar></view></view>
+<view :style="achieveRightStyle"><scroll-view class="badges-badge-ctr" direction="horizontal" :show-scrollbar="false"><view class="h-row"><view class="badges-tab-all" @tap.stop="tap(1)" :style="choiceStyle(&quot;badges&quot;, '全部徽章 (6)')" data-design-id="tab-all"><text class="text-sm-white-ctr">全部徽章 (6)</text></view>
 <view class="badges-tab-ctr" @tap.stop="tap(2)" :style="choiceStyle(&quot;badges&quot;, '已点亮 (3)')" data-design-id="tab-unlocked"><text class="badges-sm-forest">已点亮 (3)</text></view>
 <view class="badges-tab-in-prog" @tap.stop="tap(3)" :style="choiceStyle(&quot;badges&quot;, '探索中 (3)')" data-design-id="tab-in-progress"><text class="badges-sm-forest">探索中 (3)</text></view></view></scroll-view>
 <view class="stack-space" data-design-id="badges-container"><view class="section-card"><view class="row-top-aligned"><view class="achievements-panel"><text class="badges-icon-accent"></text>
@@ -60,24 +78,7 @@
 <view class="badges-card-silver"><view class="badges-dot-b"></view></view>
 <view class="badges-row-mt"><text class="text-cap-gray-md">进度 4 / 5 个账户</text>
 <text class="text-cap-muted-md">80%</text></view></view></view></view></view>
-<view class="ledger-card-white"><view class="section-header"><view class="inline-row"><text class="icon-title-gap-xs"></text>
-<text class="text-sub-strong">徽章专属权益</text></view>
-<text class="text-sm-muted">随成就递增</text></view>
-<view class="ledger-stack"><view class="badges-panel-surf"><view class="ledger-icon-row"><view class="badges-icon-box"><text class="icon-title-accent"></text></view>
-<view class="ledger-text-stack"><text class="text-md-md-clip">Zen 专属荣誉头像挂件</text>
-<text class="text-sm-accent">已解锁 · 当前可佩戴</text></view></view>
-<view class="badges-pill-accent" @tap.stop="tap(8)"><text class="text-sm-white-ctr">去佩戴</text></view></view>
-<view class="badges-panel-surf"><view class="ledger-icon-row"><view class="badges-icon-box"><text class="icon-title-accent"></text></view>
-<view class="ledger-text-stack"><text class="text-md-md-clip">定制深浅色暗夜微光主题</text>
-<text class="text-sm-accent">已解锁 · 已应用</text></view></view>
-<view class="badges-usage-btn" @tap.stop="tap(9)" :style="choiceStyle(&quot;s15-204&quot;, '使用中')"><text class="text">使用中</text></view></view>
-<view class="badges-panel-mt"><view class="ledger-icon-row"><view class="badges-icon-fog"><text class="icon-title-muted"></text></view>
-<view class="ledger-text-stack"><text class="text-md-md-clip">账单报告专属水印印记</text>
-<text class="text-sm-muted">达成 5 枚徽章解锁 (还差 2 枚)</text></view></view>
-<text class="icon-title-fixed"></text></view></view></view>
-<view class="stack"><action-bar safe-area hint="已将每一次收支转化为清晰笃定的生活秩序">
-	<action-btn label="分享我的成就海报" icon="" :selected="shareSelected" @press="tap(10)" />
-</action-bar></view></view></view></view></view>
+</view></view></view></view></view></view>
 </page-shell>
 </template>
 <script setup lang="uts">
@@ -88,10 +89,43 @@ import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
 import { ref, computed, onMounted } from 'vue';
 import { useLedgerScreen } from '@/services/screen';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import BillList from '@/components/bill-list.uvue';
 import AddList from '@/components/add-list.uvue';
 import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
 const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(15);
+const { isWide } = useResponsiveLayout();
+const achieveGridStyle = computed((): UTSJSONObject => isWide.value ? {
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'flex-start',
+  width: '100%'
+} : {
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%'
+});
+const achieveLeftStyle = computed((): UTSJSONObject => isWide.value ? {
+  display: 'flex',
+  flexDirection: 'column',
+  flex: 1,
+  minWidth: '0px',
+  marginRight: '16px'
+} : {
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%'
+});
+const achieveRightStyle = computed((): UTSJSONObject => isWide.value ? {
+  display: 'flex',
+  flexDirection: 'column',
+  flex: 1,
+  minWidth: '0px'
+} : {
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%'
+});
 const shareSelected = computed((): boolean =>
   choices.value.some(choice => choice.group == 's15-228' && choice.value == '分享我的成就海报')
 );

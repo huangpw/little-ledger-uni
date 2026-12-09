@@ -1,41 +1,42 @@
 <template>
   <view :key="themeRootClass" :class="onboardingClass" :style="safePadding">
     <template v-if="!completed">
-      <view class="guide-header">
+      <view class="guide-header" :style="headerStyle">
         <view class="guide-brand">
-          <image class="guide-logo" src="/static/design/app-logo.png" mode="aspectFit" />
-          <text class="guide-name">拾账记</text>
+          <image class="guide-logo" :style="logoStyle" src="/static/design/app-logo.png" mode="aspectFit" />
+          <text class="guide-name" :style="nameStyle">拾账记</text>
         </view>
-        <view class="guide-skip" role="button" @tap="openHome">
-          <text class="guide-skip-label">跳过</text>
+        <view class="guide-skip" :style="skipStyle" role="button" @tap="openHome">
+          <text class="guide-skip-label" :style="skipLabelStyle">跳过</text>
         </view>
       </view>
 
       <swiper class="guide-swiper" :current="current" @change="changeSlide">
         <swiper-item v-for="slide in slides" :key="slide.title">
-          <view class="guide-slide">
-            <view class="guide-art">
+          <view class="guide-slide" :style="slideStyle">
+            <view class="guide-art" :style="artStyle">
               <image class="guide-illustration" :src="slide.image" mode="aspectFill" />
             </view>
-            <text class="guide-title">{{ slide.title }}</text>
-            <text class="guide-detail">{{ slide.detail }}</text>
+            <text class="guide-title" :style="titleStyle">{{ slide.title }}</text>
+            <text class="guide-detail" :style="detailStyle">{{ slide.detail }}</text>
           </view>
         </swiper-item>
       </swiper>
 
-      <view class="guide-footer">
-        <view class="guide-dots" :aria-label="'第 ' + (current + 1).toString() + ' 页，共 ' + slides.length.toString() + ' 页'">
+      <view class="guide-footer" :style="footerStyle">
+        <view class="guide-dots" :style="dotsStyle" :aria-label="'第 ' + (current + 1).toString() + ' 页，共 ' + slides.length.toString() + ' 页'">
           <view v-for="(slide, index) in slides" :key="slide.title"
-            :class="index == current ? 'guide-dot guide-dot-active' : 'guide-dot'" />
+            :class="index == current ? 'guide-dot guide-dot-active' : 'guide-dot'"
+            :style="dotStyle(index == current)" />
         </view>
-        <button class="guide-button" :disabled="opening" @tap="advance">
+        <button class="guide-button" :style="buttonStyle" :disabled="opening" @tap="advance">
           {{ current == slides.length - 1 ? '开始记账' : '下一步' }}
         </button>
       </view>
     </template>
     <view v-else-if="retry" class="guide-retry">
-      <text class="guide-detail">暂时无法打开首页</text>
-      <button class="guide-button guide-retry-button" :disabled="opening" @tap="openHome">重新打开</button>
+      <text class="guide-detail" :style="detailStyle">暂时无法打开首页</text>
+      <button class="guide-button guide-retry-button" :style="buttonStyle" :disabled="opening" @tap="openHome">重新打开</button>
     </view>
   </view>
 </template>
@@ -62,7 +63,7 @@ const current = ref(0);
 const opening = ref(false);
 const retry = ref(false);
 const safePadding = ref<UTSJSONObject>({});
-const { isExpanded, isWide } = useResponsiveLayout();
+const { isExpanded, isWide, viewportHeight } = useResponsiveLayout();
 const onboardingClass = computed((): string => {
   let cls = isWide.value
     ? 'onboarding onboarding-expanded onboarding-wide'
@@ -73,16 +74,130 @@ const onboardingClass = computed((): string => {
   return cls;
 });
 
+const headerStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  let rightPad = 24;
+  // #ifdef APP-IOS
+  rightPad = 78;
+  // #endif
+  return {
+    width: '100%',
+    maxWidth: '560px',
+    alignSelf: 'center',
+    paddingTop: '10px',
+    paddingBottom: '10px',
+    paddingLeft: '24px',
+    paddingRight: rightPad.toString() + 'px'
+  };
+});
+
+const logoStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { width: '30px', height: '30px', marginRight: '8px' };
+});
+
+const nameStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { fontSize: '17px', lineHeight: '22px' };
+});
+
+const skipStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { minHeight: '40px', paddingLeft: '14px' };
+});
+
+const skipLabelStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { fontSize: '14px', lineHeight: '20px' };
+});
+
+const slideStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { paddingLeft: '24px', paddingRight: '24px' };
+});
+
+const artStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  const availableH = Math.max(160, Math.min(260, Math.floor(viewportHeight.value * 0.36)));
+  const widthPx = Math.min(240, Math.floor(availableH * 0.85));
+  return {
+    width: widthPx.toString() + 'px',
+    height: availableH.toString() + 'px',
+    marginBottom: '20px',
+    borderTopLeftRadius: '22px',
+    borderTopRightRadius: '22px',
+    borderBottomRightRadius: '22px',
+    borderBottomLeftRadius: '22px'
+  };
+});
+
+const titleStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { fontSize: '24px', lineHeight: '32px' };
+});
+
+const detailStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { maxWidth: '340px', marginTop: '10px', fontSize: '14px', lineHeight: '22px' };
+});
+
+const footerStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { paddingTop: '12px', paddingLeft: '24px', paddingRight: '24px', paddingBottom: '0px' };
+});
+
+const dotsStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { marginBottom: '18px' };
+});
+
+function dotStyle(active: boolean): UTSJSONObject {
+  if (!isExpanded.value) return {};
+  return {
+    width: active ? '18px' : '7px',
+    height: '7px',
+    marginLeft: '4px',
+    marginRight: '4px',
+    borderTopLeftRadius: '4px',
+    borderTopRightRadius: '4px',
+    borderBottomRightRadius: '4px',
+    borderBottomLeftRadius: '4px'
+  };
+}
+
+const buttonStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return {
+    width: '300px',
+    maxWidth: '300px',
+    height: '46px',
+    lineHeight: '46px',
+    fontSize: '15px',
+    borderTopLeftRadius: '23px',
+    borderTopRightRadius: '23px',
+    borderBottomRightRadius: '23px',
+    borderBottomLeftRadius: '23px'
+  };
+});
+
 try {
   completed.value = uni.getStorageSync(completionKey) == 'true';
 } catch (_) {}
 
 function updateSafePadding() {
   const info = uni.getWindowInfo();
-  safePadding.value = {
-    paddingTop: Math.max(info.statusBarHeight, info.safeAreaInsets.top) + 'px',
-    paddingBottom: Math.max(uni.rpx2px(40), info.safeAreaInsets.bottom + uni.rpx2px(24)) + 'px'
+  const expanded = (info.windowWidth > 0 ? info.windowWidth : info.screenWidth) >= 600;
+  const topPx = Math.max(info.statusBarHeight, info.safeAreaInsets.top);
+  const bottomPx = expanded
+    ? Math.max(20, info.safeAreaInsets.bottom + 14)
+    : Math.max(uni.rpx2px(40), info.safeAreaInsets.bottom + uni.rpx2px(24));
+  const style: UTSJSONObject = {
+    paddingTop: (expanded ? Math.max(10, topPx) : topPx).toString() + 'px',
+    paddingBottom: bottomPx.toString() + 'px'
   };
+  if (info.safeAreaInsets.left > 0) style['paddingLeft'] = info.safeAreaInsets.left.toString() + 'px';
+  if (info.safeAreaInsets.right > 0) style['paddingRight'] = info.safeAreaInsets.right.toString() + 'px';
+  safePadding.value = style;
 }
 
 function openHome() {

@@ -4,7 +4,9 @@
       <nav-bar title="主题设置" :show-logo="true" show-back :auto-back="false" @back="goBack"
         avatar="/static/design/asset-c443370500d6.jpg" />
 
-      <view class="page-content-pad" :style="{ backgroundColor: surfaceBg }">
+      <view class="page-content-pad" :style="pageContentStyle">
+        <view :style="gridStyle">
+          <view :style="leftColStyle">
         <!-- 外观模式 -->
         <view class="theme-section" :style="sectionStyle">
           <text class="text-sub-strong" :style="{ color: textPrimary }">外观模式</text>
@@ -74,6 +76,8 @@
           </view>
         </view>
 
+          </view>
+          <view :style="rightColStyle">
         <!-- 收支颜色 -->
         <view class="theme-section" :style="sectionStyle">
           <text class="text-sub-strong" :style="{ color: textPrimary }">收支颜色</text>
@@ -150,6 +154,8 @@
           <action-btn label="应用并保存主题设置" icon="" design-id="apply-btn" @press="saveTheme" />
           <action-btn label="恢复默认设置" variant="secondary" spaced @press="resetTheme" />
         </action-bar>
+          </view>
+        </view>
       </view>
     </view>
   </page-shell>
@@ -163,6 +169,7 @@ import AppSwitch from '@/components/app-switch.uvue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
 import { registerPageResize } from '@/services/page-resize';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import { goBack as navBack, openScreen } from '@/services/screen';
 import {
   ACCENT_PALETTES,
@@ -226,6 +233,25 @@ type CornerItem = {
 };
 
 
+
+const { isExpanded, isWide } = useResponsiveLayout();
+const pageContentStyle = computed((): UTSJSONObject => {
+  const style: UTSJSONObject = { backgroundColor: surfaceBg.value };
+  if (isExpanded.value) {
+    style['paddingLeft'] = isWide.value ? '20px' : '16px';
+    style['paddingRight'] = isWide.value ? '20px' : '16px';
+  }
+  return style;
+});
+const gridStyle = computed((): UTSJSONObject =>
+  isWide.value ? { flexDirection: 'row', alignItems: 'flex-start' } : { flexDirection: 'column' }
+);
+const leftColStyle = computed((): UTSJSONObject =>
+  isWide.value ? { flex: 1, minWidth: '0px', marginRight: '18px' } : { width: '100%' }
+);
+const rightColStyle = computed((): UTSJSONObject =>
+  isWide.value ? { flex: 1, minWidth: '0px' } : { width: '100%' }
+);
 
 const modes: AppearanceMode[] = [
   { value: 'light', label: '浅色', surface: '#f1f6f2', border: '#e4ece6', card: '#ffffff', bar: '#a6c8b7', highlight: '#006a42' },

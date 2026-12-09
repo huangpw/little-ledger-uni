@@ -23,8 +23,10 @@
 							</view>
 						</view>
 					</view>
-					<view class="stack-xs">
-						<view class="budget-card">
+					<view :style="budgetGridStyle">
+						<view :style="budgetLeftStyle">
+							<view class="stack-xs">
+								<view class="budget-card">
 							<view class="budget-row-between">
 								<view class="ledger-stack">
 									<view class="inline-row"><text class="budget-tracked">本月总预算</text>
@@ -76,9 +78,35 @@
 							</view>
 						</view>
 					</view>
-					<view class="stack-space-mt">
-						<view class="row-between-xs">
-							<view class="inline-row"><text class="text-sub-strong-sm">各分类预算</text>
+							<view class="stack-space-mt">
+								<view class="budget-card-white">
+									<view class="inline-row">
+										<text class="budget-rules-icon" aria-hidden="true"></text>
+										<text class="budget-label-b">智能预算规则与提醒</text>
+									</view>
+									<view class="budget-row-a">
+										<view class="stack-right-inset">
+											<view class="ledger-wrapped-row"><text class="budget-label">预算超支预警 (80%)</text>
+											</view>
+											<text class="text-sm-neutral">当某分类支出超过设定阈值时推送高优提醒</text>
+										</view>
+										<app-switch v-model="toggle0" data-design-id="toggleAlert" />
+									</view>
+									<view class="budget-row-fog"></view>
+									<view class="budget-row-a">
+										<view class="stack-right-inset">
+											<view class="ledger-wrapped-row"><text class="budget-label">未用完预算结转至下月</text></view>
+											<text class="text-sm-neutral">结余将自动扩充次月的弹性心愿资金池</text>
+										</view>
+										<app-switch v-model="toggle1" data-design-id="toggleRollover" />
+									</view>
+								</view>
+							</view>
+						</view>
+						<view :style="budgetRightStyle">
+							<view class="stack-space-mt" :style="isWide ? { marginTop: '0px' } : {}">
+								<view class="row-between-xs">
+									<view class="inline-row"><text class="text-sub-strong-sm">各分类预算</text>
 								<text class="budget-cat-label">6 个分类</text>
 							</view>
 							<view class="inline-row">
@@ -221,28 +249,6 @@
 							</view>
 						</view>
 					</view>
-					<view class="stack-space-mt">
-						<view class="budget-card-white">
-							<view class="inline-row">
-								<text class="budget-rules-icon" aria-hidden="true"></text>
-								<text class="budget-label-b">智能预算规则与提醒</text>
-							</view>
-							<view class="budget-row-a">
-								<view class="stack-right-inset">
-									<view class="ledger-wrapped-row"><text class="budget-label">预算超支预警 (80%)</text>
-									</view>
-									<text class="text-sm-neutral">当某分类支出超过设定阈值时推送高优提醒</text>
-								</view>
-								<app-switch v-model="toggle0" data-design-id="toggleAlert" />
-							</view>
-							<view class="budget-row-fog"></view>
-							<view class="budget-row-a">
-								<view class="stack-right-inset">
-									<view class="ledger-wrapped-row"><text class="budget-label">未用完预算结转至下月</text></view>
-									<text class="text-sm-neutral">结余将自动扩充次月的弹性心愿资金池</text>
-								</view>
-								<app-switch v-model="toggle1" data-design-id="toggleRollover" />
-							</view>
 						</view>
 					</view>
 					<action-bar row safe-area>
@@ -331,12 +337,45 @@ import { registerPageResize } from '@/services/page-resize';
 	import PageShell from '@/components/page-shell.uvue';
 	import { ref, computed, onMounted } from 'vue';
 	import { openScreen, useLedgerScreen } from '@/services/screen';
+	import { useResponsiveLayout } from '@/services/responsive-layout';
 	import { selectedMonthLabel } from '@/services/month-picker';
 	import { accentPrimary, accentSoftBg, borderColor, cardBg, isDark, subtleBg, textPrimary, textSecondary, themeRootClass } from '@/services/theme';
 	import BillList from '@/components/bill-list.uvue';
 	import AddList from '@/components/add-list.uvue';
 	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
 	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(5);
+	const { isWide } = useResponsiveLayout();
+	const budgetGridStyle = computed((): UTSJSONObject => isWide.value ? {
+		display: 'flex',
+		flexDirection: 'row',
+		alignItems: 'flex-start',
+		width: '100%'
+	} : {
+		display: 'flex',
+		flexDirection: 'column',
+		width: '100%'
+	});
+	const budgetLeftStyle = computed((): UTSJSONObject => isWide.value ? {
+		display: 'flex',
+		flexDirection: 'column',
+		flex: 1,
+		minWidth: '0px',
+		marginRight: '16px'
+	} : {
+		display: 'flex',
+		flexDirection: 'column',
+		width: '100%'
+	});
+	const budgetRightStyle = computed((): UTSJSONObject => isWide.value ? {
+		display: 'flex',
+		flexDirection: 'column',
+		flex: 1,
+		minWidth: '0px'
+	} : {
+		display: 'flex',
+		flexDirection: 'column',
+		width: '100%'
+	});
 
 	function formatMoney(value : number) : string { return money(value); }
 	const field0 = ref("8000.00");

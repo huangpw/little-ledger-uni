@@ -4,8 +4,8 @@
         {
             "customPlaygroundType" : "device",
             "iOSProjectStandardBaseHistory" : {
-                "current" : "Pandora_simulator_debug_5.38.app",
-                "previous" : "Pandora_simulator_debug_5.34.app"
+                "current" : "Pandora_simulator_debug_5.39.app",
+                "previous" : "Pandora_simulator_debug_5.38.app"
             },
             "playground" : "standard",
             "type" : "uni-app:app-ios_simulator"

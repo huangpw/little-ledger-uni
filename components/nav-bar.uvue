@@ -1,18 +1,65 @@
 <template>
   <view class="nav-host" :style="{ backgroundColor: surfaceBg }">
-    <view v-if="fixed && placeholder" class="nav-space" :style="{ height: totalHeight + 'rpx', backgroundColor: surfaceBg }"></view>
-    <view :class="fixed ? 'nav-fixed' : 'nav'" :style="{ paddingTop: topInset + 'rpx', paddingBottom: bottomInset + 'rpx', backgroundColor: navBarBg }">
-      <view class="nav-row" :style="{ height: contentHeight + 'rpx' }">
+    <view v-if="fixed && placeholder" class="nav-space" :style="{ height: navSpaceHeight, backgroundColor: surfaceBg }"></view>
+    <view
+      :class="fixed ? 'nav-fixed' : 'nav'"
+      :style="{
+        paddingTop: navPadTop,
+        paddingBottom: navPadBottom,
+        paddingLeft: navPadLeft,
+        paddingRight: navPadRight,
+        backgroundColor: navBarBg
+      }"
+    >
+      <view
+        class="nav-row"
+        :style="{
+          height: navRowHeight,
+          paddingLeft: navRowPadLeft,
+          paddingRight: navRowPadRight
+        }"
+      >
         <slot name="left">
-          <view v-if="showBack" class="ledger-navbar-back" :style="{ height: contentHeight + 'rpx' }" @tap.stop="onBack">
-            <text class="ledger-navbar-icon" :style="{ color: isDark ? '#ffffff' : textPrimary }">{{ backIcon }}</text>
+          <view
+            v-if="showBack"
+            class="ledger-navbar-back"
+            :style="{ height: navRowHeight, width: isExpanded ? '40px' : '76rpx', marginLeft: isExpanded ? '-8px' : '-16rpx' }"
+            @tap.stop="onBack"
+          >
+            <text
+              class="ledger-navbar-icon"
+              :style="{
+                color: isDark ? '#ffffff' : textPrimary,
+                fontSize: isExpanded ? '24px' : '46rpx',
+                lineHeight: isExpanded ? '28px' : '54rpx'
+              }"
+            >{{ backIcon }}</text>
           </view>
-          <image v-if="showLogo" class="ledger-navbar-logo" src="/static/design/app-logo.png" mode="aspectFit"></image>
+          <image
+            v-if="showLogo"
+            class="ledger-navbar-logo"
+            :style="{
+              width: isExpanded ? '28px' : '54rpx',
+              height: isExpanded ? '28px' : '54rpx',
+              marginRight: isExpanded ? '10px' : '16rpx'
+            }"
+            src="/static/design/app-logo.png"
+            mode="aspectFit"
+          ></image>
         </slot>
         <view class="nav-copy">
-          <slot><text class="navbar-title" :style="{ color: isDark ? '#ffffff' : textPrimary }">{{ title }}</text></slot>
+          <slot>
+            <text
+              class="navbar-title"
+              :style="{
+                color: isDark ? '#ffffff' : textPrimary,
+                fontSize: isExpanded ? '17px' : '30rpx',
+                lineHeight: isExpanded ? '22px' : '40rpx'
+              }"
+            >{{ title }}</text>
+          </slot>
         </view>
-        <view class="navbar-right" :style="{ height: contentHeight + 'rpx' }">
+        <view class="navbar-right" :style="{ height: navRowHeight }">
           <slot name="right">
             <nav-action v-if="showSearch" icon="" label="搜索" :compact="showScan" @press="emit('search')" />
             <nav-action v-if="showScan" label="扫码" compact @press="scanCode">
@@ -36,6 +83,7 @@ import { rpx2px } from '@/.cool';
 import NavAction from '@/components/nav-action.uvue';
 import { safeInsetRpx } from '@/services/layout';
 import { useNavBarBackground } from '@/services/nav-bar-scroll';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import { screenPaths } from '@/services/routes';
 import { goBack, openScreen } from '@/services/screen';
 import { usePageResize } from '@/services/page-resize';
@@ -57,13 +105,14 @@ const props = defineProps({
   avatar: { type: String, default: '' }
 });
 const emit = defineEmits(['back', 'search', 'settings', 'avatar']);
-const scanIconSize = rpx2px(38);
 const scrollBg = useNavBarBackground();
 const navBarBg = computed((): string => (scrollBg.value.endsWith(',0)') ? surfaceBg.value : scrollBg.value));
+const { isExpanded, safeLeft, safeRight } = useResponsiveLayout();
 const windowInfo = ref(uni.getWindowInfo());
 const windowWidth = computed((): number =>
   windowInfo.value.windowWidth > 0 ? windowInfo.value.windowWidth : windowInfo.value.screenWidth
 );
+const scanIconSize = computed((): number => (isExpanded.value ? 20 : rpx2px(38)));
 const bottomInset = 12;
 const topInset = computed((): number => {
   if (!props.safeAreaTop) return bottomInset;
@@ -71,6 +120,11 @@ const topInset = computed((): number => {
   // 刘海屏 / 灵动岛状态栏底部自带留白，收紧 16rpx 使图标上方留白与底部 bottomInset (12rpx) 视觉一致
   const trim = windowInfo.value.statusBarHeight >= 30 ? 16 : 6;
   return Math.max(bottomInset, rawTop - trim);
+});
+const topInsetPx = computed((): number => {
+  if (!props.safeAreaTop) return 8;
+  const statusPx = Math.max(0, windowInfo.value.statusBarHeight);
+  return Math.max(8, statusPx > 0 ? Math.max(8, statusPx - 4) : 10);
 });
 
 // #ifdef MP-WEIXIN
@@ -109,6 +163,35 @@ const contentHeight = computed((): number => {
   return height;
 });
 const totalHeight = computed((): number => contentHeight.value + topInset.value + bottomInset);
+
+const navSpaceHeight = computed((): string =>
+  isExpanded.value ? (topInsetPx.value + 44 + 8).toString() + 'px' : totalHeight.value.toString() + 'rpx'
+);
+const navPadTop = computed((): string =>
+  isExpanded.value ? topInsetPx.value.toString() + 'px' : topInset.value.toString() + 'rpx'
+);
+const navPadBottom = computed((): string =>
+  isExpanded.value ? '8px' : bottomInset.toString() + 'rpx'
+);
+const navPadLeft = computed((): string =>
+  safeLeft.value > 0 ? safeLeft.value.toString() + 'px' : '0px'
+);
+const navPadRight = computed((): string =>
+  safeRight.value > 0 ? safeRight.value.toString() + 'px' : '0px'
+);
+const navRowHeight = computed((): string =>
+  isExpanded.value ? '44px' : contentHeight.value.toString() + 'rpx'
+);
+const navRowPadLeft = computed((): string => (isExpanded.value ? '16px' : '24rpx'));
+const navRowPadRight = computed((): string => {
+  if (!isExpanded.value) return '24rpx';
+  let rightPad = 16;
+  // #ifdef APP-IOS
+  // iPhone Duo 展开横屏时右上角悬浮系统时间/信号胶囊，预留右侧避让空间避免遮挡头像或操作按钮
+  rightPad = 78;
+  // #endif
+  return rightPad.toString() + 'px';
+});
 
 function onBack() {
   emit('back');

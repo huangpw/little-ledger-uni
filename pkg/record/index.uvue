@@ -2,15 +2,16 @@
   <page-shell>
     <nav-bar title="记一笔" show-back avatar="/static/design/asset-c443370500d6.jpg" />
     <view class="record-content">
-      <view class="record-tabs-wrap">
-        <view class="record-tabs">
+      <view class="record-tabs-wrap" :style="tabsWrapStyle">
+        <view class="record-tabs" :style="tabsStyle">
           <view
             v-for="tab in tabs"
             :key="tab.value"
             :class="activeTab == tab.value ? 'record-tab-active' : 'record-tab'"
+            :style="tabItemStyle"
             @tap="selectTab(tab.value)"
           >
-            <text :class="activeTab == tab.value ? 'record-tab-on' : 'record-tab-label'">{{ tab.label }}</text>
+            <text :class="activeTab == tab.value ? 'record-tab-on' : 'record-tab-label'" :style="tabLabelStyle">{{ tab.label }}</text>
           </view>
         </view>
       </view>
@@ -23,10 +24,11 @@
 
 <script setup lang="uts">
 import { registerPageResize } from '@/services/page-resize';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import ExpenseForm from './components/expense-form.uvue';
 import IncomeForm from './components/income-form.uvue';
 import TransferForm from './components/transfer-form.uvue';
@@ -38,6 +40,37 @@ const tabs: RecordTab[] = [
   { value: 'transfer', label: '转账' }
 ];
 const activeTab = ref('expense');
+const { isExpanded } = useResponsiveLayout();
+const tabsWrapStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { paddingTop: '12px', paddingBottom: '12px', paddingLeft: '20px', paddingRight: '20px', alignItems: 'center' };
+});
+const tabsStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return {
+    width: '100%',
+    maxWidth: '460px',
+    height: '42px',
+    padding: '4px',
+    borderTopLeftRadius: '21px',
+    borderTopRightRadius: '21px',
+    borderBottomRightRadius: '21px',
+    borderBottomLeftRadius: '21px'
+  };
+});
+const tabItemStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return {
+    borderTopLeftRadius: '17px',
+    borderTopRightRadius: '17px',
+    borderBottomRightRadius: '17px',
+    borderBottomLeftRadius: '17px'
+  };
+});
+const tabLabelStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return { fontSize: '15px', lineHeight: '20px' };
+});
 
 function selectTab(value: string) {
   uni.hideKeyboard();

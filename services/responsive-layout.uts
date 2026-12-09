@@ -6,20 +6,36 @@ export type ResponsiveLayout = {
   isWide: ComputedRef<boolean>;
   pageLayoutClass: ComputedRef<string>;
   pageLayoutStyle: ComputedRef<UTSJSONObject>;
+  viewportWidth: Ref<number>;
   viewportHeight: Ref<number>;
+  safeTop: Ref<number>;
+  safeBottom: Ref<number>;
+  safeLeft: Ref<number>;
+  safeRight: Ref<number>;
 };
 
 // Use the app window width rather than the physical display size. Fold/unfold,
 // split-screen, and rotation all change this value on the supported runtimes.
 const compactWidth = 600;
-const wideLayoutWidth = 840;
+const wideLayoutWidth = 720;
 const windowInfo = uni.getWindowInfo();
 const viewportWidth = ref(windowInfo.windowWidth > 0 ? windowInfo.windowWidth : windowInfo.screenWidth);
 const viewportHeight = ref(windowInfo.windowHeight > 0 ? windowInfo.windowHeight : windowInfo.screenHeight);
+const initInsets = windowInfo.safeAreaInsets;
+const safeTop = ref(initInsets != null ? Math.max(0, initInsets.top) : 0);
+const safeBottom = ref(initInsets != null ? Math.max(0, initInsets.bottom) : 0);
+const safeLeft = ref(initInsets != null ? Math.max(0, initInsets.left) : 0);
+const safeRight = ref(initInsets != null ? Math.max(0, initInsets.right) : 0);
+
 function updateViewport() {
   const info = uni.getWindowInfo();
   viewportWidth.value = info.windowWidth > 0 ? info.windowWidth : info.screenWidth;
   viewportHeight.value = info.windowHeight > 0 ? info.windowHeight : info.screenHeight;
+  const insets = info.safeAreaInsets;
+  safeTop.value = insets != null ? Math.max(0, insets.top) : 0;
+  safeBottom.value = insets != null ? Math.max(0, insets.bottom) : 0;
+  safeLeft.value = insets != null ? Math.max(0, insets.left) : 0;
+  safeRight.value = insets != null ? Math.max(0, insets.right) : 0;
 }
 
 function handleWindowResize() {
@@ -35,16 +51,30 @@ export function useResponsiveLayout(): ResponsiveLayout {
   });
 
   const isExpanded = computed((): boolean => viewportWidth.value >= compactWidth);
-  const isWide = computed((): boolean =>
-    viewportWidth.value >= wideLayoutWidth && viewportWidth.value > viewportHeight.value
-  );
+  const isWide = computed((): boolean => viewportWidth.value >= wideLayoutWidth);
   const pageLayoutClass = computed((): string => {
     if (isWide.value) return 'page-shell-expanded page-shell-wide';
     return isExpanded.value ? 'page-shell-expanded' : '';
   });
-  const pageLayoutStyle = computed((): UTSJSONObject => ({
-    minHeight: viewportHeight.value.toString() + 'px'
-  }));
+  const pageLayoutStyle = computed((): UTSJSONObject => {
+    const style: UTSJSONObject = {
+      minHeight: viewportHeight.value.toString() + 'px'
+    };
+    if (safeLeft.value > 0) style['paddingLeft'] = safeLeft.value.toString() + 'px';
+    if (safeRight.value > 0) style['paddingRight'] = safeRight.value.toString() + 'px';
+    return style;
+  });
 
-  return { isExpanded, isWide, pageLayoutClass, pageLayoutStyle, viewportHeight } as ResponsiveLayout;
+  return {
+    isExpanded,
+    isWide,
+    pageLayoutClass,
+    pageLayoutStyle,
+    viewportWidth,
+    viewportHeight,
+    safeTop,
+    safeBottom,
+    safeLeft,
+    safeRight
+  } as ResponsiveLayout;
 }

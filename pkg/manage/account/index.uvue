@@ -15,8 +15,10 @@
 							<text class="text-cap-forest">新增账户</text>
 						</view>
 					</view>
-					<view class="stack-xs">
-						<view class="acct-assets-card">
+					<view :style="acctGridStyle">
+						<view :style="acctLeftStyle">
+							<view class="stack-xs">
+								<view class="acct-assets-card">
 							<view class="acct-row-ctr">
 								<view class="inline-row"><text class="acct-icon-gray"></text>
 									<text class="text-sm-neutral">净资产总额 (CNY)</text>
@@ -41,8 +43,50 @@
 							</view>
 						</view>
 					</view>
-					<view class="stack-xs">
-						<view class="stack-space" @tap.stop="tap(8)">
+							<view class="stack-space">
+								<view class="row-between-a">
+									<view class="inline-row"><text class="acct-icon-lg"></text>
+										<text class="text-sub-strong">信用卡 / 信用账户</text>
+									</view>
+									<text class="acct-txn-label">本期账单日 15 日</text>
+								</view>
+								<view class="card">
+									<view class="row-between-space">
+										<view class="acct-row-main">
+											<view class="acct-icon-pink-a"><text class="acct-icon-danger"></text></view>
+											<view class="ledger-text-stack">
+												<view class="inline-row"><text class="acct-md-strong-sm">招行经典白金卡</text>
+													<text class="acct-txns-pad">未出账单</text>
+												</view>
+												<text class="acct-sm-pale-clip">银联白金 · 尾号 6618</text>
+											</view>
+										</view>
+										<view class="accounts-stack">
+											<view class="ledger-wrapped-row"><text
+													class="acct-number-strong">{{ balanceVisible ? '-¥1,480.00' : '••••' }}</text></view>
+											<view class="ledger-wrapped-row"><text class="acct-cap-pale-md">已用额度</text>
+											</view>
+										</view>
+									</view>
+									<view class="acct-card-surface">
+										<view class="row-between-sm"><text class="text-cap-subtle-md">可用额度 <text
+													class="acct-num-cap-bold">{{ balanceVisible ? '¥28,520.00' : '••••' }}</text></text>
+											<text class="text-cap-subtle-md">总授信 {{ balanceVisible ? '¥30,000' : '••••' }}</text>
+										</view>
+										<view class="acct-card-silver">
+											<view class="acct-dot-danger"></view>
+										</view>
+										<view class="acct-row-between"><text class="text-inline-pale"> <text
+													class="acct-icon"></text> 每月15日还款 </text>
+											<text class="text-sm-accent-md">免息期剩余 18 天</text>
+										</view>
+									</view>
+								</view>
+							</view>
+						</view>
+						<view :style="acctRightStyle">
+							<view class="stack-xs">
+								<view class="stack-space" @tap.stop="tap(8)">
 							<view class="row-between-a">
 								<view class="inline-row"><text class="acct-mobile-icon" aria-hidden="true"></text>
 									<text class="text-sub-strong">移动支付 &amp; 常用</text>
@@ -150,69 +194,31 @@
 								</view>
 							</view>
 						</view>
-						<view class="stack-space">
-							<view class="row-between-a">
-								<view class="inline-row"><text class="acct-icon-lg"></text>
-									<text class="text-sub-strong">信用卡 / 信用账户</text>
-								</view>
-								<text class="acct-txn-label">本期账单日 15 日</text>
-							</view>
-							<view class="card">
-								<view class="row-between-space">
-									<view class="acct-row-main">
-										<view class="acct-icon-pink-a"><text class="acct-icon-danger"></text></view>
-										<view class="ledger-text-stack">
-											<view class="inline-row"><text class="acct-md-strong-sm">招行经典白金卡</text>
-												<text class="acct-txns-pad">未出账单</text>
+								<view class="stack" @tap.stop="tap(15)">
+									<view class="row-between-a">
+										<view class="inline-row"><text class="icon-lg-gap"></text>
+											<text class="text-sub-strong">现金及其他</text>
+										</view>
+									</view>
+									<view class="card" @tap.stop="tap(14)">
+										<view class="ledger-between" @tap.stop="tap(13)">
+											<view class="acct-row-main">
+												<view class="acct-icon-amber"><text class="acct-icon-xl-amber"></text></view>
+												<view class="ledger-text-stack">
+													<view class="inline-row"><text class="text-md-clip">现金钱包</text></view>
+													<text class="acct-sm-pale-clip">日常备用碎银与硬币</text>
+												</view>
 											</view>
-											<text class="acct-sm-pale-clip">银联白金 · 尾号 6618</text>
-										</view>
-									</view>
-									<view class="accounts-stack">
-										<view class="ledger-wrapped-row"><text
-												class="acct-number-strong">{{ balanceVisible ? '-¥1,480.00' : '••••' }}</text></view>
-										<view class="ledger-wrapped-row"><text class="acct-cap-pale-md">已用额度</text>
-										</view>
-									</view>
-								</view>
-								<view class="acct-card-surface">
-									<view class="row-between-sm"><text class="text-cap-subtle-md">可用额度 <text
-												class="acct-num-cap-bold">{{ balanceVisible ? '¥28,520.00' : '••••' }}</text></text>
-										<text class="text-cap-subtle-md">总授信 {{ balanceVisible ? '¥30,000' : '••••' }}</text>
-									</view>
-									<view class="acct-card-silver">
-										<view class="acct-dot-danger"></view>
-									</view>
-									<view class="acct-row-between"><text class="text-inline-pale"> <text
-												class="acct-icon"></text> 每月15日还款 </text>
-										<text class="text-sm-accent-md">免息期剩余 18 天</text>
-									</view>
-								</view>
-							</view>
-						</view>
-						<view class="stack" @tap.stop="tap(15)">
-							<view class="row-between-a">
-								<view class="inline-row"><text class="icon-lg-gap"></text>
-									<text class="text-sub-strong">现金及其他</text>
-								</view>
-							</view>
-							<view class="card" @tap.stop="tap(14)">
-								<view class="ledger-between" @tap.stop="tap(13)">
-									<view class="acct-row-main">
-										<view class="acct-icon-amber"><text class="acct-icon-xl-amber"></text></view>
-										<view class="ledger-text-stack">
-											<view class="inline-row"><text class="text-md-clip">现金钱包</text></view>
-											<text class="acct-sm-pale-clip">日常备用碎银与硬币</text>
-										</view>
-									</view>
-									<view class="end-row">
-										<view class="acct-stack-space">
-											<view class="ledger-wrapped-row"><text class="acct-num">{{ balanceVisible ? '¥480.00' : '••••' }}</text>
-											</view>
-											<view class="ledger-wrapped-row"><text class="acct-cap-pale-md">离线记账</text>
+											<view class="end-row">
+												<view class="acct-stack-space">
+													<view class="ledger-wrapped-row"><text class="acct-num">{{ balanceVisible ? '¥480.00' : '••••' }}</text>
+													</view>
+													<view class="ledger-wrapped-row"><text class="acct-cap-pale-md">离线记账</text>
+													</view>
+												</view>
+												<text class="icon-title-subtle"></text>
 											</view>
 										</view>
-										<text class="icon-title-subtle"></text>
 									</view>
 								</view>
 							</view>
@@ -296,10 +302,43 @@ import { registerPageResize } from '@/services/page-resize';
 	import PageShell from '@/components/page-shell.uvue';
 	import { ref, computed, onMounted } from 'vue';
 	import { useLedgerScreen } from '@/services/screen';
+	import { useResponsiveLayout } from '@/services/responsive-layout';
 	import BillList from '@/components/bill-list.uvue';
 	import AddList from '@/components/add-list.uvue';
 	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
 	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(11);
+	const { isWide } = useResponsiveLayout();
+	const acctGridStyle = computed((): UTSJSONObject => isWide.value ? {
+		display: 'flex',
+		flexDirection: 'row',
+		alignItems: 'flex-start',
+		width: '100%'
+	} : {
+		display: 'flex',
+		flexDirection: 'column',
+		width: '100%'
+	});
+	const acctLeftStyle = computed((): UTSJSONObject => isWide.value ? {
+		display: 'flex',
+		flexDirection: 'column',
+		flex: 1,
+		minWidth: '0px',
+		marginRight: '16px'
+	} : {
+		display: 'flex',
+		flexDirection: 'column',
+		width: '100%'
+	});
+	const acctRightStyle = computed((): UTSJSONObject => isWide.value ? {
+		display: 'flex',
+		flexDirection: 'column',
+		flex: 1,
+		minWidth: '0px'
+	} : {
+		display: 'flex',
+		flexDirection: 'column',
+		width: '100%'
+	});
 
 	function formatMoney(value : number) : string { return money(value); }
 	const field0 = ref("");

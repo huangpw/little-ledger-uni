@@ -9,9 +9,9 @@
       />
     </template>
     <view class="screen">
-      <view class="tab-content">
-        <view class="ledger-stack-full ledger-dashboard">
-          <view class="ledger-dashboard-column">
+      <view class="tab-content" :style="tabContentStyle">
+        <view class="ledger-stack-full ledger-dashboard" :style="dashboardStyle">
+          <view class="ledger-dashboard-column" :style="leftColStyle">
             <period-bar
               @month="selectMonth"
               @export="openExport"
@@ -28,7 +28,7 @@
             <filter-tags :active-filter-tag="activeFilterTag" @select="selectFilterTag" />
             <bill-tip @close="closeTip" />
           </view>
-          <view class="ledger-dashboard-column">
+          <view class="ledger-dashboard-column" :style="rightColStyle">
             <bill-list :filter="ledgerFilter" @open="openBill" />
           </view>
         </view>
@@ -63,10 +63,30 @@ import FilterTags from './components/filter-tags.uvue';
 import MonthCard from './components/month-card.uvue';
 import PeriodBar from './components/period-bar.uvue';
 import { deleteTransaction, selectedTransaction, transactions, type Transaction } from '@/services/ledger';
+import { useResponsiveLayout } from '@/services/responsive-layout';
 import { goBack, openScreen, useLedgerScreen } from '@/services/screen';
 import { useTabbarScroll } from '@/services/tabbar-scroll';
 
 const { dispatch, choices, choiceStyle, ledgerFilter } = useLedgerScreen(8);
+const { isExpanded, isWide } = useResponsiveLayout();
+const tabContentStyle = computed((): UTSJSONObject => {
+  if (!isExpanded.value) return {};
+  return {
+    paddingLeft: isWide.value ? '20px' : '16px',
+    paddingRight: isWide.value ? '20px' : '16px',
+    paddingBottom: '96px'
+  };
+});
+const dashboardStyle = computed((): UTSJSONObject =>
+  isWide.value ? { flexDirection: 'row', alignItems: 'flex-start' } : { flexDirection: 'column' }
+);
+const leftColStyle = computed((): UTSJSONObject =>
+  isWide.value ? { flex: 1, minWidth: '0px', marginRight: '18px' } : { width: '100%' }
+);
+const rightColStyle = computed((): UTSJSONObject =>
+  isWide.value ? { flex: 1, minWidth: '0px' } : { width: '100%' }
+);
+
 const billId = ref('');
 const preview = ref<Transaction | null>(null);
 let openedFromRecent = false;
