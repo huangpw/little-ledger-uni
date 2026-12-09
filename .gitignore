@@ -11,3 +11,7 @@ scripts/design-data/
 
 # ZCode CLI local state
 .zcode/
+
+# HBuilderX local language server config
+platformConfig.json
+
