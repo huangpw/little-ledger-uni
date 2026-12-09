@@ -30,7 +30,7 @@
 							</view>
 							<view class="user-form-surf">
 								<view class="ledger-icon-row"><text class="profile-form-sm">UID:</text>
-									<text class="profile-form-uid" data-design-id="uid-value">88291034</text>
+									<text class="profile-form-uid" data-design-id="uid-value">{{ displayUid }}</text>
 									<view class="user-copy-btn" @tap.stop="tap(3)" data-design-id="copy-btn"><text
 											class="profile-form-copy"></text>
 										<text class="text-cap-ctr" data-design-id="copy-text">复制</text>
@@ -55,7 +55,7 @@
 													class="text-sm-fixed">用于云端同步与登录验证</text></view>
 										</view>
 									</view>
-									<view class="inline-row"><text class="user-form-num">138 **** 8829</text>
+									<view class="inline-row"><text class="user-form-num">{{ displayPhone }}</text>
 										<text class="icon-lg-muted"></text>
 									</view>
 								</view>
@@ -198,6 +198,7 @@ import { registerPageResize } from '@/services/page-resize';
 	import { computed, ref } from 'vue';
 	import { useAmountPrivacy } from '@/services/amount-privacy';
 	import { openScreen, useLedgerScreen } from '@/services/screen';
+	import { authUser, logoutAccount, maskPhone } from '@/services/auth';
 	import { themeRootClass } from '@/services/theme';
 	import BillList from '@/components/bill-list.uvue';
 	import AddList from '@/components/add-list.uvue';
@@ -206,16 +207,24 @@ import { registerPageResize } from '@/services/page-resize';
 	const { amountHidden, setAmountHidden } = useAmountPrivacy();
 	const accountDialogAction = ref('');
 	const isAccountDeletion = computed((): boolean => accountDialogAction.value == 'delete-account');
+	const displayUid = computed((): string => {
+		const id = authUser.value?.id ?? '';
+		return id.length > 0 ? id : '88291034';
+	});
+	const displayPhone = computed((): string => {
+		const phone = authUser.value?.phone ?? '';
+		return phone.length > 0 ? maskPhone(phone) : '138 **** 8829';
+	});
 
 	function openSearch() {
 		openScreen(26);
 	}
 
-	function confirmAccountAction() {
+	async function confirmAccountAction() {
 		const action = accountDialogAction.value;
 		accountDialogAction.value = '';
 		if (action == 'logout') {
-			openScreen(33);
+			await logoutAccount();
 		} else if (action == 'delete-account') {
 			uni.showToast({ title: '账号注销服务暂未接入', icon: 'none' });
 		}

@@ -46,6 +46,7 @@ import { registerPageResize } from '@/services/page-resize';
 import { onReady } from '@dcloudio/uni-app';
 import { computed, ref } from 'vue';
 import { screenPaths } from '@/services/routes';
+import { hasValidToken } from '@/services/auth';
 import { useResponsiveLayout } from '@/services/responsive-layout';
 import { usePageResize } from '@/services/page-resize';
 import { themeRootClass } from '@/services/theme';
@@ -203,8 +204,9 @@ function updateSafePadding() {
 function openHome() {
   if (opening.value) return;
   opening.value = true;
+  const targetUrl = hasValidToken() ? screenPaths[1] : screenPaths[33];
   uni.reLaunch({
-    url: screenPaths[1],
+    url: targetUrl,
     success: () => {
       if (completed.value) return;
       try {

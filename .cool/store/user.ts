@@ -132,16 +132,20 @@ export class User {
 	}
 
 	/**
-	 * 设置token并存储到本地
+	 * 设置token并存储到本地（默认永久有效，直到退出登录）
 	 * @param data Token对象
 	 */
 	setToken(data: Token) {
 		this.token = data.token;
 
-		// 访问token，提前5秒过期，防止边界问题
-		storage.set("token", data.token, data.expire - 5);
-		// 刷新token，提前5秒过期
-		storage.set("refreshToken", data.refreshToken, data.refreshExpire - 5);
+		// expire <= 0 表示永久有效，不设置本地过期时间
+		const tokenTtl = data.expire > 5 ? data.expire - 5 : 0;
+		storage.set("token", data.token, tokenTtl);
+
+		if (data.refreshToken != null && data.refreshToken.length > 0) {
+			const refreshTtl = data.refreshExpire > 5 ? data.refreshExpire - 5 : 0;
+			storage.set("refreshToken", data.refreshToken, refreshTtl);
+		}
 	}
 
 	/**

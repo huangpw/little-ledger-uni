@@ -6,6 +6,7 @@ import { loadLedger, saveLedger, addTransaction, addWish, budget, nickname, acco
 import { defaultAccountColor } from './account-categories';
 import { showAchievementUnlockModal } from './achievement-unlock';
 import { openMonthPicker } from './month-picker';
+import { ensureAuthenticated, hasValidToken, isPublicRoute, logoutAccount, redirectToLogin } from './auth';
 
 type Choice = { group: string; value: string };
 type ScreenController = {
@@ -32,6 +33,10 @@ export function openScreen(id: number) {
   }
   const url = screenPaths[id];
   if (url.length == 0) return;
+  if (!isPublicRoute(url) && !hasValidToken()) {
+    redirectToLogin();
+    return;
+  }
   if ((id == 1 || id == 8 || id == 10 || id == 20)) {
     uni.reLaunch({ url });
   } else {
@@ -44,6 +49,9 @@ export function goBack() {
 }
 
 export function useLedgerScreen(screen: number): ScreenController {
+  if (screen != 33 && screen != 34 && screen != 35 && screen != 4 && screen != 41) {
+    ensureAuthenticated(screenPaths[screen] ?? '');
+  }
   loadLedger();
   let safeTop = 0;
   let safeBottom = 0;
@@ -229,7 +237,7 @@ export function useLedgerScreen(screen: number): ScreenController {
         notify('已删除');
       }); return;
     }
-    if (action == 'logout') { confirm('退出当前账号？', '本机账本将保留，仍可继续离线记账。', () => openScreen(33)); return; }
+    if (action == 'logout') { confirm('退出当前账号？', '本机账本将保留，仍可继续离线记账。', () => { logoutAccount(); }); return; }
     if (action == 'login' || action == 'register' || action == 'reset') {
       warn('账号服务尚未接入；可以直接返回首页使用本地账本'); return;
     }

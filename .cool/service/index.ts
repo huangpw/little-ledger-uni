@@ -52,9 +52,14 @@ export function request(options: RequestOptions): Promise<any | null> {
 		console.log(`[${method}] ${url}`);
 	}
 
-	// 拼接基础url
+	// 拼接基础url（优先使用本地自定义后端地址，其次读取 config.baseUrl）
 	if (!url.startsWith("http")) {
-		url = config.baseUrl + url;
+		const customBaseUrl = storage.get("little-ledger.apiBaseUrl");
+		const baseUrl =
+			typeof customBaseUrl == "string" && customBaseUrl.trim().length > 0
+				? customBaseUrl.trim().replace(/\/+$/, "")
+				: config.baseUrl.replace(/\/+$/, "");
+		url = baseUrl + url;
 	}
 
 	// 获取当前token
@@ -68,15 +73,18 @@ export function request(options: RequestOptions): Promise<any | null> {
 	return new Promise((resolve, reject) => {
 		// 发起请求的实际函数
 		const next = () => {
+			const reqHeader: UTSJSONObject = {
+				language: locale.value,
+				...(header as UTSJSONObject)
+			};
+			if (Authorization != null && Authorization.length > 0) {
+				reqHeader["Authorization"] = Authorization;
+			}
 			uni.request({
 				url,
 				method,
 				data,
-				header: {
-					Authorization,
-					language: locale.value,
-					...(header as UTSJSONObject)
-				},
+				header: reqHeader,
 				timeout,
 
 				success(res) {
@@ -84,13 +92,6 @@ export function request(options: RequestOptions): Promise<any | null> {
 					if (res.statusCode == 401) {
 						user.logout();
 						reject({ message: t("无权限") } as Response);
-					}
-
-					// 502 服务异常
-					else if (res.statusCode == 502) {
-						reject({
-							message: t("服务异常")
-						} as Response);
 					}
 
 					// 404 未找到
@@ -122,6 +123,14 @@ export function request(options: RequestOptions): Promise<any | null> {
 							}
 						}
 					} else {
+						// 保留后端在 400/429/500/502 等状态码下返回的具体业务提示信息
+						if (res.data != null && isObject(res.data as any)) {
+							const parsed = parse<Response>(res.data);
+							if (parsed != null && parsed.message != null && parsed.message.length > 0) {
+								reject({ message: parsed.message, code: parsed.code ?? res.statusCode } as Response);
+								return;
+							}
+						}
 						reject({ message: t("服务异常") } as Response);
 					}
 				},

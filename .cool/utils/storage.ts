@@ -69,11 +69,13 @@ class Storage {
 		// 存储主要数据
 		uni.setStorageSync(key, value);
 
-		// 如果设置了过期时间，则存储过期时间戳
+		// 如果设置了过期时间，则存储过期时间戳；expires <= 0 表示永不过期
 		if (expires > 0) {
 			// 计算过期时间戳：当前时间 + 过期时间（秒转毫秒）
 			const expireTime = new Date().getTime() + expires * 1000;
 			uni.setStorageSync(`${key}${EXPIRES_SUFFIX}`, expireTime);
+		} else {
+			uni.removeStorageSync(`${key}${EXPIRES_SUFFIX}`);
 		}
 	}
 
@@ -81,7 +83,7 @@ class Storage {
 	 * 检查数据是否已过期
 	 *
 	 * @param key 存储键名
-	 * @returns true表示已过期或无过期时间设置，false表示未过期
+	 * @returns true表示不存在或已过期，false表示有效（含永不过期）
 	 *
 	 * @example
 	 * if (storage.isExpired('token')) {
@@ -89,16 +91,24 @@ class Storage {
 	 * }
 	 */
 	isExpired(key: string): boolean {
-		// 获取过期时间戳
-		const value = uni.getStorageSync(`${key}${EXPIRES_SUFFIX}`) as number | null;
-
-		// 如果没有设置过期时间，视为已过期
-		if (value == null) {
+		const data = uni.getStorageSync(key);
+		if (data == null || data == "") {
 			return true;
 		}
 
+		// 获取过期时间戳；未设置过期时间视为永不过期
+		const value = uni.getStorageSync(`${key}${EXPIRES_SUFFIX}`);
+		if (value == null || value == "") {
+			return false;
+		}
+
+		const expireTime = typeof value == "number" ? value : parseInt(value.toString());
+		if (!isFinite(expireTime) || expireTime <= 0) {
+			return false;
+		}
+
 		// 比较过期时间戳与当前时间，判断是否过期
-		return value - new Date().getTime() <= 0;
+		return expireTime - new Date().getTime() <= 0;
 	}
 
 	/**

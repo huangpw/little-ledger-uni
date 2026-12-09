@@ -56,10 +56,11 @@
 							</view>
 							<view class="register-panel-mt"><text class="register-icon"></text>
 								<input class="register-sms-code" v-model="field2" placeholder="请输入 6 位验证码"
-									:maxlength="6" placeholder-class="placeholder" data-field="smsCode"
+									:maxlength="6" type="number" placeholder-class="placeholder" data-field="smsCode"
 									data-design-id="smsCode" />
-								<view class="register-code-btn" @tap.stop="tap(4)" data-design-id="codeBtn"><text
-										class="text-sm-white-ctr">获取验证码</text></view>
+								<view class="register-code-btn" :style="smsBtnDisabled ? { opacity: 0.6 } : {}"
+									@tap.stop="handleSendSmsCode" data-design-id="codeBtn"><text
+										class="register-code-btn-text">{{ smsButtonText }}</text></view>
 							</view>
 						</view>
 						<view class="ledger-form-field">
@@ -81,26 +82,33 @@
 										class="ledger-text-small">设置登录密码</text>
 									<text class="register-sm-danger">*</text>
 								</view>
-								<view class="ledger-wrapped-row" v-if="false" data-design-id="pwdStrongBadge"><text
+								<view class="ledger-wrapped-row" v-if="pwdStrengthLevel >= 3" data-design-id="pwdStrongBadge"><text
 										class="icon-base-accent"></text>
 									<text class="register-pwd-label">已输入强密码</text>
 								</view>
 							</view>
 							<view class="register-panel"><text class="register-icon"></text>
 								<input class="register-phone" v-model="field4" placeholder="8-20位字符，包含字母与数字"
-									:maxlength="140" :password="!passwordVisible" placeholder-class="placeholder"
+									:maxlength="20" :password="!passwordVisible" placeholder-class="placeholder"
 									data-field="password" data-design-id="password" />
 								<view class="register-row" @tap.stop="tap(7)"><text class="icon-muted"
-										data-design-id="pwdEyeIcon"></text></view>
+										data-design-id="pwdEyeIcon">{{ passwordVisible ? '' : '' }}</text></view>
 							</view>
 							<view class="register-stack-mt">
 								<view class="register-strength-bars">
-									<view class="register-bar register-bar-spaced" data-design-id="barWeak"></view>
-									<view class="register-bar register-bar-spaced" data-design-id="barMedium"></view>
-									<view class="register-bar" data-design-id="barStrong"></view>
+									<view class="register-bar register-bar-spaced"
+										:style="pwdStrengthLevel >= 1 ? { backgroundColor: pwdStrengthColor } : {}"
+										data-design-id="barWeak"></view>
+									<view class="register-bar register-bar-spaced"
+										:style="pwdStrengthLevel >= 2 ? { backgroundColor: pwdStrengthColor } : {}"
+										data-design-id="barMedium"></view>
+									<view class="register-bar"
+										:style="pwdStrengthLevel >= 3 ? { backgroundColor: pwdStrengthColor } : {}"
+										data-design-id="barStrong"></view>
 								</view>
 								<view class="register-row-a"><text class="text-cap-muted"
-										data-design-id="strengthText">安全强度：待输入</text>
+										:style="pwdStrengthLevel > 0 ? { color: pwdStrengthColor } : {}"
+										data-design-id="strengthText">{{ pwdStrengthText }}</text>
 									<text class="text-cap-muted">建议：字母+数字组合</text>
 								</view>
 							</view>
@@ -122,7 +130,7 @@
 							</view>
 						</view>
 						<view class="register-stack-off"><action-bar>
-								<action-btn label="注册并开启记账之旅" end-icon="" design-id="submitBtn" @press="tap(10)" />
+								<action-btn :label="submitting ? '注册中...' : '注册并开启记账之旅'" end-icon="" design-id="submitBtn" @press="handleRegister" />
 							</action-bar></view>
 					</view>
 					<view class="register-sign-btn" @tap.stop="tap(12)"><text class="register-muted">已有账号？</text>
@@ -145,12 +153,15 @@ import { registerPageResize } from '@/services/page-resize';
 	import AppCheck from '@/components/app-check.uvue';
 	import NavBar from '@/components/nav-bar.uvue';
 	import PageShell from '@/components/page-shell.uvue';
-	import { ref, computed, onMounted } from 'vue';
-	import { useLedgerScreen } from '@/services/screen';
+	import { ref, computed, onMounted, onUnmounted } from 'vue';
+	import { useUi } from '@/uni_modules/cool-ui';
+	import { openScreen, useLedgerScreen } from '@/services/screen';
+	import { sendRegisterSmsCode, registerAccount, extractErrorMessage } from '@/services/auth';
 	import BillList from '@/components/bill-list.uvue';
 	import AddList from '@/components/add-list.uvue';
 	import { selectedTransaction, money, monthlyExpense, monthlyIncome, monthlyBalance, cameraSaved, cameraProgress, nickname } from '@/services/ledger';
 	const { dispatch, budgetDisplay, balanceVisible, passwordVisible, amount, amountDisplay, choices, choiceStyle, loginMode, budgetOpen, detailsOpen, ledgerFilter, safeTop, safeBottom } = useLedgerScreen(34);
+	const ui = useUi();
 
 	function formatMoney(value : number) : string { return money(value); }
 	const field0 = ref("");
@@ -159,10 +170,147 @@ import { registerPageResize } from '@/services/page-resize';
 	const field3 = ref("");
 	const field4 = ref("");
 	const toggle0 = ref(true);
+	const submitting = ref(false);
+	const sendingSms = ref(false);
+	const smsCountdown = ref(0);
+	let smsTimer : number = 0;
+
+	const smsBtnDisabled = computed((): boolean => sendingSms.value || smsCountdown.value > 0);
+	const smsButtonText = computed((): string => {
+		if (sendingSms.value) return '发送中...';
+		if (smsCountdown.value > 0) return smsCountdown.value.toString() + 's后重试';
+		return '获取验证码';
+	});
+
+	const pwdStrengthLevel = computed((): number => {
+		const pwd = field4.value;
+		if (pwd.length == 0) return 0;
+		const hasLetter = /[A-Za-z]/.test(pwd);
+		const hasDigit = /\d/.test(pwd);
+		const hasUpper = /[A-Z]/.test(pwd);
+		const hasLower = /[a-z]/.test(pwd);
+		const hasSpecial = /[^A-Za-z0-9]/.test(pwd);
+		if (pwd.length < 8 || !hasLetter || !hasDigit) return 1;
+		if (pwd.length >= 10 && (hasSpecial || (hasUpper && hasLower))) return 3;
+		return 2;
+	});
+
+	const pwdStrengthColor = computed((): string => {
+		if (pwdStrengthLevel.value == 1) return '#c83e3e';
+		if (pwdStrengthLevel.value == 2) return '#d9822b';
+		if (pwdStrengthLevel.value >= 3) return '#006a42';
+		return '#54615c';
+	});
+
+	const pwdStrengthText = computed((): string => {
+		if (pwdStrengthLevel.value == 1) return '安全强度：较弱';
+		if (pwdStrengthLevel.value == 2) return '安全强度：中等';
+		if (pwdStrengthLevel.value >= 3) return '安全强度：强';
+		return '安全强度：待输入';
+	});
+
+	function clearSmsTimer() {
+		if (smsTimer != 0) {
+			clearInterval(smsTimer);
+			smsTimer = 0;
+		}
+	}
+
+	function startSmsCountdown(seconds : number) {
+		clearSmsTimer();
+		smsCountdown.value = seconds > 0 ? seconds : 60;
+		smsTimer = setInterval(() => {
+			if (smsCountdown.value <= 1) {
+				smsCountdown.value = 0;
+				clearSmsTimer();
+			} else {
+				smsCountdown.value -= 1;
+			}
+		}, 1000);
+	}
+
+	async function handleSendSmsCode() {
+		if (smsBtnDisabled.value) return;
+		const phone = field1.value.trim();
+		if (!/^1[3-9]\d{9}$/.test(phone)) {
+			ui.showToast({ message: '请输入有效的11位手机号', type: 'warn' });
+			return;
+		}
+		sendingSms.value = true;
+		try {
+			const res = await sendRegisterSmsCode(phone);
+			startSmsCountdown(res.cooldownSeconds);
+			if (res.debugCode.length > 0) {
+				field2.value = res.debugCode;
+				ui.showToast({ message: '验证码已发送（调试码：' + res.debugCode + '）', type: 'success' });
+			} else {
+				ui.showToast({ message: '注册验证码已发送，请注意查收', type: 'success' });
+			}
+		} catch (err) {
+			ui.showToast({ message: extractErrorMessage(err, '验证码发送失败，请稍后重试'), type: 'warn' });
+		} finally {
+			sendingSms.value = false;
+		}
+	}
+
+	async function handleRegister() {
+		if (submitting.value) return;
+		if (!toggle0.value) {
+			ui.showToast({ message: '请先阅读并同意《拾账记用户协议》与《隐私保护指引》', type: 'warn' });
+			return;
+		}
+		const nick = field0.value.trim();
+		if (nick.length == 0 || nick.length > 12) {
+			ui.showToast({ message: '请输入1-12位用户昵称', type: 'warn' });
+			return;
+		}
+		const phone = field1.value.trim();
+		if (!/^1[3-9]\d{9}$/.test(phone)) {
+			ui.showToast({ message: '请输入有效的11位手机号', type: 'warn' });
+			return;
+		}
+		const smsCode = field2.value.trim();
+		if (!/^\d{6}$/.test(smsCode)) {
+			ui.showToast({ message: '请输入6位数字短信验证码', type: 'warn' });
+			return;
+		}
+		const email = field3.value.trim();
+		if (email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+			ui.showToast({ message: '请输入正确的电子邮箱格式', type: 'warn' });
+			return;
+		}
+		const pwd = field4.value;
+		if (pwd.length < 8 || pwd.length > 20 || !/[A-Za-z]/.test(pwd) || !/\d/.test(pwd)) {
+			ui.showToast({ message: '登录密码需为8-20位，且同时包含字母与数字', type: 'warn' });
+			return;
+		}
+		submitting.value = true;
+		try {
+			await registerAccount({
+				nickname: nick,
+				phone,
+				smsCode,
+				email,
+				password: pwd
+			});
+			try {
+				uni.removeStorageSync('little-ledger.screen.34');
+			} catch (_) { }
+			ui.showToast({ message: '注册成功，欢迎加入拾账记', type: 'success' });
+			setTimeout(() => {
+				openScreen(1);
+			}, 350);
+		} catch (err) {
+			ui.showToast({ message: extractErrorMessage(err, '注册失败，请检查填写信息'), type: 'warn' });
+		} finally {
+			submitting.value = false;
+		}
+	}
+
 	onMounted(() => {
 		const raw = uni.getStorageSync('little-ledger.screen.34');
 		if (typeof raw == 'string' && raw.length > 0) {
-			try {
+			try {
 				const saved = JSON.parse(raw) as UTSJSONObject; const values = saved['values'] as UTSJSONObject;
 				if (typeof values["nickname"] == 'string') field0.value = values["nickname"] as string;
 				if (typeof values["phone"] == 'string') field1.value = values["phone"] as string;
@@ -172,6 +320,9 @@ import { registerPageResize } from '@/services/page-resize';
 				if (typeof values["toggle0"] == 'string') toggle0.value = values["toggle0"] == 'true';
 			} catch (_) { }
 		}
+	});
+	onUnmounted(() => {
+		clearSmsTimer();
 	});
 	const actions : string[] = ["back", "choice:s34-19:用户昵称 *", "choice:s34-32:手机号码 *", "choice:s34-50:安全验证码 *", "code", "choice:s34-63:电子邮箱 (备用资产凭证)", "choice:s34-71:设置登录密码 *", "password", "go:4", "go:41", "register", "go:33", "go:33"];
 	const labels : string[] = ["", "用户昵称 *", "手机号码 *", "安全验证码 *", "获取验证码", "电子邮箱 (备用资产凭证)", "设置登录密码 *", "", "《拾账记用户协议》", "《隐私保护指引》", "注册并开启记账之旅", "去登录", "已有账号？ 去登录"];
@@ -332,8 +483,19 @@ registerPageResize();
 		background-color: rgb(0, 106, 66);
 		border-radius: 24rpx;
 		box-shadow: 0rpx 2rpx 4rpx 0rpx rgba(0, 0, 0, 0.05);
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		align-items: center;
+		justify-content: center;
+	}
+
+	.register-code-btn-text {
+		color: rgb(255, 255, 255);
+		font-size: 24rpx;
+		font-weight: 600;
+		font-family: sans-serif;
+		line-height: 32rpx;
+		text-align: center;
+		white-space: nowrap;
 	}
 
 	.register-email {

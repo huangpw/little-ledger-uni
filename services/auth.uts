@@ -1,0 +1,483 @@
+import { computed, ref } from 'vue';
+import { config } from '@/config';
+import { request, type Response } from '@/.cool/service';
+import { user, type Token } from '@/.cool/store/user';
+import { storage } from '@/.cool/utils';
+import { nickname, saveLedger } from './ledger';
+import { screenPaths } from './routes';
+
+export type AuthUserInfo = {
+	id: string;
+	nickName: string;
+	phone: string;
+	avatarUrl: string;
+	gender: number;
+	status: number;
+};
+
+export type SmsSendResult = {
+	expireSeconds: number;
+	cooldownSeconds: number;
+	debugCode: string;
+};
+
+export type LoginResult = {
+	token: string;
+	expire: number;
+	permanent: boolean;
+	refreshToken: string;
+	refreshExpire: number;
+	userInfo: AuthUserInfo | null;
+};
+
+export type RegisterPayload = {
+	nickname: string;
+	phone: string;
+	smsCode: string;
+	email: string;
+	password: string;
+};
+
+const API_BASE_URL_KEY = 'little-ledger.apiBaseUrl';
+const AUTH_USER_KEY = 'little-ledger.auth.user';
+const PUBLIC_ROUTE_PREFIXES: string[] = [
+	'/pages/onboarding/index',
+	'/pkg/auth/login',
+	'/pkg/auth/register',
+	'/pkg/auth/reset',
+	'/pkg/settings/privacy'
+];
+
+export const authToken = ref<string>('');
+export const authUser = ref<AuthUserInfo | null>(null);
+export const isLoggedIn = computed((): boolean => authToken.value.length > 0);
+
+let lastLoginRedirectAt: number = 0;
+
+function normalizeRoutePath(path: string): string {
+	const trimmed = path.trim();
+	if (trimmed.length == 0) return '';
+	const clean = trimmed.split('?')[0];
+	return clean.startsWith('/') ? clean : '/' + clean;
+}
+
+export function isPublicRoute(path: string): boolean {
+	const normalized = normalizeRoutePath(path);
+	if (normalized.length == 0) return false;
+	return PUBLIC_ROUTE_PREFIXES.some((prefix: string): boolean => normalized == prefix);
+}
+
+export function getCurrentRoutePath(): string {
+	try {
+		const pages = getCurrentPages();
+		if (pages.length == 0) return '';
+		const top = pages[pages.length - 1];
+		const route = top.route ?? '';
+		return normalizeRoutePath(route);
+	} catch (_) {
+		return '';
+	}
+}
+
+export function hasValidToken(): boolean {
+	const stored = storage.get('token');
+	if (typeof stored != 'string' || stored.trim().length == 0 || storage.isExpired('token')) {
+		if (authToken.value.length > 0) {
+			authToken.value = '';
+		}
+		if (user.token != null) {
+			user.token = null;
+		}
+		return false;
+	}
+	const token = stored.trim();
+	if (authToken.value != token) {
+		authToken.value = token;
+	}
+	if (user.token != token) {
+		user.token = token;
+	}
+	return true;
+}
+
+export function redirectToLogin() {
+	const loginUrl = screenPaths[33];
+	if (loginUrl.length == 0) return;
+	const currentPath = getCurrentRoutePath();
+	if (currentPath == normalizeRoutePath(loginUrl)) return;
+	const now = Date.now();
+	if (now - lastLoginRedirectAt < 400) return;
+	lastLoginRedirectAt = now;
+	uni.reLaunch({ url: loginUrl });
+}
+
+export function ensureAuthenticated(targetPath: string = ''): boolean {
+	const path = targetPath.length > 0 ? normalizeRoutePath(targetPath) : getCurrentRoutePath();
+	if (path.length > 0 && isPublicRoute(path)) {
+		return true;
+	}
+	if (hasValidToken()) {
+		return true;
+	}
+	redirectToLogin();
+	return false;
+}
+
+function toStr(value: any | null, fallback: string = ''): string {
+	if (value == null) return fallback;
+	return value.toString();
+}
+
+function toNum(value: any | null, fallback: number = 0): number {
+	if (value == null) return fallback;
+	if (typeof value == 'number') return value;
+	const parsed = parseFloat(value.toString());
+	return isFinite(parsed) ? parsed : fallback;
+}
+
+function toBool(value: any | null, fallback: boolean = false): boolean {
+	if (value == null) return fallback;
+	if (typeof value == 'boolean') return value;
+	return value.toString().toLowerCase() == 'true';
+}
+
+function parseUserInfo(raw: any | null): AuthUserInfo | null {
+	if (raw == null || typeof raw != 'object') return null;
+	const obj = raw as UTSJSONObject;
+	const id = toStr(obj['id'], '');
+	const nickName = toStr(obj['nickName'], toStr(obj['name'], ''));
+	const phone = toStr(obj['phone'], '');
+	const avatarUrl = toStr(obj['avatarUrl'], toStr(obj['headImg'], ''));
+	const gender = Math.floor(toNum(obj['gender'], 0));
+	const status = Math.floor(toNum(obj['status'], 1));
+	if (id.length == 0 && phone.length == 0 && nickName.length == 0) {
+		return null;
+	}
+	return { id, nickName, phone, avatarUrl, gender, status };
+}
+
+export function extractErrorMessage(err: any | null, fallback: string): string {
+	if (err == null) return fallback;
+	if (typeof err == 'string' && err.trim().length > 0) return err.trim();
+	if (typeof err == 'object') {
+		const obj = err as UTSJSONObject;
+		const msg = obj['message'];
+		if (typeof msg == 'string' && msg.trim().length > 0) {
+			if (msg.includes('request:fail')) {
+				return '无法连接服务器，请检查后端服务是否启动';
+			}
+			return msg.trim();
+		}
+		const errMsg = obj['errMsg'];
+		if (typeof errMsg == 'string' && errMsg.trim().length > 0) {
+			return '无法连接服务器，请检查网络或后端地址配置';
+		}
+	}
+	return fallback;
+}
+
+export function getApiBaseUrl(): string {
+	const custom = storage.get(API_BASE_URL_KEY);
+	if (typeof custom == 'string' && custom.trim().length > 0) {
+		return custom.trim().replace(/\/+$/, '');
+	}
+	return config.baseUrl.replace(/\/+$/, '');
+}
+
+export function setApiBaseUrl(url: string) {
+	const cleaned = url.trim().replace(/\/+$/, '');
+	if (cleaned.length == 0) {
+		storage.remove(API_BASE_URL_KEY);
+	} else {
+		storage.set(API_BASE_URL_KEY, cleaned, 0);
+	}
+}
+
+export function maskPhone(phone: string): string {
+	const trimmed = phone.trim();
+	if (/^1[3-9]\d{9}$/.test(trimmed)) {
+		return trimmed.slice(0, 3) + ' **** ' + trimmed.slice(7);
+	}
+	return trimmed;
+}
+
+function applyUserInfo(info: AuthUserInfo | null) {
+	authUser.value = info;
+	if (info != null) {
+		storage.set(AUTH_USER_KEY, info, 0);
+		user.set({
+			id: info.id,
+			nickName: info.nickName,
+			phone: info.phone,
+			avatarUrl: info.avatarUrl,
+			gender: info.gender,
+			status: info.status
+		});
+		if (info.nickName.length > 0 && nickname.value != info.nickName) {
+			nickname.value = info.nickName;
+			saveLedger();
+		}
+	} else {
+		storage.remove(AUTH_USER_KEY);
+	}
+}
+
+function persistLoginSession(raw: any | null): LoginResult {
+	const obj = (raw ?? {}) as UTSJSONObject;
+	const token = toStr(obj['token'], '');
+	const expire = Math.floor(toNum(obj['expire'], 0));
+	const permanent = toBool(obj['permanent'], expire <= 0);
+	const refreshToken = toStr(obj['refreshToken'], '');
+	const refreshExpire = Math.floor(toNum(obj['refreshExpire'], 0));
+	const parsedUser = parseUserInfo(obj['userInfo']);
+
+	if (token.length == 0) {
+		throw { message: '登录响应缺少有效令牌' } as Response;
+	}
+
+	// 永久有效 token：expire 传 0，除非主动退出登录否则永不过期
+	const tokenPayload: Token = {
+		token,
+		expire: permanent ? 0 : expire,
+		refreshToken,
+		refreshExpire: permanent ? 0 : refreshExpire
+	};
+	user.setToken(tokenPayload);
+	authToken.value = token;
+
+	if (parsedUser != null) {
+		applyUserInfo(parsedUser);
+	}
+
+	return {
+		token,
+		expire: permanent ? 0 : expire,
+		permanent,
+		refreshToken,
+		refreshExpire: permanent ? 0 : refreshExpire,
+		userInfo: parsedUser
+	};
+}
+
+/**
+ * 应用启动时恢复持久化的永久登录态，并在后台同步最新用户资料
+ */
+export function initAuth() {
+	const savedToken = storage.get('token');
+	if (typeof savedToken == 'string' && savedToken.trim().length > 0) {
+		authToken.value = savedToken.trim();
+		user.token = authToken.value;
+	} else {
+		authToken.value = '';
+	}
+
+	const savedUser = storage.get(AUTH_USER_KEY) ?? storage.get('userInfo');
+	const parsed = parseUserInfo(savedUser);
+	if (parsed != null) {
+		authUser.value = parsed;
+		if (parsed.nickName.length > 0 && nickname.value != parsed.nickName) {
+			nickname.value = parsed.nickName;
+		}
+	}
+
+	if (authToken.value.length > 0) {
+		fetchCurrentUser().catch(() => {
+			// 离线启动时保留本地永久登录态，401 会由请求拦截器统一清理
+		});
+	}
+}
+
+/**
+ * 发送 6 位数字短信验证码（登录）
+ */
+export async function sendSmsCode(phone: string): Promise<SmsSendResult> {
+	const trimmedPhone = phone.trim();
+	const res = await request({
+		url: '/app/user/login/smsCode',
+		method: 'POST',
+		data: {
+			phone: trimmedPhone
+		}
+	});
+	const obj = (res ?? {}) as UTSJSONObject;
+	return {
+		expireSeconds: Math.floor(toNum(obj['expireSeconds'], 600)),
+		cooldownSeconds: Math.floor(toNum(obj['cooldownSeconds'], 60)),
+		debugCode: toStr(obj['debugCode'], '')
+	};
+}
+
+/**
+ * 发送 6 位数字注册短信验证码
+ */
+export async function sendRegisterSmsCode(phone: string): Promise<SmsSendResult> {
+	const trimmedPhone = phone.trim();
+	const res = await request({
+		url: '/app/user/login/registerSmsCode',
+		method: 'POST',
+		data: {
+			phone: trimmedPhone
+		}
+	});
+	const obj = (res ?? {}) as UTSJSONObject;
+	return {
+		expireSeconds: Math.floor(toNum(obj['expireSeconds'], 600)),
+		cooldownSeconds: Math.floor(toNum(obj['cooldownSeconds'], 60)),
+		debugCode: toStr(obj['debugCode'], '')
+	};
+}
+
+/**
+ * 新用户注册并自动登录（返回永久有效 token）
+ */
+export async function registerAccount(payload: RegisterPayload): Promise<LoginResult> {
+	const res = await request({
+		url: '/app/user/login/register',
+		method: 'POST',
+		data: {
+			nickname: payload.nickname.trim(),
+			phone: payload.phone.trim(),
+			smsCode: payload.smsCode.trim(),
+			email: payload.email.trim(),
+			password: payload.password,
+			source: 'app'
+		}
+	});
+	const result = persistLoginSession(res);
+	if (result.userInfo == null) {
+		const latest = await fetchCurrentUser().catch((): AuthUserInfo | null => null);
+		result.userInfo = latest;
+	}
+	return result;
+}
+
+/**
+ * 发送找回密码验证码（支持手机号短信或绑定邮箱）
+ */
+export async function sendResetCode(mode: string, target: string): Promise<SmsSendResult> {
+	const trimmed = target.trim();
+	const isEmail = mode == 'email';
+	const res = await request({
+		url: '/app/user/login/resetCode',
+		method: 'POST',
+		data: isEmail
+			? { mode: 'email', email: trimmed }
+			: { mode: 'phone', phone: trimmed }
+	});
+	const obj = (res ?? {}) as UTSJSONObject;
+	return {
+		expireSeconds: Math.floor(toNum(obj['expireSeconds'], 600)),
+		cooldownSeconds: Math.floor(toNum(obj['cooldownSeconds'], 60)),
+		debugCode: toStr(obj['debugCode'], '')
+	};
+}
+
+/**
+ * 重置登录密码并自动登录（返回永久有效 token）
+ */
+export async function resetPasswordAndLogin(
+	mode: string,
+	target: string,
+	code: string,
+	newPassword: string
+): Promise<LoginResult> {
+	const trimmedTarget = target.trim();
+	const trimmedCode = code.trim();
+	const isEmail = mode == 'email';
+	const res = await request({
+		url: '/app/user/login/resetPassword',
+		method: 'POST',
+		data: isEmail
+			? { mode: 'email', email: trimmedTarget, code: trimmedCode, newPassword }
+			: { mode: 'phone', phone: trimmedTarget, smsCode: trimmedCode, newPassword }
+	});
+	const result = persistLoginSession(res);
+	if (result.userInfo == null) {
+		const latest = await fetchCurrentUser().catch((): AuthUserInfo | null => null);
+		result.userInfo = latest;
+	}
+	return result;
+}
+
+/**
+ * 密码登录（返回永久有效 token）
+ */
+export async function loginWithPassword(account: string, password: string): Promise<LoginResult> {
+	const trimmedAccount = account.trim();
+	const res = await request({
+		url: '/app/user/login/password',
+		method: 'POST',
+		data: {
+			phone: trimmedAccount,
+			account: trimmedAccount,
+			password
+		}
+	});
+	const result = persistLoginSession(res);
+	if (result.userInfo == null) {
+		const latest = await fetchCurrentUser().catch((): AuthUserInfo | null => null);
+		result.userInfo = latest;
+	}
+	return result;
+}
+
+/**
+ * 短信验证码登录（返回永久有效 token，首次登录自动注册）
+ */
+export async function loginWithSms(phone: string, smsCode: string): Promise<LoginResult> {
+	const trimmedPhone = phone.trim();
+	const trimmedCode = smsCode.trim();
+	const res = await request({
+		url: '/app/user/login/phone',
+		method: 'POST',
+		data: {
+			phone: trimmedPhone,
+			smsCode: trimmedCode
+		}
+	});
+	const result = persistLoginSession(res);
+	if (result.userInfo == null) {
+		const latest = await fetchCurrentUser().catch((): AuthUserInfo | null => null);
+		result.userInfo = latest;
+	}
+	return result;
+}
+
+/**
+ * 获取当前登录用户资料
+ */
+export async function fetchCurrentUser(): Promise<AuthUserInfo | null> {
+	if (authToken.value.length == 0) return null;
+	const res = await request({
+		url: '/app/user/info/person',
+		method: 'GET'
+	});
+	const parsed = parseUserInfo(res);
+	if (parsed != null) {
+		applyUserInfo(parsed);
+	}
+	return parsed;
+}
+
+/**
+ * 主动退出登录：通知后端立即撤销永久 token，并清理本地登录态
+ */
+export async function logoutAccount(): Promise<void> {
+	if (authToken.value.length > 0) {
+		try {
+			await request({
+				url: '/app/user/login/logout',
+				method: 'POST'
+			});
+		} catch (_) {
+			// 即使网络异常也允许用户顺利退出本地登录态
+		}
+	}
+	user.clear();
+	authToken.value = '';
+	applyUserInfo(null);
+	const loginUrl = screenPaths[33];
+	if (loginUrl.length > 0) {
+		uni.reLaunch({ url: loginUrl });
+	}
+}

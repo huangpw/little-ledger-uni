@@ -49,9 +49,10 @@
           <view class="reset-field">
             <text class="reset-field-icon" aria-hidden="true"></text>
             <input class="reset-input" v-model="field2" placeholder="6位数字验证码" :maxlength="6"
-              type="digit" placeholder-class="placeholder" data-field="input-code" data-design-id="input-code" />
-            <view class="reset-code-btn" @tap.stop="tap(3)" data-design-id="code-btn">
-              <text class="reset-code-label" data-design-id="code-btn-text">获取验证码</text>
+              type="number" placeholder-class="placeholder" data-field="input-code" data-design-id="input-code" />
+            <view class="reset-code-btn" :style="codeBtnDisabled ? { opacity: 0.6 } : {}"
+              @tap.stop="handleSendResetCode" data-design-id="code-btn">
+              <text class="reset-code-label" data-design-id="code-btn-text">{{ codeButtonText }}</text>
             </view>
           </view>
 
@@ -65,11 +66,19 @@
           </view>
           <view class="reset-strength">
             <view class="reset-strength-track">
-              <view class="reset-strength-bar" data-design-id="bar-1" />
-              <view class="reset-strength-bar" data-design-id="bar-2" />
-              <view class="reset-strength-bar" data-design-id="bar-3" />
+              <view class="reset-strength-bar"
+                :style="pwdStrengthLevel >= 1 ? { backgroundColor: pwdStrengthColor } : {}"
+                data-design-id="bar-1" />
+              <view class="reset-strength-bar"
+                :style="pwdStrengthLevel >= 2 ? { backgroundColor: pwdStrengthColor } : {}"
+                data-design-id="bar-2" />
+              <view class="reset-strength-bar"
+                :style="pwdStrengthLevel >= 3 ? { backgroundColor: pwdStrengthColor } : {}"
+                data-design-id="bar-3" />
             </view>
-            <text class="reset-strength-label" data-design-id="strength-label">建议使用字母和数字组合</text>
+            <text class="reset-strength-label"
+              :style="pwdStrengthLevel > 0 ? { color: pwdStrengthColor } : {}"
+              data-design-id="strength-label">{{ pwdStrengthText }}</text>
           </view>
 
           <view class="reset-field">
@@ -84,7 +93,7 @@
 
         <view class="reset-actions">
           <action-bar safe-area>
-            <action-btn label="确认重置并登录" end-icon="" @press="tap(5)" />
+            <action-btn :label="submitting ? '重置中...' : '确认重置并登录'" end-icon="" @press="handleResetPassword" />
           </action-bar>
           <view class="reset-login-row" @tap.stop="tap(6)">
             <text class="reset-login-caption">想起密码？</text>
@@ -99,19 +108,167 @@
 
 <script setup lang="uts">
 import { registerPageResize } from '@/services/page-resize';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import ActionBar from '@/components/action-bar.uvue';
 import ActionBtn from '@/components/action-btn.uvue';
 import NavBar from '@/components/nav-bar.uvue';
 import PageShell from '@/components/page-shell.uvue';
-import { useLedgerScreen } from '@/services/screen';
+import { useUi } from '@/uni_modules/cool-ui';
+import { openScreen, useLedgerScreen } from '@/services/screen';
+import { sendResetCode, resetPasswordAndLogin, extractErrorMessage } from '@/services/auth';
 
 const { dispatch, passwordVisible, loginMode } = useLedgerScreen(35);
+const ui = useUi();
+
 const field0 = ref('');
 const field1 = ref('');
 const field2 = ref('');
 const field3 = ref('');
 const field4 = ref('');
+const submitting = ref(false);
+const sendingCode = ref(false);
+const codeCountdown = ref(0);
+let codeTimer: number = 0;
+
+const codeBtnDisabled = computed((): boolean => sendingCode.value || codeCountdown.value > 0);
+const codeButtonText = computed((): string => {
+  if (sendingCode.value) return '发送中...';
+  if (codeCountdown.value > 0) return codeCountdown.value.toString() + 's后重试';
+  return '获取验证码';
+});
+
+const pwdStrengthLevel = computed((): number => {
+  const pwd = field3.value;
+  if (pwd.length == 0) return 0;
+  const hasLetter = /[A-Za-z]/.test(pwd);
+  const hasDigit = /\d/.test(pwd);
+  const hasUpper = /[A-Z]/.test(pwd);
+  const hasLower = /[a-z]/.test(pwd);
+  const hasSpecial = /[^A-Za-z0-9]/.test(pwd);
+  if (pwd.length < 8 || !hasLetter || !hasDigit) return 1;
+  if (pwd.length >= 10 && (hasSpecial || (hasUpper && hasLower))) return 3;
+  return 2;
+});
+
+const pwdStrengthColor = computed((): string => {
+  if (pwdStrengthLevel.value == 1) return '#c83e3e';
+  if (pwdStrengthLevel.value == 2) return '#d9822b';
+  if (pwdStrengthLevel.value >= 3) return '#006a42';
+  return '#54635a';
+});
+
+const pwdStrengthText = computed((): string => {
+  if (pwdStrengthLevel.value == 1) return '密码强度：较弱';
+  if (pwdStrengthLevel.value == 2) return '密码强度：中等';
+  if (pwdStrengthLevel.value >= 3) return '密码强度：强';
+  return '建议使用字母和数字组合';
+});
+
+function clearCodeTimer() {
+  if (codeTimer != 0) {
+    clearInterval(codeTimer);
+    codeTimer = 0;
+  }
+}
+
+function startCodeCountdown(seconds: number) {
+  clearCodeTimer();
+  codeCountdown.value = seconds > 0 ? seconds : 60;
+  codeTimer = setInterval(() => {
+    if (codeCountdown.value <= 1) {
+      codeCountdown.value = 0;
+      clearCodeTimer();
+    } else {
+      codeCountdown.value -= 1;
+    }
+  }, 1000);
+}
+
+async function handleSendResetCode() {
+  if (codeBtnDisabled.value) return;
+  const isEmail = loginMode.value == 'email';
+  const target = isEmail ? field1.value.trim() : field0.value.trim();
+  if (isEmail) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) {
+      ui.showToast({ message: '请输入正确的绑定邮箱', type: 'warn' });
+      return;
+    }
+  } else {
+    if (!/^1[3-9]\d{9}$/.test(target)) {
+      ui.showToast({ message: '请输入有效的11位手机号', type: 'warn' });
+      return;
+    }
+  }
+
+  sendingCode.value = true;
+  try {
+    const res = await sendResetCode(isEmail ? 'email' : 'phone', target);
+    startCodeCountdown(res.cooldownSeconds);
+    if (res.debugCode.length > 0) {
+      field2.value = res.debugCode;
+      ui.showToast({ message: '验证码已发送（调试码：' + res.debugCode + '）', type: 'success' });
+    } else {
+      ui.showToast({
+        message: isEmail ? '邮箱验证码已发送，请注意查收' : '短信验证码已发送，请注意查收',
+        type: 'success'
+      });
+    }
+  } catch (err) {
+    ui.showToast({ message: extractErrorMessage(err, '验证码发送失败，请稍后重试'), type: 'warn' });
+  } finally {
+    sendingCode.value = false;
+  }
+}
+
+async function handleResetPassword() {
+  if (submitting.value) return;
+  const isEmail = loginMode.value == 'email';
+  const target = isEmail ? field1.value.trim() : field0.value.trim();
+  if (isEmail) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) {
+      ui.showToast({ message: '请输入正确的绑定邮箱', type: 'warn' });
+      return;
+    }
+  } else {
+    if (!/^1[3-9]\d{9}$/.test(target)) {
+      ui.showToast({ message: '请输入有效的11位手机号', type: 'warn' });
+      return;
+    }
+  }
+
+  const code = field2.value.trim();
+  if (!/^\d{6}$/.test(code)) {
+    ui.showToast({ message: '请输入6位数字验证码', type: 'warn' });
+    return;
+  }
+
+  const newPwd = field3.value;
+  if (newPwd.length < 8 || newPwd.length > 20 || !/[A-Za-z]/.test(newPwd) || !/\d/.test(newPwd)) {
+    ui.showToast({ message: '新密码需为8-20位，且同时包含字母与数字', type: 'warn' });
+    return;
+  }
+
+  if (field4.value != newPwd) {
+    ui.showToast({ message: '两次输入的新密码不一致', type: 'warn' });
+    return;
+  }
+
+  submitting.value = true;
+  try {
+    await resetPasswordAndLogin(isEmail ? 'email' : 'phone', target, code, newPwd);
+    try {
+      uni.removeStorageSync('little-ledger.screen.35');
+    } catch (_) {}
+    ui.showToast({ message: '密码重置成功，已自动登录', type: 'success' });
+    setTimeout(() => {
+      openScreen(1);
+    }, 350);
+  } catch (err) {
+    ui.showToast({ message: extractErrorMessage(err, '重置密码失败，请检查验证码'), type: 'warn' });
+  } finally {
+    submitting.value = false;
+  }
+}
 
 onMounted(() => {
   const raw = uni.getStorageSync('little-ledger.screen.35');
@@ -125,6 +282,10 @@ onMounted(() => {
     if (typeof values['new-password'] == 'string') field3.value = values['new-password'] as string;
     if (typeof values['confirm-password'] == 'string') field4.value = values['confirm-password'] as string;
   } catch (_) {}
+});
+
+onUnmounted(() => {
+  clearCodeTimer();
 });
 
 const actions: string[] = ['back', 'choice:s35-23:手机号找回', 'choice:s35-23:绑定邮箱找回', 'code', 'password', 'reset', 'back'];
@@ -317,6 +478,7 @@ registerPageResize();
   font-size: 24rpx;
   line-height: 34rpx;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .reset-eye-btn {

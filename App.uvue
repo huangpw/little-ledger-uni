@@ -1,5 +1,6 @@
 <script lang="uts">
 import { initTheme } from '@/services/theme';
+import { ensureAuthenticated, initAuth } from '@/services/auth';
 // #ifdef APP || MP-WEIXIN
 import { pauseDailyRecordReminder, resumeDailyRecordReminder } from '@/services/daily-record-reminder';
 // #endif
@@ -7,12 +8,21 @@ import { pauseDailyRecordReminder, resumeDailyRecordReminder } from '@/services/
 export default {
   onLaunch() {
     initTheme();
+    initAuth();
+    setTimeout(() => {
+      ensureAuthenticated();
+    }, 0);
   },
-  // #ifdef APP || MP-WEIXIN
   onShow() {
+    // #ifdef APP || MP-WEIXIN
     initTheme();
     resumeDailyRecordReminder();
+    // #endif
+    setTimeout(() => {
+      ensureAuthenticated();
+    }, 0);
   },
+  // #ifdef APP || MP-WEIXIN
   onHide() {
     pauseDailyRecordReminder();
   }

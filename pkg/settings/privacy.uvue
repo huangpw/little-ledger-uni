@@ -2,12 +2,12 @@
   <page-shell>
     <view class="screen">
       <nav-bar title="隐私服务" show-back>
-        <template #right>
+        <!-- <template #right>
           <view class="policy-agree" role="button" aria-label="已阅同意" @tap="acknowledge">
             <text class="policy-agree-icon" aria-hidden="true"></text>
             <text class="policy-agree-label">已阅同意</text>
           </view>
-        </template>
+        </template> -->
       </nav-bar>
       <view class="page-content-pad">
         <view class="policy-tabs" role="tablist">
@@ -28,6 +28,13 @@
           <view v-for="section in sections" :key="section.title" class="policy-section">
             <text class="policy-heading">{{ section.title }}</text>
             <text v-for="paragraph in section.paragraphs" :key="paragraph" class="policy-paragraph">{{ paragraph }}</text>
+          </view>
+        </view>
+
+        <view class="policy-footer">
+          <view class="policy-agree policy-agree-bottom" role="button" aria-label="我已阅读并同意" @tap="acknowledge">
+            <text class="policy-agree-icon policy-agree-bottom-icon" aria-hidden="true"></text>
+            <text class="policy-agree-label policy-agree-bottom-label">我已阅读并同意</text>
           </view>
         </view>
       </view>
@@ -223,5 +230,28 @@ registerPageResize();
   color: #3d4a41;
   font-size: 28rpx;
   line-height: 44rpx;
+}
+
+.policy-footer {
+  margin-top: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.policy-agree-bottom {
+  width: 100%;
+  min-height: 92rpx;
+  padding: 0rpx 32rpx;
+  border-radius: 24rpx;
+}
+
+.policy-agree-bottom-icon {
+  margin-right: 10rpx;
+  font-size: 32rpx;
+  line-height: 40rpx;
+}
+
+.policy-agree-bottom-label {
+  font-size: 30rpx;
+  line-height: 42rpx;
 }
 </style>
